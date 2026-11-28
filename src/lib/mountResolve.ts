@@ -9,6 +9,7 @@ import { esp32DevkitModel } from '../data/esp32DevkitModel'
 import { LEGACY_BREADBOARD, type BreadboardSpec } from '../data/catalogR2cBoards'
 import { holeNet, holeToMm, parseHole, type BreadboardHole, type GridHole } from './breadboardGrid'
 import type { CircuitDocV2, CircuitPartV2, CircuitMountV2 } from './circuitDocV2'
+import { esp32C49Contacts, esp32C49Covered, esp32C49OverlapsComponent, esp32C49SeatOf } from './esp32C49Mount'
 
 export type GeometrySource = 'cad' | 'parametric' | 'unknown'
 export type ResolvedPartGeometry = {
@@ -151,6 +152,8 @@ export function occupancy(doc: Pick<CircuitDocV2, 'parts' | 'wires'> & Partial<P
   const entry = (key: string) => result[key] ??= { legs: [], wireEndpoints: [] }
   const spec = doc.breadboards?.[0]?.spec
   for (const part of Array.isArray(doc?.parts) ? doc.parts : []) {
+    const seat = esp32C49SeatOf(part, spec)
+    if (seat) for (const { holeId, pin } of esp32C49Contacts(seat.column)) entry(holeId).legs.push({ partId: part.id, pinId: pin.id })
     const holes = footprintHoles(part, registry, spec)
     const legs = resolvePartGeometry(part.type, lessonId, registry)?.legsMm ?? []
     if (!holes) continue
@@ -173,6 +176,24 @@ export function canMount(part: CircuitPartV2, mount: CircuitMountV2, doc: Circui
   if (!definition) return mountFailure('G2', `Không có loại linh kiện “${part.type}” trong registry.`)
   const geometry = resolvePartGeometry(part.type, doc.lessonId, registry)
   if (!geometry) return mountFailure('G2', `Thiếu hình học cho linh kiện “${part.type}”.`)
+  const spec = doc.breadboards?.[0]?.spec
+  const seat = esp32C49SeatOf(part, spec)
+  if (seat) {
+    const obstructed = doc.parts.some(other => other.id !== part.id
+      && esp32C49OverlapsComponent(seat, footprintHoles(other, registry, spec) ?? []))
+    if (obstructed) return mountFailure('G4', 'Vùng đặt ESP32 đang có linh kiện. Chọn cột khác hoặc dời linh kiện trước.')
+    for (const wire of Array.isArray(doc.wires) ? doc.wires : []) {
+      for (const endpoint of [wire?.from, wire?.to]) {
+        if (endpoint?.kind === 'pin' && endpoint.partId === part.id) {
+          return mountFailure('G4', 'Board đang có dây trên đầu chân trực tiếp. Tháo dây đó trước, rồi nối qua hàng a sau khi cắm.')
+        }
+        const hole = endpoint?.kind === 'hole' && parseHole(endpoint.holeId, spec)
+        if (hole && hole.kind === 'grid' && esp32C49Covered(seat, hole)) {
+          return mountFailure('G4', `Lỗ ${endpoint.holeId} đang có dây trong vùng đặt ESP32.`)
+        }
+      }
+    }
+  }
   if (mount.kind === 'breadboard') {
     if (geometry.mount !== 'breadboard') return mountFailure('G2', `Linh kiện “${part.type}” không được manifest cho phép cắm breadboard.`)
     if (!geometry.legsMm.length) return mountFailure('G2', `Linh kiện “${part.type}” thiếu legsMm để cắm vào lỗ.`)
@@ -181,6 +202,8 @@ export function canMount(part: CircuitPartV2, mount: CircuitMountV2, doc: Circui
     if (!breadboard) return mountFailure('G2', `Không tìm thấy breadboard “${mount.board}” trong tài liệu.`)
     const candidate = footprintHoles({ ...part, mount }, registry, breadboard.spec)
     if (!candidate?.length) return mountFailure('G4', 'Chân linh kiện rơi ngoài lưới lỗ breadboard.')
+    const mountedEsp32 = esp32C49SeatOf(doc.parts.find(item => item?.type === 'board'), spec)
+    if (mountedEsp32 && esp32C49OverlapsComponent(mountedEsp32, candidate)) return mountFailure('G4', 'Vùng này dành cho ESP32 đã cắm. Hàng a trong vùng chỉ nhận đầu dây mảnh.')
     const keys = candidate.map(holeId)
     if (new Set(keys).size !== keys.length) return mountFailure('G4', 'Hai chân của cùng linh kiện chiếm cùng một lỗ.')
     const strips = new Map<string, Set<string>>()

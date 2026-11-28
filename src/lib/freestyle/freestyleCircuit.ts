@@ -1,6 +1,7 @@
 import { componentRegistry } from '../../data/componentRegistry'
 import { keypadContact } from '../../data/kitPartProfiles'
 import { createNetIndexV2 } from '../circuitNetsV2'
+import { ESP32_C49_R1, ESP32_C49_SPEC, isEsp32C49Seat } from '../esp32C49Mount'
 import { getCatalogPart } from '../../data/catalogParts'
 import { getR4PartByType } from '../../data/catalogR4Parts'
 import { canMount, footprintHoles, occupancy, resolvePartGeometry } from '../mountResolve'
@@ -85,7 +86,7 @@ function withExpect(doc: CircuitDocV2): CircuitDocV2 {
 
 /** Change the active map only when no existing connections or footprints depend on it. */
 export function canChangeFreestyleBreadboard(doc: CircuitDocV2): boolean {
-  return !doc.parts.some(part => part.type === 'breadboard' || part.mount.kind === 'breadboard') &&
+  return !doc.parts.some(part => part.type === 'breadboard' || part.mount.kind === 'breadboard' || part.boardSeat) &&
     !doc.wires.some(wire => wire.from.kind === 'hole' || wire.to.kind === 'hole')
 }
 
@@ -770,13 +771,39 @@ export function workspaceWithFreestyleBoard(current: FreestyleWorkspace, nextId:
   const next=getFreestyleBoard(nextId)
   const fromSample=current.sampleId && current.code===sampleCode(current.sampleId,current.boardId,current.language,current.pinMap)?current.sampleId:undefined
   const replacement=fromSample?buildSampleCircuit(fromSample,next.id):undefined
-  const pinMap=replacement?.pinMap??{...next.defaultPins}
+  const hasSeat = current.doc.parts.some(part => part.type === 'board' && part.boardSeat)
+  const pinMap=hasSeat && next.id === current.boardId ? current.pinMap : replacement?.pinMap??{...next.defaultPins}
   const language=fromSample ? sampleLanguage(fromSample,next.languages[0]) : next.languages[0]
   const boardDoc=current.doc.parts.some(p=>p.type==='board')?current.doc:{...current.doc,parts:[...current.doc.parts,{id:'board',type:'board',mount:{kind:'bench' as const,lane:'left' as const,order:0}}],expect:{...current.doc.expect,partCount:current.doc.parts.length+1}}
   // A pristine sonar example changes the Echo divider when the board logic voltage changes.
   const pristineSonar=fromSample==='ultrasonic'&&!current.wireLayout && JSON.stringify(current.doc)===JSON.stringify(buildSampleCircuit(fromSample,current.boardId).doc)
-  const doc=pristineSonar&&replacement?replacement.doc:boardDoc
+  const doc=hasSeat && next.id !== 'esp32-devkit'
+    ? withExpect({ ...boardDoc, parts: boardDoc.parts.map(part => part.type === 'board' ? { ...part, boardSeat: undefined } : part) })
+    : pristineSonar&&replacement?replacement.doc:boardDoc
   return {...current,boardId:next.id,doc,pinMap,language,sampleId:fromSample,...(fromSample?{code:sampleCode(fromSample,next.id,language,pinMap)}:{})}
+}
+
+export function changeEsp32C49Seat(workspace: FreestyleWorkspace, column: number | null): { doc: CircuitDocV2; error?: string } {
+  const { doc, boardId, pinMap } = workspace
+  const board = doc.parts.find(part => part.type === 'board')
+  if (!board || boardId !== 'esp32-devkit' || doc.breadboards[0]?.spec !== ESP32_C49_SPEC) {
+    return { doc, error: 'Cần ESP32 DevKit V1 30 chân và breadboard Adafruit #239 theo cấu hình R1.' }
+  }
+  if (column === null && !board.boardSeat || column !== null && board.boardSeat?.column === column) return { doc }
+  const boardSeat = column === null ? undefined : { profile: ESP32_C49_R1, column, pinMap } as const
+  if (boardSeat && !isEsp32C49Seat(boardSeat)) return { doc, error: 'Chọn cột đầu từ 6 đến 47 và dùng số GPIO có trên board tham chiếu.' }
+  const selected = { ...board, boardSeat }
+  const result = canMount(selected, selected.mount, doc)
+  if (!result.ok) return { doc, error: result.reason }
+  return { doc: withExpect({ ...doc, parts: doc.parts.map(part => part.id === board.id ? selected : part) }) }
+}
+
+export function updateEsp32C49PinMap(doc: CircuitDocV2, pinMap: PinMap): CircuitDocV2 {
+  const board = doc.parts.find(part => part.boardSeat)
+  if (!board?.boardSeat || SIGNAL_PINS.every(signal => board.boardSeat?.pinMap[signal] === pinMap[signal])) return doc
+  const boardSeat = { ...board.boardSeat, pinMap }
+  if (!isEsp32C49Seat(boardSeat)) return doc
+  return withExpect({ ...doc, parts: doc.parts.map(part => part.id === board.id ? { ...part, boardSeat } : part) })
 }
 
 /** Đọc workspace đã lưu; dữ liệu hỏng thì trả null (nơi gọi sao lưu bản hỏng). */
@@ -816,6 +843,8 @@ export function parseFreestyleWorkspace(raw: string | null): FreestyleWorkspace 
     const board = getFreestyleBoard(value.boardId)
     const pinMap = { ...board.defaultPins }
     for (const signal of SIGNAL_PINS) if (Number.isInteger(value.pinMap?.[signal])) pinMap[signal] = Number(value.pinMap![signal])
+    if (restoredDoc.parts.some(part => part.boardSeat && (value.boardId !== 'esp32-devkit'
+      || SIGNAL_PINS.some(signal => part.boardSeat?.pinMap[signal] !== pinMap[signal])))) return null
     const language = board.languages.includes(value.language as FreestyleLanguage) ? value.language as FreestyleLanguage : board.languages[0]
     const layout=value.wireLayout
     const restoredLayout=renamedWires.size&&layout&&typeof layout==='object'&&!Array.isArray(layout)

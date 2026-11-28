@@ -11,6 +11,7 @@ import { assemblyHolePoint, type Vec3 } from '../../lib/assemblyLayout'
 import { getR2cBreadboard } from '../../data/catalogR2cBoards'
 import { formatHole, holeToMm, snapNearest } from '../../lib/breadboardGrid'
 import { createNetIndexV2 } from '../../lib/circuitNetsV2'
+import { esp32C49Contacts, esp32C49SeatOf } from '../../lib/esp32C49Mount'
 
 type Props = {
  doc:CircuitDocV2;boardId:string;pinMap:PinMap;selectedPartId:string|null;selectedEndpointKey:string
@@ -28,6 +29,8 @@ export function FreestyleAssemblyView({doc,boardId,pinMap,selectedPartId,selecte
  const plan=useMemo(()=>freestyleAssembly(doc,boardId,pinMap),[doc,boardId,pinMap])
  const presentation=useMemo(()=>boardId?freestylePresentation(boardId,pinMap,doc):undefined,[boardId,pinMap,doc])
  const boardPart=doc.parts.find(part=>part.type==='board')
+ const boardSeat=esp32C49SeatOf(boardPart,plan.grid?.spec)
+ const seatedPins=new Map(boardSeat ? esp32C49Contacts(boardSeat.column).map(({pin}) => [`${boardPart?.id}:${pin.id}`,pin.label]) : [])
  const only2D=doc.parts.filter(part=>getKitPartProfile(part.type)&&!getComponentMesh(part.type))
  const profile=getR2cBreadboard(plan.grid?.spec)
  const inspectedNet = useMemo(() => profile && selectedEndpointKey.startsWith('bb1:') ? createNetIndexV2(doc).netOf(selectedEndpointKey) : undefined,[profile,selectedEndpointKey,doc])
@@ -58,7 +61,7 @@ export function FreestyleAssemblyView({doc,boardId,pinMap,selectedPartId,selecte
    if(!renderer||!rect)return
    if(boardPart && presentation?.model.pinPicking) {
      const candidates=Object.entries(plan.pinPoints).flatMap(([key,point])=>{
-       if(!key.startsWith(`${boardPart.id}:`))return []
+       if(!key.startsWith(`${boardPart.id}:`) || (boardSeat && !seatedPins.has(key)))return []
        const screen=renderer.project(pointMetres(point))
        const distance=Math.hypot(screen.x+rect.left-x,screen.y+rect.top-y)
        return screen.visible&&distance<=8?[{key,distance}]:[]
@@ -86,11 +89,15 @@ export function FreestyleAssemblyView({doc,boardId,pinMap,selectedPartId,selecte
    }
    if(pick){onSelectPart(pick.partId);onInspectEndpoint('')}
  }
- const selectedPinLabel=selectedEndpointKey.startsWith(`${boardPart?.id}:`)
+ const selectedPinLabel=seatedPins.get(selectedEndpointKey) ?? (selectedEndpointKey.startsWith(`${boardPart?.id}:`)
    ? presentation?.pinLabels[selectedEndpointKey.split(':').at(-1) ?? ''] ?? selectedEndpointKey
-   : selectedEndpointKey
+   : selectedEndpointKey)
  return <section className="freestyle-assembly" aria-label="Lắp mạch 3D">
-   <div className="freestyle-assembly-meta"><strong>{presentation?.name??'Bàn chưa chọn board'}</strong><span>{loading?'Đang tải model…':failed?'Một model chưa tải được':error?'3D không khả dụng':'Hình học tham chiếu · không phải mô phỏng điện'}</span></div>
+   <div className="freestyle-assembly-meta">
+     <strong>{presentation?.name??'Bàn chưa chọn board'}</strong>
+     <span>{loading?'Đang tải model…':failed?'Một model chưa tải được':error?'3D không khả dụng':'Hình học tham chiếu · không phải mô phỏng điện'}</span>
+     {boardSeat && <span className="freestyle-assembly-seat" data-board-seat-3d={boardSeat.column}>ESP32 đã cắm 30 chân lên Adafruit #239 tại cột {boardSeat.column}.</span>}
+   </div>
    <div className="freestyle-assembly-stage">
      <canvas ref={canvas} aria-label="Mô hình mạch 3D, kéo để xoay; dùng các nút bên dưới để điều khiển bằng bàn phím" onPointerDown={e=>{drag.current={x:e.clientX,y:e.clientY,moved:false};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{const p=drag.current;if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.moved ||= Math.abs(dx)+Math.abs(dy)>3;scene.current?.rotate(dx*.006,dy*.006);p.x=e.clientX;p.y=e.clientY}} onPointerCancel={()=>{drag.current=null}} onPointerUp={e=>{if(drag.current&&!drag.current.moved)inspectAt(e.clientX,e.clientY);drag.current=null}} />
      {marker?.visible && !error && <span className="freestyle-assembly-pin" data-pin-key={selectedEndpointKey} style={{left:marker.x,top:marker.y}}>{selectedPinLabel}</span>}

@@ -8,13 +8,15 @@ import { allBreadboardHoles, breadboardCounts, breadboardRowsInView, formatHole,
 import { footprintHoles, resolvePartGeometry } from './mountResolve'
 import { routeWires, type RouterWire } from './wireRouter'
 import {projectTopViewPoint,type BoardDiagramPresentation} from './boardTopView'
+import { ESP32_C49_PCB_BOUNDS_MM, esp32C49Contacts, esp32C49Covered, esp32C49Pose, esp32C49SeatOf } from './esp32C49Mount'
 
 export type DiagramPoint = { x: number; y: number }
-export type DiagramHole = DiagramPoint & { id: string; kind: 'grid' | 'rail'; net: string | null }
-export type DiagramPin = DiagramPoint & { partId: string; pinId: string; key: string; label: string; holeId?: string; side?: 'left' | 'right' | 'top' | 'bottom' }
+export type DiagramHole = DiagramPoint & { id: string; kind: 'grid' | 'rail'; net: string | null; covered?: boolean }
+export type DiagramPin = DiagramPoint & { partId: string; pinId: string; key: string; label: string; holeId?: string; exposedHoleId?: string; side?: 'left' | 'right' | 'top' | 'bottom' }
 export type DiagramPart = { id: string; type: string; label: string; value: string; resistance?: number; mount: 'breadboard' | 'bench'; pins: DiagramPin[]; center: DiagramPoint; rotation: number; width: number; height: number }
 export type DiagramWire = { id: string; role: 'signal' | 'power' | 'ground'; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint; points: DiagramPoint[]; path: string }
-export type BreadboardDiagram = { width: number; height: number; board: { x: number; y: number; width: number; height: number }; breadboard: { x: number; y: number; width: number; height: number }; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; diagnostics: string[]; railVerified: boolean }
+type DiagramBox = DiagramPoint & { width: number; height: number }
+export type BreadboardDiagram = { width: number; height: number; board: DiagramBox; breadboard: DiagramBox; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; diagnostics: string[]; railVerified: boolean; boardSeated: boolean; seatPreview?: { box: DiagramBox; contacts: DiagramHole[] } }
 
 const SCALE = 9.2
 const BREADBOARD_BOUNDS = { minX: -41.5, minZ: -27.5, width: 83, depth: 55 }
@@ -61,29 +63,41 @@ function wireColor(role: DiagramWire['role']) {
 }
 
 /** Top-down teaching diagram geometry. Electrical identity always comes from CircuitDocV2. */
-export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDiagramPresentation): BreadboardDiagram {
+export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDiagramPresentation, previewColumn?: number): BreadboardDiagram {
   const diagnostics: string[] = []
   const art=presentation?.topView
-  const boardBox=art?{x:30,y:34,width:(art.boundsMm.maxX-art.boundsMm.minX)*SCALE,height:(art.boundsMm.maxZ-art.boundsMm.minZ)*SCALE}:BOARD_BOX
-  const offsetX=art?boardBox.x+boardBox.width+50-BREADBOARD_BOX.x:0
+  const detachedBox=art?{x:30,y:34,width:(art.boundsMm.maxX-art.boundsMm.minX)*SCALE,height:(art.boundsMm.maxZ-art.boundsMm.minZ)*SCALE}:BOARD_BOX
+  const boardPart = doc.parts.find(part => part.type === 'board')
   const breadboard = doc.breadboards[0]
   const spec = breadboard?.spec
+  const seat = esp32C49SeatOf(boardPart, spec)
   const profile = getR2cBreadboard(spec)
   const bounds = profile ? {
     minX: -profile.sizeMm[0] / 2, minZ: -profile.sizeMm[2] / 2,
     width: profile.sizeMm[0], depth: profile.sizeMm[2],
   } : BREADBOARD_BOUNDS
-  const breadboardBox = { ...BREADBOARD_BOX, x: BREADBOARD_BOX.x + offsetX, width: bounds.width*SCALE, height: bounds.depth*SCALE }
+  const breadboardX = seat ? 30 : art ? detachedBox.x + detachedBox.width + 50 : BREADBOARD_BOX.x
+  const breadboardBox = { ...BREADBOARD_BOX, x: breadboardX, width: bounds.width*SCALE, height: bounds.depth*SCALE }
+  const onBreadboard = (x: number, z: number) => ({
+    x: breadboardBox.x + (x - bounds.minX) * SCALE,
+    y: breadboardBox.y + (z - bounds.minZ) * SCALE,
+  })
+  const seatedBox = (column: number, outline: typeof ESP32_C49_PCB_BOUNDS_MM): DiagramBox => {
+    const [x,,z] = esp32C49Pose(column).positionMm
+    return { ...onBreadboard(x - outline.maxX, z - outline.maxZ),
+      width: (outline.maxX - outline.minX) * SCALE, height: (outline.maxZ - outline.minZ) * SCALE }
+  }
+  const boardBox = seat ? seatedBox(seat.column, art?.boundsMm ?? ESP32_C49_PCB_BOUNDS_MM) : detachedBox
+  const pcbBox = seat ? seatedBox(seat.column, ESP32_C49_PCB_BOUNDS_MM) : boardBox
   const grid = getBreadboardGrid(spec)
   const holes: DiagramHole[] = !breadboard || !grid ? [] : allBreadboardHoles(spec).map(hole => {
     const [x,,z] = holeToMm(hole,grid)!
-    return { x: breadboardBox.x + (x-bounds.minX)*SCALE, y: breadboardBox.y + (z-bounds.minZ)*SCALE,
-      id:formatHole(hole,spec)!, kind:hole.kind, net:holeNet(hole,breadboard) }
+    return { ...onBreadboard(x,z), id:formatHole(hole,spec)!, kind:hole.kind, net:holeNet(hole,breadboard),
+      covered: Boolean(seat && hole.kind === 'grid' && esp32C49Covered(seat,hole)) }
   })
   const holePoints = new Map(holes.map(hole => [hole.id,hole]))
   const pointOf = (id: string): DiagramPoint | null => holePoints.get(id) ?? null
 
-  const boardPart = doc.parts.find(part => part.type === 'board')
   const boardDefinition = componentRegistry.find(item => item.id === 'board')
   const target = getSimulationTarget('esp32-devkit')
   const inputAlias = getInputAlias(target, doc.lessonId as BuilderLessonId)
@@ -101,7 +115,10 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
   const boardPinDefinitions = boardDefinition?.pins ?? []
   const missingBoardPins:string[]=[]
   const leftPinCount = Math.ceil(boardPinDefinitions.length / 2)
-  const boardPins: DiagramPin[] = boardPart ? boardPinDefinitions.flatMap((pin, index):DiagramPin[] => {
+  const boardPins: DiagramPin[] = boardPart && seat ? esp32C49Contacts(seat.column).flatMap(({pin,holeId,exposedHoleId}) => {
+    const point = pointOf(holeId)
+    return point ? [{ ...point, partId: boardPart.id, pinId: pin.id, key: `${boardPart.id}:${pin.id}`, label: pin.label, holeId, exposedHoleId }] : []
+  }) : boardPart ? boardPinDefinitions.flatMap((pin, index):DiagramPin[] => {
     let side:DiagramPin['side'] = index < leftPinCount ? 'left' : 'right'
     const row = side === 'left' ? index : index - leftPinCount
     const count = side === 'left' ? leftPinCount : boardPinDefinitions.length - leftPinCount
@@ -196,7 +213,7 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
   })
 
   const obstacleBoxes: Array<{ id: string; x: number; y: number; width: number; height: number }> = [
-    ...(boardPart ? [{ id:boardPart.id, ...boardBox }] : []),
+    ...(boardPart ? [{ id:boardPart.id, ...pcbBox }] : []),
     ...diagramParts.map(part => {
       const radians = part.rotation * Math.PI / 180
       const width = Math.abs(part.width * Math.cos(radians)) + Math.abs(part.height * Math.sin(radians))
@@ -209,18 +226,19 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     .sort((a, b) => a.width * a.height - b.width * b.height)[0]?.id
   const sideToExit = (side: DiagramPin['side']): RouterWire['fromExit'] => side === 'left' ? 'W' : side === 'right' ? 'E' : side==='top'?'N':side==='bottom'?'S':undefined
   const toRouterPoint = (point: DiagramPoint): RouterWire['from'] => [point.x / SCALE, point.y / SCALE]
+  const nearSeatedEdge = (key: string, point: DiagramPoint) => seat && /^bb1:\d+a$/.test(key)
+    && point.x >= pcbBox.x - SCALE * 0.6 && point.x <= pcbBox.x + pcbBox.width + SCALE * 0.6
   const routerWires: RouterWire[] = wireCandidates.map(({ wire, fromKey, toKey, from, to }) => {
     const fromPin = pinByKey.get(fromKey), toPin = pinByKey.get(toKey)
-    const fromObstacleId = fromPin ? fromPin.partId : obstacleAt(from)
-    const toObstacleId = toPin ? toPin.partId : obstacleAt(to)
+    const fromEdge = nearSeatedEdge(fromKey, from), toEdge = nearSeatedEdge(toKey, to)
     return {
       id: wire.id,
       from: toRouterPoint(from),
       to: toRouterPoint(to),
-      ...(fromPin?.side ? { fromExit: sideToExit(fromPin.side) } : {}),
-      ...(toPin?.side ? { toExit: sideToExit(toPin.side) } : {}),
-      ...(fromObstacleId ? { fromObstacleId } : {}),
-      ...(toObstacleId ? { toObstacleId } : {}),
+      fromExit: fromEdge ? 'S' : sideToExit(fromPin?.side),
+      toExit: toEdge ? 'S' : sideToExit(toPin?.side),
+      fromObstacleId: fromEdge ? boardPart?.id : fromPin?.partId ?? obstacleAt(from),
+      toObstacleId: toEdge ? boardPart?.id : toPin?.partId ?? obstacleAt(to),
       role: wire.role,
     }
   })
@@ -236,7 +254,15 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
   })
 
   const height = Math.max(570,boardBox.y+boardBox.height+60)+(benchParts.length?Math.max(1,benchParts.length)*68:0)
-  return { width: doc.breadboards.length ? breadboardBox.x+breadboardBox.width+34 : Math.max(330,boardBox.x+boardBox.width+30), height, board:boardBox, breadboard:breadboardBox, holes, boardPins, parts: diagramParts, wires, diagnostics, railVerified: Boolean(profile?.railHoles) }
+  const previewBox = previewColumn === undefined ? undefined : seatedBox(previewColumn, ESP32_C49_PCB_BOUNDS_MM)
+  const seatPreview = previewBox && previewColumn !== undefined ? {
+    box: previewBox,
+    contacts: esp32C49Contacts(previewColumn).flatMap(({holeId}) => {
+      const hole = holePoints.get(holeId)
+      return hole ? [hole] : []
+    }),
+  } : undefined
+  return { width: doc.breadboards.length ? breadboardBox.x+breadboardBox.width+34 : Math.max(330,boardBox.x+boardBox.width+30), height, board:boardBox, breadboard:breadboardBox, holes, boardPins, parts: diagramParts, wires, diagnostics, railVerified: Boolean(profile?.railHoles), boardSeated: Boolean(seat), seatPreview }
 }
 
 export { wireColor as breadboardDiagramWireColor }

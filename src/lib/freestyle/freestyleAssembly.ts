@@ -6,6 +6,7 @@ import type { CircuitDocV2, CircuitEndpointV2 } from '../circuitDocV2'
 import type { PinMap } from './freestyleCircuit'
 import { getComponentMesh } from '../../data/componentModels'
 import { getKitPartProfile } from '../../data/kitPartProfiles'
+import { ESP32_C49_SNAP_ERROR_MM, esp32C49Contacts, esp32C49Pose, esp32C49SeatOf } from '../esp32C49Mount'
 import { freestyleModelBounds, freestylePinAnchor, freestylePresentation } from './freestylePresentation'
 
 /** Reuse canonical part/hole geometry, replace lesson aliases with the user's actual mapped board pads. */
@@ -21,10 +22,22 @@ export function freestyleAssembly(doc: CircuitDocV2, boardId: string, pinMap: Pi
     board.originMm=[(bounds.min[0]+bounds.max[0])/2,bounds.min[1],(bounds.min[2]+bounds.max[2])/2]
     const bb=plan.placements.find(p=>p.type==='breadboard')
     board.positionMm=[bb?footprintBox(bb).minX-12-width/2:0,0,0]
+    const seat = esp32C49SeatOf(doc.parts.find(part => part.id === board.partId), plan.grid?.spec)
+    if (seat && plan.grid) {
+      Object.assign(board, esp32C49Pose(seat.column))
+      board.positionMm[0] += plan.grid.originX
+      board.positionMm[1] += plan.grid.topY - 8
+      board.positionMm[2] += plan.grid.originZ
+      board.mount = 'breadboard'
+      board.snapErrorMm = ESP32_C49_SNAP_ERROR_MM
+    }
     for(const key of Object.keys(pinPoints))if(key.startsWith(board.partId+':'))delete pinPoints[key]
     for(const role of Object.keys(view.pinLabels)){
       const anchor=freestylePinAnchor(view,pinMap,role)
       if(anchor)pinPoints[`${board.partId}:${role}`]=localToWorld(board,anchor)
+    }
+    if (seat) for (const { pin } of esp32C49Contacts(seat.column)) {
+      if (pin.anchor) pinPoints[`${board.partId}:${pin.id}`] = localToWorld(board, pin.anchor.map(value => value * 1000))
     }
   }
   const resolve=(endpoint:CircuitEndpointV2):Vec3|undefined=>{

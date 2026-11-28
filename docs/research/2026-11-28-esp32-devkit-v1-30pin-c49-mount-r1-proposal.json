@@ -1,0 +1,97 @@
+{
+  "id": "MM-ESP32-DEVKIT-V1-30PIN-C49-MOUNT-R1",
+  "status": "proposed",
+  "date": "2026-11-28",
+  "baselineCommit": "3e71e431a4645fa83450e1d37e17f10e3c7c307b",
+  "scope": "Mô phỏng cắm trực tiếp board tham chiếu ESP32 DevKit V1 30 chân vào một breadboard Adafruit 239 trong bàn lắp tự do.",
+  "capabilities": ["M03 Catalog", "M04 Workspace", "M07 Simulation"],
+  "acceptanceDepth": "Thao tác 2D, kiểm tra vị trí 3D, chạy mạch giáo dục và hồi quy bản nháp trên local trước một đợt phát hành GitHub và Vercel.",
+  "pcb": {
+    "workspaceBoardId": "esp32-devkit",
+    "referenceModelId": "esp32-devkit-v1-30pin",
+    "author": "Brij Modi",
+    "sourceUrl": "https://github.com/BrijModi/ESP32-Dev-Kit-Clone",
+    "cadPath": "assets/boards/esp32-devkit-v1-30pin/esp32-devkit-v1-30pin.kicad_pcb",
+    "cadSha256": "2E83000844AC05297DE6E5B4839D8E5C05F2B5D108FC9338B79CA86FFAECC0EC",
+    "assetPath": "public/models/esp32-devkit-v1-30pin.glb",
+    "assetSha256": "B3D0A6B0BE0900F4EC6DC2E23EC2BD3A180AB78C359ADE9A52B9604723C82F21",
+    "approximateOutlineMm": [47.06, 29.23],
+    "thicknessMm": 1.6,
+    "headerPinPitchMm": 2.54,
+    "spanBetweenFirstAndLastPinMm": 35.56,
+    "headerRowSpacingMm": 25.5016,
+    "pad1LongitudinalOffsetMm": 0.1016,
+    "connectorEnd": "Micro-USB ở đầu pad 1, hướng về các cột nhỏ hơn.",
+    "headers": {
+      "J2": {
+        "pad1CadXzMm": [164.5108, 93.345],
+        "boardModelPinIds": "right-1 đến right-15",
+        "pinsFromPad1": ["3V3", "GND", "D15", "D2", "D4", "RX2", "TX2", "D5", "D18", "D19", "D21", "RX0", "TX0", "D22", "D23"]
+      },
+      "J3": {
+        "pad1CadXzMm": [164.4092, 118.8466],
+        "boardModelPinIds": "left-1 đến left-15",
+        "pinsFromPad1": ["5V", "GND", "D13", "D12", "D14", "D27", "D26", "D25", "D33", "D32", "D35", "D34", "VN", "VP", "EN"]
+      }
+    }
+  },
+  "breadboard": {
+    "spec": "adafruit-239-r2c-1",
+    "workspaceId": "bb1",
+    "model": "Adafruit #239, 830 điểm, profile R2C theo bản vẽ C49",
+    "manufacturerUrl": "https://www.adafruit.com/product/239",
+    "drawingPath": "docs/research/downloads/2026-11-26-catalog-r2c/adafruit-239-c49.pdf",
+    "drawingSha256": "77BD40293E7B0555B4612FC38FC4C34D94D914022BF978770C671B7BC2770E10",
+    "limitsMm": [165.2, 8, 54.6],
+    "columns": 63,
+    "pitchMm": 2.54,
+    "gridStartXMm": -78.74,
+    "surfaceYMm": 8,
+    "rowsAZMm": {"a": 13.97, "b": 11.43, "c": 8.89, "d": 6.35, "e": 3.81, "f": -3.81, "g": -6.35, "h": -8.89, "i": -11.43, "j": -13.97}
+  },
+  "placement": {
+    "orientation": "Mặt linh kiện hướng lên, xoay 180 độ quanh Y so với trục GLB nguồn.",
+    "j2Row": "b",
+    "j3Row": "j",
+    "defaultPad1Column": 8,
+    "allowedPad1ColumnsInclusive": [6, 47],
+    "mapping": "Pad n của cả hai header vào cột startColumn + n - 1. J2 dùng hàng b, J3 dùng hàng j.",
+    "defaultHoles": {"J2": "bb1:8b đến bb1:22b", "J3": "bb1:8j đến bb1:22j"},
+    "horizontalTransformMm": {
+      "x": "X_grid(startColumn) + 164.46 - X_glb",
+      "z": "104.8258 - Z_glb",
+      "y": "8 + 2.625 + Y_glb"
+    },
+    "seating": {"headerHousingBottomGlbYMm": -2.625, "pinTipGlbYMm": -8.625, "modeledPinInsertionMm": 6},
+    "centerErrorPerAxisMm": 0.0508,
+    "centerErrorRadialMm": 0.07184205,
+    "maximumCenterErrorForSimulationMm": 0.1,
+    "reservedLengthMargins": "Cột đầu 6 đến 47 để thân PCB nằm trong vỏ theo trục chiều dài. Đây là khoảng trống thân PCB, chưa gồm vỏ đầu cáp USB.",
+    "access": {
+      "exposedTerminalRow": "a",
+      "estimatedRowACenterToPcbEdgeMm": 0.5846,
+      "occupiedHoles": "Ba mươi lỗ header. Vùng dưới thân PCB chặn thêm linh kiện và điểm cắm mới.",
+      "jumperProfile": "Minh họa dây có đầu cắm mảnh trên hàng a, cùng dải nối với hàng b. Chưa xác minh chỗ cho đầu Dupont có vỏ nhựa, độ bám lò xo và khả năng cắm trên mẫu thật.",
+      "oppositeSide": "Phía J3 thiếu một hàng lỗ trống phía ngoài. Hiển thị tên cả 30 chân khi tra cứu, đồng thời chỉ ra những chân không có lỗ nối dây tiếp cận được trong tư thế này."
+    }
+  },
+  "implementationAfterApproval": {
+    "entry": "Bàn lắp tự do, chọn ESP32 DevKit V1, chọn Adafruit #239, bấm Cắm lên breadboard rồi chọn cột hoặc dùng cột gợi ý.",
+    "placementRules": [
+      "Hiển thị bản xem trước 30 điểm theo hàng b/j và vùng thân PCB. Xác nhận bằng chuột hoặc bàn phím.",
+      "Từ chối lệch hàng, ngoài khoảng cột, sai profile, va linh kiện hoặc dây đang chiếm vùng đặt. Nêu lý do và giữ lại bản nháp.",
+      "Dùng model GLB và pad nguồn đã ghim. Thể hiện thân, lỗ chiếm và điểm cắm trống đồng nhất giữa 2D và 3D."
+    ],
+    "connections": "Giữ định danh partId/pinId và các bí danh đang được runtime hỗ trợ. Ánh xạ 30 pad vật lý vào dải breadboard theo vị trí. Thêm kết nối qua tiếp xúc lỗ cho các bí danh có ánh xạ hợp lệ và áp dụng trong sơ đồ, kiểm kết nối và mô phỏng. Tên chân trong CAD đầy đủ 30 vị trí, khả năng mô phỏng theo runtime hiện có.",
+    "draft": "Lưu trạng thái đặt cạnh hoặc cắm trên breadboard cùng profile, cột và mã cấu hình. Đọc được bản nháp cũ ở tư thế đặt cạnh. Khi tháo, bỏ tiếp xúc do chân cắm và giữ những dây do người học nối. Hoàn tác khôi phục cả vị trí và kết nối.",
+    "limits": "Cấu hình này chỉ xác nhận thao tác mô phỏng theo revision đã ghim. Chưa có phép lắp thực tế, kiểm khe cắm, độ giữ chân hay khả năng cấp nguồn trên kit. Giữ mạch firmware cố định A11 theo bộ kiểm riêng đã duyệt."
+  },
+  "localAcceptance": [
+    "Đối chiếu đúng 30 pad và đúng 30 lỗ duy nhất ở cột đầu 6, 8 và 47. Kiểm sai row, sai profile, cột 5/48 và lỗ đã bị chiếm đều bị từ chối.",
+    "Chrome desktop và viewport 375 px: chọn board, chọn breadboard, xem trước, cắm, kiểm vị trí 2D và 3D, di chuyển, tháo, hoàn tác, tải lại và mở bản nháp.",
+    "Mạch trống cắm ở cột 8: J2 pad 15 (GPIO23) nối từ lỗ 22a qua điện trở 220 ohm nối tiếp LED. Nối cathode LED về lỗ 9a cùng dải với J2 pad 2 (GND). Linh kiện ngoài vùng thân PCB, không nối dây vào hai lỗ đã bị header chiếm.",
+    "Chạy mẫu Arduino C++ LED đã dùng cho GPIO23 trong trình thông dịch giáo dục trên web local. Quan sát LED tắt/sáng, kiểm đứt mạch khi tháo ESP32 hoặc bỏ dây hồi, rồi khôi phục bằng hoàn tác. Xác minh kết quả liên kết dải lỗ từ netlist, ngoài thay đổi hình ảnh.",
+    "Kiểm hồi quy ESP32 đặt cạnh, bản nháp phiên bản cũ, thêm/xóa/di chuyển linh kiện, nối dây, A11, Hỏi Mở và Cộng đồng theo phạm vi thay đổi. Chạy typecheck và build:public trên snapshot phát hành.",
+    "Phát hành một lần sau khi các ca local đạt. Xác nhận GitHub, Vercel release.json và smoke test bàn lắp trên web public."
+  ]
+}

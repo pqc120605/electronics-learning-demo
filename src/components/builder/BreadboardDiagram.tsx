@@ -14,6 +14,7 @@ export type WireSignalLabel = { text: string; tone: 'high' | 'low' | 'power' | '
 type Props = {
   doc: CircuitDocV2
   presentation?: BoardDiagramPresentation
+  seatPreview?: number
   selectedWireId?: string | null
   selectedPartId?: string | null
   selectedPartIds?: ReadonlySet<string>
@@ -129,7 +130,7 @@ function WireLevelPill({ path, signal }: { path: string; signal: WireSignalLabel
   return <g className={`diagram-level-pill is-${signal.tone}`} transform={`translate(${x} ${y})`} aria-hidden="true"><rect x="-4" y="-11" width={width} height="18" rx="9" /><text x={width / 2 - 4} y="2" textAnchor="middle">{signal.text}</text></g>
 }
 
-export function BreadboardDiagram({ doc, presentation, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId = null, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), wireSignals, wirePreview, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
+export function BreadboardDiagram({ doc, presentation, seatPreview, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId = null, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), wireSignals, wirePreview, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
   const [zoom, setZoom] = useState(1)
   const [fit, setFit] = useState(false)
   const [explicitZoom, setExplicitZoom] = useState(false)
@@ -142,7 +143,7 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
   const rangeStart = useRef<DOMPoint | null>(null)
   const [range, setRange] = useState<{x:number;y:number;width:number;height:number}>()
   const zoomAnchor = useRef<{ x: number; y: number; offsetX: number; offsetY: number } | null>(null)
-  const diagram = useMemo(() => buildBreadboardDiagram(doc, presentation), [doc, presentation])
+  const diagram = useMemo(() => buildBreadboardDiagram(doc, presentation, seatPreview), [doc, presentation, seatPreview])
   const screenMatrix = wirePreview && svgRef.current?.getScreenCTM()
   const previewTarget = wirePreview && screenMatrix
     ? new DOMPoint(wirePreview.x, wirePreview.y).matrixTransform(screenMatrix.inverse()) : undefined
@@ -260,18 +261,6 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
           <filter id="diagram-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#23353a" floodOpacity=".2"/></filter>
         </defs>
         <rect className="diagram-bench" x="0" y="0" width={diagram.width} height={diagram.height} rx="13" />
-        {board && <g className="diagram-board" data-diagram-part={board.id}>
-          <g className="diagram-board-body-control" role="button" tabIndex={0} aria-label={`Thông tin ${presentation?.name ?? 'board'}`} onClick={() => onSelectPart(board.id)} onKeyDown={event => selectByKeyboard(event, () => onSelectPart(board.id))}>
-            {presentation ? <FreestyleBoardArt view={presentation} {...diagram.board} /> : <>
-            <rect x={diagram.board.x} y={diagram.board.y} width={diagram.board.width} height={diagram.board.height} rx="18" />
-            <rect className="diagram-board-module" x={diagram.board.x + 43} y={diagram.board.y + 22} width={126} height={66} rx="9" />
-            <path className="diagram-board-antenna" d={`M${diagram.board.x + 70} ${diagram.board.y + 48}h72`} />
-            <rect className="diagram-board-usb" x={diagram.board.x - 8} y={diagram.board.y + 72} width="22" height="58" rx="4" />
-            <text className="diagram-board-name" x={diagram.board.x + diagram.board.width / 2} y={diagram.board.y + 154} textAnchor="middle">ESP32 DevKit V1</text>
-            <text className="diagram-board-note" x={diagram.board.x + diagram.board.width / 2} y={diagram.board.y + 174} textAnchor="middle">board pin map · minh họa</text>
-            </>}
-          </g>
-        </g>}
         {doc.breadboards.length > 0 && <g className="diagram-breadboard" filter="url(#diagram-shadow)">
           <rect x={diagram.breadboard.x} y={diagram.breadboard.y} width={diagram.breadboard.width} height={diagram.breadboard.height} rx="18" />
           <rect className="diagram-breadboard-core" x={diagram.breadboard.x + 12} y={diagram.breadboard.y + 12} width={diagram.breadboard.width - 24} height={diagram.breadboard.height - 24} rx="12" />
@@ -284,6 +273,22 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
             return halves.map(([start,...rest])=><line key={start.id} className={rail.endsWith('+')?'diagram-rail-positive':'diagram-rail-ground'}
               x1={start.x} y1={start.y} x2={rest.at(-1)?.x??start.x} y2={start.y} />)
           })}
+        </g>}
+        {board && <g className="diagram-board" data-diagram-part={board.id} data-board-seated={diagram.boardSeated}>
+          <g className="diagram-board-body-control" role="button" tabIndex={0} aria-label={`Thông tin ${presentation?.name ?? 'board'}`} onClick={() => onSelectPart(board.id)} onKeyDown={event => selectByKeyboard(event, () => onSelectPart(board.id))}>
+            {presentation ? <FreestyleBoardArt view={presentation} {...diagram.board} seated={diagram.boardSeated} /> : <>
+            <rect x={diagram.board.x} y={diagram.board.y} width={diagram.board.width} height={diagram.board.height} rx="18" />
+            <rect className="diagram-board-module" x={diagram.board.x + 43} y={diagram.board.y + 22} width={126} height={66} rx="9" />
+            <path className="diagram-board-antenna" d={`M${diagram.board.x + 70} ${diagram.board.y + 48}h72`} />
+            <rect className="diagram-board-usb" x={diagram.board.x - 8} y={diagram.board.y + 72} width="22" height="58" rx="4" />
+            <text className="diagram-board-name" x={diagram.board.x + diagram.board.width / 2} y={diagram.board.y + 154} textAnchor="middle">ESP32 DevKit V1</text>
+            <text className="diagram-board-note" x={diagram.board.x + diagram.board.width / 2} y={diagram.board.y + 174} textAnchor="middle">board pin map · minh họa</text>
+            </>}
+          </g>
+        </g>}
+        {diagram.seatPreview && <g data-board-seat-preview="" pointerEvents="none" aria-hidden="true">
+          <rect {...diagram.seatPreview.box} rx="5" fill="#08857922" stroke="#087f79" strokeWidth="3" strokeDasharray="8 5" />
+          {diagram.seatPreview.contacts.map(hole => <circle key={hole.id} cx={hole.x} cy={hole.y} r="7" fill="none" stroke="#087f79" strokeWidth="2" />)}
         </g>}
         <g className="diagram-wire-routes" aria-label="Dây jumper">
           {diagram.wires.map(wire => {
@@ -302,29 +307,29 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
         <g className="diagram-board-pin-layer" role="group" aria-label="Chân board">
           {boardPinMarkers.map(pin => <g key={pin.key} className={`diagram-board-pin ${selectedEndpointId === pin.key ? 'is-selected' : ''}`}>
             <circle className="diagram-board-pin-visible" cx={pin.x} cy={pin.y} r="6" aria-hidden="true" />
-            <circle className="diagram-board-pin-hit-target" cx={pin.x} cy={pin.y} r="11" role="button" tabIndex={0} data-diagram-endpoint={pin.key} data-circuit-endpoint={pin.key} aria-pressed={selectedEndpointId === pin.key} aria-label={`${pin.key} · ${pin.label}`} onPointerEnter={() => setHoveredPin(pin.key)} onPointerLeave={() => setHoveredPin(null)} onFocus={() => setFocusedPin(pin.key)} onBlur={() => setFocusedPin(null)} onClick={event => onActivateEndpoint(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onKeyDown={event => selectByKeyboard(event, () => onChooseEndpoint({ kind: 'pin', partId: pin.partId, pinId: pin.pinId }))} />
+            <circle className="diagram-board-pin-hit-target" cx={pin.x} cy={pin.y} r="11" role="button" tabIndex={0} data-diagram-endpoint={pin.key} data-circuit-endpoint={pin.key} aria-pressed={selectedEndpointId === pin.key} aria-label={[pin.key, pin.label, pin.exposedHoleId ? "nối tại " + pin.exposedHoleId.slice(4) : null].filter(Boolean).join(" · ")} data-seated-hole={pin.holeId} data-exposed-hole={pin.exposedHoleId} onPointerEnter={() => setHoveredPin(pin.key)} onPointerLeave={() => setHoveredPin(null)} onFocus={() => setFocusedPin(pin.key)} onBlur={() => setFocusedPin(null)} onClick={event => onActivateEndpoint(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onPointerDown={event => { if (!pin.holeId) onStartEndpointDrag(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId }) }} onKeyDown={event => selectByKeyboard(event, () => onChooseEndpoint({ kind: 'pin', partId: pin.partId, pinId: pin.pinId }))} />
             <title>{`${pin.label} · ${pin.key}`}</title>
             {(!presentation||selectedEndpointId===pin.key)&&<text x={pin.x + (pin.side === 'left' ? 11 : -11)} y={pin.y + 4} textAnchor={pin.side === 'left' ? 'start' : 'end'}>{pin.label}</text>}
           </g>)}
         </g>
         <g className="diagram-hole-layer" role="group" aria-label="Các lỗ cắm breadboard">
-          {diagram.holes.map(hole => <circle key={hole.id} className={`diagram-hole ${hole.kind === 'rail' ? 'is-rail' : ''} ${selectedEndpointId === hole.id ? 'is-selected' : highlightedHoleIds?.has(hole.id) ? 'is-same-net' : ''}`} cx={hole.x} cy={hole.y} r={hole.kind === 'rail' ? 3.2 : 3.4} data-diagram-hole={hole.id} />)}
+          {diagram.holes.filter(hole => !hole.covered).map(hole => <circle key={hole.id} className={`diagram-hole ${hole.kind === 'rail' ? 'is-rail' : ''} ${selectedEndpointId === hole.id ? 'is-selected' : highlightedHoleIds?.has(hole.id) ? 'is-same-net' : ''}`} cx={hole.x} cy={hole.y} r={hole.kind === 'rail' ? 3.2 : 3.4} data-diagram-hole={hole.id} />)}
         </g>
         {doc.breadboards.length > 0 && <g className="diagram-row-labels" aria-hidden="true">
           {'abcdefghij'.split('').map(row => <text key={row} x={diagram.breadboard.x + 28} y={diagram.holes.find(hole => hole.id === `bb1:1${row}`)?.y! + 4}>{row.toUpperCase()}</text>)}
-          {Array.from({ length: 6 }, (_, index) => index * 5 + 1).map(column => <text key={column} x={diagram.holes.find(hole => hole.id === `bb1:${column}a`)?.x} y={diagram.breadboard.y + 40}>{column}</text>)}
+          {Array.from({ length: Math.ceil(breadboardCounts(spec).columns / 5) }, (_, index) => index * 5 + 1).map(column => <text key={column} x={diagram.holes.find(hole => hole.id === `bb1:${column}a`)?.x} y={diagram.breadboard.y + 40}>{column}</text>)}
         </g>}
         {diagram.parts.some(part => part.mount === 'bench') && <g className="diagram-bench-lane" aria-label="Linh kiện đặt ngoài breadboard">
           <path d="M24 430H292" />
           <text x="32" y="451">ĐẶT NGOÀI BREADBOARD · NỐI BẰNG JUMPER</text>
         </g>}
         <g className="diagram-hole-hit-layer" role="group" aria-label="Điểm chọn lỗ breadboard">
-          {diagram.holes.map(hole => <circle key={hole.id} className={`diagram-hole-hit-target ${hole.kind === 'rail' ? 'is-rail' : ''} ${selectedEndpointId === hole.id ? 'is-selected' : highlightedHoleIds?.has(hole.id) ? 'is-same-net' : ''}`} cx={hole.x} cy={hole.y} r={11} style={occupiedHoleIds.has(hole.id) ? { pointerEvents: 'none' } : undefined} data-occupied={occupiedHoleIds.has(hole.id)} data-diagram-endpoint={hole.id} data-circuit-endpoint={hole.id} role="button" tabIndex={hole.id === focusedHoleId ? 0 : -1} aria-label={`${hole.id} · net ${hole.net ?? 'chưa rõ'}${occupiedHoleIds.has(hole.id) ? ' · đang có chân linh kiện; dùng bàn phím hoặc lưới chi tiết để chọn lỗ' : ''}`} onFocus={() => onFocusHole?.(hole.id)} onClick={event => onActivateEndpoint(event, { kind: 'hole', holeId: hole.id })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'hole', holeId: hole.id })} onKeyDown={event => navigateHoleByKeyboard(event, hole.id, () => rowHole(hole.id),spec)} />)}
+          {diagram.holes.filter(hole => !hole.covered).map(hole => <circle key={hole.id} className={`diagram-hole-hit-target ${hole.kind === 'rail' ? 'is-rail' : ''} ${selectedEndpointId === hole.id ? 'is-selected' : highlightedHoleIds?.has(hole.id) ? 'is-same-net' : ''}`} cx={hole.x} cy={hole.y} r={11} style={occupiedHoleIds.has(hole.id) ? { pointerEvents: 'none' } : undefined} data-occupied={occupiedHoleIds.has(hole.id)} data-diagram-endpoint={hole.id} data-circuit-endpoint={hole.id} role="button" tabIndex={hole.id === focusedHoleId ? 0 : -1} aria-label={`${hole.id} · net ${hole.net ?? 'chưa rõ'}${occupiedHoleIds.has(hole.id) ? ' · đang có chân linh kiện; dùng bàn phím hoặc lưới chi tiết để chọn lỗ' : ''}`} onFocus={() => onFocusHole?.(hole.id)} onClick={event => onActivateEndpoint(event, { kind: 'hole', holeId: hole.id })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'hole', holeId: hole.id })} onKeyDown={event => navigateHoleByKeyboard(event, hole.id, () => rowHole(hole.id),spec)} />)}
         </g>
         <g className="diagram-mounted-parts">
           {diagram.parts.map(part => <PartBody key={part.id} part={part} selected={selectedPartId === part.id || Boolean(selectedPartIds?.has(part.id))} lit={litPartIds.has(part.id)} selectedEndpointId={selectedEndpointId} onSelect={extend => onSelectPart(part.id,Boolean(onSelectParts)&&extend)} onChoosePin={choosePin} onActivateEndpoint={onActivateEndpoint} onStartEndpointDrag={onStartEndpointDrag} />)}
         </g>
-        {doc.breadboards.length > 0 && <g className="diagram-rail-labels" aria-hidden="true">
+        {doc.breadboards.length > 0 && <g pointerEvents="none" className="diagram-rail-labels" aria-hidden="true">
           {marks.map(mark=><text key={mark.id} x={diagram.breadboard.x+10} y={mark.y+4}>{mark.id.includes('+')?'+':'−'}</text>)}
           <text className="diagram-trench-label" x={diagram.breadboard.x + diagram.breadboard.width / 2} y={profile ? diagram.breadboard.y + diagram.breadboard.height / 2 + 4 : diagram.breadboard.y + 276} textAnchor="middle">RÃNH GIỮA · HAI NỬA KHÔNG NỐI</text>
         </g>}
