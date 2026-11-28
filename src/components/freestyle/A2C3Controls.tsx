@@ -143,7 +143,7 @@ export default function A2C3Controls({ doc, boardId, pinMap, pressed, onSample, 
     const active: Run = { abort: new AbortController() }
     run.current = active
     setBusy(true)
-    setStatus(`Đang nạp ${a10 ? 'HEX' : a6 || renode ? 'ELF' : 'ảnh flash'} và khởi động ${title}…`)
+    const bootMessage = `Đang nạp ${a10 ? 'HEX' : a6 || renode ? 'ELF' : 'ảnh flash'} và khởi động ${title}…`
     setSerial('')
     setObservedDc({})
     setSamples([])
@@ -153,8 +153,10 @@ export default function A2C3Controls({ doc, boardId, pinMap, pressed, onSample, 
     onSample(undefined)
     const startupMs = renode ? renode.limits.startupWallMs : a11 ? 20_000 : a6 ? a6Limits.startupWallMs : 10_000
     const separateDownload = isHostedFirmware() && !renode
+    setStatus(separateDownload ? `Đang tải tài nguyên firmware ${title}…` : bootMessage)
     function countBootTime() {
       window.clearTimeout(active.timeout)
+      setStatus(bootMessage)
       active.timeout = window.setTimeout(() => stop(`${title} chưa khởi động sau ${startupMs / 1000} giây.`, true), startupMs)
     }
     if (separateDownload) {
@@ -197,7 +199,9 @@ export default function A2C3Controls({ doc, boardId, pinMap, pressed, onSample, 
       }
       if (renode && renodeBoard) {
         const signal = active.abort.signal
-        const boot = await renode.start(renodeBoard, signal)
+        const boot = await renode.start(renodeBoard, signal, () => {
+          if (run.current === active) setStatus('Máy chủ đang bận. Đang tự thử lại trong vài giây. Bạn có thể bấm Dừng để hủy.')
+        })
         if (run.current !== active) {
           void renode.stop(boot.id)
           return
@@ -350,7 +354,11 @@ export default function A2C3Controls({ doc, boardId, pinMap, pressed, onSample, 
         onClick={() => { if (dcSample) measure(dcSample) }}>Đo DC bằng ngspice</button>
     </div>
     {status && <p role="status">{status}</p>}
-    {latest && <p aria-label={`Mức chân ${title}`}>{inputLabel} {latest.inputHigh ? 'HIGH' : 'LOW'} · {ledLabel} {latest.outputHigh ? 'HIGH · LED sáng' : 'LOW · LED tắt'}</p>}
+    {busy && !latest && <progress aria-label={`Đang chuẩn bị firmware ${title}`} />}
+    {latest && <p aria-label={`Mức chân ${title}`}>
+      {busy && renode && latest.inputHigh === pressed && <strong>Đang đồng bộ nút · Kết quả gần nhất: </strong>}
+      {inputLabel} {latest.inputHigh ? 'HIGH' : 'LOW'} · {ledLabel} {latest.outputHigh ? 'HIGH · LED sáng' : 'LOW · LED tắt'}
+    </p>}
     {measurement && <p role="status">{measurement}</p>}
     {reading && <p aria-label={`Kết quả ngspice ${stage}`}>ngspice DC tại trạng thái {reading.timeUs} µs · {inputLabel} {reading.input.toFixed(4)} V · LED {reading.led.toFixed(3)} V · I LED {Math.max(0, reading.current).toFixed(3)} mA</p>}
     <details><summary>Serial {serialPort}</summary><pre className="freestyle-serial" aria-label={`Serial ${title} ${stage}`}>{serial || 'Chưa có dữ liệu.'}</pre></details>

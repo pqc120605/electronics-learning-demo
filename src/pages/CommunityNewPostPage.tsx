@@ -5,17 +5,20 @@ import { MarkdownEditor } from '../components/community/MarkdownEditor'
 import { CommunityAttachmentPicker } from '../components/community/CommunityAttachments'
 import { clearCommunityDraft, readCommunityDraft, writeCommunityDraft } from '../lib/communityDrafts'
 import { COMMUNITY_CATEGORIES, POST_LIMITS, isCategoryId, parseTags, validatePostInput, type CommunityCategoryId, type PostValidation } from '../lib/community'
-import { communityBase, getCommunityRepository } from '../lib/communityStore'
+import { communityBase, getCommunityRepository, loginPath } from '../lib/communityStore'
+import { ApiError } from '../lib/api'
 import './Community.css'
 
 const BODY_TEMPLATE = 'Mô tả vấn đề: \n\nBoard / linh kiện: \n\nĐã thử: \n'
 
 export function CommunityNewPostPage() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const base = communityBase(pathname)
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const access = useWriteAccess()
+  const repository = getCommunityRepository()
+  const remote = repository.mode === 'remote'
   const ids = { title: useId(), category: useId(), tags: useId() }
   const initialCategory = params.get('cat')
   const [savedDraft] = useState(readCommunityDraft)
@@ -32,11 +35,14 @@ export function CommunityNewPostPage() {
   }, [title, body, category, tagText, files])
   const [errors, setErrors] = useState<PostValidation['errors']>({})
   const [submitError, setSubmitError] = useState('')
+  const [sessionExpired, setSessionExpired] = useState(false)
   const [busy, setBusy] = useState(false)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!access?.canWrite) return
+    if (!access?.canWrite || busy) return
+    setSubmitError('')
+    setSessionExpired(false)
     const tags = parseTags(tagText)
     const validation = validatePostInput({ title, body, category, tags })
     if (body.trim() === BODY_TEMPLATE.trim()) {
@@ -52,11 +58,14 @@ export function CommunityNewPostPage() {
     setBusy(true)
     try {
       requestId.current ??= crypto.randomUUID()
-      const post = await getCommunityRepository().createPost({ title, body, category, tags, files, requestId: requestId.current }, access.author)
+      const post = await repository.createPost({ title, body, category, tags, files, requestId: requestId.current }, access.author)
       clearCommunityDraft()
       navigate(`${base}/${encodeURIComponent(post.id)}`)
     } catch (cause) {
-      setSubmitError(cause instanceof Error ? cause.message : 'Không lưu được bài viết.')
+      if (remote && cause instanceof ApiError && cause.code === 'sign-in-required') {
+        setSessionExpired(true)
+        setSubmitError('Phiên đăng nhập đã hết hạn. Đăng nhập lại để đăng bài online.')
+      } else setSubmitError(cause instanceof Error ? cause.message : 'Không lưu được bài viết.')
       setBusy(false)
     }
   }
@@ -71,7 +80,8 @@ export function CommunityNewPostPage() {
           <form className="community-form" onSubmit={submit} noValidate>
             <fieldset disabled={busy} className="community-compose-fields">
             <p className="community-form-note">{access.note}</p>
-            <p className="community-form-note">Nháp chữ tự lưu trên thiết bị. Cần chọn lại tệp nếu tải lại trang.</p>
+            <p className="community-form-note">Bản nháp tự lưu chữ trên thiết bị này. Cần chọn lại tệp nếu tải lại trang.</p>
+            <p className="community-form-note">{remote ? 'Bấm Đăng bài online để người khác thấy bài trong Cộng đồng.' : 'Bài lưu tại đây chỉ xem được trên trình duyệt này.'}</p>
             {draftNotice && <p role="alert">{draftNotice}</p>}
             <div className="community-field">
               <label htmlFor={ids.title}>Tiêu đề</label>
@@ -96,11 +106,15 @@ export function CommunityNewPostPage() {
             <MarkdownEditor label="Nội dung" value={body} onChange={setBody} rows={10} maxLength={POST_LIMITS.bodyMax} error={errors.body} hint="Hỗ trợ **đậm**, *nghiêng*, `code`, khối ``` code ```, danh sách - và liên kết https." />
             <CommunityAttachmentPicker files={files} onChange={setFiles} disabled={busy} />
             <div className="community-form-actions">
-              <button type="submit" className="button-primary" disabled={busy}>{busy ? 'Đang lưu…' : getCommunityRepository().mode === 'remote' ? 'Đăng bài online' : 'Đăng bài (lưu trên thiết bị)'}</button>
+              <button type="submit" className="button-primary" disabled={busy}>{busy ? remote ? 'Đang gửi bài lên Cộng đồng…' : 'Đang lưu trên thiết bị…' : remote ? 'Đăng bài online' : 'Đăng bài (lưu trên thiết bị)'}</button>
               <Link to={base}>Huỷ</Link>
             </div>
-            {submitError && <p className="community-field-error" role="alert">{submitError}</p>}
             </fieldset>
+            {submitError && <div className="community-field-error" role="alert">
+              <p>{submitError}</p>
+              <p>{draftNotice || 'Bạn có thể tiếp tục sửa nội dung đang soạn.'}</p>
+              {sessionExpired && <Link to={loginPath(pathname, pathname + search)}>Đăng nhập lại và quay về bản nháp</Link>}
+            </div>}
           </form>
         )}
         <CommunityRules />

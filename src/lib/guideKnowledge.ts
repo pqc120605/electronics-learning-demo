@@ -8,6 +8,7 @@ export type GuideSnapshot = {
   board?: { id: string; name: string; sourceUrl?: string; reference?: boolean }
   part?: { id: string; type: string; name: string; summary: string; pins: string[]; note: string }
   status?: string
+  circuit?: { parts: number; wires: number; connections: string[] }
   issues?: string[]
   next?: string
   beginner?: BeginnerGuideContext
@@ -16,6 +17,7 @@ export type GuideSnapshot = {
 export type GuideSource = { label: string; href: string }
 export type GuideArticle = { id: string; title: string; aliases: string[]; paragraphs: string[]; source: GuideSource; sources?: GuideSource[]; evidence: string[] }
 export type GuideSearchResult = { kind: 'matches'; articles: GuideArticle[] } | { kind: 'unknown'; message: string }
+export const CURRENT_CIRCUIT_QUESTION = 'Tôi nên kiểm tra gì trong mạch đang lắp?'
 const article = (id: string, title: string, aliases: string[], paragraphs: string[], href: string, label: string, evidence: string[]): GuideArticle => ({id,title,aliases,paragraphs,source:{label,href},evidence})
 
 /** Curated, local explanations. This is retrieval, not a generative AI or an electrical checker. */
@@ -117,6 +119,13 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
 
 export function findGuideAnswers(question: string, snapshot?: GuideSnapshot): GuideSearchResult {
   const intent = normalizeGuideText(question)
+  if (snapshot?.circuit && intent === normalizeGuideText(CURRENT_CIRCUIT_QUESTION)) {
+    return { kind: 'matches', articles: [{
+      id: 'current-workspace', title: 'Kiểm tra mạch đang lắp',
+      aliases: [], paragraphs: [...getContextAdvice(snapshot), 'Đối chiếu đường tín hiệu và đường về GND trên sơ đồ rồi chạy mô phỏng để quan sát kết quả.'],
+      source: { label: 'Hướng dẫn bàn lắp', href: '/build/freestyle' }, evidence: ['Mạch đang mở trong bàn lắp'],
+    }] }
+  }
   const articleByTitle = GUIDE_ARTICLES.find(article => normalizeGuideText(article.title) === intent)
   if (articleByTitle) return { kind: 'matches', articles: [articleByTitle] }
   if (snapshot?.beginner && ['toi nen lam gi tiep', 'giai thich ket qua hien tai'].includes(intent)) {
@@ -130,6 +139,11 @@ export function getContextAdvice(snapshot?: GuideSnapshot): string[] {
   const result: string[] = []
   if(snapshot.lesson)result.push(`Bài đang mở: ${snapshot.lesson}.`)
   if(snapshot.board)result.push(`${snapshot.board.reference?'Board tham chiếu đang hiển thị':'Board đang chọn'}: ${snapshot.board.name}. Đối chiếu đúng hồ sơ và revision trước khi dùng trên phần cứng thật.`)
+  if (snapshot.circuit) {
+    const { parts, wires, connections } = snapshot.circuit
+    result.push(`Bàn lắp có ${parts} linh kiện và ${wires} dây nối.`)
+    if (connections.length) result.push('Đường nối đang hiển thị: ' + connections.join(' · ') + '.')
+  }
   if(snapshot.part){result.push(`Đang chọn ${snapshot.part.name} (${snapshot.part.id}). ${snapshot.part.summary}`);if(snapshot.part.pins.length)result.push(`Chân trong mô hình: ${snapshot.part.pins.slice(0,14).join(', ')}.`);if(snapshot.part.note)result.push(snapshot.part.note)}
   if(snapshot.status)result.push(`Trạng thái ứng dụng: ${snapshot.status}`)
   for(const issue of snapshot.issues?.slice(0,3)??[])result.push(`Ứng dụng đang báo: ${issue}`)

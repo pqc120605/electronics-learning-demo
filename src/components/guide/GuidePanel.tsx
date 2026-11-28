@@ -14,6 +14,8 @@ import { GuideAiChat } from './GuideAiChat'
 type Props = {
   pathname: string
   initialQuestion?: string
+  questionRevision: number
+  visible: boolean
   motion: boolean
   reduced: boolean
   onMotion: (value: boolean) => void
@@ -25,20 +27,20 @@ type Props = {
 /** The Hỏi đáp tab always uses the curated provider. AI has its own explicit send action. */
 export const GUIDE_ANSWER_PROVIDER = { id: 'curated-local', external: false } as const
 
-export default function GuidePanel({ pathname, initialQuestion = '', motion, reduced, onMotion, onClose, onNavigate, onHide, onStartTour }: Props) {
+export default function GuidePanel({ pathname, initialQuestion = '', questionRevision, visible, motion, reduced, onMotion, onClose, onNavigate, onHide, onStartTour }: Props) {
   const snapshot = useGuideSnapshot()
   const heading = useId()
   const description = useId()
   const root = useRef<HTMLElement>(null)
+  const answer = useRef<HTMLDivElement>(null)
   const [tab, setTab] = useState<'guide' | 'ask' | 'context' | 'ai'>(initialQuestion ? 'ask' : 'guide')
   const [question, setQuestion] = useState(initialQuestion)
   const [result, setResult] = useState<GuideSearchResult | null>(null)
+  const [aiVisited, setAiVisited] = useState(false)
   const [mood, setMood] = useState<MascotMood>('greeting')
   const [understood, setUnderstood] = useState(false)
   const snapshotKey = JSON.stringify(snapshot ?? null)
   const [answerContext, setAnswerContext] = useState(snapshotKey)
-  // Hide an old answer during the render that receives new context, before effects run.
-  const currentResult = answerContext === snapshotKey ? result : null
   const route = guideRoute(pathname)
   const tour = tourIdForPath(pathname)
   const link = (href: string) => pathname.startsWith('/app') ? toAppRoute(href) : href
@@ -49,11 +51,17 @@ export default function GuidePanel({ pathname, initialQuestion = '', motion, red
       ? <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>
       : kind === 'route' ? <Link key={href} to={link(href)} onClick={onClose}>{label}</Link> : null
   }
-  useEffect(() => { root.current?.focus({ preventScroll: true }) }, [])
+  useEffect(() => { if (visible) root.current?.focus({ preventScroll: true }) }, [visible])
   useEffect(() => {
-    setResult(null)
-    setUnderstood(false)
-  }, [snapshotKey])
+    if (initialQuestion) {
+      setQuestion(initialQuestion)
+      setResult(null)
+      setTab('ask')
+    }
+  }, [initialQuestion, questionRevision])
+  useEffect(() => {
+    if (visible && tab === 'ask' && result) answer.current?.scrollIntoView({ block: 'start', inline: 'nearest' })
+  }, [result, tab, visible])
 
   function answerQuestion(text: string) {
     const next = findGuideAnswers(text, snapshot)
@@ -67,6 +75,7 @@ export default function GuidePanel({ pathname, initialQuestion = '', motion, red
     answerQuestion(question)
   }
   function changeTab(next: typeof tab) {
+    if (next === 'ai') setAiVisited(true)
     setTab(next)
     setMood(next === 'context' && snapshot?.issues?.length ? 'attention' : next === 'ask' ? 'thinking' : 'point')
   }
@@ -98,7 +107,7 @@ export default function GuidePanel({ pathname, initialQuestion = '', motion, red
       <div><h2 id={heading}>Mở — bạn đồng hành học điện tử</h2><p id={description}>Hướng dẫn, tra cứu và hỏi AI</p></div>
       <button type="button" className="guide-close" aria-label="Thu gọn Mở" onClick={onClose}>×</button>
     </header>
-    <MascotAvatar mood={mood} motion={motion} />
+    {visible && <MascotAvatar mood={mood} motion={motion} />}
     <div className="guide-tabs" role="group" aria-label="Nội dung trợ giúp">
       <button type="button" aria-pressed={tab === 'guide'} onClick={() => changeTab('guide')}>Hướng dẫn</button>
       <button type="button" aria-pressed={tab === 'ask'} onClick={() => changeTab('ask')}>Hỏi đáp</button>
@@ -127,15 +136,16 @@ export default function GuidePanel({ pathname, initialQuestion = '', motion, red
           />
           <button type="submit" className="guide-primary" disabled={!question.trim()}>Tìm câu trả lời</button>
         </form>
-        {!currentResult && <div className="guide-suggestions">
+        {!result && <div className="guide-suggestions">
           <p>Bạn có thể hỏi về:</p>
           {suggestions.map(text => <button type="button" key={text} onClick={() => { setQuestion(text); answerQuestion(text) }}>{text}</button>)}
         </div>}
-        <div className="guide-results" aria-live="polite" aria-atomic="false">
-          {currentResult?.kind === 'unknown' && <p className="guide-unknown">{currentResult.message}</p>}
-          {currentResult?.kind === 'matches' && <>
+        <div ref={answer} className="guide-results" aria-live="polite" aria-atomic="false">
+          {result && answerContext !== snapshotKey && <p className="guide-retrieval-note">Kết quả tra cứu trước khi ngữ cảnh thay đổi. Tìm lại để dùng mạch hiện tại.</p>}
+          {result?.kind === 'unknown' && <p className="guide-unknown">{result.message}</p>}
+          {result?.kind === 'matches' && <>
             <p className="guide-retrieval-note">Tra cứu từ nội dung và hướng dẫn của Mạch Mở.</p>
-            {currentResult.articles.map(article => <article key={article.id}>
+            {result.articles.map(article => <article key={article.id}>
               <h3>{article.title}</h3>
               {article.paragraphs.map(text => <p key={text}>{text}</p>)}
               <nav className="guide-sources" aria-label={`Nguồn cho ${article.title}`}>
@@ -163,14 +173,14 @@ export default function GuidePanel({ pathname, initialQuestion = '', motion, red
         {snapshot?.issues?.length
           ? <p className="guide-context-limit">Đây là thông báo hiện tại của ứng dụng, chưa phải kết luận về mạch thật. Sửa từng vấn đề rồi quan sát lại.</p>
           : null}
-        <p className="guide-context-limit">Mở chỉ đọc tên bài, board, mục đang chọn và trạng thái được trang chia sẻ. Mở không tự chạy code hay sửa mạch.</p>
+        <p className="guide-context-limit">Mở đọc board, linh kiện, một phần các đường nối và trạng thái mô phỏng được trang chia sẻ. Mở không tự chạy code hay sửa mạch.</p>
         <button type="button" onClick={() => changeTab('ask')}>Hỏi thêm về khái niệm</button>
       </section>}
-      {tab === 'ai' && <GuideAiChat key={snapshotKey} snapshot={snapshot} sourceLink={sourceLink} onLocal={text => {
+      {aiVisited && <div hidden={tab !== 'ai'}><GuideAiChat snapshot={snapshot} sourceLink={sourceLink} onLocal={text => {
         setQuestion(text)
         if (text.trim()) answerQuestion(text)
         changeTab('ask')
-      }} />}
+      }} /></div>}
     </div>
     <footer className="guide-footer">
       <label><input type="checkbox" checked={motion} disabled={reduced} onChange={event => onMotion(event.target.checked)} />Chuyển động mascot</label>

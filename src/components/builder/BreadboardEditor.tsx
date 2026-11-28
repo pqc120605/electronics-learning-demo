@@ -26,7 +26,7 @@ type Props = {
   selectedEndpointKey?: string | null
   highlightedNetKey?: string | null
   pendingEndpoint: CircuitEndpointV2 | null
-  onSelectEndpoint: (endpoint: CircuitEndpointV2) => void
+  onSelectEndpoint: (endpoint: CircuitEndpointV2) => void | boolean
   onInspectEndpoint?: (key: string) => void
   onSelectPart?: (partId: string, extend?: boolean) => void
   onSelectParts?: (partIds: string[]) => void
@@ -36,6 +36,10 @@ type Props = {
   onSetWireRole: (id: string, role: WireRole) => void
   onRemoveWire: (id: string) => void
   onChangePartValue?: (id: string, value: CircuitDocV2['parts'][number]['value']) => boolean | void
+  onMovePart?: (partId: string) => void
+  onRemovePart?: (partId: string) => void
+  onCancelMove?: () => void
+  movingPart?: boolean
   notice?: string
   activeWireIds?: ReadonlySet<string>
   traceLevel?: 'HIGH' | 'LOW' | null
@@ -162,7 +166,10 @@ export function BreadboardEditor(props: Props) {
       }
       return
     }
-    onSelectEndpoint(endpoint)
+    if (onSelectEndpoint(endpoint) === true) {
+      setClickStart(null)
+      return
+    }
     if (selectedWire && editingEnd) {
       if (onEditWireEndpoint(selectedWire.id, editingEnd, endpoint) === false) return
       setEditingEnd(null)
@@ -195,7 +202,7 @@ export function BreadboardEditor(props: Props) {
   }
 
   function startDrag(event: PointerEvent<HTMLElement | SVGCircleElement>, endpoint: CircuitEndpointV2) {
-    if (readOnly || event.button !== 0 || !event.isPrimary) return
+    if (readOnly || props.movingPart || event.button !== 0 || !event.isPrimary) return
     suppressClickRef.current = false
     if (lessonWiring && (!connecting || gesture.from || event.pointerType === 'touch')) return
     dragRef.current = { pointerId: event.pointerId, from: endpoint, startX: event.clientX, startY: event.clientY, x: event.clientX, y: event.clientY, moved: false }
@@ -292,15 +299,29 @@ export function BreadboardEditor(props: Props) {
     {renderModelNote()}</>}
     {props.compact ? <details className="breadboard-pin-details"><summary>Danh sách chân để nối bằng bàn phím</summary>{pinPicker}</details> : pinPicker}
     <div className="breadboard-workspace" onKeyDown={event => {
-      if (event.key === 'Escape' && inspectedPart) { event.stopPropagation(); closeInspector() }
+      if (event.key === 'Escape' && props.movingPart) { event.stopPropagation(); props.onCancelMove?.() }
+      else if (event.key === 'Escape' && inspectedPart) { event.stopPropagation(); closeInspector() }
     }}>
-      <BreadboardDiagram wireLayout={props.wireLayout} onWireBendChange={readOnly ? undefined : props.onWireBendChange} doc={doc} presentation={props.presentation} selectedWireId={selectedWireId} selectedPartId={selectedPartId} selectedPartIds={props.selectedPartIds} onSelectParts={props.onSelectParts ? ids=>{setInspectedPartId(null);props.onSelectParts?.(ids)} : undefined} selectedEndpointId={lessonWiring?.selectedEndpointId ?? (pendingEndpoint ? endpointId(pendingEndpoint) : clickStart ? endpointId(clickStart) : selectedEndpointKey)} focusedHoleId={focusedDiagramHoleId} showHeading={Boolean(lessonWiring)} onFocusHole={setFocusedDiagramHoleId} activeWireIds={activeWireIds} traceLevel={traceLevel} litPartIds={litPartIds} wireSignals={wireSignals} highlightedHoleIds={r2c ? netIndex.netOf(selectedEndpointKey ?? '')?.holes : undefined} highlightedWireIds={highlightedNetWireIds} onChooseEndpoint={choose} onActivateEndpoint={activateEndpoint} onStartEndpointDrag={startDrag} onMoveEndpointDrag={moveDrag} onFinishEndpointDrag={finishDrag} onCancelEndpointDrag={clearDrag} onSelectWire={id => { setInspectedPartId(null); onSelectWire(id) }} adjustWirePath={!readOnly && !editingEnd && !connecting && !lessonEdit} onSelectPart={(partId,extend) => {
+      <BreadboardDiagram wirePreview={drag?.moved ? { endpoint: endpointId(drag.from), x: drag.x, y: drag.y } : undefined}
+        wireLayout={props.wireLayout} onWireBendChange={readOnly ? undefined : props.onWireBendChange} doc={doc} presentation={props.presentation} selectedWireId={selectedWireId} selectedPartId={selectedPartId} selectedPartIds={props.selectedPartIds} onSelectParts={props.onSelectParts ? ids=>{setInspectedPartId(null);props.onSelectParts?.(ids)} : undefined} selectedEndpointId={lessonWiring?.selectedEndpointId ?? (pendingEndpoint ? endpointId(pendingEndpoint) : clickStart ? endpointId(clickStart) : selectedEndpointKey)} focusedHoleId={focusedDiagramHoleId} showHeading={Boolean(lessonWiring)} onFocusHole={setFocusedDiagramHoleId} activeWireIds={activeWireIds} traceLevel={traceLevel} litPartIds={litPartIds} wireSignals={wireSignals} highlightedHoleIds={r2c ? netIndex.netOf(selectedEndpointKey ?? '')?.holes : undefined} highlightedWireIds={highlightedNetWireIds} onChooseEndpoint={choose} onActivateEndpoint={activateEndpoint} onStartEndpointDrag={startDrag} onMoveEndpointDrag={moveDrag} onFinishEndpointDrag={finishDrag} onCancelEndpointDrag={clearDrag} onSelectWire={id => { setInspectedPartId(null); onSelectWire(id) }} adjustWirePath={!readOnly && !editingEnd && !connecting && !lessonEdit} onSelectPart={(partId,extend) => {
         const active = document.activeElement
         inspectorTrigger.current = active instanceof HTMLElement || active instanceof SVGElement ? active : null
         onSelectPart?.(partId,extend)
         setInspectedPartId(extend ? null : partId)
       }} />
       {inspectedPart && <CircuitPartInspector key={inspectedPart.id} part={inspectedPart} presentation={props.presentation} onClose={closeInspector}
+        actions={!readOnly && inspectedPart.type !== 'board' && (props.onMovePart || props.onRemovePart) && <div className="freestyle-selected-actions">
+          {inspectedPart.mount.kind === 'breadboard' && props.onMovePart && <button type="button" onClick={() => {
+            props.onMovePart?.(inspectedPart.id)
+            setClickStart(null)
+            closeInspector()
+          }}>Di chuyển</button>}
+          {props.onRemovePart && <button type="button" onClick={() => {
+            props.onRemovePart?.(inspectedPart.id)
+            setClickStart(null)
+            setInspectedPartId(null)
+          }}>Xóa linh kiện</button>}
+        </div>}
         selectedBoardPin={selectedEndpointKey?.startsWith(`${inspectedPart.id}:`) ? selectedEndpointKey.split(':').at(-1) : undefined}
         onInspectBoardPin={pin => props.onInspectEndpoint?.(pin ? `${inspectedPart.id}:${pin}` : '')}
         ledSeries={ledSeries} onApplyResistor={!readOnly ? props.onChangePartValue : undefined}
@@ -323,6 +344,7 @@ export function BreadboardEditor(props: Props) {
     </details>
     {drag && <div className="breadboard-wire-preview" aria-hidden="true" style={{ left: drag.x, top: drag.y }}>Đang nối từ {endpointLabel(drag.from, doc)}</div>}
     {!lessonWiring && <>{notice && <p className="breadboard-editor-notice" role="status">{notice}</p>}
+    {props.movingPart && <button type="button" onClick={props.onCancelMove}>Hủy di chuyển</button>}
     {selectedWire && !readOnly && <section className="breadboard-selected-wire" aria-label={`Chỉnh dây ${selectedWire.id}`}>
       <h3>Đang chọn dây {selectedWire.id}</h3>
       <p>{endpointLabel(selectedWire.from, doc)} ↔ {endpointLabel(selectedWire.to, doc)}</p>

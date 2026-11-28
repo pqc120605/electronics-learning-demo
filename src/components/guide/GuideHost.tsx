@@ -42,7 +42,7 @@ export function GuideHost(){
     const media=matchMedia('(prefers-reduced-motion: reduce)'),onChange=()=>setReduced(media.matches)
     media.addEventListener('change',onChange);return()=>media.removeEventListener('change',onChange)
   },[])
-  // Questions stay in the mounted panel only; a route change closes and discards them.
+  // Keep session answers in memory when switching pages. Reopening shows the new page context.
   useEffect(()=>{setOpen(false)},[pathname])
   useEffect(() => {
     const onScroll = () => setCompact(Math.max(window.scrollY, document.querySelector('[data-scroll-root]')?.scrollTop ?? 0) > 160)
@@ -54,8 +54,8 @@ export function GuideHost(){
     {!open&&!hidden&&!focusedWorkspace&&<button type="button" aria-label="Hỏi Mở" className={`guide-launcher${compact?' is-compact':''}`} onClick={() => show()}>
       <span className="guide-launcher-icon" aria-hidden="true">?</span><strong>Hỏi Mở</strong>
     </button>}
-    {open&&<Suspense fallback={<aside className="guide-loading" role="status">Đang mở hướng dẫn… <button type="button" onClick={close}>Đóng</button></aside>}>
-      <GuidePanel key={entry.revision} initialQuestion={entry.question} pathname={pathname} motion={!still&&!reduced} reduced={reduced} onMotion={value=>{setStill(!value);remember('mm-guide-still',!value)}} onClose={close} onNavigate={closeTo} onStartTour={()=>setOpen(false)} onHide={()=>{setHidden(true);remember('mm-guide-hidden',true);close()}} />
-    </Suspense>}
+    {entry.revision > 0 && <div hidden={!open}><Suspense fallback={<aside className="guide-loading" role="status">Đang mở hướng dẫn… <button type="button" onClick={close}>Đóng</button></aside>}>
+      <GuidePanel questionRevision={entry.revision} visible={open} initialQuestion={entry.question} pathname={pathname} motion={!still&&!reduced} reduced={reduced} onMotion={value=>{setStill(!value);remember('mm-guide-still',!value)}} onClose={close} onNavigate={closeTo} onStartTour={()=>setOpen(false)} onHide={()=>{setHidden(true);remember('mm-guide-hidden',true);close()}} />
+    </Suspense></div>}
   </>
 }

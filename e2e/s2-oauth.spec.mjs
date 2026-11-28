@@ -76,6 +76,22 @@ test('unavailable API is visible and preview can still open local drafts', async
   await expect(page.getByRole('textbox', { name: 'Nội dung' })).toHaveValue(draft.body)
 })
 
+test('an expired community session shows a way back to the preserved draft', async ({ page }) => {
+  const user = { id: postId, displayName: 'Tài khoản thử', avatarUrl: null, provider: 'google', role: 'user' }
+  await page.route('**/api/session', route => route.fulfill({ json: { user } }))
+  await page.route('**/api/community/posts', route => route.fulfill({ status: 401 }))
+  await page.goto('/community/new')
+  await page.getByLabel('Tiêu đề').fill(draft.title)
+  await page.getByLabel('Nhóm chủ đề').selectOption(draft.category)
+  await page.getByRole('textbox', { name: 'Nội dung' }).fill(draft.body)
+  await page.getByRole('button', { name: 'Đăng bài online' }).click()
+  await expect(page.getByRole('alert')).toContainText('Phiên đăng nhập đã hết hạn')
+  await expect(page.getByRole('link', { name: 'Đăng nhập lại và quay về bản nháp' })).toHaveAttribute('href', '/login?next=%2Fcommunity%2Fnew')
+  await page.reload()
+  await expect(page.getByLabel('Tiêu đề')).toHaveValue(draft.title)
+  await expect(page.getByRole('textbox', { name: 'Nội dung' })).toHaveValue(draft.body)
+})
+
 test('online attachments keep the draft after an interrupted upload and reassemble the same file', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   const size = 1024 * 1024 + 3

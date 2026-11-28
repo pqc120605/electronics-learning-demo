@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { componentRegistry } from '../../data/componentRegistry'
 import type { CircuitPartV2 } from '../../lib/circuitDocV2'
 import { calculateLedResistor } from '../../lib/electronicsCalculators'
@@ -15,16 +15,17 @@ type Props = {
   selectedBoardPin?: string
   onInspectBoardPin?: (pinId: string) => void
   onClose: () => void
+  actions?: ReactNode
 }
 
-export function CircuitPartInspector({ part, presentation, onSave, ledSeries, onApplyResistor, selectedBoardPin, onInspectBoardPin, onClose }: Props) {
+export function CircuitPartInspector({ part, presentation, onSave, ledSeries, onApplyResistor, selectedBoardPin, onInspectBoardPin, onClose, actions }: Props) {
   const id = useId()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
   const definition = componentRegistry.find(item => item.id === part.type)
   const isCapacitor = part.type === 'capacitor'
   const canEdit = part.type === 'resistor' || isCapacitor
-  const existing = isCapacitor ? part.value?.farad : part.value?.ohm
+  const existing = isCapacitor ? part.value?.farad : part.value?.ohm ?? (part.type === 'resistor' ? 220 : undefined)
   const [text, setText] = useState(existing === undefined ? '' : String(existing))
   const [unit, setUnit] = useState(isCapacitor ? 'F' : 'Ω')
   const [notice, setNotice] = useState('')
@@ -71,6 +72,7 @@ export function CircuitPartInspector({ part, presentation, onSave, ledSeries, on
 
   return <aside className="circuit-part-popup" aria-labelledby={id}>
     <header><h3 id={id} ref={heading} tabIndex={-1}>{title ?? part.type} <small>{part.id}</small></h3><button type="button" onClick={onClose} aria-label="Đóng thông tin linh kiện">×</button></header>
+    {actions}
     <p>{part.type === 'board' && presentation ? presentation.revision : definition?.explanation}</p>
     {part.type === 'board' && presentation ? <details><summary>Chân trên board</summary>
       <ul>{Object.entries(presentation.pinLabels).map(([pin, label]) => <li key={pin}>{label} <small>({pin})</small></li>)}</ul>

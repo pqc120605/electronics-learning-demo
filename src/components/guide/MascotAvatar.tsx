@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import mascot from '../../../assets/brand/concepts/2026-11-15/mach-mo-mascot-concept-v1.png'
-import {MascotScene,type MascotMood} from './MascotScene'
+import type {MascotScene, MascotMood} from './MascotScene'
 
 export function MascotAvatar({mood,motion}:{mood:MascotMood;motion:boolean}){
   const canvas=useRef<HTMLCanvasElement>(null),scene=useRef<MascotScene|null>(null),drag=useRef<number|null>(null)
@@ -12,7 +12,8 @@ export function MascotAvatar({mood,motion}:{mood:MascotMood;motion:boolean}){
     const node=canvas.current;node?.addEventListener('webglcontextlost',lost)
     const observer=new ResizeObserver(()=>scene.current?.resize());if(node)observer.observe(node)
     const timer=window.setTimeout(()=>controller.abort(),12000)
-    fetch('/brand/mo-mascot-v1.glb',{signal:controller.signal}).then(response=>{if(!response.ok)throw Error('Model không tải được');return response.arrayBuffer()}).then(buffer=>{
+    const asset = fetch('/brand/mo-mascot-v1.glb',{signal:controller.signal}).then(response=>{if(!response.ok)throw Error('Model không tải được');return response.arrayBuffer()})
+    Promise.all([import('./MascotScene'),asset]).then(([{MascotScene},buffer])=>{
       if(disposed||!node)return
       scene.current=new MascotScene(node,buffer);scene.current.setState(mood,motion&&!document.hidden);setStatus('ready')
     }).catch(()=>{if(!disposed)setStatus('fallback')}).finally(()=>clearTimeout(timer))

@@ -63,7 +63,8 @@ import { FreestyleSampleExplorer } from './FreestyleSampleExplorer'
 import { archiveFreestyleReplacement } from '../../lib/freestyle/freestyleDrafts'
 import { FreestyleToolsDrawer } from './FreestyleToolsDrawer'
 import './FreestyleBench.css'
-import { GuideContextBridge } from '../guide/GuideContext'
+import { GuideContextBridge, requestGuideOpen } from '../guide/GuideContext'
+import { CURRENT_CIRCUIT_QUESTION } from '../../lib/guideKnowledge'
 import { freestylePresentation } from '../../lib/freestyle/freestylePresentation'
 import { appendTrace, type TraceSample } from '../../lib/freestyle/freestyleTrace'
 import { FreestyleWaveform } from './FreestyleWaveform'
@@ -177,7 +178,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const draftImportRequest = useRef(0)
   const [pendingEndpoint, setPendingEndpoint] = useState<CircuitEndpointV2 | null>(null)
   const [inspectedEndpointKey, setInspectedEndpointKey] = useState('')
-  const [moving, setMoving] = useState(false)
+  const [movingPartId, setMovingPartId] = useState<string | null>(null)
   const [sampleId, setSampleId] = useState<FreestyleSampleId>(workspace.sampleId ?? 'blink')
   const [samplesOpen, setSamplesOpen] = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
@@ -285,7 +286,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     if (!options.renderOnly) {
       traceCapture.current++
       setTracePopout(false)
-      stop();setCoupledMode(false);setCoupledFrame(undefined);setPins(undefined);setSerial('');setSimMs(0);setError(undefined);setStatus('');traceRef.current=[];setTrace([]);latestFrame.current=null;setPendingEndpoint(null)
+      stop();setCoupledMode(false);setCoupledFrame(undefined);setPins(undefined);setSerial('');setSimMs(0);setError(undefined);setStatus('');traceRef.current=[];setTrace([]);latestFrame.current=null;setPendingEndpoint(null);setMovingPartId(null)
       serialPlotRef.current = createSerialPlot();setSerialPlot(serialPlotRef.current)
       serialEventsRef.current = createSerialEvents();setSerialEntries([])
     }
@@ -456,7 +457,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     if (!reuse && !archiveBeforeReplace()) return
     stop()
     setCoupledFrame(undefined)
-    setSelectedWireId(null); setSelectedPartId(null); setInspectedEndpointKey(''); setPendingEndpoint(null); setMoving(false)
+    setSelectedWireId(null); setSelectedPartId(null); setInspectedEndpointKey(''); setPendingEndpoint(null); setMovingPartId(null)
     if (reuse) updateDoc(withFreestyleBreadboard(doc,spec))
     else {
       const next = blankFreestyleWorkspace()
@@ -572,6 +573,8 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
         if (fixedFirmware) setPanelOpen(false)
         setNotice(chosenA12 ? 'Đã mở mạch mẫu A12.' : chosenA11 ? 'Đã mở mạch firmware A11.' : chosenA10 ? 'Đã mở mạch firmware A10.' : chosenA9 ? 'Đã mở mạch firmware A9.' : chosenA8 ? 'Đã mở mạch firmware A8.' : chosenA7 ? 'Đã mở mạch firmware A7.' : chosenA6 ? 'Đã mở mạch firmware A6.' : chosenA5 ? 'Đã mở mạch firmware A5.' : chosenA4 ? 'Đã mở mạch firmware A4.' : chosenA3 ? 'Đã mở mạch firmware A3.' : chosenA2 ? 'Đã mở mạch ESP32-C3 A2.' : chosenA1 ? 'Đã mở mạch thử A1. Mở firmware Uno trong phần firmware HEX để chạy cùng mạch.'
           : r5 ? 'Đã mở mạch thử R5. Chọn kích thích để đo trên mạch.' : r4 ? 'Đã mở mạch thử R4. Dùng bộ điều khiển ảo để xem giao dịch qua mạch đang lắp.' : 'Đã mở mạch thử R3. Chọn “Phân tích DC mạch đang lắp” để đo.')
+      } else if (!chosen) {
+        setNotice('Không tìm thấy mạch mẫu trong liên kết. Chọn một mạch trong danh mục hoặc mở bản nháp.')
       }
       const next = new URLSearchParams(searchParams)
       next.delete('fixture')
@@ -662,7 +665,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     const mountingDoc=isBreadboardPart(type)&&!doc.breadboards.length?{...doc,breadboards:createEmptyFreestyleDoc().breadboards}:doc
     const result = placePart(mountingDoc, type, at)
     if (!result.partId) { setNotice(result.error ?? 'Không thêm được linh kiện.'); return false }
-    setSelectedPartId(result.partId)
+    selectParts([result.partId])
     const label = placeableParts.find(part => part.id === type)?.label ?? type
     setNotice(result.separate
       ? `Đã đặt ${label} cạnh breadboard vì chưa có vị trí cắm phù hợp. Chọn chân để nối dây trực tiếp.`
@@ -680,21 +683,36 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     addPart(type, hole?.kind === 'grid' ? { col: hole.column, row: rows.indexOf(hole.row) } : undefined)
   }
 
+  function beginMovePart(id: string) {
+    selectParts([id])
+    setPendingEndpoint(null)
+    setMovingPartId(id)
+    setNotice(`Chọn một lỗ breadboard để chuyển ${id} tới đó.`)
+  }
+
+  function removeSelectedPart(id: string) {
+    updateDoc(removePartAndWires(doc, id))
+    selectParts([])
+    setInspectedEndpointKey('')
+    setNotice(`Đã xóa ${id} và các dây nối trực tiếp vào linh kiện.`)
+  }
+
   function selectEndpoint(endpoint: CircuitEndpointV2) {
-    if (moving && selectedPartId && endpoint.kind === 'hole') {
-      const hole = parseHole(endpoint.holeId,doc.breadboards[0]?.spec)
+    if (movingPartId) {
+      const hole = endpoint.kind === 'hole' ? parseHole(endpoint.holeId,doc.breadboards[0]?.spec) : null
       if (hole?.kind === 'grid') {
-        const result = movePart(doc, selectedPartId, { col: hole.column, row: rows.indexOf(hole.row) })
+        const result = movePart(doc, movingPartId, { col: hole.column, row: rows.indexOf(hole.row) })
         if (result.error) setNotice(result.error)
-        else { updateDoc(result.doc); setNotice(`Đã chuyển ${selectedPartId} tới ${endpoint.holeId}.`) }
-      }
-      setMoving(false)
-      setPendingEndpoint(null)
-      return
+        else { updateDoc(result.doc); setNotice(`Đã chuyển ${movingPartId} tới ${hole.column}${hole.row}.`) }
+      } else setNotice('Chọn lỗ trong vùng a–j của breadboard để chuyển linh kiện.')
+      return true
     }
     setPendingEndpoint(endpoint)
     setInspectedEndpointKey(endpoint.kind === 'pin' ? `${endpoint.partId}:${endpoint.pinId}` : endpoint.holeId)
-    if (endpoint.kind === 'pin') setSelectedPartId(endpoint.partId)
+    if (endpoint.kind === 'pin') {
+      setSelectedPartId(endpoint.partId)
+      setSelection([endpoint.partId])
+    }
   }
 
   const selectedPart = doc.parts.find(part => part.id === selectedPartId)
@@ -760,6 +778,12 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const hasR4 = doc.parts.some(part => getR4PartByType(part.type))
   const hasR5 = doc.parts.some(part => getR5PartByType(part.type))
   const activeSample = findFreestyleSample(workspace.sampleId)
+  const guideEndpoint = (endpoint: CircuitEndpointV2) => endpoint.kind === 'hole' ? endpoint.holeId : `${endpoint.partId}:${endpoint.pinId}`
+  const guideCircuit = {
+    parts: doc.parts.filter(part => part.type !== 'board').length,
+    wires: doc.wires.length,
+    connections: doc.wires.slice(0, 6).map(wire => `${guideEndpoint(wire.from)} ↔ ${guideEndpoint(wire.to)}`),
+  }
   const oldEsp32Sample = boardId === 'esp32-devkit' && pinMap.input >= 34
     && (workspace.sampleId === 'button-led' || workspace.sampleId === 'keypad-five' || workspace.sampleId === 'dht-demo')
   const pythonAvailable = Boolean(importedBootrom || useLocalRuntime && tools?.rp2040Bootrom)
@@ -784,7 +808,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const showTracePopout = tracePopout && view !== 'wave' && trace.length > 0 && !serialPlotVisible
 
   return <section className={`freestyle-bench freestyle-${variant}${expanded?' is-expanded':''}${panelOpen?'':' panel-closed'}${draft&&!started?' has-draft':''}`} ref={rootRef} tabIndex={-1} role={expanded?'dialog':undefined} aria-modal={expanded?true:undefined} onKeyDown={benchKeyDown} data-view={view} data-step={step} aria-labelledby="freestyle-title">
-    <GuideContextBridge snapshot={{owner:"freestyle",priority:70,lesson:workspace.sampleId?freestyleSamples.find(item=>item.id===workspace.sampleId)?.title??"Mạch tự do":"Mạch tự do",board:boardId?{id:boardId,name:board.name}:undefined,part:selectedPart&&selectedDefinition?{id:selectedPart.id,type:selectedPart.type,name:selectedPart.type==="resistor"?"Điện trở":selectedDefinition.label,summary:selectedDefinition.explanation,pins:selectedDefinition.pins.map(pin=>pin.label),note:selectedDefinition.safetyNotes}:undefined,status:running?"Runtime đang chạy":status||"Chưa chạy",issues:[...(error?[error.message]:[]),...evaluation.warnings].slice(0,3)}} />
+    <GuideContextBridge snapshot={{owner:"freestyle",priority:70,lesson:activeSample?.title??"Mạch tự do",board:boardId?{id:boardId,name:board.name}:undefined,part:selectedPart&&selectedDefinition?{id:selectedPart.id,type:selectedPart.type,name:selectedPart.type==="resistor"?"Điện trở":selectedDefinition.label,summary:selectedDefinition.explanation,pins:selectedDefinition.pins.map(pin=>pin.label),note:selectedDefinition.safetyNotes}:undefined,circuit:guideCircuit,status:running?"Runtime đang chạy":status||"Chưa chạy",issues:[...(error?[error.message]:[]),...evaluation.warnings].slice(0,3)}} />
     <header className="freestyle-head">
       <div className="freestyle-title">
         <p className="eyebrow">BÀN LẮP MẠCH TỰ DO</p>
@@ -794,19 +818,22 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       </div>
       <div className="freestyle-head-actions" data-extra-open={extraActionsOpen}>
         {readOnly ? <button type="button" className="freestyle-button" onClick={onCopy}>Mở bản sao để sửa</button> : <>
-        <label className="freestyle-sample">Mạch mẫu
+        {isFixedFirmwareFixture ? <span className="freestyle-note">Mạch firmware đang mở · {board.name}</span> : <><label className="freestyle-sample">Mạch mẫu
           <select value={sampleId} onChange={event => setSampleId(event.target.value as FreestyleSampleId)}>{[...new Set(freestyleSamples.map(sample=>sample.level))].map(level=><optgroup label={level} key={level}>{freestyleSamples.filter(sample=>sample.level===level).map(sample => <option key={sample.id} value={sample.id}>{sample.title}</option>)}</optgroup>)}</select>
         </label>
-        <button type="button" className="freestyle-button" disabled={!boardId || isFixedFirmwareFixture} title={!boardId || isFixedFirmwareFixture ? runBlockedReason : undefined} onClick={() => loadSample(sampleId)}>Dựng mạch mẫu</button>
+        <button type="button" className="freestyle-button" disabled={!boardId} aria-describedby={!boardId ? 'freestyle-sample-help' : undefined} onClick={() => loadSample(sampleId)}>Dựng mạch mẫu</button>
+        {!boardId && <small id="freestyle-sample-help" className="freestyle-note">Chọn board để dựng mạch mẫu.</small>}</>}
         <button type="button" className="freestyle-button" aria-haspopup="dialog" disabled={isFixedFirmwareFixture} onClick={() => setSamplesOpen(true)}>Khám phá mạch mẫu</button>
         <button type="button" className="freestyle-button freestyle-extra-trigger" aria-expanded={extraActionsOpen} onClick={() => setExtraActionsOpen(open => !open)}>Thao tác</button>
         <div className="freestyle-extra-actions" role="group" aria-label="Thao tác khác trên bàn mạch">
         <button type="button" className="freestyle-button" onClick={() => { if(!archiveBeforeReplace())return;setControls({});setSampleId('blink');setSelectedPartId(null);setSelectedWireId(null);update(blankFreestyleWorkspace());setStep('board');setView('breadboard');setPanelOpen(true);setNotice('Bàn mới trống. Chọn board hoặc thêm breadboard để bắt đầu.') }}>Bàn trống</button>
         <button type="button" className="freestyle-button" onClick={() => setDraftsOpen(true)}>Bản nháp</button>
         <button type="button" className="freestyle-button" onClick={() => setToolsOpen(true)}>Công cụ</button>
-        <button type="button" className="freestyle-button" disabled={!boardId || shareBusy} title={!boardId ? 'Chọn board trước khi chia sẻ mạch.' : undefined} onClick={() => void createShare()}>Chia sẻ mạch</button>
+        <button type="button" className="freestyle-button" onClick={() => requestGuideOpen(CURRENT_CIRCUIT_QUESTION)}>Hỏi Mở về mạch này</button>
+        <button type="button" className="freestyle-button" disabled={!boardId || shareBusy} aria-describedby={!boardId ? 'freestyle-share-help' : undefined} onClick={() => void createShare()}>Chia sẻ mạch</button>
         {selfHostedOAuthEnabled && <button type="button" className="freestyle-button" disabled={!boardId}
-          aria-expanded={shareOnline} onClick={() => setShareOnline(value => !value)}>Chia sẻ online</button>}
+          aria-expanded={shareOnline} aria-describedby={!boardId ? 'freestyle-share-help' : undefined} onClick={() => setShareOnline(value => !value)}>Chia sẻ online</button>}
+        {!boardId && <small id="freestyle-share-help" className="freestyle-note">Chọn board trước khi chia sẻ mạch.</small>}
         </div>
         </>}
         {variant === 'home' ? sessionOnly ? <button className="freestyle-button freestyle-exit-action" onClick={()=>setExpanded(true)}>Mở toàn màn hình <span aria-hidden="true">↗</span></button> : <Link className="freestyle-button freestyle-exit-action" to={started?'/build/freestyle?resume=1':'/build/freestyle'}>Mở toàn màn hình <span aria-hidden="true">↗</span></Link> : <Link className="freestyle-button freestyle-exit-action" to="/">Về trang chủ</Link>}
@@ -965,9 +992,12 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
                 return next
               })} />
             <div className="freestyle-selected-actions">
-              {selectedPart.mount.kind === 'breadboard' && <button type="button" aria-pressed={moving} onClick={() => { setMoving(!moving); setNotice(moving ? '' : `Chọn một lỗ breadboard để chuyển ${selectedPart.id} tới đó.`) }}>Di chuyển</button>}
+              {selectedPart.mount.kind === 'breadboard' && <button type="button" aria-pressed={movingPartId === selectedPart.id} onClick={() => {
+                if (movingPartId === selectedPart.id) { setMovingPartId(null); setNotice('Đã hủy di chuyển.') }
+                else beginMovePart(selectedPart.id)
+              }}>Di chuyển</button>}
               {selectedPart.mount.kind === 'breadboard' && <button type="button" onClick={() => { const result = rotatePart(doc, selectedPart.id); if (result.error) setNotice(result.error); else updateDoc(result.doc) }}>Xoay 180°</button>}
-              <button type="button" onClick={() => { updateDoc(removePartAndWires(doc, selectedPart.id)); setSelectedPartId(null) }}>Xóa linh kiện</button>
+              <button type="button" onClick={() => removeSelectedPart(selectedPart.id)}>Xóa linh kiện</button>
             </div>
           </div>}
         </div>}
@@ -1074,6 +1104,10 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
           onInspectEndpoint={setInspectedEndpointKey}
           onSelectEndpoint={selectEndpoint}
           onSelectPart={(id,extend) => choosePart(id,!readOnly&&extend)}
+          movingPart={Boolean(movingPartId)}
+          onMovePart={beginMovePart}
+          onCancelMove={() => { setMovingPartId(null); setNotice('Đã hủy di chuyển.') }}
+          onRemovePart={removeSelectedPart}
           onSelectWire={setSelectedWireId}
           onCommitWire={(from, to, role) => {
             const draft = addFreestyleWire(doc, from, to, role)
@@ -1165,7 +1199,10 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     {showTracePopout && <aside className="freestyle-wave-popout" role="region" aria-label="Cửa sổ dạng sóng" onKeyDown={event => {
       if (event.key === 'Escape') { event.stopPropagation(); setTracePopout(false) }
     }}>
-      <div className="freestyle-wave-popout-bar"><strong>Tín hiệu vừa thu</strong><button className="freestyle-button" type="button" onClick={() => setTracePopout(false)}>Đóng dạng sóng</button></div>
+      <div className="freestyle-wave-popout-bar"><strong>Tín hiệu vừa thu</strong>
+        {running && <button className="freestyle-button" type="button" aria-label="Dừng mô phỏng từ dạng sóng" onClick={stop}>Dừng</button>}
+        <button className="freestyle-button" type="button" onClick={() => setTracePopout(false)}>Đóng dạng sóng</button>
+      </div>
       <FreestyleWaveform captureKey={traceCapture.current} preferredPins={preferredTracePins} samples={trace} boardId={boardId} source={runtimeLabel} running={running} />
     </aside>}
     {usbOpen && !a4Board && isEsp32Target(boardId) && <Suspense fallback={<p role="status">Đang mở bảng USB…</p>}><Esp32UsbDialog board={boardId} code={code} lesson={workspace.sampleId} onClose={() => setUsbOpen(false)} /></Suspense>}

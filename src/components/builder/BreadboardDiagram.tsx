@@ -29,6 +29,7 @@ type Props = {
   litPartIds?: ReadonlySet<string>
   /** Nhãn tín hiệu theo từng dây từ provider trace (ưu tiên hơn traceLevel). */
   wireSignals?: ReadonlyMap<string, WireSignalLabel>
+  wirePreview?: { endpoint: string; x: number; y: number }
   onChooseEndpoint: (endpoint: CircuitEndpointV2) => void
   onActivateEndpoint: (event: MouseEvent<SVGElement>, endpoint: CircuitEndpointV2) => void
   onStartEndpointDrag: (event: PointerEvent<SVGCircleElement>, endpoint: CircuitEndpointV2) => void
@@ -64,6 +65,18 @@ function navigateHoleByKeyboard(event: KeyboardEvent<SVGCircleElement>, holeId: 
   selectByKeyboard(event, select)
 }
 
+const resistorDigitColors = ['#211e1c', '#664026', '#c52f28', '#d96324', '#d0a120', '#45823b', '#2e6397', '#82469a', '#72757c', '#f7f3ec']
+
+function resistorValueBands(ohms: number | undefined): string[] {
+  if (!ohms || !Number.isFinite(ohms) || ohms <= 0) return []
+  const digits = Number(ohms.toPrecision(2)) === ohms ? 2 : 3
+  if (Number(ohms.toPrecision(digits)) !== ohms) return []
+  const [mantissa, exponent] = ohms.toExponential(digits - 1).split('e')
+  const power = Number(exponent) - digits + 1
+  const multiplier = power === -2 ? '#a4a5aa' : power === -1 ? '#a77c2d' : resistorDigitColors[power]
+  return multiplier ? [...mantissa.replace('.', '').split('').map(digit => resistorDigitColors[Number(digit)]), multiplier] : []
+}
+
 function PartBody({ part, selected, lit = false, selectedEndpointId, onSelect, onChoosePin, onActivateEndpoint, onStartEndpointDrag }: { part: DiagramPart; selected: boolean; lit?: boolean; selectedEndpointId: string | null; onSelect: (extend?: boolean) => void; onChoosePin: (pin: DiagramPin) => void; onActivateEndpoint: Props['onActivateEndpoint']; onStartEndpointDrag: Props['onStartEndpointDrag'] }) {
   const lastPin = part.pins[part.pins.length - 1]
   const pinSpan = lastPin && part.pins.length > 1 ? Math.hypot(lastPin.x - part.pins[0].x, lastPin.y - part.pins[0].y) : 0
@@ -77,7 +90,9 @@ function PartBody({ part, selected, lit = false, selectedEndpointId, onSelect, o
     </g> : part.type === 'resistor' ? <g>
       <path className="diagram-component-lead" d={`M${-pinSpan / 2} 0H${-part.width / 2} M${part.width / 2} 0H${pinSpan / 2}`} />
       <rect className="diagram-resistor-body" x={-part.width / 2} y={-part.height / 2} width={part.width} height={part.height} rx="8" />
-      <path className="diagram-resistor-band" d={`M${-part.width / 4} ${-part.height / 2}v${part.height} M${part.width / 8} ${-part.height / 2}v${part.height}`} />
+      {resistorValueBands(part.resistance).map((color, index) => <path key={index} className="diagram-resistor-band"
+        d={`M${part.width * (-0.3 + index * 0.2)} ${-part.height / 2 + 1}v${part.height - 2}`}
+        stroke={color} aria-hidden="true" />)}
       <text className="diagram-component-value" x="0" y={-part.height / 2 - 9} textAnchor="middle">{part.value || part.id}</text>
     </g> : part.type === 'led' ? <g>
       <path className="diagram-component-lead" d={`M${-pinSpan / 2} 0h${(pinSpan - 22) / 2} M${22 / 2} 0h${(pinSpan - 22) / 2}`} />
@@ -114,7 +129,7 @@ function WireLevelPill({ path, signal }: { path: string; signal: WireSignalLabel
   return <g className={`diagram-level-pill is-${signal.tone}`} transform={`translate(${x} ${y})`} aria-hidden="true"><rect x="-4" y="-11" width={width} height="18" rx="9" /><text x={width / 2 - 4} y="2" textAnchor="middle">{signal.text}</text></g>
 }
 
-export function BreadboardDiagram({ doc, presentation, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId = null, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), wireSignals, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
+export function BreadboardDiagram({ doc, presentation, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId = null, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), wireSignals, wirePreview, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
   const [zoom, setZoom] = useState(1)
   const [fit, setFit] = useState(false)
   const [explicitZoom, setExplicitZoom] = useState(false)
@@ -128,6 +143,12 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
   const [range, setRange] = useState<{x:number;y:number;width:number;height:number}>()
   const zoomAnchor = useRef<{ x: number; y: number; offsetX: number; offsetY: number } | null>(null)
   const diagram = useMemo(() => buildBreadboardDiagram(doc, presentation), [doc, presentation])
+  const screenMatrix = wirePreview && svgRef.current?.getScreenCTM()
+  const previewTarget = wirePreview && screenMatrix
+    ? new DOMPoint(wirePreview.x, wirePreview.y).matrixTransform(screenMatrix.inverse()) : undefined
+  const previewSource = wirePreview && (diagram.holes.find(hole => hole.id === wirePreview.endpoint)
+    ?? diagram.boardPins.find(pin => pin.key === wirePreview.endpoint)
+    ?? diagram.parts.flatMap(part => part.pins).find(pin => pin.key === wirePreview.endpoint))
   const pointInDiagram = (event: PointerEvent<SVGSVGElement>) => {
     const matrix=event.currentTarget.getScreenCTM()
     return matrix ? new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse()) : null
@@ -281,7 +302,7 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
         <g className="diagram-board-pin-layer" role="group" aria-label="Chân board">
           {boardPinMarkers.map(pin => <g key={pin.key} className={`diagram-board-pin ${selectedEndpointId === pin.key ? 'is-selected' : ''}`}>
             <circle className="diagram-board-pin-visible" cx={pin.x} cy={pin.y} r="6" aria-hidden="true" />
-            <circle className="diagram-board-pin-hit-target" cx={pin.x} cy={pin.y} r="11" role="button" tabIndex={0} data-diagram-endpoint={pin.key} data-circuit-endpoint={pin.key} aria-label={`${pin.key} · ${pin.label}`} onPointerEnter={() => setHoveredPin(pin.key)} onPointerLeave={() => setHoveredPin(null)} onFocus={() => setFocusedPin(pin.key)} onBlur={() => setFocusedPin(null)} onClick={event => onActivateEndpoint(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onKeyDown={event => selectByKeyboard(event, () => onChooseEndpoint({ kind: 'pin', partId: pin.partId, pinId: pin.pinId }))} />
+            <circle className="diagram-board-pin-hit-target" cx={pin.x} cy={pin.y} r="11" role="button" tabIndex={0} data-diagram-endpoint={pin.key} data-circuit-endpoint={pin.key} aria-pressed={selectedEndpointId === pin.key} aria-label={`${pin.key} · ${pin.label}`} onPointerEnter={() => setHoveredPin(pin.key)} onPointerLeave={() => setHoveredPin(null)} onFocus={() => setFocusedPin(pin.key)} onBlur={() => setFocusedPin(null)} onClick={event => onActivateEndpoint(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onKeyDown={event => selectByKeyboard(event, () => onChooseEndpoint({ kind: 'pin', partId: pin.partId, pinId: pin.pinId }))} />
             <title>{`${pin.label} · ${pin.key}`}</title>
             {(!presentation||selectedEndpointId===pin.key)&&<text x={pin.x + (pin.side === 'left' ? 11 : -11)} y={pin.y + 4} textAnchor={pin.side === 'left' ? 'start' : 'end'}>{pin.label}</text>}
           </g>)}
@@ -297,11 +318,11 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
           <path d="M24 430H292" />
           <text x="32" y="451">ĐẶT NGOÀI BREADBOARD · NỐI BẰNG JUMPER</text>
         </g>}
-        <g className="diagram-mounted-parts">
-          {diagram.parts.map(part => <PartBody key={part.id} part={part} selected={selectedPartId === part.id || Boolean(selectedPartIds?.has(part.id))} lit={litPartIds.has(part.id)} selectedEndpointId={selectedEndpointId} onSelect={extend => onSelectPart(part.id,Boolean(onSelectParts)&&extend)} onChoosePin={choosePin} onActivateEndpoint={onActivateEndpoint} onStartEndpointDrag={onStartEndpointDrag} />)}
-        </g>
         <g className="diagram-hole-hit-layer" role="group" aria-label="Điểm chọn lỗ breadboard">
           {diagram.holes.map(hole => <circle key={hole.id} className={`diagram-hole-hit-target ${hole.kind === 'rail' ? 'is-rail' : ''} ${selectedEndpointId === hole.id ? 'is-selected' : highlightedHoleIds?.has(hole.id) ? 'is-same-net' : ''}`} cx={hole.x} cy={hole.y} r={11} style={occupiedHoleIds.has(hole.id) ? { pointerEvents: 'none' } : undefined} data-occupied={occupiedHoleIds.has(hole.id)} data-diagram-endpoint={hole.id} data-circuit-endpoint={hole.id} role="button" tabIndex={hole.id === focusedHoleId ? 0 : -1} aria-label={`${hole.id} · net ${hole.net ?? 'chưa rõ'}${occupiedHoleIds.has(hole.id) ? ' · đang có chân linh kiện; dùng bàn phím hoặc lưới chi tiết để chọn lỗ' : ''}`} onFocus={() => onFocusHole?.(hole.id)} onClick={event => onActivateEndpoint(event, { kind: 'hole', holeId: hole.id })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'hole', holeId: hole.id })} onKeyDown={event => navigateHoleByKeyboard(event, hole.id, () => rowHole(hole.id),spec)} />)}
+        </g>
+        <g className="diagram-mounted-parts">
+          {diagram.parts.map(part => <PartBody key={part.id} part={part} selected={selectedPartId === part.id || Boolean(selectedPartIds?.has(part.id))} lit={litPartIds.has(part.id)} selectedEndpointId={selectedEndpointId} onSelect={extend => onSelectPart(part.id,Boolean(onSelectParts)&&extend)} onChoosePin={choosePin} onActivateEndpoint={onActivateEndpoint} onStartEndpointDrag={onStartEndpointDrag} />)}
         </g>
         {doc.breadboards.length > 0 && <g className="diagram-rail-labels" aria-hidden="true">
           {marks.map(mark=><text key={mark.id} x={diagram.breadboard.x+10} y={mark.y+4}>{mark.id.includes('+')?'+':'−'}</text>)}
@@ -331,6 +352,8 @@ export function BreadboardDiagram({ doc, presentation, selectedWireId = null, se
             if (delta) { event.preventDefault(); moveBend(routeHandle.x + delta[0], routeHandle.y + delta[1]) }
           }} />}
         {range && <rect {...range} fill="#087f9b22" stroke="#087f9b" strokeDasharray="7 3" pointerEvents="none" aria-hidden="true" />}
+        {previewSource && previewTarget && <line className="diagram-wire-preview" x1={previewSource.x} y1={previewSource.y}
+          x2={previewTarget.x} y2={previewTarget.y} pointerEvents="none" aria-hidden="true" />}
         {indicatedPin && <g className="diagram-pin-tooltip" aria-hidden="true" transform={`translate(${Math.max(65, Math.min(diagram.width - 65, indicatedPin.x))} ${Math.max(19, indicatedPin.y - 19)})`}>
           <rect x="-62" y="-14" width="124" height="24" rx="5" />
           <text textAnchor="middle" y="3">{indicatedPin.label}</text>

@@ -25,7 +25,8 @@ export function prepareGuideAi(question: string, previousQuestions: readonly str
   if (highRisk.test(normalized)) return { kind: 'unknown' as const, message: 'Phần hướng dẫn AI chỉ giải thích mạch điện tử điện áp thấp trên mô hình học tập. Hãy hỏi về linh kiện hoặc mạch mô phỏng đang học.' }
   const referencedQuestion = previousQuestions.findLast(text => !followup.test(normalizeGuideText(text)))
   const query = referencedQuestion && followup.test(normalized) ? referencedQuestion : question
-  const result = findGuideAnswers(query, snapshot)
+  const safeSnapshot = snapshot && { ...snapshot, issues: undefined, status: undefined }
+  const result = findGuideAnswers(query, safeSnapshot)
   if (result.kind === 'unknown') return result
   const exact = result.articles.find(article => normalizeGuideText(article.title) === normalizeGuideText(query))
   const expanded = provider === 'openai' || provider === 'mock'
@@ -39,6 +40,7 @@ export function prepareGuideAi(question: string, previousQuestions: readonly str
     const structure = [
       snapshot.board && `Board ${snapshot.board.id} · ${snapshot.board.name}`,
       snapshot.part && `Linh kiện ${snapshot.part.type} · chân ${snapshot.part.pins.slice(0, 20).join(', ')}`,
+      snapshot.circuit && `Bàn lắp: ${snapshot.circuit.parts} linh kiện, ${snapshot.circuit.wires} dây. ${snapshot.circuit.connections.join(' · ')}`,
     ].filter(Boolean).join('\n')
     if (structure) evidence.unshift({ id: 'S0', title: 'Mạch đang mở', text: structure.slice(0, 1_200), sources: [] })
   }

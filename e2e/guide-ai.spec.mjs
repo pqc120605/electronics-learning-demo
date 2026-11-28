@@ -68,6 +68,22 @@ test('provider unavailable keeps deterministic local troubleshooting available',
   await expect(panel.locator('.guide-results article').first()).toBeVisible()
 })
 
+test('a completed AI answer is still visible after visiting the context tab', async ({ page }) => {
+  await page.route('**/api/guide-ai/status', route => route.fulfill({ json: { state: 'ready', model, provider: 'ollama' } }))
+  await page.route('**/api/guide-ai/chat', route => route.fulfill({
+    json: { status: 'answered', model, answer, sourceIds: ['S1'] },
+  }))
+  const panel = await openGuide(page)
+  await panel.getByRole('button', { name: 'Hỏi AI', exact: true }).click()
+  await panel.getByRole('textbox', { name: 'Câu hỏi cho Mở AI' }).fill('Vì sao LED cần điện trở?')
+  await panel.getByRole('button', { name: 'Gửi tới AI trên máy' }).click()
+  await expect(panel.getByRole('log')).toContainText(answer)
+  await panel.getByRole('button', { name: 'Đang làm', exact: true }).click()
+  await expect(panel.getByRole('region', { name: 'Ngữ cảnh đang làm' })).toBeVisible()
+  await panel.getByRole('button', { name: 'Hỏi AI', exact: true }).click()
+  await expect(panel.getByRole('log')).toContainText(answer)
+})
+
 test('OpenAI mode discloses transfer and includes board context only after opt-in', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.route('**/api/guide-ai/status', route => route.fulfill({

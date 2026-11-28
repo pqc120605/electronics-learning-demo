@@ -113,7 +113,7 @@ test('editor shows the mounted parts and wire paths on the physical-style diagra
   assert.match(html, /data-diagram-wire="w-gpio-to-resistor"/)
   assert.match(html, /data-diagram-part="res-1"/)
   assert.match(html, /data-diagram-part="led-1"/)
-  assert.ok(html.indexOf('diagram-mounted-parts') < html.indexOf('diagram-hole-hit-layer'))
+  assert.ok(html.indexOf('diagram-hole-hit-layer') < html.indexOf('diagram-mounted-parts'), 'empty hole targets do not cover component bodies')
   assert.equal((html.match(/data-circuit-endpoint="bb1:10a"/g) ?? []).length, 1)
   assert.match(html, /400 tie-point.*chưa xác minh/i)
 })

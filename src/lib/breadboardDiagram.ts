@@ -12,7 +12,7 @@ import {projectTopViewPoint,type BoardDiagramPresentation} from './boardTopView'
 export type DiagramPoint = { x: number; y: number }
 export type DiagramHole = DiagramPoint & { id: string; kind: 'grid' | 'rail'; net: string | null }
 export type DiagramPin = DiagramPoint & { partId: string; pinId: string; key: string; label: string; holeId?: string; side?: 'left' | 'right' | 'top' | 'bottom' }
-export type DiagramPart = { id: string; type: string; label: string; value: string; mount: 'breadboard' | 'bench'; pins: DiagramPin[]; center: DiagramPoint; rotation: number; width: number; height: number }
+export type DiagramPart = { id: string; type: string; label: string; value: string; resistance?: number; mount: 'breadboard' | 'bench'; pins: DiagramPin[]; center: DiagramPoint; rotation: number; width: number; height: number }
 export type DiagramWire = { id: string; role: 'signal' | 'power' | 'ground'; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint; points: DiagramPoint[]; path: string }
 export type BreadboardDiagram = { width: number; height: number; board: { x: number; y: number; width: number; height: number }; breadboard: { x: number; y: number; width: number; height: number }; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; diagnostics: string[]; railVerified: boolean }
 
@@ -21,7 +21,8 @@ const BREADBOARD_BOUNDS = { minX: -41.5, minZ: -27.5, width: 83, depth: 55 }
 const BOARD_BOX = { x: 30, y: 190, width: 238, height: 218 }
 const BREADBOARD_BOX = { x: 322, y: 34, width: 83 * SCALE, height: 55 * SCALE }
 const endpointKey = (endpoint: CircuitEndpointV2) => endpoint.kind === 'hole' ? endpoint.holeId : `${endpoint.partId}:${endpoint.pinId}`
-const valueText = (part: CircuitDocV2['parts'][number]) => part.value?.label ?? (part.value?.ohm !== undefined ? `${part.value.ohm} Ω` : part.value?.farad !== undefined ? `${part.value.farad} F` : '')
+const diagramResistance = (part: CircuitDocV2['parts'][number]) => part.type === 'resistor' ? part.value?.ohm ?? 220 : undefined
+const valueText = (part: CircuitDocV2['parts'][number]) => part.value?.label ?? (diagramResistance(part) !== undefined ? `${diagramResistance(part)} Ω` : part.value?.ohm !== undefined ? `${part.value.ohm} Ω` : part.value?.farad !== undefined ? `${part.value.farad} F` : '')
 
 /** Returns the adjacent physical hole for arrow-key navigation; no wrapping across board edges. */
 export function adjacentBreadboardHole(holeId: string, key: string, spec: BreadboardSpec = LEGACY_BREADBOARD): string | null {
@@ -149,7 +150,7 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     const first = pins[0], last = pins[pins.length - 1]
     const rotation = Math.atan2(last.y - first.y, last.x - first.x) * 180 / Math.PI
     const span = Math.hypot(last.x - first.x, last.y - first.y)
-    diagramParts.push({ id: part.id, type: part.type, label: def.label, value: valueText(part), mount: 'breadboard', pins, center, rotation, width: Math.max(24, span * 0.68), height: 28 })
+    diagramParts.push({ id: part.id, type: part.type, label: part.type === 'resistor' ? 'Điện trở' : def.label, value: valueText(part), resistance: diagramResistance(part), mount: 'breadboard', pins, center, rotation, width: Math.max(24, span * 0.68), height: 28 })
   }
 
   const benchParts = doc.parts.filter(part => part.type !== 'board' && part.type !== 'breadboard' && part.mount.kind === 'bench')
@@ -179,7 +180,7 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       return [value]
     })
     const span = pins.length > 1 ? Math.hypot(pins.at(-1)!.x - pins[0].x, pins.at(-1)!.y - pins[0].y) : 0
-    diagramParts.push({ id: part.id, type: part.type, label: def.label, value: valueText(part), mount: 'bench', pins, center, rotation: 0, width: Math.max(58, span + 18), height: 54 })
+    diagramParts.push({ id: part.id, type: part.type, label: part.type === 'resistor' ? 'Điện trở' : def.label, value: valueText(part), resistance: diagramResistance(part), mount: 'bench', pins, center, rotation: 0, width: Math.max(58, span + 18), height: 54 })
   })
 
   const wireCandidates: Array<{ wire: CircuitDocV2['wires'][number]; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint }> = []

@@ -10,8 +10,8 @@ export function PreviewBanner() {
   const [error, setError] = useState('')
   return (
     <p className="community-preview-banner" role="note">
-      <strong>{remote ? 'Cộng đồng online' : 'Bản xem trước'}</strong>
-      <span>{remote ? 'Nguồn máy chủ: bài đã công bố dùng chung. Lỗi kết nối sẽ được báo; dữ liệu cục bộ không tự tải lên.' : 'Bài viết chưa đồng bộ. Nội dung bạn viết, bình luận và tệp đã lưu chỉ lưu trên thiết bị này. Dọn dữ liệu trang trong trình duyệt có thể làm mất nội dung. Tệp mới chọn được giữ tạm tới khi lưu bài.'}</span>
+      <strong>{remote ? 'Cộng đồng online' : 'Bản xem trước · trên thiết bị'}</strong>
+      <span>{remote ? 'Mọi người có thể xem bài đã đăng online. Bản nháp và bài lưu trên thiết bị nằm riêng.' : 'Bài viết chưa đồng bộ. Bài, bình luận và tệp đã lưu chỉ có trên trình duyệt này. Dọn dữ liệu trang có thể làm mất chúng.'}</span>
       {!canUseOnlineCommunity && <span>Tính năng chia sẻ bài trực tuyến chưa được bật. Bạn vẫn có thể viết và lưu trên thiết bị này.</span>}
       {canUseOnlineCommunity && <button type="button" onClick={() => { try { setCommunitySource(remote ? 'preview' : 'remote') } catch (cause) { setError(cause instanceof Error ? cause.message : 'Không đổi được nguồn.') } }}>{remote ? 'Xem bài trên thiết bị' : 'Mở cộng đồng online'}</button>}
       {error && <span role="alert">{error}</span>}

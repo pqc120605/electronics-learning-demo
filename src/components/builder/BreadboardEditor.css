@@ -121,7 +121,8 @@
 .diagram-button-mark { fill: #fffaf0; font: 700 10px ui-monospace, monospace; pointer-events: none; }
 .diagram-part-bench .diagram-part-pin { fill: #c87842; stroke: #704126; stroke-width: 1.5; }
 .diagram-resistor-body { fill: #d9bb82; stroke: #6c5839; stroke-width: 1.5; }
-.diagram-resistor-band { fill: none; stroke: #8e4536; stroke-width: 4; }
+.diagram-resistor-band { fill: none; stroke-width: 3; }
+.diagram-wire-preview { stroke: #2579b8; stroke-width: 4; stroke-dasharray: 8 4; stroke-linecap: round; }
 .diagram-led-body { fill: #c73531; stroke: #752c26; stroke-width: 1.5; }
 .diagram-led-cap { fill: #f17a65; opacity: .7; }
 .diagram-generic-body { fill: #46545a; stroke: #172d31; stroke-width: 2; }

@@ -29,6 +29,24 @@ const stop = panel => panel.getByRole('button', { name: /^Dừng firmware / })
 const status = panel => panel.getByRole('status')
 const dc = panel => panel.getByRole('button', { name: 'Đo DC bằng ngspice' })
 const reading = panel => panel.getByLabel('Kết quả ngspice A7')
+test('A7 offers cancelable retries when the firmware host is at capacity', async ({ page }) => {
+  await page.goto('/build/freestyle?fixture=a7-nucleo-f401re-button-led')
+  const panel = page.getByRole('region', { name: /^Firmware và mạch .* A7$/ })
+  let attempts = 0
+  await page.route('**' + base + 'start', route => {
+    attempts++
+    return route.fulfill({ status: 429, json: { message: 'Máy chủ đang bận.' } })
+  })
+  await start(panel).click()
+  await expect(status(panel)).toContainText('Đang tự thử lại')
+  await expect(panel.getByRole('progressbar')).toBeVisible()
+  await expect.poll(() => attempts).toBe(2)
+  await stop(panel).click()
+  await expect(status(panel)).toContainText('Đã dừng firmware.')
+  await expect(panel.getByRole('progressbar')).toHaveCount(0)
+  await expect.poll(() => attempts).toBe(2)
+})
+
 async function readDc(panel, state) {
   await panel.getByLabel('Trạng thái đã quan sát').selectOption(state)
   await dc(panel).click()

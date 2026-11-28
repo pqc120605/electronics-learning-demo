@@ -40,6 +40,7 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
     return () => controller.abort()
   }, [check])
   useEffect(() => () => requestRef.current?.abort(), [])
+  useEffect(() => { setContextAllowed(false) }, [snapshot?.board?.id, snapshot?.lesson, snapshot?.owner])
   useEffect(() => {
     if (turns.length) latestTurn.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [turns])
