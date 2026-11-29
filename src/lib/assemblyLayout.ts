@@ -35,6 +35,8 @@ export type AssemblyPlan = {
   placements: AssemblyPlacement[]
   pinPoints: Record<string, Vec3>
   wireEnds: Record<string, [Vec3, Vec3]>
+  narrowJumperEnds?: Record<string, [boolean, boolean]>
+  boardHeaderBoxes?: Array<{ kind: 'pin' | 'housing'; bounds: Bounds }>
   wireEvidence?: Record<string, { from: { kind: 'pin' | 'hole'; evidence: 'cad' | 'parametric' | 'unknown'; sourceKey: string }; to: { kind: 'pin' | 'hole'; evidence: 'cad' | 'parametric' | 'unknown'; sourceKey: string } }>
   diagnostics?: Array<{ code: 'UNRESOLVED_ENDPOINT'; wireId: string; message: string }>
   grid?: PlacedGrid

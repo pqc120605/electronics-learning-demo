@@ -1,0 +1,8701 @@
+{
+  "id": "MM-C49-DIRECT-BOARD-MOUNT-R2",
+  "status": "proposed",
+  "date": "2026-11-29",
+  "baselineCommit": "606fbe4ea91978138be3b57c9ce9b01df31c2aea",
+  "capabilities": [
+    "M03 Catalog",
+    "M04 Workspace",
+    "M07 Simulation"
+  ],
+  "exitDepth": "D3 local cho cắm/tháo, 2D/3D, nối dây, khôi phục nháp và chạy mạch LED.",
+  "breadboard": {
+    "spec": "adafruit-239-r2c-1",
+    "id": "bb1",
+    "sourceUrl": "https://www.adafruit.com/product/239",
+    "drawing": "C49",
+    "drawingSha256": "77BD40293E7B0555B4612FC38FC4C34D94D914022BF978770C671B7BC2770E10",
+    "pitchMm": 2.54,
+    "firstColumnXMm": -78.74,
+    "columns": 63,
+    "sizeXyzMm": [
+      165.2,
+      8,
+      54.6
+    ],
+    "terminalZMm": {
+      "a": 13.97,
+      "b": 11.43,
+      "c": 8.89,
+      "d": 6.35,
+      "e": 3.81,
+      "f": -3.81,
+      "g": -6.35,
+      "h": -8.89,
+      "i": -11.43,
+      "j": -13.97
+    },
+    "toleranceMm": 0.1,
+    "freeJumperMinimumBodyClearanceMm": 0.45,
+    "transform": "R_y theo rotationDeg trong hợp đồng assemblyLayout. origin = [0,0,0]. world = R_y(local) + [X_grid(cột đầu),0,0] + translationRelativeToFirstColumnMm. Cộng origin của lưới vào cảnh 3D."
+  },
+  "priorR1": {
+    "id": "esp32-devkit",
+    "configuration": "MM-ESP32-DEVKIT-V1-30PIN-C49-MOUNT-R1",
+    "sha256": "79F3E7274DD5EA6207A1594D72D39970B179E6FEB1F282AF0FEA8C904A8E867A"
+  },
+  "headers": {
+    "source": "Dùng chân hiện có trong asset nguồn, đặt tip tại Y=2 mm.",
+    "add-male": "Hai dãy header đực thẳng theo PTH, bước 2,54 mm, chân vuông 0,64 mm, tip Y=2 mm. Mặt #239 Y=8 mm. Điểm thấp nhất asset trần Y=10,5 mm. Phần cách điện tối đa 2,40 mm bề ngang, nằm trong khoảng trống tới mặt hàn. Bản TFT #5483 có chân tham chiếu dài để chừa cụm bên dưới.",
+    "extend-tail": "Giữ header gốc trong mô hình tham chiếu; thêm phần chân tiếp xúc vuông 0,64 mm ở đúng X/Z, từ tip có sẵn của asset tới Y=2 mm. Điểm thấp nhất ngoài header Y=10,5 mm.",
+    "assumptions": "Nguồn 3D/2D và XZ theo revision ghim. Mặt cắm và chiều sâu chân mới là mô hình giáo dục; kiểm mẫu vật lý, độ bám, vỏ jumper và đầu cáp USB riêng. Lỗ ghi cho dây ở cùng dải, ngoài bao asset. Mọi bản add-male chỉ áp dụng khi đã lắp header. Bản clone Blue Pill chỉ theo model nguồn."
+  },
+  "profiles": [
+    {
+      "boardId": "seeed-xiao-esp32c3",
+      "workspaceBoardId": "seeed-xiao-esp32c3",
+      "name": "Seeed Studio XIAO ESP32-C3",
+      "revision": "Seeed Studio XIAO ESP32-C3 · KiCad v1.3",
+      "model": {
+        "glbPath": "public/models/seeed-xiao-esp32-c3.glb",
+        "glbSha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab",
+        "topImagePath": "public/board-reference/topview/seeed-xiao-esp32c3.png",
+        "topImageSha256": "7f2abe90c14be3bdfcd4108cbb313f0d86a5123ac6f2b6f07296e9af1aee9d71",
+        "primaryGeometry": {
+          "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+          "sha256": "a761393935ff261a58fee3e3d7ecfb65152eaba8620de64ff7758fb0c043d1db"
+        },
+        "otherSources": [
+          {
+            "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+            "sha256": "a761393935ff261a58fee3e3d7ecfb65152eaba8620de64ff7758fb0c043d1db",
+            "license": "Seeed documents/images state CC BY-SA 4.0; the downloaded KiCad archive has no standalone license file. KiCad package library is CC BY-SA 4.0 with the official design-file exception.",
+            "role": "PCB layout and footprint coordinates used as the board source; not a physical-board inspection."
+          },
+          {
+            "path": "assets/boards/vendor/seeed-xiao-esp32c3/XIAO_ESP32C3_v1.3_KiCad_260116.zip",
+            "sha256": "477bc61cec652eaeefa887cb1f97abb1514e8a61ea9659240b88be7213c3b6ff",
+            "license": "Seeed Studio source archive; retain this attribution and share-alike notice. Public redistribution of a derived board assembly remains subject to the archive-specific rights note.",
+            "role": "Original source archive hash for reproducibility."
+          },
+          {
+            "path": "Seeed Studio XIAO ESP32-C3 Getting Started",
+            "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+            "role": "Official XIAO ESP32-C3 pin map and electrical-use notes for D0–D10, 5V, 3V3, GND and strapping pins."
+          }
+        ],
+        "pinoutUrl": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+        "corrections": "J2/J1 PTH: local Z 97,3836 / 112,6236 mm, cùng khoảng 15,24 mm theo KiCad nguồn."
+      },
+      "placement": {
+        "rotationDeg": 0,
+        "translationRelativeToFirstColumnMm": [
+          -140.8176,
+          10.575,
+          -103.7336
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          57
+        ],
+        "terminalRows": [
+          "c",
+          "g"
+        ],
+        "contactsPerRow": [
+          7,
+          7
+        ],
+        "measuredRowDistanceMm": 15.24,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "h"
+        ],
+        "bodyXFromColumnMm": [
+          -2.947,
+          18.160996
+        ],
+        "bodyZMm": [
+          -8.254998,
+          10.794996
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j1-4",
+        "outputLabel": "D10",
+        "sketchPin": 10,
+        "simulationPin": 10,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j1-6",
+        "physicalCommonGroundPads": [
+          "j1-6"
+        ],
+        "defaultOutputHole": "bb1:11b",
+        "defaultReturnHole": "bb1:9b",
+        "existingFirmwareFixture": "a3-xiao-c3-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j2-1",
+          0,
+          "g",
+          "h",
+          [
+            140.8176,
+            1.55,
+            97.3836
+          ]
+        ],
+        [
+          "j2-2",
+          1,
+          "g",
+          "h",
+          [
+            143.3576,
+            1.55,
+            97.3836
+          ]
+        ],
+        [
+          "j2-3",
+          2,
+          "g",
+          "h",
+          [
+            145.8976,
+            1.55,
+            97.3836
+          ]
+        ],
+        [
+          "j2-4",
+          3,
+          "g",
+          "h",
+          [
+            148.4376,
+            1.55,
+            97.3836
+          ]
+        ],
+        [
+          "j2-5",
+          4,
+          "g",
+          "h",
+          [
+            150.9776,
+            1.55,
+            97.3836
+          ]
+        ],
+        [
+          "j2-6",
+          5,
+          "g",
+          "h",
+          [
+            153.5176,
+            1.55,
+            97.3836
+          ]
+        ],
+        [
+          "j2-7",
+          6,
+          "g",
+          "h",
+          [
+            156.0576,
+            1.55,
+            97.3836
+          ]
+        ],
+        [
+          "j1-1",
+          6,
+          "c",
+          "b",
+          [
+            156.0576,
+            1.55,
+            112.6236
+          ]
+        ],
+        [
+          "j1-2",
+          5,
+          "c",
+          "b",
+          [
+            153.5176,
+            1.55,
+            112.6236
+          ]
+        ],
+        [
+          "j1-3",
+          4,
+          "c",
+          "b",
+          [
+            150.9776,
+            1.55,
+            112.6236
+          ]
+        ],
+        [
+          "j1-4",
+          3,
+          "c",
+          "b",
+          [
+            148.4376,
+            1.55,
+            112.6236
+          ]
+        ],
+        [
+          "j1-5",
+          2,
+          "c",
+          "b",
+          [
+            145.8976,
+            1.55,
+            112.6236
+          ]
+        ],
+        [
+          "j1-6",
+          1,
+          "c",
+          "b",
+          [
+            143.3576,
+            1.55,
+            112.6236
+          ]
+        ],
+        [
+          "j1-7",
+          0,
+          "c",
+          "b",
+          [
+            140.8176,
+            1.55,
+            112.6236
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "seeed-xiao-esp32-s3",
+      "workspaceBoardId": "seeed-xiao-esp32-s3",
+      "name": "Seeed Studio XIAO ESP32-S3",
+      "revision": "Seeed Studio XIAO ESP32-S3 · STEP chính hãng v2 · bản thường (không phải Sense/Plus)",
+      "model": {
+        "glbPath": "public/models/seeed-xiao-esp32-s3.glb",
+        "glbSha256": "866adb2f4068574976bd1b5f7763a07e1d800bbc2e489a3efdfe473dbf5424d2",
+        "topImagePath": "public/board-reference/topview/seeed-xiao-esp32-s3.png",
+        "topImageSha256": "7874f096ffa1b0af876d0b59cd7ceb6554af9722cc495f87aed0291366ffd368",
+        "primaryGeometry": {
+          "path": "assets/boards/vendor/seeed/opl-xiao-esp32s3/ESP32S3.kicad_pcb",
+          "sha256": "9db3fe4b213f048cfe973cc2a2f3c95231b2997586f9081c5b75a1dad73aa604"
+        },
+        "otherSources": [
+          {
+            "path": "assets/boards/vendor/seeed-xiao-esp32s3/source/XIAO-ESP32S3 v2.step",
+            "sha256": "870ad45c7af5d92324cec4c6ae65fbf86e3b049d5a97ab9ffd9039ebd73455dd",
+            "license": "Model Seeed Studio CC BY-SA 4.0; giữ ghi công và chia sẻ tương tự",
+            "role": "STEP chính hãng được chuyển thành GLB"
+          },
+          {
+            "path": "assets/boards/vendor/seeed/opl-xiao-esp32s3/ESP32S3.kicad_pcb",
+            "sha256": "9db3fe4b213f048cfe973cc2a2f3c95231b2997586f9081c5b75a1dad73aa604",
+            "url": "https://github.com/Seeed-Studio/OPL_Kicad_Library/blob/master/Seeed%20Studio%20XIAO%20ESP32S3/ESP32S3.kicad_pcb",
+            "license": "CC BY-SA 4.0",
+            "role": "Pad header J1/J2; tâm pad được ánh xạ vào STEP theo transform ghi trong pin-anchor manifest"
+          }
+        ],
+        "pinoutUrl": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+        "corrections": "J2/J1 PTH: local Z −7,62 / +7,62 mm. Quy đổi lỗ xuyên từ OPL KiCad, giữ ID hiện hành."
+      },
+      "placement": {
+        "rotationDeg": 180,
+        "translationRelativeToFirstColumnMm": [
+          7.647,
+          11.125,
+          1.27
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          2,
+          57
+        ],
+        "terminalRows": [
+          "c",
+          "g"
+        ],
+        "contactsPerRow": [
+          7,
+          7
+        ],
+        "measuredRowDistanceMm": 15.24,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "h"
+        ],
+        "bodyXFromColumnMm": [
+          -4.357481,
+          18.1245
+        ],
+        "bodyZMm": [
+          -7.62,
+          10.16
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "xiao-s3-d5",
+        "outputLabel": "D5",
+        "sketchPin": 6,
+        "simulationPin": 6,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "xiao-s3-gnd",
+        "physicalCommonGroundPads": [
+          "xiao-s3-gnd"
+        ],
+        "defaultOutputHole": "bb1:13b",
+        "defaultReturnHole": "bb1:9h",
+        "existingFirmwareFixture": "a4-xiao-s3-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "xiao-s3-5v",
+          0,
+          "g",
+          "h",
+          [
+            7.647,
+            0.625,
+            7.62
+          ]
+        ],
+        [
+          "xiao-s3-gnd",
+          1,
+          "g",
+          "h",
+          [
+            5.107,
+            0.625,
+            7.62
+          ]
+        ],
+        [
+          "xiao-s3-3v3",
+          2,
+          "g",
+          "h",
+          [
+            2.567,
+            0.625,
+            7.62
+          ]
+        ],
+        [
+          "xiao-s3-d0",
+          0,
+          "c",
+          "b",
+          [
+            7.647,
+            0.625,
+            -7.62
+          ]
+        ],
+        [
+          "xiao-s3-d1",
+          1,
+          "c",
+          "b",
+          [
+            5.107,
+            0.625,
+            -7.62
+          ]
+        ],
+        [
+          "xiao-s3-d2",
+          2,
+          "c",
+          "b",
+          [
+            2.567,
+            0.625,
+            -7.62
+          ]
+        ],
+        [
+          "xiao-s3-d3",
+          3,
+          "c",
+          "b",
+          [
+            0.027,
+            0.625,
+            -7.62
+          ]
+        ],
+        [
+          "xiao-s3-d4",
+          4,
+          "c",
+          "b",
+          [
+            -2.513,
+            0.625,
+            -7.62
+          ]
+        ],
+        [
+          "xiao-s3-d5",
+          5,
+          "c",
+          "b",
+          [
+            -5.053,
+            0.625,
+            -7.62
+          ]
+        ],
+        [
+          "xiao-s3-d6",
+          6,
+          "c",
+          "b",
+          [
+            -7.593,
+            0.625,
+            -7.62
+          ]
+        ],
+        [
+          "xiao-s3-d7",
+          6,
+          "g",
+          "h",
+          [
+            -7.593,
+            0.625,
+            7.62
+          ]
+        ],
+        [
+          "xiao-s3-d8",
+          5,
+          "g",
+          "h",
+          [
+            -5.053,
+            0.625,
+            7.62
+          ]
+        ],
+        [
+          "xiao-s3-d9",
+          4,
+          "g",
+          "h",
+          [
+            -2.513,
+            0.625,
+            7.62
+          ]
+        ],
+        [
+          "xiao-s3-d10",
+          3,
+          "g",
+          "h",
+          [
+            0.027,
+            0.625,
+            7.62
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "adafruit-qtpy-esp32-c3-5405",
+      "workspaceBoardId": "adafruit-qtpy-esp32-c3-5405",
+      "name": "Adafruit QT Py ESP32-C3",
+      "revision": "Adafruit QT Py ESP32-C3 Rev B · #5405",
+      "model": {
+        "glbPath": "public/models/adafruit-qtpy-esp32-c3-5405.glb",
+        "glbSha256": "75030f7cdca39c06a58baed253b8b23e146a20f6797f224e45d2ab0107ced974",
+        "topImagePath": "public/board-reference/topview/adafruit-qtpy-esp32-c3-5405.png",
+        "topImageSha256": "04d15b2951013c5dcf393f3fa842aaaf55bec8e88712a6dbbd68069d72806405",
+        "primaryGeometry": {
+          "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.brd",
+          "sha256": "d9c5620930ac3b6500380f162366b1ce9b0c7a8be83dd7ec99f57aa68e0df580"
+        },
+        "otherSources": [
+          {
+            "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/5405-qtpy-esp32-c3.step",
+            "sha256": "a220e20db7132d044a640680df0789c24ee89d7aa55e74a156cecac4bc25ebe8",
+            "license": "CC BY-SA 2.5 · derived STEP model; see bundled notice",
+            "role": "Adafruit CAD Parts STEP model"
+          },
+          {
+            "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.brd",
+            "sha256": "629effaf43d2b46e0b0d41e3e65eecc33b8e5d75da1336589cde89e68426bbe9",
+            "license": "CC BY-SA 3.0 · board design; preserve upstream README attribution",
+            "role": "Adafruit Eagle board CAD and placement"
+          },
+          {
+            "url": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board/pinouts",
+            "role": "Manufacturer pin labels, GPIO functions, power notes and STEMMA QT sharing"
+          }
+        ],
+        "pinoutUrl": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board/pinouts"
+      },
+      "placement": {
+        "rotationDeg": 90,
+        "translationRelativeToFirstColumnMm": [
+          7.6199,
+          12.385,
+          1.27
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          57
+        ],
+        "terminalRows": [
+          "c",
+          "g"
+        ],
+        "contactsPerRow": [
+          7,
+          7
+        ],
+        "measuredRowDistanceMm": 15.24,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "h"
+        ],
+        "bodyXFromColumnMm": [
+          -3.777931,
+          17.9704
+        ],
+        "bodyZMm": [
+          -7.62,
+          10.16
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "jp3-2",
+        "outputLabel": "SCK",
+        "sketchPin": 10,
+        "simulationPin": 10,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "jp3-6",
+        "physicalCommonGroundPads": [
+          "jp3-6"
+        ],
+        "defaultOutputHole": "bb1:13h",
+        "defaultReturnHole": "bb1:9h",
+        "existingFirmwareFixture": "a3-qtpy-c3-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "jp1-1",
+          0,
+          "c",
+          "b",
+          [
+            -7.62,
+            0.785,
+            -7.6199
+          ]
+        ],
+        [
+          "jp1-2",
+          1,
+          "c",
+          "b",
+          [
+            -7.62,
+            0.785,
+            -5.0799
+          ]
+        ],
+        [
+          "jp1-3",
+          2,
+          "c",
+          "b",
+          [
+            -7.62,
+            0.785,
+            -2.5399
+          ]
+        ],
+        [
+          "jp1-4",
+          3,
+          "c",
+          "b",
+          [
+            -7.62,
+            0.785,
+            0.0001
+          ]
+        ],
+        [
+          "jp1-5",
+          4,
+          "c",
+          "b",
+          [
+            -7.62,
+            0.785,
+            2.5401
+          ]
+        ],
+        [
+          "jp1-6",
+          5,
+          "c",
+          "b",
+          [
+            -7.62,
+            0.785,
+            5.0801
+          ]
+        ],
+        [
+          "jp1-7",
+          6,
+          "c",
+          "b",
+          [
+            -7.62,
+            0.785,
+            7.6201
+          ]
+        ],
+        [
+          "jp3-7",
+          0,
+          "g",
+          "h",
+          [
+            7.62,
+            0.785,
+            -7.6199
+          ]
+        ],
+        [
+          "jp3-6",
+          1,
+          "g",
+          "h",
+          [
+            7.62,
+            0.785,
+            -5.0799
+          ]
+        ],
+        [
+          "jp3-5",
+          2,
+          "g",
+          "h",
+          [
+            7.62,
+            0.785,
+            -2.5399
+          ]
+        ],
+        [
+          "jp3-4",
+          3,
+          "g",
+          "h",
+          [
+            7.62,
+            0.785,
+            0.0001
+          ]
+        ],
+        [
+          "jp3-3",
+          4,
+          "g",
+          "h",
+          [
+            7.62,
+            0.785,
+            2.5401
+          ]
+        ],
+        [
+          "jp3-2",
+          5,
+          "g",
+          "h",
+          [
+            7.62,
+            0.785,
+            5.0801
+          ]
+        ],
+        [
+          "jp3-1",
+          6,
+          "g",
+          "h",
+          [
+            7.62,
+            0.785,
+            7.6201
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-5323",
+      "workspaceBoardId": "adafruit-feather-esp32-s3-5323",
+      "name": "Adafruit Feather ESP32-S3 · #5323",
+      "revision": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · no PSRAM",
+      "model": {
+        "glbPath": "public/models/adafruit-feather-esp32-s3-5323.glb",
+        "glbSha256": "b655f774699e598c7f9102ecb8832b73eb503a0ea5ed0b6e118ac1f9102dda36",
+        "topImagePath": "public/board-reference/topview/adafruit-feather-esp32-s3-5323.png",
+        "topImageSha256": "e4820ee5d433434d3e26a9377fc729390a8e595f6b483d4237c21fde9d7a9dfa",
+        "primaryGeometry": {
+          "path": "assets/boards/vendor/adafruit-feather-esp32-s3-5323/Adafruit ESP32-S3 8MB No PSRAM.brd",
+          "sha256": "9dab23011b3e716ada1c528eb8a8e5520728588e6c5c17594481ae1a482260a5"
+        },
+        "otherSources": [
+          {
+            "path": "assets/boards/vendor/adafruit-feather-esp32-s3-5323/5323 Feather ESP32-S3.step",
+            "sha256": "ffad2a32aec0f0e1ed99280dc6f9904cdbbcd034b209285982a342423e37ec1e",
+            "license": "MIT · Adafruit CAD Parts repository; see bundled license",
+            "role": "Official Adafruit product STEP model"
+          },
+          {
+            "path": "assets/boards/vendor/adafruit-feather-esp32-s3-5323/Adafruit ESP32-S3 8MB No PSRAM.brd",
+            "sha256": "5b06b9c6291545a2c9da0993a642e513a75c5901e26836a2ee559077147abcca",
+            "license": "CC BY-SA 3.0 · preserve README attribution and complete upstream description",
+            "role": "Official Adafruit Eagle board placement"
+          },
+          {
+            "url": "https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts",
+            "role": "Manufacturer header labels, analog/digital functions, I²C and safety notes"
+          }
+        ],
+        "pinoutUrl": "https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts"
+      },
+      "placement": {
+        "rotationDeg": 0,
+        "translationRelativeToFirstColumnMm": [
+          19.05,
+          11.285,
+          -1.27
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          3,
+          46
+        ],
+        "terminalRows": [
+          "c",
+          "i"
+        ],
+        "contactsPerRow": [
+          16,
+          12
+        ],
+        "measuredRowDistanceMm": 20.32,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -7.432999,
+          44.789999
+        ],
+        "bodyZMm": [
+          -12.7,
+          10.16
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "jp3-9",
+        "outputLabel": "D6",
+        "sketchPin": 6,
+        "simulationPin": 6,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "jp1-13",
+        "physicalCommonGroundPads": [
+          "jp1-13"
+        ],
+        "defaultOutputHole": "bb1:20j",
+        "defaultReturnHole": "bb1:11b",
+        "existingFirmwareFixture": "a4-feather-s3-5323-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "jp1-1",
+          15,
+          "c",
+          "b",
+          [
+            19.05,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-2",
+          14,
+          "c",
+          "b",
+          [
+            16.51,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-3",
+          13,
+          "c",
+          "b",
+          [
+            13.97,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-4",
+          12,
+          "c",
+          "b",
+          [
+            11.43,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-5",
+          11,
+          "c",
+          "b",
+          [
+            8.89,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-6",
+          10,
+          "c",
+          "b",
+          [
+            6.35,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-7",
+          9,
+          "c",
+          "b",
+          [
+            3.81,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-8",
+          8,
+          "c",
+          "b",
+          [
+            1.27,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-9",
+          7,
+          "c",
+          "b",
+          [
+            -1.27,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-10",
+          6,
+          "c",
+          "b",
+          [
+            -3.81,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-11",
+          5,
+          "c",
+          "b",
+          [
+            -6.35,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-12",
+          4,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-13",
+          3,
+          "c",
+          "b",
+          [
+            -11.43,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-14",
+          2,
+          "c",
+          "b",
+          [
+            -13.97,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-15",
+          1,
+          "c",
+          "b",
+          [
+            -16.51,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-16",
+          0,
+          "c",
+          "b",
+          [
+            -19.05,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp3-1",
+          4,
+          "i",
+          "j",
+          [
+            -8.89,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-2",
+          5,
+          "i",
+          "j",
+          [
+            -6.35,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-3",
+          6,
+          "i",
+          "j",
+          [
+            -3.81,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-4",
+          7,
+          "i",
+          "j",
+          [
+            -1.27,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-5",
+          8,
+          "i",
+          "j",
+          [
+            1.27,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-6",
+          9,
+          "i",
+          "j",
+          [
+            3.81,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-7",
+          10,
+          "i",
+          "j",
+          [
+            6.35,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-8",
+          11,
+          "i",
+          "j",
+          [
+            8.89,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-9",
+          12,
+          "i",
+          "j",
+          [
+            11.43,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-10",
+          13,
+          "i",
+          "j",
+          [
+            13.97,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-11",
+          14,
+          "i",
+          "j",
+          [
+            16.51,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-12",
+          15,
+          "i",
+          "j",
+          [
+            19.05,
+            0.785,
+            -10.16
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-tft-5483",
+      "workspaceBoardId": "adafruit-feather-esp32-s3-tft-5483",
+      "name": "Adafruit Feather ESP32-S3 TFT · #5483",
+      "revision": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM",
+      "model": {
+        "glbPath": "public/models/adafruit-feather-esp32-s3-tft-5483.glb",
+        "glbSha256": "f4136a50fb5621bbc5546fbc1c32adaf65f6de24acb23dea68db6b461200184b",
+        "topImagePath": "public/board-reference/topview/adafruit-feather-esp32-s3-tft-5483.png",
+        "topImageSha256": "d4975025f1f8e757594b6dc8b40ac99ad5ac97f9b907fc5cf250945728906783",
+        "primaryGeometry": {
+          "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/Adafruit ESP32-S3 TFT Feather.brd",
+          "sha256": "ed99375c1643c7b829075918f84c6d3cca69da2c295636c812301e5521cbbadd"
+        },
+        "otherSources": [
+          {
+            "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/5483 Feather ESP32-S3 TFT.step",
+            "sha256": "f1e22e626838b5a648c60eceb8bee87e420afbeb6f515d08f1fd8c77e3d98903",
+            "license": "MIT · Adafruit CAD Parts repository; see bundled license",
+            "role": "Official Adafruit PID #5483 STEP model"
+          },
+          {
+            "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/Adafruit ESP32-S3 TFT Feather.brd",
+            "sha256": "abfe3190c80f0fe3661998a4ea43cc30625adb4294c4dce3532287cb3d07492d",
+            "license": "CC BY-SA 3.0 · preserve the complete upstream README and attribution",
+            "role": "Official Feather ESP32-S3 TFT Eagle placement"
+          },
+          {
+            "url": "https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/pinouts",
+            "role": "Manufacturer header labels, analog/digital functions, TFT and I²C notes"
+          }
+        ],
+        "pinoutUrl": "https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/pinouts"
+      },
+      "placement": {
+        "rotationDeg": 180,
+        "translationRelativeToFirstColumnMm": [
+          19.05,
+          16.085,
+          -1.27
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          3,
+          47
+        ],
+        "terminalRows": [
+          "c",
+          "i"
+        ],
+        "contactsPerRow": [
+          12,
+          16
+        ],
+        "measuredRowDistanceMm": 20.32,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -7.432999,
+          44.45
+        ],
+        "bodyZMm": [
+          -12.7,
+          10.16
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "jp3-9",
+        "outputLabel": "D6",
+        "sketchPin": 6,
+        "simulationPin": 6,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "jp1-13",
+        "physicalCommonGroundPads": [
+          "jp1-13"
+        ],
+        "defaultOutputHole": "bb1:20b",
+        "defaultReturnHole": "bb1:11j",
+        "existingFirmwareFixture": "a4-feather-s3-5483-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "jp1-1",
+          15,
+          "i",
+          "j",
+          [
+            -19.05,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-2",
+          14,
+          "i",
+          "j",
+          [
+            -16.51,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-3",
+          13,
+          "i",
+          "j",
+          [
+            -13.97,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-4",
+          12,
+          "i",
+          "j",
+          [
+            -11.43,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-5",
+          11,
+          "i",
+          "j",
+          [
+            -8.89,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-6",
+          10,
+          "i",
+          "j",
+          [
+            -6.35,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-7",
+          9,
+          "i",
+          "j",
+          [
+            -3.81,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-8",
+          8,
+          "i",
+          "j",
+          [
+            -1.27,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-9",
+          7,
+          "i",
+          "j",
+          [
+            1.27,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-10",
+          6,
+          "i",
+          "j",
+          [
+            3.81,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-11",
+          5,
+          "i",
+          "j",
+          [
+            6.35,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-12",
+          4,
+          "i",
+          "j",
+          [
+            8.89,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-13",
+          3,
+          "i",
+          "j",
+          [
+            11.43,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-14",
+          2,
+          "i",
+          "j",
+          [
+            13.97,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-15",
+          1,
+          "i",
+          "j",
+          [
+            16.51,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp1-16",
+          0,
+          "i",
+          "j",
+          [
+            19.05,
+            0.785,
+            10.16
+          ]
+        ],
+        [
+          "jp3-1",
+          4,
+          "c",
+          "b",
+          [
+            8.89,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-2",
+          5,
+          "c",
+          "b",
+          [
+            6.35,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-3",
+          6,
+          "c",
+          "b",
+          [
+            3.81,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-4",
+          7,
+          "c",
+          "b",
+          [
+            1.27,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-5",
+          8,
+          "c",
+          "b",
+          [
+            -1.27,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-6",
+          9,
+          "c",
+          "b",
+          [
+            -3.81,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-7",
+          10,
+          "c",
+          "b",
+          [
+            -6.35,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-8",
+          11,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-9",
+          12,
+          "c",
+          "b",
+          [
+            -11.43,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-10",
+          13,
+          "c",
+          "b",
+          [
+            -13.97,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-11",
+          14,
+          "c",
+          "b",
+          [
+            -16.51,
+            0.785,
+            -10.16
+          ]
+        ],
+        [
+          "jp3-12",
+          15,
+          "c",
+          "b",
+          [
+            -19.05,
+            0.785,
+            -10.16
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "workspaceBoardId": "arduino-nano",
+      "name": "Arduino Nano classic",
+      "revision": "Arduino Nano classic · source CAD import (V3.3)",
+      "model": {
+        "glbPath": "public/models/arduino-nano-classic.glb",
+        "glbSha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55",
+        "topImagePath": "public/board-reference/topview/arduino-nano-classic.png",
+        "topImageSha256": "85aba2f11a708ba515e15b714943986e958edf83857dc1fd8c86c8076f66ac5d",
+        "primaryGeometry": {
+          "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+          "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216"
+        },
+        "otherSources": [
+          {
+            "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+            "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216",
+            "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+          },
+          {
+            "path": "public/models/arduino-nano-classic.glb",
+            "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55",
+            "role": "rendered reference mesh; some CAD footprints have no 3D body"
+          }
+        ],
+        "pinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"
+      },
+      "placement": {
+        "rotationDeg": 0,
+        "translationRelativeToFirstColumnMm": [
+          -130.721,
+          10.545,
+          -103.734
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          49
+        ],
+        "terminalRows": [
+          "c",
+          "g"
+        ],
+        "contactsPerRow": [
+          15,
+          15
+        ],
+        "measuredRowDistanceMm": 15.24,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "h"
+        ],
+        "bodyXFromColumnMm": [
+          -3.809896,
+          39.370093
+        ],
+        "bodyZMm": [
+          -7.6204,
+          10.1596
+        ]
+      },
+      "header": {
+        "mode": "source",
+        "sourceNodes": [
+          "J1",
+          "J2"
+        ],
+        "sourceTipLocalYmm": -8.545,
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 8.76
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "pin-14",
+        "outputLabel": "D13",
+        "sketchPin": 13,
+        "simulationPin": 13,
+        "gpioHighVolts": 5,
+        "seriesOhms": 330,
+        "groundPinId": "pin-J2-2",
+        "physicalCommonGroundPads": [
+          "pin-25",
+          "pin-J2-2"
+        ],
+        "defaultOutputHole": "bb1:8b",
+        "defaultReturnHole": "bb1:21b",
+        "existingFirmwareFixture": "a10-nano-classic-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "pin-2",
+          14,
+          "g",
+          "h",
+          [
+            166.281,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-1",
+          13,
+          "g",
+          "h",
+          [
+            163.741,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-27",
+          12,
+          "g",
+          "h",
+          [
+            161.201,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-25",
+          11,
+          "g",
+          "h",
+          [
+            158.661,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-3",
+          10,
+          "g",
+          "h",
+          [
+            156.121,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-4",
+          9,
+          "g",
+          "h",
+          [
+            153.581,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-5",
+          8,
+          "g",
+          "h",
+          [
+            151.041,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-6",
+          7,
+          "g",
+          "h",
+          [
+            148.501,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-7",
+          6,
+          "g",
+          "h",
+          [
+            145.961,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-8",
+          5,
+          "g",
+          "h",
+          [
+            143.421,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-9",
+          4,
+          "g",
+          "h",
+          [
+            140.881,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-10",
+          3,
+          "g",
+          "h",
+          [
+            138.341,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-11",
+          2,
+          "g",
+          "h",
+          [
+            135.801,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-12",
+          1,
+          "g",
+          "h",
+          [
+            133.261,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-13",
+          0,
+          "g",
+          "h",
+          [
+            130.721,
+            2.995,
+            97.384
+          ]
+        ],
+        [
+          "pin-26",
+          14,
+          "c",
+          "b",
+          [
+            166.281,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-J2-2",
+          13,
+          "c",
+          "b",
+          [
+            163.741,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-J2-3",
+          12,
+          "c",
+          "b",
+          [
+            161.201,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-23",
+          11,
+          "c",
+          "b",
+          [
+            158.661,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-22",
+          10,
+          "c",
+          "b",
+          [
+            156.121,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-21",
+          9,
+          "c",
+          "b",
+          [
+            153.581,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-20",
+          8,
+          "c",
+          "b",
+          [
+            151.041,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-19",
+          7,
+          "c",
+          "b",
+          [
+            148.501,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-18",
+          6,
+          "c",
+          "b",
+          [
+            145.961,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-17",
+          5,
+          "c",
+          "b",
+          [
+            143.421,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-16",
+          4,
+          "c",
+          "b",
+          [
+            140.881,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-15",
+          3,
+          "c",
+          "b",
+          [
+            138.341,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-J2-13",
+          2,
+          "c",
+          "b",
+          [
+            135.801,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-24",
+          1,
+          "c",
+          "b",
+          [
+            133.261,
+            2.995,
+            112.624
+          ]
+        ],
+        [
+          "pin-14",
+          0,
+          "c",
+          "b",
+          [
+            130.721,
+            2.995,
+            112.624
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "workspaceBoardId": "arduino-nano-esp32",
+      "name": "Arduino Nano ESP32",
+      "revision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "model": {
+        "glbPath": "public/models/arduino-catalog-1/arduino-nano-esp32.glb",
+        "glbSha256": "aa402b945cb978ed1760d8fcc27367f61395f4c459cecf771e63fdaeadc92167",
+        "topImagePath": "public/board-reference/topview/arduino-nano-esp32.png",
+        "topImageSha256": "dd6ef0219139960ef88c1574fddaa209b888dce14561f75f055e520bdede6d82",
+        "primaryGeometry": {
+          "path": "src/data/approved-arduino-assets.json",
+          "sha256": "52cd7e64b162ac968da10baf1104f3b00738da916da34da09292141a361599c0"
+        },
+        "otherSources": [
+          {
+            "url": "https://docs.arduino.cc/resources/models/ABX00083-step.zip",
+            "sha256": "b1fdadf95323994f7d7698962f2814ba3490cde1fb53701050067fbd5017ce98",
+            "role": "Hình học STEP"
+          },
+          {
+            "url": "https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip",
+            "sha256": "e0c66c3df14d6c60b5736368a36c3837b9cb7fc04e4c0a99dcb36e2931aa96d8",
+            "role": "Vị trí pad PCB"
+          },
+          {
+            "url": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+            "role": "Tên chân Arduino"
+          }
+        ],
+        "pinoutUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+      },
+      "placement": {
+        "rotationDeg": 0,
+        "translationRelativeToFirstColumnMm": [
+          17.85655,
+          12.106004,
+          1.26995
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          2,
+          48
+        ],
+        "terminalRows": [
+          "c",
+          "g"
+        ],
+        "contactsPerRow": [
+          15,
+          15
+        ],
+        "measuredRowDistanceMm": 15.2401,
+        "maxRadialErrorMm": 0.06545,
+        "exposedRows": [
+          "b",
+          "h"
+        ],
+        "bodyXFromColumnMm": [
+          -4.845404,
+          39.44655
+        ],
+        "bodyZMm": [
+          -7.62005,
+          10.160026
+        ]
+      },
+      "header": {
+        "mode": "extend-tail",
+        "sourceNodes": [
+          "JP1",
+          "JP2"
+        ],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "jp2-6",
+        "outputLabel": "D3",
+        "sketchPin": 6,
+        "simulationPin": 6,
+        "note": "D3 trong chế độ đánh số trực tiếp theo GPIO là GPIO6.",
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "jp2-4",
+        "physicalCommonGroundPads": [
+          "jp1-14",
+          "jp2-4"
+        ],
+        "defaultOutputHole": "bb1:17h",
+        "defaultReturnHole": "bb1:19h",
+        "existingFirmwareFixture": "a4-nano-esp32-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "jp1-1",
+          0,
+          "c",
+          "b",
+          [
+            -17.7911,
+            8.5,
+            7.6201
+          ]
+        ],
+        [
+          "jp1-2",
+          1,
+          "c",
+          "b",
+          [
+            -15.2511,
+            8.5,
+            7.6201
+          ]
+        ],
+        [
+          "jp1-3",
+          2,
+          "c",
+          "b",
+          [
+            -12.7111,
+            8.5,
+            7.6201
+          ]
+        ],
+        [
+          "jp1-4",
+          3,
+          "c",
+          "b",
+          [
+            -10.1711,
+            8.5,
+            7.6201
+          ]
+        ],
+        [
+          "jp1-5",
+          4,
+          "c",
+          "b",
+          [
+            -7.6311,
+            8.5,
+            7.6201
+          ]
+        ],
+        [
+          "jp1-6",
+          5,
+          "c",
+          "b",
+          [
+            -5.0911,
+            8.5,
+            7.6201
+          ]
+        ],
+        [
+          "jp1-7",
+          6,
+          "c",
+          "b",
+          [
+            -2.5511,
+            8.5,
+            7.6201
+          ]
+        ],
+        [
+          "jp1-8",
+          7,
+          "c",
+          "b",
+          [
+            -0.0766,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp1-9",
+          8,
+          "c",
+          "b",
+          [
+            2.398,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp1-10",
+          9,
+          "c",
+          "b",
+          [
+            4.938,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp1-11",
+          10,
+          "c",
+          "b",
+          [
+            7.478,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp1-12",
+          11,
+          "c",
+          "b",
+          [
+            10.018,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp1-13",
+          12,
+          "c",
+          "b",
+          [
+            12.558,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp1-14",
+          13,
+          "c",
+          "b",
+          [
+            15.098,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp1-15",
+          14,
+          "c",
+          "b",
+          [
+            17.638,
+            8.5,
+            7.62
+          ]
+        ],
+        [
+          "jp2-1",
+          14,
+          "g",
+          "h",
+          [
+            17.638,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-2",
+          13,
+          "g",
+          "h",
+          [
+            15.098,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-3",
+          12,
+          "g",
+          "h",
+          [
+            12.558,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-4",
+          11,
+          "g",
+          "h",
+          [
+            10.018,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-5",
+          10,
+          "g",
+          "h",
+          [
+            7.478,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-6",
+          9,
+          "g",
+          "h",
+          [
+            4.938,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-7",
+          8,
+          "g",
+          "h",
+          [
+            2.398,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-8",
+          7,
+          "g",
+          "h",
+          [
+            -0.0766,
+            8.5,
+            -7.62
+          ]
+        ],
+        [
+          "jp2-9",
+          6,
+          "g",
+          "h",
+          [
+            -2.5511,
+            8.5,
+            -7.6199
+          ]
+        ],
+        [
+          "jp2-10",
+          5,
+          "g",
+          "h",
+          [
+            -5.0911,
+            8.5,
+            -7.6199
+          ]
+        ],
+        [
+          "jp2-11",
+          4,
+          "g",
+          "h",
+          [
+            -7.6311,
+            8.5,
+            -7.6199
+          ]
+        ],
+        [
+          "jp2-12",
+          3,
+          "g",
+          "h",
+          [
+            -10.1711,
+            8.5,
+            -7.6199
+          ]
+        ],
+        [
+          "jp2-13",
+          2,
+          "g",
+          "h",
+          [
+            -12.7111,
+            8.5,
+            -7.6199
+          ]
+        ],
+        [
+          "jp2-14",
+          1,
+          "g",
+          "h",
+          [
+            -15.2511,
+            8.5,
+            -7.6199
+          ]
+        ],
+        [
+          "jp2-15",
+          0,
+          "g",
+          "h",
+          [
+            -17.7911,
+            8.5,
+            -7.6199
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "arduino-nano-every",
+      "workspaceBoardId": "arduino-nano-every",
+      "name": "Arduino Nano Every",
+      "revision": "ABX00028 · NANOEveryV4.0",
+      "model": {
+        "glbPath": "public/models/board-catalog-remaining-1/arduino-nano-every.glb",
+        "glbSha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+        "topImagePath": "public/board-reference/topview/arduino-nano-every.png",
+        "topImageSha256": "eecf410c6212caed919225609f196a2f0f62b676ad388f569c30d1aed148f0d4",
+        "primaryGeometry": {
+          "path": "src/data/remaining-catalog-board-assets.json",
+          "sha256": "f9d14256148ce567cc5f84c83d23bcc2e982df32fef9a119aeae0647dbf43874"
+        },
+        "otherSources": [
+          {
+            "url": "https://docs.arduino.cc/static/b6cae0194b509dca4ae8a20b1f40d979/ABX00028-cad-files.zip",
+            "sha256": "677b2a708410b5ba54c226dd5ab043b4333cf5f634ef4e0362fbfbabeb76b222",
+            "role": "Arduino"
+          },
+          {
+            "url": "https://docs.arduino.cc/resources/pinouts/ABX00028-full-pinout.pdf",
+            "sha256": "028f44dd75001dcdfe181e581ea8a51385af2ccc65e68012f87dc9cc1252f2bb",
+            "role": "Arduino"
+          }
+        ],
+        "pinoutUrl": "https://docs.arduino.cc/resources/pinouts/ABX00028-full-pinout.pdf"
+      },
+      "placement": {
+        "rotationDeg": 0,
+        "translationRelativeToFirstColumnMm": [
+          17.78,
+          10.5,
+          1.27
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          49
+        ],
+        "terminalRows": [
+          "c",
+          "g"
+        ],
+        "contactsPerRow": [
+          15,
+          15
+        ],
+        "measuredRowDistanceMm": 15.24,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "h"
+        ],
+        "bodyXFromColumnMm": [
+          -3.81,
+          39.37
+        ],
+        "bodyZMm": [
+          -7.62,
+          10.16
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "jp3-11",
+        "outputLabel": "D8",
+        "sketchPin": 8,
+        "simulationPin": 8,
+        "gpioHighVolts": 5,
+        "seriesOhms": 330,
+        "groundPinId": "jp3-4",
+        "physicalCommonGroundPads": [
+          "jp2-14",
+          "jp3-4"
+        ],
+        "defaultOutputHole": "bb1:12h",
+        "defaultReturnHole": "bb1:19h",
+        "existingFirmwareFixture": "a12-arduino-nano-every-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "jp2-1",
+          0,
+          "c",
+          "b",
+          [
+            -17.78,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-2",
+          1,
+          "c",
+          "b",
+          [
+            -15.24,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-3",
+          2,
+          "c",
+          "b",
+          [
+            -12.7,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-4",
+          3,
+          "c",
+          "b",
+          [
+            -10.16,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-5",
+          4,
+          "c",
+          "b",
+          [
+            -7.62,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-6",
+          5,
+          "c",
+          "b",
+          [
+            -5.08,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-7",
+          6,
+          "c",
+          "b",
+          [
+            -2.54,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-8",
+          7,
+          "c",
+          "b",
+          [
+            0,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-9",
+          8,
+          "c",
+          "b",
+          [
+            2.54,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-10",
+          9,
+          "c",
+          "b",
+          [
+            5.08,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-11",
+          10,
+          "c",
+          "b",
+          [
+            7.62,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-12",
+          11,
+          "c",
+          "b",
+          [
+            10.16,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-13",
+          12,
+          "c",
+          "b",
+          [
+            12.7,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-14",
+          13,
+          "c",
+          "b",
+          [
+            15.24,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp2-15",
+          14,
+          "c",
+          "b",
+          [
+            17.78,
+            1.66,
+            7.62
+          ]
+        ],
+        [
+          "jp3-1",
+          14,
+          "g",
+          "h",
+          [
+            17.78,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-2",
+          13,
+          "g",
+          "h",
+          [
+            15.24,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-3",
+          12,
+          "g",
+          "h",
+          [
+            12.7,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-4",
+          11,
+          "g",
+          "h",
+          [
+            10.16,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-5",
+          10,
+          "g",
+          "h",
+          [
+            7.62,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-6",
+          9,
+          "g",
+          "h",
+          [
+            5.08,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-7",
+          8,
+          "g",
+          "h",
+          [
+            2.54,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-8",
+          7,
+          "g",
+          "h",
+          [
+            0,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-9",
+          6,
+          "g",
+          "h",
+          [
+            -2.54,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-10",
+          5,
+          "g",
+          "h",
+          [
+            -5.08,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-11",
+          4,
+          "g",
+          "h",
+          [
+            -7.62,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-12",
+          3,
+          "g",
+          "h",
+          [
+            -10.16,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-13",
+          2,
+          "g",
+          "h",
+          [
+            -12.7,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-14",
+          1,
+          "g",
+          "h",
+          [
+            -15.24,
+            1.66,
+            -7.62
+          ]
+        ],
+        [
+          "jp3-15",
+          0,
+          "g",
+          "h",
+          [
+            -17.78,
+            1.66,
+            -7.62
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico",
+      "workspaceBoardId": "raspberry-pi-pico",
+      "name": "Raspberry Pi Pico",
+      "revision": "Pico R3 · CAD tham chiếu chính hãng",
+      "model": {
+        "glbPath": "public/models/raspberry-pi-pico.glb",
+        "glbSha256": "aa1b6f4bb7b95187569451feb6f5d1f0ff4eb2b5ab42791d68a25c9e320f2671",
+        "topImagePath": "public/board-reference/topview/raspberry-pi-pico.png",
+        "topImageSha256": "d21810bcb53e8a83cb29b76028900c9e56b1199d516d00ecf2b85b4300d34144",
+        "primaryGeometry": {
+          "path": "assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3a-PUBLIC.brd",
+          "sha256": "c9c6d1e95409b68b77501093ef42ea266d7f30025f907e4a962167e088bedebd"
+        },
+        "otherSources": [
+          {
+            "path": "public/cad/raspberry-pi-pico-r3.step",
+            "sha256": "ea5c693afee3de73e9fcaab1892a5ed44bf789438b9b1e5906e9c4f9859cab8b",
+            "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+            "role": "Official mechanical STEP; converted locally to GLB"
+          },
+          {
+            "url": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf",
+            "role": "Official pinout; physical labels, alternate functions and electrical notes"
+          },
+          {
+            "path": "assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3a-PUBLIC.brd",
+            "sha256": "C9C6D1E95409B68B77501093EF42EA266D7F30025F907E4A962167E088BEDEBD",
+            "role": "Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7"
+          }
+        ],
+        "pinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf"
+      },
+      "placement": {
+        "rotationDeg": 90,
+        "translationRelativeToFirstColumnMm": [
+          49.63,
+          11,
+          10.5
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          44
+        ],
+        "terminalRows": [
+          "c",
+          "h"
+        ],
+        "contactsPerRow": [
+          20,
+          20
+        ],
+        "measuredRowDistanceMm": 17.78,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "i"
+        ],
+        "bodyXFromColumnMm": [
+          -2.669999,
+          49.63
+        ],
+        "bodyZMm": [
+          -10.5,
+          10.5
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j0-20",
+        "outputLabel": "GP15",
+        "sketchPin": 15,
+        "simulationPin": 15,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j0-18",
+        "physicalCommonGroundPads": [
+          "j0-3",
+          "j0-8",
+          "j0-13",
+          "j0-18",
+          "j0-23",
+          "j0-28",
+          "j0-38"
+        ],
+        "defaultOutputHole": "bb1:27b",
+        "defaultReturnHole": "bb1:25b",
+        "existingFirmwareFixture": "a5-pico-r3-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j0-1",
+          0,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -49.63
+          ]
+        ],
+        [
+          "j0-2",
+          1,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -47.09
+          ]
+        ],
+        [
+          "j0-3",
+          2,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -44.55
+          ]
+        ],
+        [
+          "j0-4",
+          3,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -42.01
+          ]
+        ],
+        [
+          "j0-5",
+          4,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -39.47
+          ]
+        ],
+        [
+          "j0-6",
+          5,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -36.93
+          ]
+        ],
+        [
+          "j0-7",
+          6,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -34.39
+          ]
+        ],
+        [
+          "j0-8",
+          7,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -31.85
+          ]
+        ],
+        [
+          "j0-9",
+          8,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -29.31
+          ]
+        ],
+        [
+          "j0-10",
+          9,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -26.77
+          ]
+        ],
+        [
+          "j0-11",
+          10,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -24.23
+          ]
+        ],
+        [
+          "j0-12",
+          11,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -21.69
+          ]
+        ],
+        [
+          "j0-13",
+          12,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -19.15
+          ]
+        ],
+        [
+          "j0-14",
+          13,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -16.61
+          ]
+        ],
+        [
+          "j0-15",
+          14,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -14.07
+          ]
+        ],
+        [
+          "j0-16",
+          15,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -11.53
+          ]
+        ],
+        [
+          "j0-17",
+          16,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -8.99
+          ]
+        ],
+        [
+          "j0-18",
+          17,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -6.45
+          ]
+        ],
+        [
+          "j0-19",
+          18,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -3.91
+          ]
+        ],
+        [
+          "j0-20",
+          19,
+          "c",
+          "b",
+          [
+            1.61,
+            0.5,
+            -1.37
+          ]
+        ],
+        [
+          "j0-21",
+          19,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -1.37
+          ]
+        ],
+        [
+          "j0-22",
+          18,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -3.91
+          ]
+        ],
+        [
+          "j0-23",
+          17,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -6.45
+          ]
+        ],
+        [
+          "j0-24",
+          16,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -8.99
+          ]
+        ],
+        [
+          "j0-25",
+          15,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -11.53
+          ]
+        ],
+        [
+          "j0-26",
+          14,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -14.07
+          ]
+        ],
+        [
+          "j0-27",
+          13,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -16.61
+          ]
+        ],
+        [
+          "j0-28",
+          12,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -19.15
+          ]
+        ],
+        [
+          "j0-29",
+          11,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -21.69
+          ]
+        ],
+        [
+          "j0-30",
+          10,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -24.23
+          ]
+        ],
+        [
+          "j0-31",
+          9,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -26.77
+          ]
+        ],
+        [
+          "j0-32",
+          8,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -29.31
+          ]
+        ],
+        [
+          "j0-33",
+          7,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -31.85
+          ]
+        ],
+        [
+          "j0-34",
+          6,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -34.39
+          ]
+        ],
+        [
+          "j0-35",
+          5,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -36.93
+          ]
+        ],
+        [
+          "j0-36",
+          4,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -39.47
+          ]
+        ],
+        [
+          "j0-37",
+          3,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -42.01
+          ]
+        ],
+        [
+          "j0-38",
+          2,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -44.55
+          ]
+        ],
+        [
+          "j0-39",
+          1,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -47.09
+          ]
+        ],
+        [
+          "j0-40",
+          0,
+          "h",
+          "i",
+          [
+            19.39,
+            0.5,
+            -49.63
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "workspaceBoardId": "raspberry-pi-pico-w",
+      "name": "Raspberry Pi Pico W",
+      "revision": "Pico W · CAD tham chiếu chính hãng",
+      "model": {
+        "glbPath": "public/models/raspberry-pi-pico-w.glb",
+        "glbSha256": "28757a63380a94c2a9492f8c12fb9a2663d2d0db3b8d441403c2aafc477f7acb",
+        "topImagePath": "public/board-reference/topview/raspberry-pi-pico-w.png",
+        "topImageSha256": "b911497bbb618cc054f3cbd58b55c687bad7c9dd6ed444cdffff278f0c87632c",
+        "primaryGeometry": {
+          "path": "assets/boards/vendor/raspberry-pi/official-allegro/rpi-picow-r3-2.brd",
+          "sha256": "574c6112a3418dff77717f87e62839f5205cf9fd1899350f4ce16610dee731a5"
+        },
+        "otherSources": [
+          {
+            "path": "public/cad/raspberry-pi-pico-w.stp",
+            "sha256": "fa3af83ac3163504264fac1d60aaf2d5bb25ea3df44e302771e905576a718f21",
+            "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+            "role": "Official mechanical STEP; converted locally to GLB"
+          },
+          {
+            "url": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf",
+            "role": "Official pinout; physical labels, alternate functions and electrical notes"
+          },
+          {
+            "path": "assets/boards/vendor/raspberry-pi/official-allegro/rpi-picow-r3-2.brd",
+            "sha256": "574C6112A3418DFF77717F87E62839F5205CF9FD1899350F4CE16610DEE731A5",
+            "role": "Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7"
+          }
+        ],
+        "pinoutUrl": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf"
+      },
+      "placement": {
+        "rotationDeg": 90,
+        "translationRelativeToFirstColumnMm": [
+          49.6299,
+          11.4607,
+          10.5001
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          44
+        ],
+        "terminalRows": [
+          "c",
+          "h"
+        ],
+        "contactsPerRow": [
+          20,
+          20
+        ],
+        "measuredRowDistanceMm": 17.78,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "i"
+        ],
+        "bodyXFromColumnMm": [
+          -2.7201,
+          49.6299
+        ],
+        "bodyZMm": [
+          -10.4999,
+          10.5001
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j0-20",
+        "outputLabel": "GP15",
+        "sketchPin": 15,
+        "simulationPin": 15,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j0-18",
+        "physicalCommonGroundPads": [
+          "j0-3",
+          "j0-8",
+          "j0-13",
+          "j0-18",
+          "j0-23",
+          "j0-28",
+          "j0-38"
+        ],
+        "defaultOutputHole": "bb1:27b",
+        "defaultReturnHole": "bb1:25b",
+        "existingFirmwareFixture": "a5-pico-w-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j0-1",
+          0,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -49.6299
+          ]
+        ],
+        [
+          "j0-2",
+          1,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -47.0899
+          ]
+        ],
+        [
+          "j0-3",
+          2,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -44.5499
+          ]
+        ],
+        [
+          "j0-4",
+          3,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -42.0099
+          ]
+        ],
+        [
+          "j0-5",
+          4,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -39.4699
+          ]
+        ],
+        [
+          "j0-6",
+          5,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -36.9299
+          ]
+        ],
+        [
+          "j0-7",
+          6,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -34.3899
+          ]
+        ],
+        [
+          "j0-8",
+          7,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -31.8499
+          ]
+        ],
+        [
+          "j0-9",
+          8,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -29.3099
+          ]
+        ],
+        [
+          "j0-10",
+          9,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -26.7699
+          ]
+        ],
+        [
+          "j0-11",
+          10,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -24.2299
+          ]
+        ],
+        [
+          "j0-12",
+          11,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -21.6899
+          ]
+        ],
+        [
+          "j0-13",
+          12,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -19.1499
+          ]
+        ],
+        [
+          "j0-14",
+          13,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -16.6099
+          ]
+        ],
+        [
+          "j0-15",
+          14,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -14.0699
+          ]
+        ],
+        [
+          "j0-16",
+          15,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -11.5299
+          ]
+        ],
+        [
+          "j0-17",
+          16,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -8.9899
+          ]
+        ],
+        [
+          "j0-18",
+          17,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -6.4499
+          ]
+        ],
+        [
+          "j0-19",
+          18,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -3.9099
+          ]
+        ],
+        [
+          "j0-20",
+          19,
+          "c",
+          "b",
+          [
+            1.6101,
+            0.01,
+            -1.3699
+          ]
+        ],
+        [
+          "j0-21",
+          19,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -1.3699
+          ]
+        ],
+        [
+          "j0-22",
+          18,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -3.9099
+          ]
+        ],
+        [
+          "j0-23",
+          17,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -6.4499
+          ]
+        ],
+        [
+          "j0-24",
+          16,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -8.9899
+          ]
+        ],
+        [
+          "j0-25",
+          15,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -11.5299
+          ]
+        ],
+        [
+          "j0-26",
+          14,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -14.0699
+          ]
+        ],
+        [
+          "j0-27",
+          13,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -16.6099
+          ]
+        ],
+        [
+          "j0-28",
+          12,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -19.1499
+          ]
+        ],
+        [
+          "j0-29",
+          11,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -21.6899
+          ]
+        ],
+        [
+          "j0-30",
+          10,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -24.2299
+          ]
+        ],
+        [
+          "j0-31",
+          9,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -26.7699
+          ]
+        ],
+        [
+          "j0-32",
+          8,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -29.3099
+          ]
+        ],
+        [
+          "j0-33",
+          7,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -31.8499
+          ]
+        ],
+        [
+          "j0-34",
+          6,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -34.3899
+          ]
+        ],
+        [
+          "j0-35",
+          5,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -36.9299
+          ]
+        ],
+        [
+          "j0-36",
+          4,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -39.4699
+          ]
+        ],
+        [
+          "j0-37",
+          3,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -42.0099
+          ]
+        ],
+        [
+          "j0-38",
+          2,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -44.5499
+          ]
+        ],
+        [
+          "j0-39",
+          1,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -47.0899
+          ]
+        ],
+        [
+          "j0-40",
+          0,
+          "h",
+          "i",
+          [
+            19.3901,
+            0.01,
+            -49.6299
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "workspaceBoardId": "raspberry-pi-pico-2",
+      "name": "Raspberry Pi Pico 2",
+      "revision": "Pico 2 · CAD tham chiếu chính hãng",
+      "model": {
+        "glbPath": "public/models/raspberry-pi-pico-2.glb",
+        "glbSha256": "38ba3e6ddefb82bc71a5cf7d610f799876bfc866022ee02e8a0ee44788992846",
+        "topImagePath": "public/board-reference/topview/raspberry-pi-pico-2.png",
+        "topImageSha256": "b973292d2ab88a2a888fb766f505a46bcc9a75a6be59e4b7c098a9be10cd6766",
+        "primaryGeometry": {
+          "path": "src/data/raspberry-pi-pico.j0-pads.json",
+          "sha256": "dcca5f4537c7477fe22badd4a93ff72df947c451167ff4ee5b4a05d6fd248358"
+        },
+        "otherSources": [
+          {
+            "path": "public/cad/raspberry-pi-pico-2.step",
+            "sha256": "d49ada10d893cfcb07cb4abced0a0a0cadca4c4150f153d874268ca06171a24f",
+            "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+            "role": "Official mechanical STEP; converted locally to GLB"
+          },
+          {
+            "url": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+            "role": "Official pinout; physical labels, alternate functions and electrical notes"
+          },
+          {
+            "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+            "role": "Manufacturer states Pico 2 and Pico 2 with headers share physical layout and pinout with non-wireless Pico; used to transfer the 40-pin layout, not as a board-specific Allegro source"
+          }
+        ],
+        "pinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      },
+      "placement": {
+        "rotationDeg": 90,
+        "translationRelativeToFirstColumnMm": [
+          24.13,
+          10.575,
+          0
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          44
+        ],
+        "terminalRows": [
+          "c",
+          "h"
+        ],
+        "contactsPerRow": [
+          20,
+          20
+        ],
+        "measuredRowDistanceMm": 17.78,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "i"
+        ],
+        "bodyXFromColumnMm": [
+          -2.67,
+          49.63
+        ],
+        "bodyZMm": [
+          -10.5,
+          10.5
+        ]
+      },
+      "header": {
+        "mode": "add-male",
+        "sourceNodes": [],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j0-20",
+        "outputLabel": "GP15",
+        "sketchPin": 15,
+        "simulationPin": 15,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j0-18",
+        "physicalCommonGroundPads": [
+          "j0-3",
+          "j0-8",
+          "j0-13",
+          "j0-18",
+          "j0-23",
+          "j0-28",
+          "j0-38"
+        ],
+        "defaultOutputHole": "bb1:27b",
+        "defaultReturnHole": "bb1:25b",
+        "existingFirmwareFixture": "a6-pico-2-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j0-1",
+          0,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -24.13
+          ]
+        ],
+        [
+          "j0-2",
+          1,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -21.59
+          ]
+        ],
+        [
+          "j0-3",
+          2,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -19.05
+          ]
+        ],
+        [
+          "j0-4",
+          3,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -16.51
+          ]
+        ],
+        [
+          "j0-5",
+          4,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -13.97
+          ]
+        ],
+        [
+          "j0-6",
+          5,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -11.43
+          ]
+        ],
+        [
+          "j0-7",
+          6,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -8.89
+          ]
+        ],
+        [
+          "j0-8",
+          7,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -6.35
+          ]
+        ],
+        [
+          "j0-9",
+          8,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -3.81
+          ]
+        ],
+        [
+          "j0-10",
+          9,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            -1.27
+          ]
+        ],
+        [
+          "j0-11",
+          10,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            1.27
+          ]
+        ],
+        [
+          "j0-12",
+          11,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            3.81
+          ]
+        ],
+        [
+          "j0-13",
+          12,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            6.35
+          ]
+        ],
+        [
+          "j0-14",
+          13,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            8.89
+          ]
+        ],
+        [
+          "j0-15",
+          14,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            11.43
+          ]
+        ],
+        [
+          "j0-16",
+          15,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            13.97
+          ]
+        ],
+        [
+          "j0-17",
+          16,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            16.51
+          ]
+        ],
+        [
+          "j0-18",
+          17,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            19.05
+          ]
+        ],
+        [
+          "j0-19",
+          18,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            21.59
+          ]
+        ],
+        [
+          "j0-20",
+          19,
+          "c",
+          "b",
+          [
+            -8.89,
+            0.96,
+            24.13
+          ]
+        ],
+        [
+          "j0-21",
+          19,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            24.13
+          ]
+        ],
+        [
+          "j0-22",
+          18,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            21.59
+          ]
+        ],
+        [
+          "j0-23",
+          17,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            19.05
+          ]
+        ],
+        [
+          "j0-24",
+          16,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            16.51
+          ]
+        ],
+        [
+          "j0-25",
+          15,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            13.97
+          ]
+        ],
+        [
+          "j0-26",
+          14,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            11.43
+          ]
+        ],
+        [
+          "j0-27",
+          13,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            8.89
+          ]
+        ],
+        [
+          "j0-28",
+          12,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            6.35
+          ]
+        ],
+        [
+          "j0-29",
+          11,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            3.81
+          ]
+        ],
+        [
+          "j0-30",
+          10,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            1.27
+          ]
+        ],
+        [
+          "j0-31",
+          9,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -1.27
+          ]
+        ],
+        [
+          "j0-32",
+          8,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -3.81
+          ]
+        ],
+        [
+          "j0-33",
+          7,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -6.35
+          ]
+        ],
+        [
+          "j0-34",
+          6,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -8.89
+          ]
+        ],
+        [
+          "j0-35",
+          5,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -11.43
+          ]
+        ],
+        [
+          "j0-36",
+          4,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -13.97
+          ]
+        ],
+        [
+          "j0-37",
+          3,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -16.51
+          ]
+        ],
+        [
+          "j0-38",
+          2,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -19.05
+          ]
+        ],
+        [
+          "j0-39",
+          1,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -21.59
+          ]
+        ],
+        [
+          "j0-40",
+          0,
+          "h",
+          "i",
+          [
+            8.89,
+            0.96,
+            -24.13
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "workspaceBoardId": "raspberry-pi-pico-2-h",
+      "name": "Raspberry Pi Pico 2 H",
+      "revision": "Pico 2 H · SC1632 · with headers",
+      "model": {
+        "glbPath": "public/models/raspberry-pi-pico-2-h.glb",
+        "glbSha256": "b3ce57f26b5267be6d64ff899846b8c6db2bccb4c5186434317870e48e94395a",
+        "topImagePath": "public/board-reference/topview/raspberry-pi-pico-2-h.png",
+        "topImageSha256": "4913d5c3fa524822005874f4d65b5a30aac726a1f6f30d19e433639a49c1a6b8",
+        "primaryGeometry": {
+          "path": "public/cad/raspberry-pi-pico-2-h-step-source/rpi_pico2h.step",
+          "sha256": "e1d6614bd8e5bb94aae2eef9452be244da56d48f4f1c363e71f19eff1fe69d4f"
+        },
+        "otherSources": [
+          {
+            "path": "public/cad/raspberry-pi-pico-2-h-step-source/rpi_pico2h.step",
+            "sha256": "e1d6614bd8e5bb94aae2eef9452be244da56d48f4f1c363e71f19eff1fe69d4f",
+            "license": "MIT; original license and accuracy disclaimer bundled with STEP source and board notice",
+            "role": "Official mechanical STEP; converted locally to GLB"
+          },
+          {
+            "url": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+            "role": "Official pinout; physical labels, alternate functions and electrical notes"
+          },
+          {
+            "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+            "role": "Manufacturer states Pico 2 and Pico 2 with headers share physical layout and pinout with non-wireless Pico; used to transfer the 40-pin layout, not as a board-specific Allegro source"
+          }
+        ],
+        "pinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      },
+      "placement": {
+        "rotationDeg": 90,
+        "translationRelativeToFirstColumnMm": [
+          24.13,
+          8,
+          0
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          44
+        ],
+        "terminalRows": [
+          "c",
+          "h"
+        ],
+        "contactsPerRow": [
+          20,
+          20
+        ],
+        "measuredRowDistanceMm": 17.78,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "b",
+          "i"
+        ],
+        "bodyXFromColumnMm": [
+          -2.67,
+          49.63
+        ],
+        "bodyZMm": [
+          -10.5,
+          10.5
+        ]
+      },
+      "header": {
+        "mode": "source",
+        "sourceNodes": [
+          "mtconn_jtp254dl36-220sb1n15"
+        ],
+        "sourceTipLocalYmm": -6,
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.55
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j0-20",
+        "outputLabel": "GP15",
+        "sketchPin": 15,
+        "simulationPin": 15,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j0-18",
+        "physicalCommonGroundPads": [
+          "j0-3",
+          "j0-8",
+          "j0-13",
+          "j0-18",
+          "j0-23",
+          "j0-28",
+          "j0-38"
+        ],
+        "defaultOutputHole": "bb1:27b",
+        "defaultReturnHole": "bb1:25b",
+        "existingFirmwareFixture": "a6-pico-2-h-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j0-1",
+          0,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -24.13
+          ]
+        ],
+        [
+          "j0-2",
+          1,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -21.59
+          ]
+        ],
+        [
+          "j0-3",
+          2,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -19.05
+          ]
+        ],
+        [
+          "j0-4",
+          3,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -16.51
+          ]
+        ],
+        [
+          "j0-5",
+          4,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -13.97
+          ]
+        ],
+        [
+          "j0-6",
+          5,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -11.43
+          ]
+        ],
+        [
+          "j0-7",
+          6,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -8.89
+          ]
+        ],
+        [
+          "j0-8",
+          7,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -6.35
+          ]
+        ],
+        [
+          "j0-9",
+          8,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -3.81
+          ]
+        ],
+        [
+          "j0-10",
+          9,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            -1.27
+          ]
+        ],
+        [
+          "j0-11",
+          10,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            1.27
+          ]
+        ],
+        [
+          "j0-12",
+          11,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            3.81
+          ]
+        ],
+        [
+          "j0-13",
+          12,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            6.35
+          ]
+        ],
+        [
+          "j0-14",
+          13,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            8.89
+          ]
+        ],
+        [
+          "j0-15",
+          14,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            11.43
+          ]
+        ],
+        [
+          "j0-16",
+          15,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            13.97
+          ]
+        ],
+        [
+          "j0-17",
+          16,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            16.51
+          ]
+        ],
+        [
+          "j0-18",
+          17,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            19.05
+          ]
+        ],
+        [
+          "j0-19",
+          18,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            21.59
+          ]
+        ],
+        [
+          "j0-20",
+          19,
+          "c",
+          "b",
+          [
+            -8.89,
+            3.59,
+            24.13
+          ]
+        ],
+        [
+          "j0-21",
+          19,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            24.13
+          ]
+        ],
+        [
+          "j0-22",
+          18,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            21.59
+          ]
+        ],
+        [
+          "j0-23",
+          17,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            19.05
+          ]
+        ],
+        [
+          "j0-24",
+          16,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            16.51
+          ]
+        ],
+        [
+          "j0-25",
+          15,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            13.97
+          ]
+        ],
+        [
+          "j0-26",
+          14,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            11.43
+          ]
+        ],
+        [
+          "j0-27",
+          13,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            8.89
+          ]
+        ],
+        [
+          "j0-28",
+          12,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            6.35
+          ]
+        ],
+        [
+          "j0-29",
+          11,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            3.81
+          ]
+        ],
+        [
+          "j0-30",
+          10,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            1.27
+          ]
+        ],
+        [
+          "j0-31",
+          9,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -1.27
+          ]
+        ],
+        [
+          "j0-32",
+          8,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -3.81
+          ]
+        ],
+        [
+          "j0-33",
+          7,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -6.35
+          ]
+        ],
+        [
+          "j0-34",
+          6,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -8.89
+          ]
+        ],
+        [
+          "j0-35",
+          5,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -11.43
+          ]
+        ],
+        [
+          "j0-36",
+          4,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -13.97
+          ]
+        ],
+        [
+          "j0-37",
+          3,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -16.51
+          ]
+        ],
+        [
+          "j0-38",
+          2,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -19.05
+          ]
+        ],
+        [
+          "j0-39",
+          1,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -21.59
+          ]
+        ],
+        [
+          "j0-40",
+          0,
+          "h",
+          "i",
+          [
+            8.89,
+            3.59,
+            -24.13
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "esp32-c3-devkitm-1",
+      "workspaceBoardId": "esp32-c3-devkitm-1",
+      "name": "ESP32-C3-DevKitM-1",
+      "revision": "ESP32-C3-DevKitM-1-N4X · PCB V1.0",
+      "model": {
+        "glbPath": "public/models/board-catalog-remaining-1/esp32-c3-devkitm-1.glb",
+        "glbSha256": "bffc24622fc3f69cae78b76553fcd8e05d6645b02eb93e4f40adf060de29c406",
+        "topImagePath": "public/board-reference/topview/esp32-c3-devkitm-1.png",
+        "topImageSha256": "11d548d7f6e015ca5fba9844b331f0e9f6fa648a00020f473aa7bd34a0c45c7d",
+        "primaryGeometry": {
+          "path": "src/data/remaining-catalog-board-assets.json",
+          "sha256": "f9d14256148ce567cc5f84c83d23bcc2e982df32fef9a119aeae0647dbf43874"
+        },
+        "otherSources": [
+          {
+            "url": "https://dl.espressif.com/dl/schematics/DIMENSION_ESP32-C3-DEVKITM-1_V1_20200915AA.dxf",
+            "sha256": "eddd901305ce78b661658f726059ed0655ea51fc65281f750d5b40ad592ab312",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-C3-DEVKITM-1_V1_20200915AA.pdf",
+            "sha256": "cdaaa9257a5b98e897954cf980f089c23b57af69363101f1d8df10ffc52d4d43",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-C3-DEVKITM-1_V1_20200915A.pdf",
+            "sha256": "d2ac6d649cbea3ce4b2295a261f78823bf61e536f69fe4bee2b6e4142bd86542",
+            "role": "Espressif Systems"
+          }
+        ],
+        "pinoutUrl": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html"
+      },
+      "placement": {
+        "rotationDeg": 270,
+        "translationRelativeToFirstColumnMm": [
+          18.168,
+          10.5,
+          0
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          49
+        ],
+        "terminalRows": [
+          "b",
+          "i"
+        ],
+        "contactsPerRow": [
+          15,
+          15
+        ],
+        "measuredRowDistanceMm": 22.86,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "a",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -1.737,
+          37.623
+        ],
+        "bodyZMm": [
+          -12.7,
+          12.7
+        ]
+      },
+      "header": {
+        "mode": "extend-tail",
+        "sourceNodes": [
+          "J1",
+          "J3"
+        ],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j1-11",
+        "outputLabel": "IO10",
+        "sketchPin": 10,
+        "simulationPin": 10,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j1-1",
+        "physicalCommonGroundPads": [
+          "j1-1",
+          "j1-6",
+          "j1-8",
+          "j1-12",
+          "j1-15",
+          "j3-1",
+          "j3-4",
+          "j3-7",
+          "j3-12",
+          "j3-15"
+        ],
+        "defaultOutputHole": "bb1:12j",
+        "defaultReturnHole": "bb1:22j",
+        "existingFirmwareFixture": "a2-c3-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j1-1",
+          14,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -17.392
+          ]
+        ],
+        [
+          "j1-2",
+          13,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -14.852
+          ]
+        ],
+        [
+          "j1-3",
+          12,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -12.312
+          ]
+        ],
+        [
+          "j1-4",
+          11,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -9.772
+          ]
+        ],
+        [
+          "j1-5",
+          10,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -7.232
+          ]
+        ],
+        [
+          "j1-6",
+          9,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -4.692
+          ]
+        ],
+        [
+          "j1-7",
+          8,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -2.152
+          ]
+        ],
+        [
+          "j1-8",
+          7,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            0.388
+          ]
+        ],
+        [
+          "j1-9",
+          6,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            2.928
+          ]
+        ],
+        [
+          "j1-10",
+          5,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            5.468
+          ]
+        ],
+        [
+          "j1-11",
+          4,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            8.008
+          ]
+        ],
+        [
+          "j1-12",
+          3,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            10.548
+          ]
+        ],
+        [
+          "j1-13",
+          2,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            13.088
+          ]
+        ],
+        [
+          "j1-14",
+          1,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            15.628
+          ]
+        ],
+        [
+          "j1-15",
+          0,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            18.168
+          ]
+        ],
+        [
+          "j3-1",
+          14,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -17.392
+          ]
+        ],
+        [
+          "j3-2",
+          13,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -14.852
+          ]
+        ],
+        [
+          "j3-3",
+          12,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -12.312
+          ]
+        ],
+        [
+          "j3-4",
+          11,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -9.772
+          ]
+        ],
+        [
+          "j3-5",
+          10,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -7.232
+          ]
+        ],
+        [
+          "j3-6",
+          9,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -4.692
+          ]
+        ],
+        [
+          "j3-7",
+          8,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -2.152
+          ]
+        ],
+        [
+          "j3-8",
+          7,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            0.388
+          ]
+        ],
+        [
+          "j3-9",
+          6,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            2.928
+          ]
+        ],
+        [
+          "j3-10",
+          5,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            5.468
+          ]
+        ],
+        [
+          "j3-11",
+          4,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            8.008
+          ]
+        ],
+        [
+          "j3-12",
+          3,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            10.548
+          ]
+        ],
+        [
+          "j3-13",
+          2,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            13.088
+          ]
+        ],
+        [
+          "j3-14",
+          1,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            15.628
+          ]
+        ],
+        [
+          "j3-15",
+          0,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            18.168
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "esp32-devkitm-1",
+      "workspaceBoardId": "esp32-devkitm-1",
+      "name": "ESP32-DevKitM-1",
+      "revision": "ESP32-DevKitM-1 · PCB V1.0",
+      "model": {
+        "glbPath": "public/models/board-catalog-remaining-1/esp32-devkitm-1.glb",
+        "glbSha256": "b905a7deee63efa73780782784e77cfc64d7f39fa6ba5b45f2f6e029c9d3b0f3",
+        "topImagePath": "public/board-reference/topview/esp32-devkitm-1.png",
+        "topImageSha256": "ba47a7ffa6b82685bc7ead363784f4638b43547e4420810e82d730c5df79191d",
+        "primaryGeometry": {
+          "path": "src/data/remaining-catalog-board-assets.json",
+          "sha256": "f9d14256148ce567cc5f84c83d23bcc2e982df32fef9a119aeae0647dbf43874"
+        },
+        "otherSources": [
+          {
+            "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-DevKitM-1_V1_20200910AE.pdf",
+            "sha256": "285fb63140fc6bf3306e55aa96236aed699edcd0f7c45c1027695b9a3f7c7f59",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-DEVKITM-1_V1_20200910A.pdf",
+            "sha256": "b063fb9a26a6bab602783c33962cff177109933d436cc57b86894b742aab4395",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitm-1/user_guide.html",
+            "sha256": "4649db57f817cbd79c4cd4288824186b0303e666dc310cf76d76c97c27a9a7c6",
+            "role": "Hình pinout Espressif. Truy xuất từ hướng dẫn chính hãng của board."
+          }
+        ],
+        "pinoutUrl": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitm-1/user_guide.html"
+      },
+      "placement": {
+        "rotationDeg": 270,
+        "translationRelativeToFirstColumnMm": [
+          20.31,
+          10.5,
+          0
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          1,
+          47
+        ],
+        "terminalRows": [
+          "b",
+          "i"
+        ],
+        "contactsPerRow": [
+          17,
+          17
+        ],
+        "measuredRowDistanceMm": 22.86,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "a",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -2.045,
+          42.215
+        ],
+        "bodyZMm": [
+          -12.7,
+          12.7
+        ]
+      },
+      "header": {
+        "mode": "extend-tail",
+        "sourceNodes": [
+          "J1",
+          "J3"
+        ],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j1-13",
+        "outputLabel": "IO26",
+        "sketchPin": 26,
+        "simulationPin": 26,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j1-1",
+        "physicalCommonGroundPads": [
+          "j1-1",
+          "j1-17",
+          "j3-1"
+        ],
+        "defaultOutputHole": "bb1:12j",
+        "defaultReturnHole": "bb1:24j",
+        "existingFirmwareFixture": "a11-esp32-devkitm-1-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j1-1",
+          16,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -20.33
+          ]
+        ],
+        [
+          "j1-2",
+          15,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -17.79
+          ]
+        ],
+        [
+          "j1-3",
+          14,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -15.25
+          ]
+        ],
+        [
+          "j1-4",
+          13,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -12.71
+          ]
+        ],
+        [
+          "j1-5",
+          12,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -10.17
+          ]
+        ],
+        [
+          "j1-6",
+          11,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -7.63
+          ]
+        ],
+        [
+          "j1-7",
+          10,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -5.09
+          ]
+        ],
+        [
+          "j1-8",
+          9,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -2.55
+          ]
+        ],
+        [
+          "j1-9",
+          8,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -0.01
+          ]
+        ],
+        [
+          "j1-10",
+          7,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            2.53
+          ]
+        ],
+        [
+          "j1-11",
+          6,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            5.07
+          ]
+        ],
+        [
+          "j1-12",
+          5,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            7.61
+          ]
+        ],
+        [
+          "j1-13",
+          4,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            10.15
+          ]
+        ],
+        [
+          "j1-14",
+          3,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            12.69
+          ]
+        ],
+        [
+          "j1-15",
+          2,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            15.23
+          ]
+        ],
+        [
+          "j1-16",
+          1,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            17.77
+          ]
+        ],
+        [
+          "j1-17",
+          0,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            20.31
+          ]
+        ],
+        [
+          "j3-1",
+          16,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -20.33
+          ]
+        ],
+        [
+          "j3-2",
+          15,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -17.79
+          ]
+        ],
+        [
+          "j3-3",
+          14,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -15.25
+          ]
+        ],
+        [
+          "j3-4",
+          13,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -12.71
+          ]
+        ],
+        [
+          "j3-5",
+          12,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -10.17
+          ]
+        ],
+        [
+          "j3-6",
+          11,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -7.63
+          ]
+        ],
+        [
+          "j3-7",
+          10,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -5.09
+          ]
+        ],
+        [
+          "j3-8",
+          9,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -2.55
+          ]
+        ],
+        [
+          "j3-9",
+          8,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -0.01
+          ]
+        ],
+        [
+          "j3-10",
+          7,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            2.53
+          ]
+        ],
+        [
+          "j3-11",
+          6,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            5.07
+          ]
+        ],
+        [
+          "j3-12",
+          5,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            7.61
+          ]
+        ],
+        [
+          "j3-13",
+          4,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            10.15
+          ]
+        ],
+        [
+          "j3-14",
+          3,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            12.69
+          ]
+        ],
+        [
+          "j3-15",
+          2,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            15.23
+          ]
+        ],
+        [
+          "j3-16",
+          1,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            17.77
+          ]
+        ],
+        [
+          "j3-17",
+          0,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            20.31
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "esp32-s3-devkitc-1",
+      "workspaceBoardId": "esp32-s3-devkitc-1",
+      "name": "ESP32-S3-DevKitC-1",
+      "revision": "Espressif ESP32-S3-DevKitC-1 · PCB V1.1 · PADS reference import",
+      "model": {
+        "glbPath": "public/models/esp32-s3-devkitc-1-v1.1.glb",
+        "glbSha256": "1ffe23480ffabcb5ba740b05fd60fa835a56fecd00d76075ce79a88a4f685515",
+        "topImagePath": "public/board-reference/topview/esp32-s3-devkitc-1.png",
+        "topImageSha256": "2c6fd5f2ad9b45eb55d3947b9029192d01030e36939cf5bfce07dbede2f0149a",
+        "primaryGeometry": {
+          "path": "src/data/esp32-s3-devkitc-1.pin-anchors.json",
+          "sha256": "8336a79bc8399bb11e93455361422c743c53270a98f62cabd53c3b5589bb63fe"
+        },
+        "otherSources": [
+          {
+            "path": "assets/boards/vendor/esp32-s3-devkitc-1/work/kicad-import/ESP32-S3-DevKitC-1_V1.1.kicad_pcb",
+            "sha256": "b6c9a8a0ab751a7d1c1b2dde48345b11a23f7a6a87dab373fd45da2da1280176",
+            "url": "https://documentation.espressif.com/ESP32-S3-DevKitC-1_Reference_Design.zip",
+            "license": "Điều khoản reference design Espressif; ghi công và giữ thông báo. Điều khoản cho product development kèm yêu cầu verification/testing; không cấp quyền nhãn hiệu và yêu cầu gỡ dấu Espressif nếu thương mại hóa thiết kế đã sửa.",
+            "role": "PADS PCB nhập qua KiCad để dựng hình học và vị trí footprint; import có lỗi DRC, không dùng cho sản xuất."
+          },
+          {
+            "path": "public/models/esp32-s3-devkitc-1-v1.1.glb",
+            "sha256": "1ffe23480ffabcb5ba740b05fd60fa835a56fecd00d76075ce79a88a4f685515",
+            "license": "GLB được dựng lại từ source board cùng package KiCad 3D; giữ attribution và share-alike CC BY-SA 4.0 cho model package áp dụng theo giấy phép/ngoại lệ chính thức của KiCad.",
+            "role": "Derived educational visualization; không phải model được Espressif phát hành."
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+            "role": "Tên pinout, chức năng nút/USB/RGB LED, lưu ý về GPIO38 và biến thể board."
+          }
+        ],
+        "pinoutUrl": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+      },
+      "placement": {
+        "rotationDeg": 270,
+        "translationRelativeToFirstColumnMm": [
+          231.3588,
+          10.62429,
+          258.4144
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          3,
+          40
+        ],
+        "terminalRows": [
+          "b",
+          "i"
+        ],
+        "contactsPerRow": [
+          22,
+          22
+        ],
+        "measuredRowDistanceMm": 22.86,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "a",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -7.960003,
+          61.18
+        ],
+        "bodyZMm": [
+          -12.824588,
+          12.855412
+        ]
+      },
+      "header": {
+        "mode": "source",
+        "sourceNodes": [
+          "J1",
+          "J3"
+        ],
+        "sourceTipLocalYmm": -8.62429,
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.55
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j1-6",
+        "outputLabel": "GPIO6",
+        "sketchPin": 6,
+        "simulationPin": 6,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j1-22",
+        "physicalCommonGroundPads": [
+          "j1-22",
+          "j3-1",
+          "j3-21",
+          "j3-22"
+        ],
+        "defaultOutputHole": "bb1:24j",
+        "defaultReturnHole": "bb1:8j",
+        "existingFirmwareFixture": "a4-s3-devkitc-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j1-1",
+          21,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            178.0188
+          ]
+        ],
+        [
+          "j1-2",
+          20,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            180.5588
+          ]
+        ],
+        [
+          "j1-3",
+          19,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            183.0988
+          ]
+        ],
+        [
+          "j1-4",
+          18,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            185.6388
+          ]
+        ],
+        [
+          "j1-5",
+          17,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            188.1788
+          ]
+        ],
+        [
+          "j1-6",
+          16,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            190.7188
+          ]
+        ],
+        [
+          "j1-7",
+          15,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            193.2588
+          ]
+        ],
+        [
+          "j1-8",
+          14,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            195.7988
+          ]
+        ],
+        [
+          "j1-9",
+          13,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            198.3388
+          ]
+        ],
+        [
+          "j1-10",
+          12,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            200.8788
+          ]
+        ],
+        [
+          "j1-11",
+          11,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            203.4188
+          ]
+        ],
+        [
+          "j1-12",
+          10,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            205.9588
+          ]
+        ],
+        [
+          "j1-13",
+          9,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            208.4988
+          ]
+        ],
+        [
+          "j1-14",
+          8,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            211.0388
+          ]
+        ],
+        [
+          "j1-15",
+          7,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            213.5788
+          ]
+        ],
+        [
+          "j1-16",
+          6,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            216.1188
+          ]
+        ],
+        [
+          "j1-17",
+          5,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            218.6588
+          ]
+        ],
+        [
+          "j1-18",
+          4,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            221.1988
+          ]
+        ],
+        [
+          "j1-19",
+          3,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            223.7388
+          ]
+        ],
+        [
+          "j1-20",
+          2,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            226.2788
+          ]
+        ],
+        [
+          "j1-21",
+          1,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            228.8188
+          ]
+        ],
+        [
+          "j1-22",
+          0,
+          "i",
+          "j",
+          [
+            -269.8444,
+            1.55,
+            231.3588
+          ]
+        ],
+        [
+          "j3-1",
+          21,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            178.0188
+          ]
+        ],
+        [
+          "j3-2",
+          20,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            180.5588
+          ]
+        ],
+        [
+          "j3-3",
+          19,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            183.0988
+          ]
+        ],
+        [
+          "j3-4",
+          18,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            185.6388
+          ]
+        ],
+        [
+          "j3-5",
+          17,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            188.1788
+          ]
+        ],
+        [
+          "j3-6",
+          16,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            190.7188
+          ]
+        ],
+        [
+          "j3-7",
+          15,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            193.2588
+          ]
+        ],
+        [
+          "j3-8",
+          14,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            195.7988
+          ]
+        ],
+        [
+          "j3-9",
+          13,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            198.3388
+          ]
+        ],
+        [
+          "j3-10",
+          12,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            200.8788
+          ]
+        ],
+        [
+          "j3-11",
+          11,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            203.4188
+          ]
+        ],
+        [
+          "j3-12",
+          10,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            205.9588
+          ]
+        ],
+        [
+          "j3-13",
+          9,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            208.4988
+          ]
+        ],
+        [
+          "j3-14",
+          8,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            211.0388
+          ]
+        ],
+        [
+          "j3-15",
+          7,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            213.5788
+          ]
+        ],
+        [
+          "j3-16",
+          6,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            216.1188
+          ]
+        ],
+        [
+          "j3-17",
+          5,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            218.6588
+          ]
+        ],
+        [
+          "j3-18",
+          4,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            221.1988
+          ]
+        ],
+        [
+          "j3-19",
+          3,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            223.7388
+          ]
+        ],
+        [
+          "j3-20",
+          2,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            226.2788
+          ]
+        ],
+        [
+          "j3-21",
+          1,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            228.8188
+          ]
+        ],
+        [
+          "j3-22",
+          0,
+          "b",
+          "a",
+          [
+            -246.9844,
+            1.55,
+            231.3588
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "esp32-s2-devkitc-1",
+      "workspaceBoardId": "esp32-s2-devkitc-1",
+      "name": "ESP32-S2-DevKitC-1",
+      "revision": "ESP32-S2-DevKitC-1-N8R2 · PCB V1, schematic 2022-08-17",
+      "model": {
+        "glbPath": "public/models/board-catalog-remaining-1/esp32-s2-devkitc-1.glb",
+        "glbSha256": "66f531d8a643169865f29e98d70087f1a3bd0986139a40f01ac51c66cc03091f",
+        "topImagePath": "public/board-reference/topview/esp32-s2-devkitc-1.png",
+        "topImageSha256": "1e8b665caa98989bfa1a5c24a33cb11188277a0a657a041d6d34a8465aecdb59",
+        "primaryGeometry": {
+          "path": "src/data/remaining-catalog-board-assets.json",
+          "sha256": "f9d14256148ce567cc5f84c83d23bcc2e982df32fef9a119aeae0647dbf43874"
+        },
+        "otherSources": [
+          {
+            "url": "https://dl.espressif.com/dl/schematics/DXF_ESP32-S2-DevKitC-1_V1_20210511.dxf",
+            "sha256": "4ad5bbacecba0ac5aec8bdf9eec81ddeff1c1c1cf123435982531870465cb81d",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-S2-DevKitC-1_V1_20210508.pdf",
+            "sha256": "f54b06980ed68e7c79de8181ab5878eb813d87e53bbe15af581f3d036a6375f6",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/esp-idf/SCH_ESP32-S2-DEVKITC-1_V1_20220817.pdf",
+            "sha256": "eea5e87c8420d1bc8ca2eb4f9b6842125978e7ea3344d2495d9505ad322c769c",
+            "role": "Espressif Systems"
+          }
+        ],
+        "pinoutUrl": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html"
+      },
+      "placement": {
+        "rotationDeg": 270,
+        "translationRelativeToFirstColumnMm": [
+          23.545,
+          10.5,
+          0
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          3,
+          40
+        ],
+        "terminalRows": [
+          "b",
+          "i"
+        ],
+        "contactsPerRow": [
+          22,
+          22
+        ],
+        "measuredRowDistanceMm": 22.86,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "a",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -8.274999,
+          61.314999
+        ],
+        "bodyZMm": [
+          -12.7,
+          12.7
+        ]
+      },
+      "header": {
+        "mode": "extend-tail",
+        "sourceNodes": [
+          "J1",
+          "J3"
+        ],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j1-5",
+        "outputLabel": "IO5",
+        "sketchPin": 5,
+        "simulationPin": 5,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j1-22",
+        "physicalCommonGroundPads": [
+          "j1-22",
+          "j3-1",
+          "j3-21",
+          "j3-22"
+        ],
+        "defaultOutputHole": "bb1:25j",
+        "defaultReturnHole": "bb1:8j",
+        "existingFirmwareFixture": "a12-esp32-s2-devkitc-1-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j1-1",
+          21,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -29.795
+          ]
+        ],
+        [
+          "j1-2",
+          20,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -27.255
+          ]
+        ],
+        [
+          "j1-3",
+          19,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -24.715
+          ]
+        ],
+        [
+          "j1-4",
+          18,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -22.175
+          ]
+        ],
+        [
+          "j1-5",
+          17,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -19.635
+          ]
+        ],
+        [
+          "j1-6",
+          16,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -17.095
+          ]
+        ],
+        [
+          "j1-7",
+          15,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -14.555
+          ]
+        ],
+        [
+          "j1-8",
+          14,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -12.015
+          ]
+        ],
+        [
+          "j1-9",
+          13,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -9.475
+          ]
+        ],
+        [
+          "j1-10",
+          12,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -6.935
+          ]
+        ],
+        [
+          "j1-11",
+          11,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -4.395
+          ]
+        ],
+        [
+          "j1-12",
+          10,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -1.855
+          ]
+        ],
+        [
+          "j1-13",
+          9,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            0.685
+          ]
+        ],
+        [
+          "j1-14",
+          8,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            3.225
+          ]
+        ],
+        [
+          "j1-15",
+          7,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            5.765
+          ]
+        ],
+        [
+          "j1-16",
+          6,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            8.305
+          ]
+        ],
+        [
+          "j1-17",
+          5,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            10.845
+          ]
+        ],
+        [
+          "j1-18",
+          4,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            13.385
+          ]
+        ],
+        [
+          "j1-19",
+          3,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            15.925
+          ]
+        ],
+        [
+          "j1-20",
+          2,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            18.465
+          ]
+        ],
+        [
+          "j1-21",
+          1,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            21.005
+          ]
+        ],
+        [
+          "j1-22",
+          0,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            23.545
+          ]
+        ],
+        [
+          "j3-1",
+          21,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -29.795
+          ]
+        ],
+        [
+          "j3-2",
+          20,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -27.255
+          ]
+        ],
+        [
+          "j3-3",
+          19,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -24.715
+          ]
+        ],
+        [
+          "j3-4",
+          18,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -22.175
+          ]
+        ],
+        [
+          "j3-5",
+          17,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -19.635
+          ]
+        ],
+        [
+          "j3-6",
+          16,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -17.095
+          ]
+        ],
+        [
+          "j3-7",
+          15,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -14.555
+          ]
+        ],
+        [
+          "j3-8",
+          14,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -12.015
+          ]
+        ],
+        [
+          "j3-9",
+          13,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -9.475
+          ]
+        ],
+        [
+          "j3-10",
+          12,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -6.935
+          ]
+        ],
+        [
+          "j3-11",
+          11,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -4.395
+          ]
+        ],
+        [
+          "j3-12",
+          10,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -1.855
+          ]
+        ],
+        [
+          "j3-13",
+          9,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            0.685
+          ]
+        ],
+        [
+          "j3-14",
+          8,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            3.225
+          ]
+        ],
+        [
+          "j3-15",
+          7,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            5.765
+          ]
+        ],
+        [
+          "j3-16",
+          6,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            8.305
+          ]
+        ],
+        [
+          "j3-17",
+          5,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            10.845
+          ]
+        ],
+        [
+          "j3-18",
+          4,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            13.385
+          ]
+        ],
+        [
+          "j3-19",
+          3,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            15.925
+          ]
+        ],
+        [
+          "j3-20",
+          2,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            18.465
+          ]
+        ],
+        [
+          "j3-21",
+          1,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            21.005
+          ]
+        ],
+        [
+          "j3-22",
+          0,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            23.545
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "esp32-c6-devkitc-1",
+      "workspaceBoardId": "esp32-c6-devkitc-1",
+      "name": "ESP32-C6-DevKitC-1",
+      "revision": "ESP32-C6-DevKitC-1-N8 · PCB v1.2, schematic v1.4",
+      "model": {
+        "glbPath": "public/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb",
+        "glbSha256": "ea5bd7c660861e1ffb91ca7d6cee5733f65bde0e48dbcb796ce5ac6717ee2d68",
+        "topImagePath": "public/board-reference/topview/esp32-c6-devkitc-1.png",
+        "topImageSha256": "2cee9a10b619808713ee647e2110f75def86f343e158bc5cccf465b71696283c",
+        "primaryGeometry": {
+          "path": "src/data/remaining-catalog-board-assets.json",
+          "sha256": "f9d14256148ce567cc5f84c83d23bcc2e982df32fef9a119aeae0647dbf43874"
+        },
+        "otherSources": [
+          {
+            "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.dxf",
+            "sha256": "8bfd7e5ed84bf3e4a1fc56498595cb1d5ffdc48c7cd8e8ff5544588fd14e9a63",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-pcb-layout_v1.2.pdf",
+            "sha256": "de37074086fb6d80111fc27bb63c2732015ee59d12074a9952d9c7c84f956266",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.4.pdf",
+            "sha256": "ac01136198f286f11a3628e1ca39d22714aa6ce059cba85bd0c39e641c415a8a",
+            "role": "Espressif Systems"
+          }
+        ],
+        "pinoutUrl": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+      },
+      "placement": {
+        "rotationDeg": 270,
+        "translationRelativeToFirstColumnMm": [
+          13.775,
+          10.5,
+          0
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          5,
+          46
+        ],
+        "terminalRows": [
+          "b",
+          "i"
+        ],
+        "contactsPerRow": [
+          16,
+          16
+        ],
+        "measuredRowDistanceMm": 22.86,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "a",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -12.575001,
+          46.074999
+        ],
+        "bodyZMm": [
+          -12.7,
+          12.7
+        ]
+      },
+      "header": {
+        "mode": "extend-tail",
+        "sourceNodes": [
+          "J1",
+          "J3"
+        ],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j1-10",
+        "outputLabel": "IO10",
+        "sketchPin": 10,
+        "simulationPin": 10,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j1-15",
+        "physicalCommonGroundPads": [
+          "j1-15",
+          "j3-1",
+          "j3-12",
+          "j3-15"
+        ],
+        "defaultOutputHole": "bb1:14j",
+        "defaultReturnHole": "bb1:9j",
+        "existingFirmwareFixture": "a3-c6-devkitc-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j1-1",
+          15,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -24.325
+          ]
+        ],
+        [
+          "j1-2",
+          14,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -21.785
+          ]
+        ],
+        [
+          "j1-3",
+          13,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -19.245
+          ]
+        ],
+        [
+          "j1-4",
+          12,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -16.705
+          ]
+        ],
+        [
+          "j1-5",
+          11,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -14.165
+          ]
+        ],
+        [
+          "j1-6",
+          10,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -11.625
+          ]
+        ],
+        [
+          "j1-7",
+          9,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -9.085
+          ]
+        ],
+        [
+          "j1-8",
+          8,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -6.545
+          ]
+        ],
+        [
+          "j1-9",
+          7,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -4.005
+          ]
+        ],
+        [
+          "j1-10",
+          6,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -1.465
+          ]
+        ],
+        [
+          "j1-11",
+          5,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            1.075
+          ]
+        ],
+        [
+          "j1-12",
+          4,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            3.615
+          ]
+        ],
+        [
+          "j1-13",
+          3,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            6.155
+          ]
+        ],
+        [
+          "j1-14",
+          2,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            8.695
+          ]
+        ],
+        [
+          "j1-15",
+          1,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            11.235
+          ]
+        ],
+        [
+          "j1-16",
+          0,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            13.775
+          ]
+        ],
+        [
+          "j3-1",
+          15,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -24.325
+          ]
+        ],
+        [
+          "j3-2",
+          14,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -21.785
+          ]
+        ],
+        [
+          "j3-3",
+          13,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -19.245
+          ]
+        ],
+        [
+          "j3-4",
+          12,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -16.705
+          ]
+        ],
+        [
+          "j3-5",
+          11,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -14.165
+          ]
+        ],
+        [
+          "j3-6",
+          10,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -11.625
+          ]
+        ],
+        [
+          "j3-7",
+          9,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -9.085
+          ]
+        ],
+        [
+          "j3-8",
+          8,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -6.545
+          ]
+        ],
+        [
+          "j3-9",
+          7,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -4.005
+          ]
+        ],
+        [
+          "j3-10",
+          6,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -1.465
+          ]
+        ],
+        [
+          "j3-11",
+          5,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            1.075
+          ]
+        ],
+        [
+          "j3-12",
+          4,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            3.615
+          ]
+        ],
+        [
+          "j3-13",
+          3,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            6.155
+          ]
+        ],
+        [
+          "j3-14",
+          2,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            8.695
+          ]
+        ],
+        [
+          "j3-15",
+          1,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            11.235
+          ]
+        ],
+        [
+          "j3-16",
+          0,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            13.775
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "esp32-h2-devkitm-1",
+      "workspaceBoardId": "esp32-h2-devkitm-1",
+      "name": "ESP32-H2-DevKitM-1",
+      "revision": "ESP32-H2-DevKitM-1-N4 · PCB v1.2, schematic v1.3",
+      "model": {
+        "glbPath": "public/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb",
+        "glbSha256": "4915ce24eeab5c8e9ede9a1752b92581544f2ceda264b233018d33049f3b1707",
+        "topImagePath": "public/board-reference/topview/esp32-h2-devkitm-1.png",
+        "topImageSha256": "b6912dd4d477ef4393e2a9a55a7516da50d9609e742d77f9f7bda1909b4a1128",
+        "primaryGeometry": {
+          "path": "src/data/remaining-catalog-board-assets.json",
+          "sha256": "f9d14256148ce567cc5f84c83d23bcc2e982df32fef9a119aeae0647dbf43874"
+        },
+        "otherSources": [
+          {
+            "url": "https://dl.espressif.com/dl/schematics/esp32-h2-devkitm-1_v1.2_dimension.dxf",
+            "sha256": "5f1b7447896f923e538a42eb383ed46f966f198212813e147b506c5867ebe47a",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/esp32-h2-devkitm-1_v1.2_pcb_layout.pdf",
+            "sha256": "6e5c7b7d60b8a8fa7ecaa66bd6c7520b941d9c3d1fa35d1fae093e279f5b0a13",
+            "role": "Espressif Systems"
+          },
+          {
+            "url": "https://dl.espressif.com/dl/schematics/esp32-h2-devkitm-1_v1.3_schematics.pdf",
+            "sha256": "92c2c27462d4f669746966ad572548c98f6e2581e9e113eabedc16861cf7e811",
+            "role": "Espressif Systems"
+          }
+        ],
+        "pinoutUrl": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html"
+      },
+      "placement": {
+        "rotationDeg": 270,
+        "translationRelativeToFirstColumnMm": [
+          13.005,
+          10.5,
+          0
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          5,
+          47
+        ],
+        "terminalRows": [
+          "b",
+          "i"
+        ],
+        "contactsPerRow": [
+          15,
+          15
+        ],
+        "measuredRowDistanceMm": 22.86,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "a",
+          "j"
+        ],
+        "bodyXFromColumnMm": [
+          -11.575,
+          43.535
+        ],
+        "bodyZMm": [
+          -12.7,
+          12.7
+        ]
+      },
+      "header": {
+        "mode": "extend-tail",
+        "sourceNodes": [
+          "J1",
+          "J3"
+        ],
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 10.5
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j3-4",
+        "outputLabel": "IO10",
+        "sketchPin": 10,
+        "simulationPin": 10,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j1-13",
+        "physicalCommonGroundPads": [
+          "j1-13",
+          "j1-15",
+          "j3-1",
+          "j3-10",
+          "j3-12",
+          "j3-15"
+        ],
+        "defaultOutputHole": "bb1:19a",
+        "defaultReturnHole": "bb1:10j",
+        "existingFirmwareFixture": "a3-h2-devkitm-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j1-1",
+          14,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -22.555
+          ]
+        ],
+        [
+          "j1-2",
+          13,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -20.015
+          ]
+        ],
+        [
+          "j1-3",
+          12,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -17.475
+          ]
+        ],
+        [
+          "j1-4",
+          11,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -14.935
+          ]
+        ],
+        [
+          "j1-5",
+          10,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -12.395
+          ]
+        ],
+        [
+          "j1-6",
+          9,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -9.855
+          ]
+        ],
+        [
+          "j1-7",
+          8,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -7.315
+          ]
+        ],
+        [
+          "j1-8",
+          7,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -4.775
+          ]
+        ],
+        [
+          "j1-9",
+          6,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            -2.235
+          ]
+        ],
+        [
+          "j1-10",
+          5,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            0.305
+          ]
+        ],
+        [
+          "j1-11",
+          4,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            2.845
+          ]
+        ],
+        [
+          "j1-12",
+          3,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            5.385
+          ]
+        ],
+        [
+          "j1-13",
+          2,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            7.925
+          ]
+        ],
+        [
+          "j1-14",
+          1,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            10.465
+          ]
+        ],
+        [
+          "j1-15",
+          0,
+          "i",
+          "j",
+          [
+            -11.43,
+            5.95,
+            13.005
+          ]
+        ],
+        [
+          "j3-1",
+          14,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -22.555
+          ]
+        ],
+        [
+          "j3-2",
+          13,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -20.015
+          ]
+        ],
+        [
+          "j3-3",
+          12,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -17.475
+          ]
+        ],
+        [
+          "j3-4",
+          11,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -14.935
+          ]
+        ],
+        [
+          "j3-5",
+          10,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -12.395
+          ]
+        ],
+        [
+          "j3-6",
+          9,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -9.855
+          ]
+        ],
+        [
+          "j3-7",
+          8,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -7.315
+          ]
+        ],
+        [
+          "j3-8",
+          7,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -4.775
+          ]
+        ],
+        [
+          "j3-9",
+          6,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            -2.235
+          ]
+        ],
+        [
+          "j3-10",
+          5,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            0.305
+          ]
+        ],
+        [
+          "j3-11",
+          4,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            2.845
+          ]
+        ],
+        [
+          "j3-12",
+          3,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            5.385
+          ]
+        ],
+        [
+          "j3-13",
+          2,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            7.925
+          ]
+        ],
+        [
+          "j3-14",
+          1,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            10.465
+          ]
+        ],
+        [
+          "j3-15",
+          0,
+          "b",
+          "a",
+          [
+            11.43,
+            5.95,
+            13.005
+          ]
+        ]
+      ]
+    },
+    {
+      "boardId": "stm32-blue-pill-f103",
+      "workspaceBoardId": "stm32-blue-pill-f103",
+      "name": "STM32F103C8T6 Blue Pill",
+      "revision": "Tái dựng giáo dục · bản Blue Pill phổ biến 53,34 × 22,86 mm",
+      "model": {
+        "glbPath": "public/models/stm32-blue-pill-f103.glb",
+        "glbSha256": "a520c6f436e242e3c4b9032e3efcf90e180c1d41c09a8adf86f849c1c0932ec2",
+        "topImagePath": "public/board-reference/topview/stm32-blue-pill-f103.png",
+        "topImageSha256": "70ffed0f8ca2f83168fbb5d1dc7988798b86f73795daec210941bffde98fcaf3",
+        "primaryGeometry": {
+          "path": "src/data/stm32-blue-pill-f103.pads.json",
+          "sha256": "feb8dbeb349bdca7493b1a956ec80ee7a240d4cb852c6cb46f010cf7d1ed5ff1"
+        },
+        "otherSources": [
+          {
+            "path": "scripts/build-stm32-education-boards.py",
+            "role": "Board assembly script (KiCad 10.0.7 pcbnew)"
+          },
+          {
+            "url": "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html",
+            "role": "Common Blue Pill dimensions and header pin order"
+          },
+          {
+            "url": "https://gitlab.com/kicad/libraries/kicad-packages3D",
+            "license": "CC BY-SA 4.0 with KiCad library exception",
+            "role": "Package 3D models"
+          }
+        ],
+        "pinoutUrl": "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html"
+      },
+      "placement": {
+        "rotationDeg": 0,
+        "translationRelativeToFirstColumnMm": [
+          -2.54,
+          10.625,
+          -10.16
+        ],
+        "defaultColumn": 8,
+        "allowedFirstColumnsInclusive": [
+          2,
+          41
+        ],
+        "terminalRows": [
+          "c",
+          "g"
+        ],
+        "contactsPerRow": [
+          20,
+          20
+        ],
+        "measuredRowDistanceMm": 15.24,
+        "maxRadialErrorMm": 0,
+        "exposedRows": [
+          "a",
+          "i"
+        ],
+        "bodyXFromColumnMm": [
+          -4.859751,
+          58.3
+        ],
+        "bodyZMm": [
+          -10.16,
+          12.7
+        ]
+      },
+      "header": {
+        "mode": "source",
+        "sourceNodes": [
+          "J1",
+          "J2"
+        ],
+        "sourceTipLocalYmm": -8.625,
+        "tipWorldYmm": 2,
+        "nonHeaderMinimumWorldYmm": 9.22
+      },
+      "acceptanceCircuit": {
+        "outputPinId": "j1-11",
+        "outputLabel": "PA5",
+        "sketchPin": "PA5",
+        "simulationPin": 5,
+        "gpioHighVolts": 3.3,
+        "seriesOhms": 220,
+        "groundPinId": "j2-19",
+        "physicalCommonGroundPads": [
+          "j2-19",
+          "j1-1",
+          "j1-2"
+        ],
+        "defaultOutputHole": "bb1:18i",
+        "defaultReturnHole": "bb1:26a",
+        "existingFirmwareFixture": "a9-blue-pill-f103-button-led"
+      },
+      "contactFields": [
+        "pinId",
+        "columnOffset",
+        "occupiedRow",
+        "freeSameStripRow",
+        "localPthMm"
+      ],
+      "contacts": [
+        [
+          "j2-1",
+          0,
+          "c",
+          "a",
+          [
+            2.54,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-2",
+          1,
+          "c",
+          "a",
+          [
+            5.08,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-3",
+          2,
+          "c",
+          "a",
+          [
+            7.62,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-4",
+          3,
+          "c",
+          "a",
+          [
+            10.16,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-5",
+          4,
+          "c",
+          "a",
+          [
+            12.7,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-6",
+          5,
+          "c",
+          "a",
+          [
+            15.24,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-7",
+          6,
+          "c",
+          "a",
+          [
+            17.78,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-8",
+          7,
+          "c",
+          "a",
+          [
+            20.32,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-9",
+          8,
+          "c",
+          "a",
+          [
+            22.86,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-10",
+          9,
+          "c",
+          "a",
+          [
+            25.4,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-11",
+          10,
+          "c",
+          "a",
+          [
+            27.94,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-12",
+          11,
+          "c",
+          "a",
+          [
+            30.48,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-13",
+          12,
+          "c",
+          "a",
+          [
+            33.02,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-14",
+          13,
+          "c",
+          "a",
+          [
+            35.56,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-15",
+          14,
+          "c",
+          "a",
+          [
+            38.1,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-16",
+          15,
+          "c",
+          "a",
+          [
+            40.64,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-17",
+          16,
+          "c",
+          "a",
+          [
+            43.18,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-18",
+          17,
+          "c",
+          "a",
+          [
+            45.72,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-19",
+          18,
+          "c",
+          "a",
+          [
+            48.26,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j2-20",
+          19,
+          "c",
+          "a",
+          [
+            50.8,
+            1.6,
+            19.05
+          ]
+        ],
+        [
+          "j1-1",
+          0,
+          "g",
+          "i",
+          [
+            2.54,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-2",
+          1,
+          "g",
+          "i",
+          [
+            5.08,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-3",
+          2,
+          "g",
+          "i",
+          [
+            7.62,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-4",
+          3,
+          "g",
+          "i",
+          [
+            10.16,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-5",
+          4,
+          "g",
+          "i",
+          [
+            12.7,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-6",
+          5,
+          "g",
+          "i",
+          [
+            15.24,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-7",
+          6,
+          "g",
+          "i",
+          [
+            17.78,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-8",
+          7,
+          "g",
+          "i",
+          [
+            20.32,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-9",
+          8,
+          "g",
+          "i",
+          [
+            22.86,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-10",
+          9,
+          "g",
+          "i",
+          [
+            25.4,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-11",
+          10,
+          "g",
+          "i",
+          [
+            27.94,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-12",
+          11,
+          "g",
+          "i",
+          [
+            30.48,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-13",
+          12,
+          "g",
+          "i",
+          [
+            33.02,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-14",
+          13,
+          "g",
+          "i",
+          [
+            35.56,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-15",
+          14,
+          "g",
+          "i",
+          [
+            38.1,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-16",
+          15,
+          "g",
+          "i",
+          [
+            40.64,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-17",
+          16,
+          "g",
+          "i",
+          [
+            43.18,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-18",
+          17,
+          "g",
+          "i",
+          [
+            45.72,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-19",
+          18,
+          "g",
+          "i",
+          [
+            48.26,
+            1.6,
+            3.81
+          ]
+        ],
+        [
+          "j1-20",
+          19,
+          "g",
+          "i",
+          [
+            50.8,
+            1.6,
+            3.81
+          ]
+        ]
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "arduino-uno-r3",
+      "name": "Arduino Uno R3",
+      "reason": "Hai dãy shield chính là socket ở mặt trên và cách 48,26 mm, vượt hàng a–j (27,94 mm). Đầu ICSP/SWD riêng không phải footprint cắm toàn board.",
+      "reference": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+    },
+    {
+      "id": "arduino-mega-2560-r3",
+      "name": "Arduino Mega 2560 R3",
+      "reason": "Hai dãy shield chính là socket ở mặt trên và cách 48,26 mm, vượt hàng a–j (27,94 mm). Đầu ICSP/SWD riêng không phải footprint cắm toàn board.",
+      "reference": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+    },
+    {
+      "id": "stm32-nucleo",
+      "name": "STM32 NUCLEO-F401RE",
+      "reason": "Hai đầu Morpho đực 2×19 có khoảng giữa hai dãy trong 58,42 mm, vượt bề rộng vỏ #239 54,6 mm. Đầu Arduino phía trên là socket.",
+      "reference": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf"
+    },
+    {
+      "id": "stm32-nucleo-f411re",
+      "name": "STM32 NUCLEO-F411RE",
+      "reason": "Hai đầu Morpho đực 2×19 có khoảng giữa hai dãy trong 58,42 mm, vượt bề rộng vỏ #239 54,6 mm. Đầu Arduino phía trên là socket.",
+      "reference": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf"
+    },
+    {
+      "id": "arduino-uno-r4-minima",
+      "name": "Arduino UNO R4 Minima",
+      "reason": "Hai dãy shield chính là socket ở mặt trên và cách 48,26 mm, vượt hàng a–j (27,94 mm). Đầu ICSP/SWD riêng không phải footprint cắm toàn board.",
+      "reference": "https://docs.arduino.cc/resources/pinouts/ABX00080-full-pinout.pdf"
+    },
+    {
+      "id": "arduino-uno-r4-wifi",
+      "name": "Arduino UNO R4 WiFi",
+      "reason": "Hai dãy shield chính là socket ở mặt trên và cách 48,26 mm, vượt hàng a–j (27,94 mm). Đầu ICSP/SWD riêng không phải footprint cắm toàn board.",
+      "reference": "https://docs.arduino.cc/resources/pinouts/ABX00087-full-pinout.pdf"
+    },
+    {
+      "id": "stm32-nucleo-l476rg",
+      "name": "STM32 NUCLEO-L476RG",
+      "reason": "Hai đầu Morpho đực 2×19 có khoảng giữa hai dãy trong 58,42 mm, vượt bề rộng vỏ #239 54,6 mm. Đầu Arduino phía trên là socket.",
+      "reference": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf"
+    },
+    {
+      "id": "stm32-nucleo-f446re",
+      "name": "STM32 NUCLEO-F446RE",
+      "reason": "Hai đầu Morpho đực 2×19 có khoảng giữa hai dãy trong 58,42 mm, vượt bề rộng vỏ #239 54,6 mm. Đầu Arduino phía trên là socket.",
+      "reference": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf"
+    }
+  ],
+  "review": {
+    "report": "docs/claude-support/2026-11-28-review-web/TOM-TAT.md",
+    "workbook": "docs/claude-support/2026-11-28-review-web/MACH-MO-REVIEW-WEB-2026-11-28.xlsx",
+    "input": "175/175 lượt tra cứu board và linh kiện đạt. Nối dây bằng chuột, PCB/BOM trong bàn lắp, nhập/xuất tệp và bàn phím trên hộp thoại còn chưa kiểm.",
+    "local": "Kiểm chuột, kéo dây, 375 px và bàn phím cho R2; nhập/xuất nháp giữ vị trí và nối dây. Đo khởi động ESP-EMU (MM-002) khi hồi quy fixture. Ghi độ trễ GPIO/giới hạn tải Renode (MM-001/MM-003) nếu tái hiện với fixture Blue Pill. Ghi lại kết quả viewer Nucleo nếu kiểm MM-015."
+  },
+  "rules": [
+    "Áp dụng trên 19 revision đã liệt kê. Giữ R1 cùng định danh partId/pinId và nội dung bản nháp cũ. Chặn gắn sai breadboard, chồng lỗ, va vùng board, lỗ bị che và dây trực tiếp vào chân đang cắm. Cắm/tháo không xóa dây jumper.",
+    "Lưu profile/cột, dựng 2D và 3D cùng transform. Hiển thị 30/40/44 hoặc đúng số pad nguồn của mỗi profile. Xử lý đặc biệt hai XIAO chỉ trong pose cắm bằng tâm PTH, giữ nguyên pin ID.",
+    "Kiểm cả cột 8 và hai biên mỗi profile; kiểm số pad, net và không chập dải. Chrome 1440 px và 375 px. Thử dời, tháo, undo/redo, reload, nhập/xuất nháp. Kiểm chỗ cắm dây ngoài thân, dùng chuột và bàn phím.",
+    "Dựng và chạy LED qua điện trở với các endpoint ghim của từng board. Chạy Arduino C++ bằng trình thông dịch rút gọn trên mạch người học tự lắp. Chỉ nối GPIO, GND và nguồn được đối chiếu. Fixture biên dịch A2–A12 kiểm riêng với mạch cố định và runner hiện có.",
+    "Kiểm hồi quy R1 và ESP32 đặt cạnh, typecheck và build local. Ghi tên runner và ca chưa chạy được. Chỉ triển khai và thử trên bản local sau duyệt cấu hình."
+  ]
+}

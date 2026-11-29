@@ -2,7 +2,7 @@ import { componentRegistry } from '../data/componentRegistry'
 import { canMount, occupancy, resolvePartGeometry, type CircuitRegistryEntry, type GeometrySource } from './mountResolve'
 import { LEGACY_BREADBOARD, isBreadboardSpec, type BreadboardConfig, type BreadboardSpec } from '../data/catalogR2cBoards'
 import { breadboardCounts, formatHole, parseHole } from './breadboardGrid'
-import { ESP32_C49_SPEC, isEsp32C49Seat, type Esp32C49Seat } from './esp32C49Mount'
+import { C49_SPEC, isC49Seat, type C49Seat } from './c49BoardMount'
 
 export type CircuitMountV2 =
   | { kind: 'breadboard'; board: 'bb1'; col: number; row: number; rotation: 0 | 90 | 180 | 270 }
@@ -15,7 +15,7 @@ export type CircuitPartV2 = {
   mount: CircuitMountV2
   intentionalShort?: boolean
   geometrySource?: GeometrySource
-  boardSeat?: Esp32C49Seat
+  boardSeat?: C49Seat
 }
 
 export type CircuitEndpointV2 =
@@ -103,8 +103,8 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
     if (part.intentionalShort !== undefined && typeof part.intentionalShort !== 'boolean') issues.push(makeIssue('G1', 'error', 'intentionalShort nếu có phải là boolean.', `${path}.intentionalShort`))
     if (part.geometrySource !== undefined && !['cad', 'parametric', 'unknown'].includes(String(part.geometrySource))) issues.push(makeIssue('G1', 'error', 'geometrySource phải là cad, parametric hoặc unknown.', `${path}.geometrySource`))
     if (part.boardSeat !== undefined && (part.type !== 'board' || part.mount.kind !== 'bench'
-      || doc.lessonId !== 'freestyle' || spec !== ESP32_C49_SPEC || !isEsp32C49Seat(part.boardSeat))) {
-      issues.push(makeIssue('G4', 'error', 'Vị trí cắm ESP32 cần đúng board, profile Adafruit #239 và phạm vi cột R1.', `${path}.boardSeat`))
+      || doc.lessonId !== 'freestyle' || spec !== C49_SPEC || !isC49Seat(part.boardSeat))) {
+      issues.push(makeIssue('G4', 'error', 'Vị trí cắm cần đúng board, cấu hình cơ khí và phạm vi cột trên Adafruit #239.', `${path}.boardSeat`))
     }
     const definition = registry.find(item => item.id === part.type)
     if (!definition) {

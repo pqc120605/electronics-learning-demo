@@ -237,7 +237,16 @@ export class AssemblyScene {
     for (const mesh of this.wireMeshes) for (const buffer of mesh.buffers) { gl.deleteBuffer(buffer); this.ownedBuffers.delete(buffer) }
     // Dupont housings at both wire ends (2.5 x 2.5 x 9 mm black plastic) so jumpers read as real wires.
     for (const plug of this.plugs) for (const batch of plug.batches) for (const buffer of batch.buffers) { gl.deleteBuffer(buffer); this.ownedBuffers.delete(buffer) }
-    this.plugs = Object.values(plan.wireEnds).flatMap((ends) => ends.map((end) => this.boxAsset({ min: [end[0] - 1.25, end[1], end[2] - 1.25], max: [end[0] + 1.25, end[1] + 9, end[2] + 1.25] }, toLinear([0.09, 0.09, 0.1]))))
+    this.plugs = Object.entries(plan.wireEnds).flatMap(([id, ends]) => ends.map(([x,y,z], index) => {
+      const narrow = plan.narrowJumperEnds?.[id]?.[index]
+      const width = narrow ? .32 : 1.25, height = narrow ? 2.5 : 9
+      return this.boxAsset({ min: [x-width,y,z-width], max: [x+width,y+height,z+width] }, toLinear([.09,.09,.1]))
+    }))
+    if (this.instances.some(({placement}) => placement.type === 'board')) {
+      for (const { kind, bounds } of plan.boardHeaderBoxes ?? []) {
+        this.plugs.push(this.boxAsset(bounds, toLinear(kind === 'pin' ? [.76,.66,.35] : [.12,.12,.13])))
+      }
+    }
     this.wireMeshes = Object.entries(plan.wireEnds).map(([id, [from, to]]) => {
       const tube = buildTube(from.map((value) => value / 1000) as Vec3, to.map((value) => value / 1000) as Vec3)
       return { id, indexCount: tube.indices.length, middle: tube.middle, lengthMm: tube.lengthMm, buffers: [this.buffer(gl.ARRAY_BUFFER, tube.positions), this.buffer(gl.ARRAY_BUFFER, tube.normals), this.buffer(gl.ARRAY_BUFFER, tube.progress), this.buffer(gl.ELEMENT_ARRAY_BUFFER, tube.indices)] }

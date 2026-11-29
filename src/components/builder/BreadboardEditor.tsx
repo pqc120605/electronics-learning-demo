@@ -4,7 +4,7 @@ import { componentRegistry } from '../../data/componentRegistry'
 import { boardCapabilityRegistry } from '../../data/boardCapabilityRegistry'
 import { getR2cBreadboard } from '../../data/catalogR2cBoards'
 import { breadboardCounts, breadboardRowsInView, RAIL_IDS, parseHole, type RailId } from '../../lib/breadboardGrid'
-import { esp32C49SeatOf } from '../../lib/esp32C49Mount'
+import { boardC49SeatOf } from '../../lib/c49BoardMount'
 import { occupancy } from '../../lib/mountResolve'
 import { createNetIndexV2 } from '../../lib/circuitNetsV2'
 import type { CircuitDocV2, CircuitEndpointV2 } from '../../lib/circuitDocV2'
@@ -270,7 +270,7 @@ export function BreadboardEditor(props: Props) {
     />
   }
 
-  const pinButtons = doc.parts.filter(part => !esp32C49SeatOf(part, doc.breadboards[0]?.spec)).flatMap(part => componentRegistry.find(def => def.id === part.type)?.pins.map(pin => ({ partId: part.id, pinId: pin.id, label: part.type === 'board' ? props.presentation?.pinLabels[pin.id] ?? pin.label : pin.label })) ?? [])
+  const pinButtons = doc.parts.filter(part => !boardC49SeatOf(part, doc.breadboards[0]?.spec)).flatMap(part => componentRegistry.find(def => def.id === part.type)?.pins.map(pin => ({ partId: part.id, pinId: pin.id, label: part.type === 'board' ? props.presentation?.pinLabels[pin.id] ?? pin.label : pin.label })) ?? [])
 
   const pinPicker = <div className="breadboard-pin-picker" role="group" aria-label="Chân linh kiện và board">
       {pinButtons.map(pin => {

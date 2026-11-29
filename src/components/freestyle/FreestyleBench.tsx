@@ -14,13 +14,13 @@ import type { LivePinState } from '../../lib/avrLiveMachine'
 import { getBrowserStorage } from '../../lib/workspaceStorage'
 import {
   FREESTYLE_STORAGE_KEY, SIGNAL_PINS, SIGNAL_PIN_LABELS, addFreestyleWire, availablePins, buildSampleCircuit, controlsFor, peripheralTypes, peripheralControls, peripheralValue, createEmptyFreestyleDoc, blankFreestyleWorkspace, isBreadboardPart, canChangeFreestyleBreadboard, withFreestyleBreadboard,
-  workspaceWithFreestyleBoard, evaluateFreestyleCircuit, freestyleBoards, freestyleSamples, getFreestyleBoard, getMotorProtection, movePart, changeEsp32C49Seat, updateEsp32C49PinMap,
+  workspaceWithFreestyleBoard, evaluateFreestyleCircuit, freestyleBoards, freestyleSamples, getFreestyleBoard, getMotorProtection, movePart, changeC49BoardSeat, updateC49PinMap,
   parseFreestyleWorkspace, pinDisplayName, placePart, placeableParts, removePartAndWires, rotatePart, sampleCode,
   type ControlState, type FreestyleLanguage, type FreestyleSampleId, type FreestyleWorkspace, type SignalPin,
 } from '../../lib/freestyle/freestyleCircuit'
 import { BreadboardContinuity } from '../CatalogBreadboardExplorer'
 import { getR2cBreadboard, isBreadboardSpec, LEGACY_BREADBOARD, r2cBreadboards, type BreadboardSpec } from '../../data/catalogR2cBoards'
-import { ESP32_C49_COLUMN_RANGE, ESP32_C49_DEFAULT_COLUMN, ESP32_C49_SPEC, esp32C49Contacts, esp32C49Covered, esp32C49SeatOf } from '../../lib/esp32C49Mount'
+import { C49_R2, C49_SPEC, boardC49SeatOf, c49Contacts, c49DemoJumperHoles, c49HoleCovered, c49Position, c49R2Profiles, getC49Fit, getC49R2Profile } from '../../lib/c49BoardMount'
 import { CatalogPartExplorer } from '../CatalogPartExplorer'
 import { R2bBusTrace, R2bCircuitControls } from './R2bCircuitControls'
 import { FreestyleSpiceControls } from './FreestyleSpiceControls'
@@ -101,6 +101,9 @@ const steps: Array<{ id: Step; label: string }> = [
 ]
 const MAX_SERIAL = 8_000
 const rows = 'abcdefghij'
+const selectableBoards = [...freestyleBoards, ...c49R2Profiles
+  .filter(profile => !freestyleBoards.some(board => board.id === profile.workspaceBoardId))
+  .map(profile => getFreestyleBoard(profile.workspaceBoardId))]
 
 function loadDraft(storageKey: string): {raw:string; workspace:FreestyleWorkspace|null}|null {
   try { const raw=getBrowserStorage('localStorage').getItem(storageKey);return raw?{raw,workspace:parseFreestyleWorkspace(raw)}:null } catch { return null }
@@ -145,16 +148,23 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const [tracePopout, setTracePopout] = useState(false)
   const { boardId, doc, pinMap, language, code } = workspace
   const board = getFreestyleBoard(boardId)
-  const seatSupported = boardId === 'esp32-devkit' && doc.breadboards[0]?.spec === ESP32_C49_SPEC
-  const boardSeat = esp32C49SeatOf(doc.parts.find(part => part.type === 'board'), doc.breadboards[0]?.spec)
+  const fit = getC49Fit(boardId)
+  const r2Profile = getC49R2Profile(boardId)
+  const seatSupported = Boolean(fit) && doc.breadboards[0]?.spec === C49_SPEC
+  const boardSeat = boardC49SeatOf(doc.parts.find(part => part.type === 'board'), doc.breadboards[0]?.spec)
+  const seatR2 = boardSeat?.profile === C49_R2
+  const seatName = boardId === 'esp32-devkit' ? 'ESP32' : board.name
+  const firstSeatColumn = fit?.allowedFirstColumnsInclusive[0] ?? 0
+  const lastSeatColumn = fit?.allowedFirstColumnsInclusive[1] ?? 0
+  const seatJumpers = boardSeat && c49DemoJumperHoles(c49Position(boardSeat))
   const [seatColumn, setSeatColumn] = useState<string | null>(null)
   const pickingSeat = seatSupported && seatColumn !== null
   const candidateColumn = Number(seatColumn)
   const validSeatColumn = pickingSeat && Number.isInteger(candidateColumn)
-    && candidateColumn >= ESP32_C49_COLUMN_RANGE[0] && candidateColumn <= ESP32_C49_COLUMN_RANGE[1]
+    && candidateColumn >= firstSeatColumn && candidateColumn <= lastSeatColumn
   const [step, setStep] = useState<Step>(readOnly ? 'code' : started ? 'parts' : 'board')
   const activeSteps = readOnly ? steps.filter(item => item.id === 'code' || item.id === 'observe')
-    : getA12Board(boardId) ? steps.filter(item => item.id !== 'code' && item.id !== 'observe') : steps
+    : getA12Board(boardId) && !seatR2 ? steps.filter(item => item.id !== 'code' && item.id !== 'observe') : steps
   const [tools, setTools] = useState<LocalTools | null>(null)
   const [toolsChecked, setToolsChecked] = useState(false)
   const [running, setRunning] = useState(false)
@@ -239,9 +249,9 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const a10Board = getActiveA10Board(boardId, doc)
   const a11Board = getActiveA11Board(boardId, doc)
   const a12Board = getActiveA12Board(boardId, doc)
-  const canRequestHostedCompiler = !a10Board && !usesPeripheralModel && !readOnly && Boolean(boardId) && board.realEngine === 'avr' && language === 'cpp'
+  const canRequestHostedCompiler = !a10Board && !seatR2 && !usesPeripheralModel && !readOnly && Boolean(boardId) && board.realEngine === 'avr' && language === 'cpp'
   const hostedActive = canRequestHostedCompiler && Boolean(hostedTools?.boards.includes(boardId))
-  const engine = chooseEngine(boardId, language, usesPeripheralModel ? null : hostedActive ? hostedTools : useLocalRuntime ? tools : null, Boolean(importedBootrom))
+  const engine = chooseEngine(boardId, language, usesPeripheralModel || seatR2 ? null : hostedActive ? hostedTools : useLocalRuntime ? tools : null, Boolean(importedBootrom))
 
   async function toggleHostedCompiler(wanted: boolean) {
     setHostedMessage('')
@@ -332,7 +342,9 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     selectParts([])
     setSelectedWireId(null);setPendingEndpoint(null);setWireHistory([])
     setSeatColumn(null)
-    update({ ...result.entry, doc: updateEsp32C49PinMap(result.entry.doc, pinMap) }, {historyReplay:true,renderOnly:result.entry.doc===doc})
+    const restoredSeat = result.entry.doc.parts.find(part => part.boardSeat)?.boardSeat
+    const mapped = restoredSeat?.profile === C49_R2 ? { ...pinMap, ledOut: restoredSeat.pinMap.ledOut } : pinMap
+    update({ ...result.entry, doc: updateC49PinMap(result.entry.doc, mapped), pinMap: mapped }, {historyReplay:true,renderOnly:result.entry.doc===doc})
     setNotice(direction==='undo'?'Đã hoàn tác thay đổi mạch.':'Đã làm lại thay đổi mạch.')
   }
 
@@ -488,7 +500,10 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
 
   async function run(wired?: CoupledHexRun) {
     stop()
-    if(!boardId || getA6Board(boardId) || getA7Board(boardId) || getA8Board(boardId) || boardId === 'stm32-nucleo-l476rg' || boardId === 'esp32-devkitm-1' || getActiveA9Board(boardId, doc) || getActiveA10Board(boardId, doc) || a11Board || getA12Board(boardId) || (!wired && !code.trim()))return
+    if (!boardId || (!wired && !code.trim())) return
+    if (!seatR2 && (getA6Board(boardId) || getA7Board(boardId) || getA8Board(boardId)
+      || boardId === 'stm32-nucleo-l476rg' || boardId === 'esp32-devkitm-1'
+      || getActiveA9Board(boardId, doc) || getActiveA10Board(boardId, doc) || a11Board || getA12Board(boardId))) return
     setCoupledMode(Boolean(wired))
     setCoupledFrame(undefined)
     const runId=generation.current
@@ -505,7 +520,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     latestFrame.current = { pins: {}, serial: '', simMs: 0 }
     setStatus('Đang chuẩn bị…')
     // Shared Arduino code stays in the browser's restricted interpreter until copied explicitly.
-    const checked = wired || usesPeripheralModel ? null : hostedActive ? hostedTools : !useLocalRuntime ? null : toolsChecked ? tools : await detectLocalTools()
+    const checked = wired || usesPeripheralModel || seatR2 ? null : hostedActive ? hostedTools : !useLocalRuntime ? null : toolsChecked ? tools : await detectLocalTools()
     if(runId!==generation.current)return
     let active = true
     const request = new AbortController()
@@ -674,7 +689,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     if (pinMap[signal] === pin) return
     const nextPinMap = { ...pinMap, [signal]: pin }
     if (!boardSeat) { update({ pinMap: nextPinMap }); return }
-    const nextDoc = updateEsp32C49PinMap(doc, nextPinMap)
+    const nextDoc = updateC49PinMap(doc, nextPinMap)
     if (nextDoc === doc) { setNotice('Chân này không có trên mẫu ESP32 đang cắm.'); return }
     update({ pinMap: nextPinMap, doc: nextDoc })
   }
@@ -683,20 +698,20 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     setPendingEndpoint(null)
     setMovingPartId(null)
     setInspectedEndpointKey('')
-    setSeatColumn(String(boardSeat?.column ?? ESP32_C49_DEFAULT_COLUMN))
+    setSeatColumn(String(boardSeat?.column ?? fit?.defaultColumn ?? ''))
     setView('breadboard')
   }
 
   function applyBoardSeat(column: number | null) {
-    const result = changeEsp32C49Seat(workspace, column)
+    const result = changeC49BoardSeat(workspace, column)
     if (result.error) { setNotice(result.error); return }
     setSeatColumn(null)
     setInspectedEndpointKey('')
-    if (result.doc !== doc) updateDoc(result.doc)
+    if (result.doc !== doc) update({ doc: result.doc, ...(result.pinMap ? { pinMap: result.pinMap } : {}) })
     revealMobileCircuit()
-    setNotice(column === null
-      ? 'Đã tháo ESP32. Dây và linh kiện trên breadboard được giữ lại.'
-      : `Đã cắm 30 chân. GND nối tại ${column + 1}a, GPIO23 nối tại ${column + 14}a.`)
+    if (column === null) { setNotice('Đã tháo board. Dây và linh kiện trên breadboard được giữ lại.'); return }
+    const jumpers = c49DemoJumperHoles({ boardId, column })
+    setNotice(`Đã cắm ${seatName}. Nối ${jumpers.label} tại ${jumpers.output} và GND tại ${jumpers.ground}.`)
   }
 
   function addPart(type: string, at?: { col: number; row: number }) {
@@ -737,27 +752,28 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
 
   function selectEndpoint(endpoint: CircuitEndpointV2) {
     if (pickingSeat) {
-      const hole = endpoint.kind === 'hole' ? parseHole(endpoint.holeId, ESP32_C49_SPEC) : null
-      if (hole?.kind === 'grid' && hole.row === 'b'
-        && hole.column >= ESP32_C49_COLUMN_RANGE[0] && hole.column <= ESP32_C49_COLUMN_RANGE[1]) setSeatColumn(String(hole.column))
-      else setNotice('Chọn lỗ hàng b trong cột 6–47, hoặc nhập cột đầu trong bảng Linh kiện.')
+      const hole = endpoint.kind === 'hole' ? parseHole(endpoint.holeId, C49_SPEC) : null
+      if (hole?.kind === 'grid' && hole.row === fit?.terminalRows[0]
+        && hole.column >= firstSeatColumn && hole.column <= lastSeatColumn) setSeatColumn(String(hole.column))
+      else setNotice(`Chọn lỗ hàng ${fit?.terminalRows[0]} trong cột ${firstSeatColumn}–${lastSeatColumn}, hoặc nhập cột đầu trong bảng Linh kiện.`)
       return true
     }
     if (boardSeat && endpoint.kind === 'pin' && endpoint.partId === 'board') {
-      const contact = esp32C49Contacts(boardSeat.column).find(({ pin }) => pin.id === endpoint.pinId)
+      const contact = c49Contacts(c49Position(boardSeat)).find(({ id }) => id === endpoint.pinId)
       setPendingEndpoint(null)
       if (contact) {
-        setInspectedEndpointKey(`board:${contact.pin.id}`)
+        const pinLabel = freestylePresentation(boardId, pinMap, doc).model.pins.find(pin => pin.id === contact.id)?.label ?? contact.fallbackLabel ?? contact.id
+        setInspectedEndpointKey(`board:${contact.id}`)
         setNotice(contact.exposedHoleId
-          ? `${contact.pin.label} đã cắm tại ${contact.holeId.slice(4)}. Nối jumper vào lỗ ${contact.exposedHoleId.slice(4)}.`
-          : `${contact.pin.label} đã cắm tại ${contact.holeId.slice(4)}. Hàng này nằm sát mép breadboard.`)
+          ? `${pinLabel} đã cắm tại ${contact.holeId.slice(4)}. Nối jumper vào lỗ ${contact.exposedHoleId.slice(4)}.`
+          : `${pinLabel} đã cắm tại ${contact.holeId.slice(4)}. Hàng này nằm sát mép breadboard.`)
       }
       return true
     }
     if (boardSeat && endpoint.kind === 'hole') {
-      const hole = parseHole(endpoint.holeId, ESP32_C49_SPEC)
-      if (hole?.kind === 'grid' && esp32C49Covered(boardSeat, hole)) {
-        setNotice('Lỗ này nằm dưới ESP32. Chọn lỗ trống bên ngoài thân board.')
+      const hole = parseHole(endpoint.holeId, C49_SPEC)
+      if (hole?.kind === 'grid' && c49HoleCovered(boardSeat, hole)) {
+        setNotice('Lỗ này nằm dưới board. Chọn lỗ trống bên ngoài thân board.')
         return true
       }
     }
@@ -816,7 +832,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const a8Board = getActiveA8Board(boardId, doc)
   const a9Board = getActiveA9Board(boardId, doc)
   const localFixture = a3Board || a4Board || a5Board || a6Board || a7Board || a8Board || a9Board || a10Board || a11Board
-  const isFixedFirmwareFixture = boardId === a2BoardId || Boolean(localFixture || a12Board)
+  const isFixedFirmwareFixture = !seatR2 && (boardId === a2BoardId || Boolean(localFixture || a12Board))
   const a6OnlyBoard = Boolean(getA6Board(boardId))
   const fixedFixtureStage = a11Board ? 'A11' : a10Board ? 'A10' : a9Board ? 'A9' : a8Board ? 'A8' : a7Board ? 'A7' : a6Board ? 'A6' : a5Board ? 'A5' : a4Board ? 'A4' : a3Board ? 'A3' : 'A2'
   const fixtureButton = a11Board ? a11ButtonId : a10Board ? a10ButtonId : a9Board ? a9ButtonId : a8Board ? a8ButtonId : a7Board ? a7ButtonId : a6Board ? a6ButtonId : a5Board ? a5ButtonId : a4Board ? a4ButtonId : a3Board ? a3ButtonId : a2ButtonId
@@ -851,6 +867,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     && (workspace.sampleId === 'button-led' || workspace.sampleId === 'keypad-five' || workspace.sampleId === 'dht-demo')
   const pythonAvailable = Boolean(importedBootrom || useLocalRuntime && tools?.rp2040Bootrom)
   const runBlockedReason = !boardId ? 'Chọn board trước khi chạy hoặc dựng mạch mẫu.'
+    : seatR2 && !isFixedFirmwareFixture ? (code.trim() ? '' : 'Viết code Arduino C++ để chạy mạch LED.')
     : getA8Board(boardId) && !canOpenFirmwareFixture() ? 'Mạch UNO R4 A8 chạy trên bản local.'
     : getA7Board(boardId) && !canOpenFirmwareFixture() ? 'Mạch STM32 A7 chạy trên bản local.'
     : a6OnlyBoard && !canOpenFirmwareFixture() ? 'Mạch RP2350 A6 chạy trên bản local.'
@@ -986,7 +1003,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
             {a5Board && <p className="freestyle-note">{a5Board.name} · 3,3 V · Mạch A5</p>}
             {a4Board && <p className="freestyle-note">{a4Board.name} · 3,3 V · Mạch A4</p>}
             {a3Board && <p className="freestyle-note">{a3Board.name} · 3,3 V · Mạch A3</p>}
-            {freestyleBoards.map(item => <label key={item.id} className={item.id === boardId ? 'is-selected' : ''}
+            {selectableBoards.map(item => <label key={item.id} className={item.id === boardId ? 'is-selected' : ''}
               onPointerDown={() => { boardPointer.current = true }} onPointerCancel={() => { boardPointer.current = false }} onKeyDown={() => { boardPointer.current = false }}>
               <input type="radio" name="freestyle-board" value={item.id} checked={item.id === boardId} onChange={() => {
                 const reveal = boardPointer.current
@@ -998,8 +1015,8 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
           </fieldset>
           {boardId && <><button type="button" className="freestyle-button" onClick={() => setStep('parts')}>Tiếp theo: Thêm linh kiện</button><div className="freestyle-pinmap">
             <h3>Chân board dùng trong mạch</h3>
-            <p>Dây nối vào chân “GPIO LED”, “GPIO IN”… của board. Chọn số chân thật tương ứng trong code.</p>
-            {wiredSignals.map(signal => {
+            <p>{seatR2 ? "Mạch thử trên #239 dùng chân LED và GND theo cấu hình board." : "Dây nối vào chân GPIO LED, GPIO IN… của board. Chọn số chân thật tương ứng trong code."}</p>
+            {(seatR2 ? [] : wiredSignals).map(signal => {
               const choices = availablePins(boardId, signal)
               return <label key={signal}>{SIGNAL_PIN_LABELS[signal]}
                 <select value={pinMap[signal]} onChange={event => setPin(signal, Number(event.target.value))}>
@@ -1023,20 +1040,21 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
             </select>
           </label>
           {!canChangeFreestyleBreadboard(doc) && <p className="freestyle-hint">Chọn mẫu khác sẽ sao lưu bản nháp và mở mạch mới.</p>}
-          {!readOnly && seatSupported && <div className="freestyle-selected" role="group" aria-label="Cắm ESP32 lên Adafruit #239">
-            {boardSeat && <p>Đã cắm 30 chân tại cột {boardSeat.column}. Nối GPIO23 tại {boardSeat.column + 14}a và GND tại {boardSeat.column + 1}a.</p>}
+          {!readOnly && seatSupported && <div className="freestyle-selected" role="group" aria-label={`Cắm ${seatName} lên Adafruit #239`}>
+            {boardSeat && seatJumpers && <p>Đã cắm {r2Profile?.contacts.length ?? 30} chân tại cột {boardSeat.column}. Nối {seatJumpers.label} tại {seatJumpers.output} và GND tại {seatJumpers.ground}.</p>}
+            {r2Profile?.header.mode === "add-male" && <p className="freestyle-hint">Cấu hình cắm dùng hai dãy header đực đã gắn.</p>}
             {pickingSeat ? <>
-              <label className="freestyle-filter">Cột đầu của ESP32
-                <input type="number" min={ESP32_C49_COLUMN_RANGE[0]} max={ESP32_C49_COLUMN_RANGE[1]} value={seatColumn} onChange={event => setSeatColumn(event.target.value)} />
+              <label className="freestyle-filter">Cột đầu của {seatName}
+                <input type="number" min={firstSeatColumn} max={lastSeatColumn} value={seatColumn} onChange={event => setSeatColumn(event.target.value)} />
               </label>
-              <p className="freestyle-hint">Chọn cột 6–47 hoặc bấm lỗ hàng b trên mạch 2D. USB hướng về phía cột nhỏ.</p>
+              <p className="freestyle-hint">Chọn cột {firstSeatColumn}–{lastSeatColumn} hoặc bấm lỗ hàng {fit?.terminalRows[0]} trên mạch 2D. USB hướng về phía cột nhỏ.</p>
               <div className="freestyle-selected-actions">
-                <button type="button" disabled={!validSeatColumn || running || preparing} onClick={() => applyBoardSeat(candidateColumn)}>Xác nhận cắm ESP32</button>
-                <button type="button" onClick={() => setSeatColumn(null)}>Hủy đặt ESP32</button>
+                <button type="button" disabled={!validSeatColumn || running || preparing} onClick={() => applyBoardSeat(candidateColumn)}>Xác nhận cắm {seatName}</button>
+                <button type="button" onClick={() => setSeatColumn(null)}>Hủy đặt {seatName}</button>
               </div>
             </> : <div className="freestyle-selected-actions">
-              <button type="button" disabled={running || preparing} onClick={startBoardSeat}>{boardSeat ? 'Dời ESP32' : 'Cắm lên breadboard'}</button>
-              {boardSeat && <button type="button" disabled={running || preparing} onClick={() => applyBoardSeat(null)}>Tháo ESP32 khỏi breadboard</button>}
+              <button type="button" disabled={running || preparing} onClick={startBoardSeat}>{boardSeat ? `Dời ${seatName}` : 'Cắm lên breadboard'}</button>
+              {boardSeat && <button type="button" disabled={running || preparing} onClick={() => applyBoardSeat(null)}>Tháo {seatName} khỏi breadboard</button>}
             </div>}
           </div>}
           {getR2cBreadboard(doc.breadboards[0]?.spec) && <BreadboardContinuity doc={doc} disabled={running || preparing} />}

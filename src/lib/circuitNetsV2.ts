@@ -4,7 +4,7 @@ import { footprintHoles, resolvePartGeometry, type CircuitRegistryEntry } from '
 import { isBreadboardSpec, LEGACY_BREADBOARD } from '../data/catalogR2cBoards'
 import { allBreadboardHoles, formatHole, holeNet, parseHole, snapNearest } from './breadboardGrid'
 import type { CircuitDocV2, CircuitEndpointV2 } from './circuitDocV2'
-import { esp32C49AliasPads, esp32C49Contacts, esp32C49SeatOf } from './esp32C49Mount'
+import { c49AliasPads, c49Contacts, boardC49SeatOf, c49Position } from './c49BoardMount'
 
 export type CircuitNetV2 = {
   key: string
@@ -96,15 +96,15 @@ export function createNetIndexV2(doc: CircuitDocV2, registry: readonly CircuitRe
 
   // Component legs join their stable pin IDs to the physical holes they occupy.
   for (const part of parts) {
-    const seat = esp32C49SeatOf(part, spec)
+    const seat = boardC49SeatOf(part, spec)
     if (seat && breadboard) {
-      for (const { pin, holeId } of esp32C49Contacts(seat.column)) {
-        const key = `${part.id}:${pin.id}`
+      for (const { id, holeId } of c49Contacts(c49Position(seat))) {
+        const key = `${part.id}:${id}`
         add(key)
         union(key, holeId)
       }
       const aliases = registry.find(item => item.id === part.type)?.pins.map(pin => pin.id) ?? []
-      for (const { alias, pad } of esp32C49AliasPads(seat, aliases)) union(`${part.id}:${alias}`, `${part.id}:${pad}`)
+      for (const { alias, pad } of c49AliasPads(seat, aliases)) union(`${part.id}:${alias}`, `${part.id}:${pad}`)
     }
     const geometry = resolvePartGeometry(part.type, doc.lessonId, registry)
     const legs = geometry?.legsMm ?? []

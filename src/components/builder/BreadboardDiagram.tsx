@@ -276,7 +276,7 @@ export function BreadboardDiagram({ doc, presentation, seatPreview, selectedWire
         </g>}
         {board && <g className="diagram-board" data-diagram-part={board.id} data-board-seated={diagram.boardSeated}>
           <g className="diagram-board-body-control" role="button" tabIndex={0} aria-label={`Thông tin ${presentation?.name ?? 'board'}`} onClick={() => onSelectPart(board.id)} onKeyDown={event => selectByKeyboard(event, () => onSelectPart(board.id))}>
-            {presentation ? <FreestyleBoardArt view={presentation} {...diagram.board} seated={diagram.boardSeated} /> : <>
+            {presentation ? <FreestyleBoardArt view={presentation} {...diagram.board} seated={diagram.boardSeated} rotation={diagram.boardRotation} /> : <>
             <rect x={diagram.board.x} y={diagram.board.y} width={diagram.board.width} height={diagram.board.height} rx="18" />
             <rect className="diagram-board-module" x={diagram.board.x + 43} y={diagram.board.y + 22} width={126} height={66} rx="9" />
             <path className="diagram-board-antenna" d={`M${diagram.board.x + 70} ${diagram.board.y + 48}h72`} />
