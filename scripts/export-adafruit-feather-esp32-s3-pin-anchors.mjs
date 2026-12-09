@@ -33,16 +33,31 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const round = (value) => +value.toFixed(4)
 const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w]+)="([^"]*)"/g)].map((match) => [match[1], match[2]]))
-const server = await createServer({ configFile: 'vite.config.ts', logLevel: 'silent', server: { middlewareMode: true } })
+function verifiedSources(config) {
+  const inventory = JSON.parse(readFileSync(config.inventory, 'utf8'))
+  const cadBytes = readFileSync(config.cad)
+  const glbBytes = readFileSync(config.glb)
+  const rawCadSha256 = sha256(cadBytes)
+  const normalizedLfCadSha256 = sha256(cadBytes.toString('utf8').replace(/\r\n/g, '\n'))
+  // Historical inventory records use LF-normalized Eagle source checksums.
+  // Accept that exact convention, never other whitespace/content changes.
+  if (rawCadSha256 !== inventory.boardCadSha256 && normalizedLfCadSha256 !== inventory.boardCadSha256) throw new Error(`${config.id}: Eagle CAD hash không khớp inventory.`)
+  if (sha256(glbBytes) !== inventory.modelSha256) throw new Error(`${config.id}: GLB hash không khớp inventory.`)
+  return { inventory, cadBytes, glbBytes, rawCadSha256, normalizedLfCadSha256 }
+}
+if (process.argv.includes('--verify-source')) {
+  for (const config of boards) {
+    const result = verifiedSources(config)
+    console.log(JSON.stringify({ boardId: config.id, rawCadSha256: result.rawCadSha256, normalizedLfCadSha256: result.normalizedLfCadSha256, glbSha256: result.inventory.modelSha256, mode: 'read-only' }))
+  }
+  process.exit(0)
+}
+const server = await createServer({ configFile: false, envDir: false, cacheDir: '.tmp/feather-pin-export-cache', logLevel: 'silent', server: { middlewareMode: true, hmr: false } })
 
 try {
   const { parseBoardGlb } = await server.ssrLoadModule('/src/components/board/glbParser.ts')
   for (const config of boards) {
-    const inventory = JSON.parse(readFileSync(config.inventory, 'utf8'))
-    const cadBytes = readFileSync(config.cad)
-    const glbBytes = readFileSync(config.glb)
-    if (sha256(cadBytes) !== inventory.boardCadSha256) throw new Error(`${config.id}: Eagle CAD hash không khớp inventory.`)
-    if (sha256(glbBytes) !== inventory.modelSha256) throw new Error(`${config.id}: GLB hash không khớp inventory.`)
+    const { inventory, cadBytes, glbBytes } = verifiedSources(config)
     const cad = cadBytes.toString('utf8')
     const elements = new Map([...cad.matchAll(/<element\b[^>]*>/g)].map((match) => {
       const element = attributes(match[0])

@@ -50,7 +50,7 @@ test('rejects a v2 bundle with a noncanonical key or metadata that disagrees wit
   assert.throws(() => api.parseClassroomKitBundle(JSON.stringify({ ...base, variantOverrides: { 'resistor:ohm:10000': { value: 220, unit: 'ohm', package: 'unknown', quantity: 2 } } })), /bomKey|trị số/i)
 })
 
-test('shows analog-ldr 10 kΩ from its circuit value and keeps unspecified resistors unknown', () => {
+test('legacy v1/v2 fixture shows analog-ldr 10 kΩ and keeps unspecified resistors unknown', () => {
   const rows = api.getKitInventory(['analog-ldr'], 3)
   const known = rows.find(row => row.bomKey === 'resistor:ohm:10000')
   const unknown = rows.find(row => row.componentId === 'resistor')
@@ -61,7 +61,7 @@ test('shows analog-ldr 10 kΩ from its circuit value and keeps unspecified resis
   assert.equal(rows.some(row => row.bomKey === 'resistor:ohm:220'), false)
 })
 
-test('applies variant quantities by bomKey without collapsing different resistor values', () => {
+test('legacy v1/v2 fixture applies variant quantities without collapsing unknown resistors', () => {
   const variantOverrides = {
     'resistor:ohm:10000': { value: 10000, unit: 'ohm', package: 'unknown', quantity: 9 },
   }

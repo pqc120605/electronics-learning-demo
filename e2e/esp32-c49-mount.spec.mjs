@@ -1,8 +1,16 @@
 import { expect, test } from '@playwright/test'
 
+// Local-only regression isolation: never compile on an external service.
+test.beforeEach(async({page})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort())
+ await page.route('**/api/local-tools/**',route=>route.fulfill({status:404,body:'Local-only test: no tool service'}))
+})
+
 for (const width of [1440, 375]) {
   test(`ESP32 mounts on Adafruit #239 and drives a wired LED at ${width} px`, async ({ page }, testInfo) => {
-    test.setTimeout(75_000)
+    // Full mount/unmount/undo/run/reload journey; individual actions stay bounded.
+    test.setTimeout(110_000)
+    page.setDefaultTimeout(12_000)
     await page.setViewportSize({ width, height: 900 })
     await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
     await page.goto('/build/freestyle')
@@ -33,7 +41,8 @@ for (const width of [1440, 375]) {
     }
     await confirm.click()
     await expect(slot).toHaveAttribute('data-board-seated', 'true')
-    await expect(slot.locator('image')).toHaveAttribute('transform', /^rotate\(180 /)
+    const artBasis=await slot.locator('image').evaluate(image=>{const m=image.getCTM();if(!m)throw Error('Board image transform unavailable');const x=Math.hypot(m.a,m.b),y=Math.hypot(m.c,m.d);return[m.a/x,m.b/x,m.c/y,m.d/y]})
+    for(const [index,expected]of [-1,0,0,-1].entries())expect(artBasis[index]).toBeCloseTo(expected,5)
     await expect(svg.locator('[data-seated-hole]')).toHaveCount(30)
     await expect(endpoint('board:right-15')).toHaveAttribute('data-exposed-hole', 'bb1:22a')
     await expect(endpoint('board:left-1').and(svg.locator('[data-exposed-hole]'))).toHaveCount(0)
@@ -42,12 +51,12 @@ for (const width of [1440, 375]) {
     await endpoint('board:right-15').click()
     await expect(endpoint('board:right-15')).toHaveAttribute('aria-pressed', 'true')
 
-    await page.getByRole('tab', { name: 'Thêm linh kiện' }).click()
+    await page.getByRole('tab', { name: /Thêm linh kiện/ }).click()
     await seat.getByRole('button', { name: 'Dời ESP32' }).click()
     await column.fill('9')
     await confirm.click()
     await expect(endpoint('board:right-15')).toHaveAttribute('data-exposed-hole', 'bb1:23a')
-    await page.getByRole('tab', { name: 'Thêm linh kiện' }).click()
+    await page.getByRole('tab', { name: /Thêm linh kiện/ }).click()
     await seat.getByRole('button', { name: 'Dời ESP32' }).click()
     await column.fill('8')
     await confirm.click()
@@ -58,10 +67,22 @@ for (const width of [1440, 375]) {
     await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
     await scene.getByRole('button', { name: 'Nhìn từ trên' }).click()
     await page.screenshot({ path: testInfo.outputPath('esp32-mounted-3d.png') })
+    await scene.getByText(/^Chọn chân trong 3D/).click()
+    const mountedPin = scene.locator('button[data-pin-key="board:right-15"]')
+    const connect = scene.getByRole('button', { name: /^Nối dây tại / })
+    const draft = () => page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
+    const beforeConnect = await draft()
+    await mountedPin.click()
+    await connect.click()
+    await expect(scene.getByText('Đang nối từ Lỗ 22a', { exact: true })).toBeVisible()
+    await mountedPin.click()
+    await connect.click()
+    await expect(scene.getByRole('button', { name: 'Hủy nối dây', exact: true })).toHaveCount(0)
+    expect(await draft()).toBe(beforeConnect)
     await page.getByRole('button', { name: 'Lắp mạch 2D' }).click()
-    await page.getByRole('tab', { name: 'Thêm linh kiện' }).click()
+    await page.getByRole('tab', { name: /Thêm linh kiện/ }).click()
     await page.getByRole('button', { name: 'Thêm Điện trở 220 Ω', exact: true }).click()
-    await page.getByRole('tab', { name: 'Thêm linh kiện' }).click()
+    await page.getByRole('tab', { name: /Thêm linh kiện/ }).click()
     await page.getByRole('button', { name: 'Thêm LED', exact: true }).click()
     await fit.click()
 
@@ -83,7 +104,7 @@ for (const width of [1440, 375]) {
     await page.screenshot({ path: testInfo.outputPath('esp32-mounted-led-2d.png') })
     await stop()
 
-    await page.getByRole('tab', { name: 'Thêm linh kiện' }).click()
+    await page.getByRole('tab', { name: /Thêm linh kiện/ }).click()
     await seat.getByRole('button', { name: 'Tháo ESP32 khỏi breadboard' }).click()
     await expect(slot).toHaveAttribute('data-board-seated', 'false')
     await expect(wires).toHaveCount(3)

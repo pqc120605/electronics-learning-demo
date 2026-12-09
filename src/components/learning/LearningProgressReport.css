@@ -1,0 +1,28 @@
+.learning-progress-report {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--border, #c7cdd5);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  color: var(--text, #172b3a);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.learning-progress-report h2 { margin: 0 0 12px; font-size: clamp(1.2rem, 3vw, 1.6rem); }
+.learning-progress-report p { max-width: 85ch; line-height: 1.6; }
+.learning-progress-report button, .learning-progress-report input { max-width: 100%; min-height: 44px; font: inherit; }
+.learning-progress-report button { white-space: normal; }
+.learning-progress-report :is(button, input):focus-visible { outline: 3px solid #1364c4; outline-offset: 3px; }
+.learning-progress-report-file { display: grid; gap: 10px; font-weight: 600; }
+.learning-progress-report input[type="file"] { width: 100%; min-width: 0; padding: 8px 0; }
+.learning-progress-report-preview { margin-top: 20px; padding-top: 8px; border-top: 1px solid var(--border, #c7cdd5); }
+.learning-progress-report-error { color: #9e2020; font-weight: 600; }
+.learning-progress-report-stale { padding: 12px; border-left: 4px solid #aa6400; background: #fff7e5; color: #613b00; }
+.learning-progress-report-table { width: 100%; }
+.learning-progress-report table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.learning-progress-report caption { text-align: left; font-weight: 600; padding: 10px 0; }
+.learning-progress-report :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--border, #c7cdd5); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.learning-progress-report-attempts { padding-left: 22px; }
+.learning-progress-report-attempts li { margin-bottom: 16px; }
+.learning-progress-report-attempts :is(strong, span, time) { display: block; line-height: 1.6; }
+@media print { .learning-progress-report :is(button, .learning-progress-report-file, #learning-progress-file-help) { display: none; } }

@@ -1,0 +1,775 @@
+{
+  "revision": "MM-UNO-ANNULAR-PASSIVE-CONTACTS-R11",
+  "approvalSha256": "a6bfe8684ff8316a265e7349fdf65823dd03cca1ffd29de0ed9957e71d40a46c",
+  "boardId": "arduino-uno-r3",
+  "assetPath": "/models/arduino-uno-r3.glb",
+  "assetSha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6",
+  "sources": [
+    {
+      "path": "docs/research/2026-11-30-uno-annular-canonical-surface-evidence-r11.json",
+      "sha256": "85cf18a5f7f07db3aec09b4354e2f49c0593e58f35962dc779f646a023c38ba5"
+    },
+    {
+      "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+      "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e"
+    },
+    {
+      "path": "assets/boards/arduino-reference/upstream-cad/UNO-TH_Rev3e.brd",
+      "sha256": "a115d48c855c442eb0d030765d64db444b462bae3a3c9433b1d4fec420d6d9b1"
+    },
+    {
+      "path": "public/models/arduino-uno-r3.glb",
+      "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6"
+    },
+    {
+      "path": "src/data/arduino-header-pins.json",
+      "sha256": "4a70d5ace17d471953e5f5686fd39046e294bb780e20b3dede9d538d63756f92"
+    },
+    {
+      "path": "src/data/benchBoardAuxPinsR2.json",
+      "sha256": "6b7016ae374110af580b2c39ee20525a518ae4998d28b79cb1d3905d49e9766e"
+    },
+    {
+      "path": "src/data/arduinoFlatContactsR8.json",
+      "sha256": "ae7d994d2d5ac83394c57947455fa76fc6ef3fc1a301671ed7bfcd3fe6214aa4"
+    },
+    {
+      "path": "docs/research/2026-11-30-uno-annular-contact-audit-r11.json",
+      "sha256": "a6b4cb011f9558ddab30978163a1f1554aa00010fbb9b34e3ca3b07fba54a236"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "aux-r11-jp2-1",
+      "canonicalReference": "JP2",
+      "canonicalPad": "1",
+      "sourceNet": "PB4",
+      "anchorMm": [
+        135.0391,
+        -0.03999999898951501,
+        91.7956
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.1",
+          "net": "PB4",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB4.X",
+          "net": "PB4",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-jp2-2",
+      "canonicalReference": "JP2",
+      "canonicalPad": "2",
+      "sourceNet": "PB6",
+      "anchorMm": [
+        132.4991,
+        -0.03999999898951501,
+        91.7956
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.2",
+          "net": "PB6",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB6.X",
+          "net": "PB6",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-jp2-3",
+      "canonicalReference": "JP2",
+      "canonicalPad": "3",
+      "sourceNet": "PB5",
+      "anchorMm": [
+        135.0391,
+        -0.03999999898951501,
+        89.2556
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.3",
+          "net": "PB5",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB5.X",
+          "net": "PB5",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-jp2-4",
+      "canonicalReference": "JP2",
+      "canonicalPad": "4",
+      "sourceNet": "PB7",
+      "anchorMm": [
+        132.4991,
+        -0.03999999898951501,
+        89.2556
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.4",
+          "net": "PB7",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB7.X",
+          "net": "PB7",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-x2-1",
+      "canonicalReference": "X2",
+      "canonicalPad": "1",
+      "sourceNet": "XUSB",
+      "anchorMm": [
+        122.7311,
+        -0.03999999898951501,
+        94.8236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_XUSB0.X",
+          "net": "XUSB",
+          "sourceAnnotationXzMm": [
+            122.7201,
+            94.8436
+          ],
+          "deltaToCanonicalXzMm": [
+            0.011,
+            -0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-x2-2",
+      "canonicalReference": "X2",
+      "canonicalPad": "2",
+      "sourceNet": "D-",
+      "anchorMm": [
+        122.7311,
+        -0.03999999898951501,
+        92.3236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_D-0.X",
+          "net": "D-",
+          "sourceAnnotationXzMm": [
+            122.7201,
+            92.3036
+          ],
+          "deltaToCanonicalXzMm": [
+            0.011,
+            0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-x2-3",
+      "canonicalReference": "X2",
+      "canonicalPad": "3",
+      "sourceNet": "D+",
+      "anchorMm": [
+        120.7311,
+        -0.03999999898951501,
+        92.3236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_D+0.X",
+          "net": "D+",
+          "sourceAnnotationXzMm": [
+            120.1801,
+            92.3036
+          ],
+          "deltaToCanonicalXzMm": [
+            0.551,
+            0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-x2-4",
+      "canonicalReference": "X2",
+      "canonicalPad": "4",
+      "sourceNet": "UGND",
+      "anchorMm": [
+        120.7311,
+        -0.03999999898951501,
+        94.8236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_UGND0.X",
+          "net": "UGND",
+          "sourceAnnotationXzMm": [
+            120.1801,
+            94.8436
+          ],
+          "deltaToCanonicalXzMm": [
+            0.551,
+            -0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-y1-1",
+      "canonicalReference": "Y1",
+      "canonicalPad": "1",
+      "sourceNet": "XT2",
+      "anchorMm": [
+        135.6741,
+        -0.03999999898951501,
+        105.5116
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT4.X",
+          "net": "XT2",
+          "sourceAnnotationXzMm": [
+            135.6741,
+            105.5116
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-y1-2",
+      "canonicalReference": "Y1",
+      "canonicalPad": "2",
+      "sourceNet": "XT1",
+      "anchorMm": [
+        130.5941,
+        -0.03999999898951501,
+        105.5116
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT3.X",
+          "net": "XT1",
+          "sourceAnnotationXzMm": [
+            130.5941,
+            105.5116
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-zu4-10",
+      "canonicalReference": "ZU4",
+      "canonicalPad": "10",
+      "sourceNet": "XTAL2",
+      "anchorMm": [
+        154.2161,
+        -0.03999999898951501,
+        111.4806
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        2.1336,
+        1.4224
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT2.X",
+          "net": "XTAL2",
+          "sourceAnnotationXzMm": [
+            154.2161,
+            111.4806
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.7112,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    },
+    {
+      "id": "aux-r11-zu4-9",
+      "canonicalReference": "ZU4",
+      "canonicalPad": "9",
+      "sourceNet": "XTAL1",
+      "anchorMm": [
+        156.7561,
+        -0.03999999898951501,
+        111.4806
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        2.1336,
+        1.4224
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT1.X",
+          "net": "XTAL1",
+          "sourceAnnotationXzMm": [
+            156.7561,
+            111.4806
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.7112,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false,
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceCopperNodes": [
+        "=>[0:1:1:16]"
+      ]
+    }
+  ]
+}

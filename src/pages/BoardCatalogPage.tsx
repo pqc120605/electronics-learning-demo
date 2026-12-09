@@ -1,3 +1,4 @@
+import {BoardCadPadTable} from '../components/board/BoardCadPadTable'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { boards } from '../data/boards'
@@ -9,6 +10,7 @@ import { BoardModelEvidencePanel } from '../components/board/BoardModelEvidenceP
 import { BoardPinoutExplorer } from '../components/board/BoardPinoutExplorer'
 import { BoardAuxConnectors } from '../components/board/BoardAuxConnectors'
 import { getAnchoredAuxPins, getBoardAuxConnectors } from '../lib/boardAuxConnectors'
+import {isNanoEveryR26Pin,nanoEveryR26Target} from '../lib/nanoEveryUsbTestpointsR26'
 import { a2BoardId, a2FixtureId } from '../lib/freestyle/a2C3Fixture'
 import { canOpenFirmwareFixture } from '../lib/freestyle/firmwareDelivery'
 import { getA3Board } from '../lib/freestyle/a3EspProfiles'
@@ -22,8 +24,8 @@ import { getA10Board } from '../lib/freestyle/a10AvrRuntime'
 import { getA11Board } from '../lib/freestyle/a11EspRuntime'
 import { getA12Board } from '../lib/freestyle/a12Profiles'
 import type { BoardModelManifest } from '../components/board/boardSceneTypes'
+import { boardFeatureById, type BoardInspectionFeature } from '../lib/boardInspection'
 import { getBoardModelEvidence } from '../data/boardModelSources'
-import { esp32DevkitModel } from '../data/esp32DevkitModel'
 import { simulationTargets } from '../data/simulationTargets'
 import { CapabilityLegend } from '../components/CapabilityBadge'
 import { BoardCatalogMedia } from '../components/board/BoardCatalogMedia'
@@ -38,7 +40,11 @@ import { getDocumentedPinForNet } from '../lib/boardPadPinout'
 import { canExploreBoardPinout } from '../lib/boardPinoutPresentation'
 import { matchesCatalogSearch } from '../lib/catalogSearch'
 import { getBoardTopView } from '../lib/boardTopView'
-import { boardCatalogModelIds as cadBoardIds, loadBoardCatalogModel } from '../lib/boardCatalogModels'
+import { boardCatalogModelIds as cadBoardIds, loadBoardInspectionForAsset, loadLatestBoardCatalogModel } from '../lib/boardCatalogModels'
+import { getPartitionedArduinoAsset, hasSourcePrimitiveModel } from '../lib/sourcePrimitiveInspection'
+import { isXiaoC3ReferenceBoard } from '../lib/xiaoC3SwitchReferenceR33'
+import { getAdditionalSourcePadLookup } from '../lib/sourceBoardInspection'
+import {getJ5R21Target} from '../lib/j5MeasurementContactsR21'
 import './BoardCatalogPage.css'
 
 const BoardTopInspector = lazy(() => import('../components/board/BoardTopInspector'))
@@ -55,7 +61,8 @@ export function BoardCatalogPage() {
   const [family, setFamily] = useState('Tất cả')
   const [compare, setCompare] = useState<string[]>(['arduino-uno-r3', 'esp32-devkit'])
   const [hoveredCadFeatureId, setHoveredCadFeatureId] = useState('')
-  const [loadedModel, setLoadedModel] = useState<{ boardId: string; manifest?: BoardModelManifest }>()
+  const [loadedModel, setLoadedModel] = useState<{ boardId: string; attempt: number; manifest?: BoardModelManifest; inspectionFeatures?: BoardInspectionFeature[] }>()
+  const [inspectionAttempt, setInspectionAttempt] = useState(0)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const filtered = useMemo(() => boards.filter((board) => {
     const text = `${board.id} ${board.name} ${board.mcu ?? ''} ${board.revision ?? ''} ${board.description}`
@@ -68,25 +75,51 @@ export function BoardCatalogPage() {
   const link = resolveBoardLink(requestedBoardId, knownBoardIds, cadBoardIds, 'esp32-devkit')
   const activeBoard = boards.find((board) => board.id === link.boardId)!
   const activeFreestyleBoardId = getFreestyleBoardId(activeBoard.id)
-  const loadModel = isDetail && link.boardId !== 'esp32-devkit' && cadBoardIds.has(link.boardId)
-  const baseManifest = isDetail && link.boardId === 'esp32-devkit' ? esp32DevkitModel
-    : loadedModel?.boardId === link.boardId ? loadedModel.manifest : undefined
-  const auxSelected = searchParams.get('pin')?.startsWith('aux-') === true
-  const manifest = useMemo(() => baseManifest && auxSelected && baseManifest.pinPicking
-    ? { ...baseManifest, pins: [...baseManifest.pins, ...getAnchoredAuxPins(activeBoard.id, activeBoard.revision ?? activeBoard.name)] }
-    : baseManifest, [activeBoard.id, activeBoard.name, activeBoard.revision, auxSelected, baseManifest])
-  const auxGroups = useMemo(() => getBoardAuxConnectors(activeBoard.id), [activeBoard.id])
+  const loadModel = isDetail && cadBoardIds.has(link.boardId)
+  const loadedBoard = loadedModel?.boardId === link.boardId ? loadedModel : undefined
+  const baseManifest = loadedBoard?.manifest
+  const manifest = useMemo(() => {
+    if (!baseManifest?.pinPicking) return baseManifest
+    const existingIds = new Set(baseManifest.pins.map(pin => pin.id))
+    const auxiliaryPins = getAnchoredAuxPins(activeBoard.id, activeBoard.revision ?? activeBoard.name)
+      .filter(pin => !existingIds.has(pin.id))
+    return auxiliaryPins.length ? { ...baseManifest, pins: [...baseManifest.pins, ...auxiliaryPins] } : baseManifest
+  }, [activeBoard.id, activeBoard.name, activeBoard.revision, baseManifest])
+  const auxGroups = useMemo(() => {
+    const groups=getBoardAuxConnectors(activeBoard.id),target=getJ5R21Target(activeBoard.id)
+    if(activeBoard.id===nanoEveryR26Target.boardId&&baseManifest){
+      const contacts=baseManifest.pins.filter(pin=>isNanoEveryR26Pin(pin.id))
+      if(contacts.length===2)return [...groups,{
+        id:'USB-TP',title:'Testpoint USB mặt dưới',source:groups.find(group=>group.id==='J2')?.source??'',
+        note:'Hai pad hàn thụ động nối với đường USB của SAMD11 theo Gerber và IPC của Nano Every V4.0.',
+        pins:contacts.map(pin=>({id:pin.id,label:pin.label,role:'passive' as const,netName:pin.netName,anchor:pin.anchor})),
+      }]
+    }
+    if(!target||!baseManifest?.pins.some(pin=>pin.id==='aux-j5-1'))return groups
+    return groups.map(group=>group.id!=='J5'?group:{...group,title:'J5 · Hai tiếp điểm hàn R21',
+      note:'Hai pad hàn thụ động theo PCB/schematic nguồn: chưa có model đầu cắm hoặc shunt. Không tự nối hai net hay cấp nguồn; chưa mô phỏng đường nguồn nội bộ hoặc đo dòng. Mạch A3 lịch sử giữ nguyên cấu hình riêng. Chưa kiểm chứng board thật.',
+      pins:target.contacts.map(contact=>({id:contact.id,number:contact.pad,label:contact.sourceNet,role:'passive' as const,netName:contact.sourceNet,anchor:contact.logicalAnchorMm.map(v=>v/1000) as [number,number,number]}))})
+  }, [activeBoard.id,baseManifest])
   const modelLoadFailed = loadedModel?.boardId === link.boardId && !manifest
   useEffect(() => {
     if (!loadModel) return
     const boardId = link.boardId
     let active = true
-    void loadBoardCatalogModel(boardId).then(
-      manifest => { if (active) setLoadedModel({ boardId, manifest }) },
-      () => { if (active) setLoadedModel({ boardId }) },
-    )
-    return () => { active = false }
-  }, [link.boardId, loadModel])
+    const request = new AbortController()
+    void loadLatestBoardCatalogModel(boardId).then(async manifest => {
+      if (!manifest || (!getPartitionedArduinoAsset(manifest.assetUrl) && !hasSourcePrimitiveModel(manifest.assetUrl)
+        && !isXiaoC3ReferenceBoard(manifest))) return { manifest }
+      const inspected = await loadBoardInspectionForAsset(boardId, manifest.assetUrl, request.signal, undefined, manifest).catch(() => undefined)
+      return inspected?.model.assetUrl === manifest.assetUrl
+        ? { manifest: inspected.model, inspectionFeatures: inspected.features }
+        : { manifest }
+    }).then(result => {
+      if (!active) return
+      setLoadedModel({ boardId, attempt: inspectionAttempt, ...result })
+    }, () => { if (active) setLoadedModel({ boardId, attempt: inspectionAttempt }) })
+    return () => { active = false; request.abort() }
+  }, [link.boardId, loadModel, inspectionAttempt])
+  const inspectionRetrying = loadedModel?.boardId === activeBoard.id && loadedModel.attempt !== inspectionAttempt
   const topView = getBoardTopView(activeBoard.id)
   const firmwareAvailable = canOpenFirmwareFixture()
   const a9Board = getA9Board(activeBoard.id)
@@ -108,7 +141,7 @@ export function BoardCatalogPage() {
     : canView3D && (requestedView === '3d' || (!requestedView && searchParams.has('feature'))) ? '3d'
     : requestedView === 'pins' || (!requestedView && searchParams.has('pin')) ? 'pins'
     : 'overview'
-  const featureById = (id: string | null) => manifest?.features.find((feature) => feature.id === id)
+  const featureById = (id: string | null) => manifest && boardFeatureById(manifest.features, id)
   const activeFeature = featureById(searchParams.get('feature')) ?? featureById(getDefaultBoardFeatureId(activeBoard.id)) ?? manifest?.features[0]
   const selectedPinId = manifest?.pins.find((pin) => pin.id === searchParams.get('pin'))?.id ?? ''
   const shownFeature = featureById(hoveredCadFeatureId) ?? activeFeature
@@ -187,6 +220,11 @@ export function BoardCatalogPage() {
             className={activeView === view.id ? 'catalog-filter-active' : ''}
             aria-pressed={activeView === view.id} onClick={() => updateQuery({ view: view.id })}>{view.label}</button>)}
         </div>
+        {baseManifest?.sourceInspectionUnavailable && <div className="board-cad-viewer-note">
+          <span role="status">{inspectionRetrying ? 'Đang thử tải lại dữ liệu tra cứu…' : 'Đang dùng dữ liệu có sẵn của board. Phần tra cứu bổ sung chưa tải được.'}</span>
+          <button type="button" className="button-secondary" disabled={inspectionRetrying}
+            onClick={() => setInspectionAttempt(attempt => attempt + 1)}>Thử tải lại dữ liệu tra cứu</button>
+        </div>}
         <BoardAuxConnectors key={activeBoard.id} groups={auxGroups} onPick={pin => updateQuery({ pin, view: activeView === '3d' ? '3d' : 'top' })} />
         {activeView === 'overview' && <>
           <div className="board-catalog-overview">
@@ -234,17 +272,18 @@ export function BoardCatalogPage() {
         </Suspense>}
         {activeView === 'top' && topView && manifest && <>
           <Suspense fallback={<p role="status">Đang tải mặt board 2D…</p>}>
-            <BoardTopInspector key={activeBoard.id} top={topView} pins={hasTopInspector ? manifest.pins : []}
+            <BoardTopInspector key={activeBoard.id} top={topView} assetUrl={manifest.assetUrl} pins={hasTopInspector ? manifest.pins : []}
+              inspectionFeatures={loadedBoard?.inspectionFeatures}
               selectedPinId={selectedPinId} evidence={manifest.pinoutEvidence}
-              featureRef={searchParams.get('part') ?? activeFeature?.designator} onSelectPin={pin => updateQuery({ pin: pin || null })}
-              onSelectComponent={ref => updateQuery({ part: ref || null, feature: manifest.features.find(feature => feature.designator === ref)?.id ?? null, pin: null })} />
+              featureRef={searchParams.get('part') ?? activeFeature?.designator ?? activeFeature?.id} onSelectPin={pin => updateQuery({ pin: pin || null })}
+              onSelectComponent={ref => updateQuery({ part: ref || null, feature: manifest.features.find(feature => feature.id === ref || feature.designator === ref)?.id ?? null, pin: null })} />
           </Suspense>
           {!hasTopInspector && <div className="board-catalog-pins">
             <button type="button" className="button-secondary" onClick={() => updateQuery({ view: 'pins' })}>Tra tên và chức năng chân</button>
           </div>}
         </>}
         {activeView === '3d' && manifest && activeFeature && shownFeature && <>
-          <div className="board-cad-interactive"><BoardViewer key={activeBoard.id} manifest={manifest} selectedSceneId="pcb" onSelectScene={() => undefined} selectedFeatureId={activeFeature.id} highlightedFeatureIds={[]} onSelectFeature={(featureId) => updateQuery({ feature: featureId })} onHoverFeature={setHoveredCadFeatureId} selectedPinId={selectedPinId} onSelectPin={(pinId) => updateQuery({ pin: pinId })} /><section className="board-cad-details" aria-live={hoveredCadFeatureId ? 'off' : 'polite'}>{canExploreBoardPinout(manifest) && <BoardPinoutExplorer pins={manifest.pins} selectedPinId={selectedPinId} onSelectPin={(pinId) => updateQuery({ pin: pinId })} evidence={manifest.pinoutEvidence} coordinatePicking={manifest.pinPicking === true} />}<p className="eyebrow">{hoveredCadFeatureId ? 'ĐANG DI CHUỘT LÊN' : 'LINH KIỆN ĐANG CHỌN'}</p><h3>{shownFeature.name}</h3>{getFeatureEvidence(shownFeature).labels.length > 0 && <p className="board-evidence-tags">{getFeatureEvidence(shownFeature).labels.map((label) => <span key={label}>{label}</span>)}</p>}<p>{shownFeature.plainDescription}</p><dl><dt>{shownFeature.roleEvidence === 'source-backed' ? 'Vai trò được nguồn xác nhận' : shownFeature.roleEvidence === 'unverified' ? 'Vai trò chức năng · chưa xác minh' : 'Giải thích mô hình'}</dt><dd>{shownFeature.technicalRole}</dd><dt>Vị trí</dt><dd>{shownFeature.placementReason}</dd><dt>Kết nối</dt><dd>{shownFeature.connection}</dd></dl>{shownFeature.cadFootprint?.pads && shownFeature.cadFootprint.pads.length > 0 && <details className="board-pad-net-details"><summary>Pad và net từ PCB CAD · {shownFeature.cadFootprint.pads.length} pad</summary><div className="board-pad-net-scroll"><table><caption>Gán pad–net theo PCB CAD · {activeBoard.name}</caption><thead><tr><th scope="col">Pad</th><th scope="col">Net CAD</th><th scope="col">Pinout hãng khi tên net trùng</th></tr></thead><tbody>{shownFeature.cadFootprint.pads.map((pad, index) => { const pinout = getDocumentedPinForNet(pad.net, documentedPinMap); return <tr key={`${pad.number}-${index}`}><th scope="row">{pad.number}</th><td>{pad.net ?? 'Chưa gán net'}</td><td>{pinout?.label ?? '—'}</td></tr> })}</tbody></table></div><p className="board-pad-net-note">Nguồn pad/net: {manifest.audit?.revision ?? activeBoard.revision ?? activeBoard.name}. {manifest.pinoutEvidence?.summary} {activeBoard.id === 'seeed-xiao-esp32c3' ? 'Cột pinout được ghép khi tên net CAD khớp chính xác D0–D10 trong tài liệu Seeed.' : 'Cột pinout chỉ ghép khi tên net CAD khớp chính xác một tên chân có nguồn của board này.'} Ô trống không xác nhận chức năng. Bảng chỉ tra cứu tĩnh, không chọn pad và chưa tô đường đồng/net theo chân đã chọn.</p></details>}<p className="board-cad-caveat">{shownFeature.safetyNote}</p><BoardModelEvidencePanel evidence={evidence} /></section></div>
+          <div className="board-cad-interactive" onPointerLeave={()=>setHoveredCadFeatureId('')} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHoveredCadFeatureId('')}}><BoardViewer key={activeBoard.id} manifest={manifest} selectedSceneId="pcb" onSelectScene={() => undefined} selectedFeatureId={activeFeature.id} highlightedFeatureIds={[]} onSelectFeature={(featureId) => updateQuery({ feature: featureId, part: null })} onHoverFeature={(id,origin)=>{if(id||origin==='surface')setHoveredCadFeatureId(id)}} selectedPinId={selectedPinId} onSelectPin={(pinId) => updateQuery({ pin: pinId })} /><section className="board-cad-details" style={{minWidth:0}} aria-live={hoveredCadFeatureId ? 'off' : 'polite'}>{canExploreBoardPinout(manifest) && <BoardPinoutExplorer pins={manifest.pins} selectedPinId={selectedPinId} onSelectPin={(pinId) => updateQuery({ pin: pinId })} evidence={manifest.pinoutEvidence} coordinatePicking={manifest.pinPicking === true} />}<p className="eyebrow">{hoveredCadFeatureId ? 'ĐANG DI CHUỘT LÊN' : 'LINH KIỆN ĐANG CHỌN'}</p><h3>{shownFeature.name}</h3>{getFeatureEvidence(shownFeature).labels.length > 0 && <p className="board-evidence-tags">{getFeatureEvidence(shownFeature).labels.map((label) => <span key={label}>{label}</span>)}</p>}<p>{shownFeature.plainDescription}</p><dl><dt>{shownFeature.roleEvidence === 'source-backed' ? 'Vai trò được nguồn xác nhận' : shownFeature.roleEvidence === 'unverified' ? 'Vai trò chức năng · chưa xác minh' : 'Giải thích mô hình'}</dt><dd>{shownFeature.technicalRole}</dd><dt>Vị trí</dt><dd>{shownFeature.placementReason}</dd><dt>Kết nối</dt><dd>{shownFeature.connection}</dd></dl>{!getAdditionalSourcePadLookup(shownFeature, activeBoard.id) && shownFeature.cadFootprint?.pads && shownFeature.cadFootprint.pads.length > 0 && <details className="board-pad-net-details"><summary>Pad và net từ PCB CAD · {shownFeature.cadFootprint.pads.length} pad</summary><div className="board-pad-net-scroll"><table><caption>Gán pad–net theo PCB CAD · {activeBoard.name}</caption><thead><tr><th scope="col">Pad</th><th scope="col">Net CAD</th><th scope="col">Pinout hãng khi tên net trùng</th></tr></thead><tbody>{shownFeature.cadFootprint.pads.map((pad, index) => { const pinout = getDocumentedPinForNet(pad.net, documentedPinMap); return <tr key={`${pad.number}-${index}`}><th scope="row">{pad.number}</th><td>{pad.net ?? 'Chưa gán net'}</td><td>{pinout?.label ?? '—'}</td></tr> })}</tbody></table></div><p className="board-pad-net-note">Nguồn pad/net: {manifest.audit?.revision ?? activeBoard.revision ?? activeBoard.name}. {manifest.pinoutEvidence?.summary} {activeBoard.id === 'seeed-xiao-esp32c3' ? 'Cột pinout được ghép khi tên net CAD khớp chính xác D0–D10 trong tài liệu Seeed.' : 'Cột pinout chỉ ghép khi tên net CAD khớp chính xác một tên chân có nguồn của board này.'} Ô trống không xác nhận chức năng. Bảng chỉ tra cứu tĩnh, không chọn pad và chưa tô đường đồng/net theo chân đã chọn.</p></details>}<BoardCadPadTable feature={shownFeature} boardId={activeBoard.id}/><p className="board-cad-caveat">{shownFeature.safetyNote}</p><BoardModelEvidencePanel evidence={evidence} /></section></div>
           <div className="board-cad-viewer-note"><span>CAD tham chiếu · hình học và vị trí linh kiện</span><span>{formatBoardModelStats(getBoardModelStats(manifest))}</span></div>
           <div className="board-catalog-download">
             {activeBoard.cadDownloadUrl && <a href={activeBoard.cadDownloadUrl} download>{activeBoard.cadDownloadLabel ?? 'Tải CAD STEP'} ↓</a>}

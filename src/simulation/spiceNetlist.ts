@@ -6,7 +6,7 @@ export const MAX_SPICE_RESULT_POINTS = MAX_ANALYSIS_POINTS
 const NUMBER = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?(?:meg|[tgkmunpf])?[a-z]*'
 const SPICE_NUMBER = new RegExp(`^${NUMBER}$`, 'i')
 const MODEL_PARAMETERS: Readonly<Record<string, ReadonlySet<string>>> = {
-  D: new Set(['IS', 'N', 'RS', 'TT', 'CJO', 'VJ', 'M', 'EG', 'BV', 'IBV']),
+  D: new Set(['IS', 'N', 'RS', 'TT', 'CJO', 'VJ', 'M', 'EG', 'BV', 'IBV', 'TNOM']),
   NPN: new Set(['IS', 'BF', 'NF', 'ISE', 'NE', 'BR', 'NR', 'ISC', 'NC', 'VAF', 'VAR', 'IKF', 'IKR', 'RC', 'RB', 'RE', 'CJE', 'VJE', 'MJE', 'TF', 'TR', 'CJC', 'VJC', 'MJC', 'XTB', 'EG']),
   PNP: new Set(['IS', 'BF', 'NF', 'ISE', 'NE', 'BR', 'NR', 'ISC', 'NC', 'VAF', 'VAR', 'IKF', 'IKR', 'RC', 'RB', 'RE', 'CJE', 'VJE', 'MJE', 'TF', 'TR', 'CJC', 'VJC', 'MJC', 'XTB', 'EG']),
   NMOS: new Set(['VTO', 'KP', 'LAMBDA', 'PHI', 'GAMMA', 'IS', 'JS', 'PB', 'CJ', 'CJSW', 'MJ', 'MJSW', 'TOX', 'NSUB', 'UO', 'THETA', 'ETA', 'KAPPA']),
@@ -36,9 +36,18 @@ function validModel(line: string): boolean {
   const allowed = match && MODEL_PARAMETERS[match[1].toUpperCase()]
   if (!match || !allowed) return false
   const parameters = match[2].trim().split(/\s+/).filter(Boolean)
+  let hasTnom = false
   return parameters.length > 0 && parameters.every((parameter) => {
     const pair = /^([A-Za-z][A-Za-z0-9]*)=([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?(?:meg|[tgkmunpf])?[a-z]*)$/i.exec(parameter)
-    return !!pair && allowed.has(pair[1].toUpperCase()) && SPICE_NUMBER.test(pair[2])
+    if (!pair || !allowed.has(pair[1].toUpperCase()) || !SPICE_NUMBER.test(pair[2])) return false
+    if (pair[1].toUpperCase() === 'TNOM') {
+      if (hasTnom) return false
+      hasTnom = true
+      // Match the bounded Celsius policy of .temp; do not accept SPICE suffixes.
+      const celsius = Number(pair[2])
+      return /^[+-]?\d+(?:\.\d+)?$/.test(pair[2]) && Number.isFinite(celsius) && celsius >= -40 && celsius <= 125
+    }
+    return true
   })
 }
 

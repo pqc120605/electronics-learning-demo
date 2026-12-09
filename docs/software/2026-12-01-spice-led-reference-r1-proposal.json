@@ -1,0 +1,154 @@
+{
+  "id": "MM-SPICE-RED-LED-REFERENCE-R1",
+  "status": "proposal-for-user-approval-not-implemented",
+  "date": "2026-12-01",
+  "purpose": "Resolve persona L-13 with a new explicitly educational red-LED DC reference example, retaining the original generic diode example and all user netlists.",
+  "mode": "local-only educational DC nominal reference; not a manufacturer SPICE model or physical-kit validation",
+  "sourceEvidence": [
+    {
+      "publisher": "Kingbright",
+      "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+      "title": "WP7113ID T-1 3/4 (5mm) Solid State Lamp",
+      "revision": "V.14A",
+      "specification": "DSAF0012 / 1101005042",
+      "dateLiteral": "01/08/2026",
+      "accessed": "2026-12-01",
+      "page": 2,
+      "facts": {
+        "ambientCelsius": 25,
+        "forwardCurrentA": 0.01,
+        "typicalForwardVoltageV": 1.9,
+        "maximumForwardVoltageV": 2.3
+      },
+      "evidenceKind": "Official manufacturer PDF viewed through web tool; no local PDF download or immutable PDF byte-hash claimed. Only the nominal tabulated point is used; the plotted curve has not been digitized."
+    },
+    {
+      "publisher": "ngspice project",
+      "url": "https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf#page=133",
+      "section": "7.2 Diode Model (D)",
+      "facts": "IS/N determine the DC junction characteristic, RS adds ohmic resistance, TNOM declares the parameter nominal temperature; not evidence that the local provider version is 46."
+    }
+  ],
+  "currentSource": [
+    {
+      "path": "src/pages/SpiceWorkbenchPage.tsx",
+      "sha256": "6abc102e5024c893973ba713a81953602c101f6cd9536da41507d3118720b689"
+    },
+    {
+      "path": "src/simulation/spiceNetlist.ts",
+      "sha256": "a0a509b19a7676c43ec09349a4885a2d247a296a9fcf0083d665e3d74bd1ad3e"
+    },
+    {
+      "path": "src/simulation/unoA1Spice.ts",
+      "sha256": "ada1a0ed8ca849ce44c76d090703408b37051653db70c422d16c2f10943d72f5"
+    }
+  ],
+  "choices": {
+    "selected": "Add a separately named educational reference calibrated at one nominal point; retain legacy example byte-for-byte.",
+    "rejectedAsIncomplete": "Only relabel the existing generic diode; this does not offer a red-LED nominal numerical reference.",
+    "notClaimed": "A validated manufacturer multi-temperature/optical/dynamic SPICE model; the source does not supply those parameters."
+  },
+  "model": {
+    "name": "MM_RED_LED_R1",
+    "kind": "ngspice junction diode D",
+    "modelLine": ".model MM_RED_LED_R1 D(IS=6.121403751e-18 N=2 RS=10 TNOM=25)",
+    "analysisTemperatureLine": ".temp 25",
+    "calibrationPoint": {
+      "currentA": 0.01,
+      "forwardVoltageV": 1.9,
+      "temperatureCelsius": 25
+    },
+    "chosenAssumptionsNotManufacturerParameters": {
+      "N": 2,
+      "RSOhm": 10,
+      "ISAmperes": 6.121403751e-18,
+      "TNOMCelsius": 25
+    },
+    "derivation": {
+      "equation": "Vf(I)=N*(k*T/q)*ln(1+I/IS)+I*RS; IS=0.01/expm1((1.9-0.01*10)/(2*k*298.15/q))",
+      "kJoulePerKelvin": 1.380649e-23,
+      "qCoulomb": 1.602176634e-19,
+      "derivedISBeforeRounding": 6.121403750995659e-18,
+      "calculationStatus": "Requirements calculation only; no new netlist/model has been executed or built."
+    },
+    "validatedTargetDomain": "DC forward bias only, 25 Celsius, selected mathematical test points at 5/10/20mA. Future solver tests establish implementation consistency, not manufacturer curve accuracy throughout that interval.",
+    "notValidated": [
+      "Device spread, the datasheet maximum envelope, physical kit BOM or measurement",
+      "Reverse bias/breakdown, thermal behavior, temperature extrapolation, optical output, capacitance or switching",
+      "Other red LEDs, LEDs of other colors, ESP32/Uno output-stage behavior or firmware"
+    ]
+  },
+  "newExample": {
+    "id": "red-led-dc-r1",
+    "name": "LED đỏ · tham chiếu DC 25 °C",
+    "netlistLines": [
+      "Educational red LED DC reference R1 - not manufacturer SPICE",
+      "V1 VIN 0 DC 5",
+      "R1 VIN ANODE 330",
+      "D1 ANODE 0 MM_RED_LED_R1",
+      ".model MM_RED_LED_R1 D(IS=6.121403751e-18 N=2 RS=10 TNOM=25)",
+      ".temp 25",
+      ".op",
+      ".end"
+    ],
+    "requiredVisibleExplanation": "Mô hình giáo dục tại 25 °C, khớp một điểm danh định 1,9 V/10 mA của WP7113ID. N, RS và IS là tham số tự chọn/tính, không phải model hãng; chưa kiểm dung sai, nhiệt, quang hay board thật. Link trực tiếp datasheet."
+  },
+  "softwareScope": {
+    "newExampleOnly": true,
+    "parserChange": "Add TNOM to diode D model parameters only, with the same bounded Celsius policy as .temp: one signed ordinary decimal number, finite, within -40 to125 inclusive; reject exponent overflow, scientific notation, suffixes/units, NaN/Infinity, duplicate TNOM and out-of-range values. Other diode numeric parameters retain their current validation. Keep every existing directive/size/point/model-family gate; do not enable .options, .include, .control, shell/network/file commands or relax token validation.",
+    "legacyExample": "Keep id led and exact netlist unchanged; clarify its display name as the old generic diode example. New reference is a separate explicit selection, not default replacement.",
+    "preservation": [
+      "No automatic migration of custom/imported/editor/handoff netlists",
+      "No bench draft, pin, model geometry, footprint, wiring, lesson resistor or firmware changes",
+      "Do not alter A1_RED or any A1-A12 runner, SPICE model or provider",
+      "Keep current RC default and existing explicit example-selection behavior",
+      "No dependency installation, ngspice vendor binary changes or release gate changes"
+    ]
+  },
+  "acceptanceAfterApproval": {
+    "native": [
+      "Legacy led netlist byte equality and all old examples retained",
+      "D TNOM accepts -40,25,25.0,125 Celsius; rejects values outside that range, exponent/overflow, suffixes, NaN/Infinity, duplicates, unsupported model family and unsafe directives. Existing non-TNOM model behavior remains unchanged.",
+      "New sample has explicit temperature, unique ID/model and visible provenance/limits"
+    ],
+    "actualLocalSolver": [
+      {
+        "currentA": 0.005,
+        "expectedForwardVoltageV": 1.8143825224418118,
+        "absoluteToleranceV": 0.002
+      },
+      {
+        "currentA": 0.01,
+        "expectedForwardVoltageV": 1.9,
+        "absoluteToleranceV": 0.002
+      },
+      {
+        "currentA": 0.02,
+        "expectedForwardVoltageV": 2.035617477558188,
+        "absoluteToleranceV": 0.002
+      },
+      {
+        "supplyV": 5,
+        "seriesResistanceOhm": 330,
+        "expectedCurrentA": 0.00942078234122181,
+        "absoluteCurrentToleranceA": 0.00001,
+        "expectedForwardVoltageV": 1.8911418273968035,
+        "absoluteVoltageToleranceV": 0.002
+      }
+    ],
+    "browser": [
+      "Actual local ngspice worker runs new sample at 375/1440; displayed V/I and provenance match",
+      "Original led example remains reproducible; divider/RC and affected calculator/workspace import handoff regressions",
+      "Custom editor text is not auto-rewritten by route/render or proposal/model loading; changes occur only through existing explicit selection/import actions",
+      "CSV and numeric formatting preserve current semantics"
+    ],
+    "release": "Typecheck, affected regression, internal build and existing artifact release gates; local only, no public release authorization from this proposal."
+  },
+  "blockingUnknowns": [],
+  "residualUnknowns": [
+    "No manufacturer SPICE parameter set, measured sample, curve fit, statistical or multi-temperature validation",
+    "No local PDF byte-hash; exact source revision and tabulated fact are recorded with direct official citation",
+    "Runtime solver acceptance is pending explicit approval and implementation; expected numbers are mathematical requirements, not test results"
+  ],
+  "approvalRequiredBefore": "Any implementation/generation/execution of this new electrical model or netlist. Source research and requirements calculations are not build approval."
+}

@@ -1,4 +1,5 @@
 import { createNetIndexV2 } from './circuitNetsV2'
+import {boardContactRuntimeIssue} from './nanoEveryUsbTestpointsR26'
 import type { CircuitDocV2 } from './circuitDocV2'
 import { getLogicFlow, getLogicTraceWireIds, type LogicTraceInput, type WireFlow } from './logicTrace'
 import type { CircuitConnection, CircuitEndpoint } from '../types/circuitTopology'
@@ -35,6 +36,8 @@ function empty(supported: boolean, reason?: string): LogicTraceV2Result {
  * edges exist only inside this adapter and never become saved wires or measured values.
  */
 export function traceCircuitDocV2(input: LogicTraceV2Input): LogicTraceV2Result {
+  const j5Issue=boardContactRuntimeIssue(input.doc)
+  if(j5Issue)return empty(false,j5Issue)
   const { doc, lessonId, frame, active, hasCircuitErrors, inputs, tick } = input
   if (!supportedLessons.has(doc.lessonId)) return empty(false, 'Bài học này chưa hỗ trợ quan sát tín hiệu trên mạch.')
   if (doc.lessonId !== lessonId) return empty(false, 'Mạch đang mở thuộc một bài học khác.')

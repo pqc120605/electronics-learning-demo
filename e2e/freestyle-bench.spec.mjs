@@ -24,8 +24,11 @@ async function expectBlinking(page, transitionTimeout = 15_000) {
 async function wire(page, from, to) {
   const details=page.locator('.freestyle-stage .breadboard-pin-details');if(await details.getAttribute('open')===null)await details.locator('summary').click()
   const picker = page.locator('.freestyle-stage').getByRole('group', { name: 'Chân linh kiện và board' })
-  await picker.getByRole('button', { name: from, exact: true }).click()
-  await picker.getByRole('button', { name: to, exact: true }).click()
+  const choose=name=>name.startsWith('Chọn chân board ')
+    ?picker.getByRole('button',{name:new RegExp('^Chọn chân board (?:.* · )?'+name.slice('Chọn chân board '.length)+'(?:[/ ]|$)')}).first()
+    :picker.getByRole('button',{name,exact:true})
+  await choose(from).click()
+  await choose(to).click()
 }
 
 const blinkCpp = `const int LED = 13;

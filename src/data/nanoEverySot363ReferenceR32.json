@@ -1,0 +1,97 @@
+{
+  "approvalSha256": "82eb7c78fe12178da57243853b63632f5e2bc8d03b1f591ef059dece9d0f85ee",
+  "boardId": "arduino-nano-every",
+  "baseAssetPath": "/models/board-catalog-remaining-1/arduino-nano-every.glb",
+  "baseSha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+  "overlayAssetPath": "/models/nanoevery-sot363-reference-r32.glb",
+  "overlaySha256": "ef8afc4ff141ce221707c9bbc7e8f4200eddea39bbea89bb0ef45de489d21fd0",
+  "topImagePath": "/board-reference/topview/arduino-nano-every-r32.png",
+  "removals": [
+    {
+      "featureId": "model-r16",
+      "nodeName": "R16",
+      "materialIndices": [
+        250,
+        251,
+        252
+      ]
+    },
+    {
+      "featureId": "model-r20",
+      "nodeName": "R20",
+      "materialIndices": [
+        262,
+        263,
+        264
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "reference": "Q1",
+      "featureId": "model-q1",
+      "meshName": "NanoEvery_R32_Q1",
+      "mpn": "BSS138PS,115",
+      "packageName": "SOT363 (SC-88)",
+      "role": "MOSFET kênh N kép ở các nhánh UART TX/RX giữa ATSAMD11D14A và ATmega4809. Tên net chính xác theo IPC.",
+      "source": "https://assets.nexperia.com/documents/package-information/SOT363.pdf#page=2",
+      "count": 20,
+      "boundsMm": {
+        "min": [
+          15.519298613071442,
+          1.5999999595806003,
+          1.8197644967585802
+        ],
+        "max": [
+          18.10070127248764,
+          2.5500000920146704,
+          4.40023560076952
+        ]
+      }
+    },
+    {
+      "reference": "Q2",
+      "featureId": "model-q2",
+      "meshName": "NanoEvery_R32_Q2",
+      "mpn": "BSS138PS,115",
+      "packageName": "SOT363 (SC-88)",
+      "role": "MOSFET kênh N kép ở nhánh TX_UPDI/UPDI. Giữ nguyên các pad 3/4/5 không có tên net trong IPC.",
+      "source": "https://assets.nexperia.com/documents/package-information/SOT363.pdf#page=2",
+      "count": 20,
+      "boundsMm": {
+        "min": [
+          15.519298613071442,
+          1.5999999595806003,
+          -4.40023560076952
+        ],
+        "max": [
+          18.10070127248764,
+          2.5500000920146704,
+          -1.8197644967585802
+        ]
+      }
+    },
+    {
+      "reference": "R16",
+      "featureId": "model-r16",
+      "meshName": "NanoEvery_R32_R16",
+      "mpn": "RC0402FR-074K7L",
+      "packageName": "0402 (1005 metric)",
+      "role": "Điện trở 4,7 kΩ kéo nhánh TX_D11 lên +3V3 theo IPC. Giữ nguyên vị trí MNT và căn trục dài theo hai pad IPC.",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L#page=4",
+      "count": 3,
+      "boundsMm": {
+        "min": [
+          15.719668939709663,
+          1.5999999595806003,
+          4.5496695674955845
+        ],
+        "max": [
+          16.78032986819744,
+          1.9499999471008778,
+          5.610330495983362
+        ]
+      }
+    }
+  ]
+}

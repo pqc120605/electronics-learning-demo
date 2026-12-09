@@ -1,10 +1,12 @@
 import { movePart, placePart, removePartAndWires, rotatePart, type FreestyleWorkspace } from './freestyleCircuit'
 import type { CircuitDocV2 } from '../circuitDocV2'
 
-type Snapshot = Pick<FreestyleWorkspace, 'doc' | 'wireLayout' | 'sampleId'>
+type Snapshot = Pick<FreestyleWorkspace, 'doc' | 'wireLayout' | 'wireContactFaces' | 'sampleId'> & Partial<Pick<FreestyleWorkspace, 'pinMap'>>
 export type CircuitHistory = { past: Snapshot[]; future: Snapshot[] }
 export const emptyCircuitHistory = (): CircuitHistory => ({past:[],future:[]})
-const snapshot = ({doc,wireLayout,sampleId}: Snapshot): Snapshot => ({doc,wireLayout,sampleId})
+// Pin aliases and seated contacts belong to the same circuit revision. Code is
+// deliberately excluded so an undo can never restore an older user program.
+const snapshot = ({doc,wireLayout,wireContactFaces,sampleId,pinMap}: Snapshot): Snapshot => ({doc,wireLayout,wireContactFaces:structuredClone(wireContactFaces),sampleId,...(pinMap?{pinMap:{...pinMap}}:{})})
 
 export function recordCircuitEdit(history: CircuitHistory, current: Snapshot): CircuitHistory {
   return {past:[...history.past.slice(-29),snapshot(current)],future:[]}
@@ -40,16 +42,18 @@ export function editParts(doc: CircuitDocV2, ids: readonly string[], action: Sel
     return {doc:next,ids:copies}
   }
 
-  const order = typeof action === 'object' ? [...selected].sort((a,b)=>{
-    if (a.mount.kind!=='breadboard'||b.mount.kind!=='breadboard') return 0
-    return action.column*(b.mount.col-a.mount.col)+action.row*(b.mount.row-a.mount.row)
-  }) : selected
-  for (const part of order) {
+  // Check each destination against fixed parts and the group's final placements.
+  // The selected parts' old holes are vacated together for this edit.
+  const selectedIds = new Set(selection)
+  next = { ...doc, parts: doc.parts.filter(part => !selectedIds.has(part.id)) }
+  for (const part of selected) {
     if (part.mount.kind!=='breadboard') return {doc,ids:selection,error:'Chọn linh kiện đang cắm breadboard để xoay hoặc di chuyển theo lỗ.'}
-    const result=action==='rotate' ? rotatePart(next,part.id)
-      : movePart(next,part.id,{col:part.mount.col+action.column,row:part.mount.row+action.row})
+    const current = { ...next, parts: [...next.parts, part] }
+    const result = action === 'rotate' ? rotatePart(current, part.id)
+      : movePart(current, part.id, { col: part.mount.col + action.column, row: part.mount.row + action.row })
     if (result.error) return {doc,ids:selection,error:result.error}
     next=result.doc
   }
-  return {doc:next,ids:selection}
+  const finalParts = new Map(next.parts.map(part => [part.id, part]))
+  return { doc: { ...next, parts: doc.parts.map(part => finalParts.get(part.id) ?? part) }, ids: selection }
 }

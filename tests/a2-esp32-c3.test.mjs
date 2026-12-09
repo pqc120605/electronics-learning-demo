@@ -87,9 +87,18 @@ test('debug groups cover the A2 revisions without mutating A1 primary headers', 
   assert.equal(c3.length, 30)
   assert.ok(c3.find(pin => pin.headerReference === 'J3' && pin.padNumber === '11').functions.includes('GPIO4 / MTMS'))
   const picoh = getBoardAuxConnectors('raspberry-pi-pico-2-h').find(group => group.id === 'SWD')
-  assert.deepEqual(picoh.pins.map(pin => [pin.number, pin.label]), [['1', 'SWCLK'], ['2', 'GND'], ['3', 'SWDIO']])
-  const every = getBoardAuxConnectors('arduino-nano-every').find(group => group.id === 'SWD')
-  assert.equal(every.pins.find(pin => pin.number === '4').role, 'absent')
+  // R2's stable positional IDs survive R4's approved source-oriented signal binding.
+  assert.deepEqual(picoh.pins.map(pin => pin.id), ['aux-swd-x-negative', 'aux-swd-x-centre', 'aux-swd-x-positive'])
+  assert.deepEqual(picoh.pins.map(pin => [pin.number, pin.label, pin.role]), [
+    ['1', 'SWCLK', 'control'], ['2', 'GND', 'ground'], ['3', 'SWDIO', 'control'],
+  ])
+  assert.ok(picoh.pins.every(pin => !pin.inspectionOnly && pin.anchor))
+  const bluePill = getBoardAuxConnectors('stm32-blue-pill-f103').filter(group => group.id === 'J4' || group.id === 'J5')
+  assert.equal(bluePill.flatMap(group => group.pins).length, 10)
+  assert.ok(bluePill.flatMap(group => group.pins).every(pin => pin.role === 'unresolved' && pin.inspectionOnly && pin.anchor))
+  const every = getBoardAuxConnectors('arduino-nano-every').find(group => group.id === 'J2')
+  assert.equal(every.pins.find(pin => pin.number === '4').label, 'ATmega4809 UPDI')
+  assert.equal(every.pins.find(pin => pin.number === '4').role, 'control')
   const picoW = getAnchoredAuxPins('raspberry-pi-pico-w', 'Pico W')
   assert.ok(picoW.every(pin => pin.anchor[2] === -0.0198001))
   assert.equal(picoW[2].label, 'SWDIO')
@@ -102,8 +111,9 @@ test('debug groups cover the A2 revisions without mutating A1 primary headers', 
   const feather = getAnchoredAuxPins('adafruit-feather-esp32-s3-5323', '#5323')
   assert.equal(feather.length, 4)
   assert.equal(feather.find(pin => pin.id === 'aux-conn1-3').label, 'SDA / GPIO3')
-  const featherTft = getBoardAuxConnectors('adafruit-feather-esp32-s3-tft-5483')[0]
-  assert.equal(featherTft.pins.find(pin => pin.number === '3').label, 'SDA / GPIO42')
+  const featherTft = getBoardAuxConnectors('adafruit-feather-esp32-s3-tft-5483').find(group => group.id === 'CONN1')
+  assert.equal(featherTft.pins.find(pin => pin.number === '3').label, 'SDA')
+  assert.equal(featherTft.pins.find(pin => pin.number === '3').netName, 'SDA')
 })
 
 const assets = new URL('../.tmp/a2-local-assets/', import.meta.url)

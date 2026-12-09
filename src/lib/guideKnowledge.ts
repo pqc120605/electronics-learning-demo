@@ -1,4 +1,5 @@
 import { normalizeGuideText, searchGuide } from './guideSearch'
+import { getGuideSafetyAdvice } from './guideSafety'
 import { getBeginnerGuideArticle, type BeginnerGuideContext, type BeginnerGuideAction } from './beginnerGuide'
 
 export type GuideSnapshot = {
@@ -16,12 +17,134 @@ export type GuideSnapshot = {
 }
 export type GuideSource = { label: string; href: string }
 export type GuideArticle = { id: string; title: string; aliases: string[]; paragraphs: string[]; source: GuideSource; sources?: GuideSource[]; evidence: string[] }
-export type GuideSearchResult = { kind: 'matches'; articles: GuideArticle[] } | { kind: 'unknown'; message: string }
+export type GuideSearchResult = { kind: 'matches'; articles: GuideArticle[] } | { kind: 'unknown'; message: string; sources?: GuideSource[] }
 export const CURRENT_CIRCUIT_QUESTION = 'Tôi nên kiểm tra gì trong mạch đang lắp?'
 const article = (id: string, title: string, aliases: string[], paragraphs: string[], href: string, label: string, evidence: string[]): GuideArticle => ({id,title,aliases,paragraphs,source:{label,href},evidence})
+const sourcedArticle = (id: string, title: string, aliases: string[], paragraphs: string[], href: string, label: string, sources: GuideSource[], evidence: string[] = []): GuideArticle => ({
+  ...article(id, title, aliases, paragraphs, href, label, [...evidence, ...sources.map(source => source.href)]), sources,
+})
+const idfConceptScope = 'Nguồn giải thích là ESP-IDF 6.1.1 cho ESP32; không xác nhận SDK hay biến thể bạn đang dùng. Cần đúng chip, board/revision và phiên bản SDK để áp dụng. Bàn học không tự thực thi các chức năng này.'
+const ledSource = { label:'Adafruit · Cực tính LED trong ví dụ nhập môn', href:'https://learn.adafruit.com/all-about-leds/what-is-an-led' }
+const ledCurrentSource = { label:'Adafruit · LED, nguồn và hạn dòng', href:'https://learn.adafruit.com/lets-put-leds-in-things/from-scratch' }
+const digitalInputSource = { label:'Arduino · Digital Pins, INPUT và INPUT_PULLUP', href:'https://docs.arduino.cc/learn/microcontrollers/digital-pins/' }
 
 /** Curated, local explanations. This is retrieval, not a generative AI or an electrical checker. */
 export const GUIDE_ARTICLES: readonly GuideArticle[] = [
+  sourcedArticle('adc-wifi','ADC2 và Wi-Fi: phải đối chiếu đúng chip/driver',['adc2 wifi','adc2 wi-fi'],[
+    'Trong tài liệu ESP-IDF 5.5 cho chip ESP32 gốc, ADC2 được dùng chung với Wi-Fi. Tranh chấp tài nguyên có thể làm phép đọc không thành công; không được coi dữ liệu của phép đọc lỗi là một mẫu hợp lệ.',
+    'Cần đúng chip, board/revision, SDK, chế độ ADC và log/mã lỗi trước khi kết luận dùng đồng thời được hay không. Không suy quy tắc của ESP32 gốc cho mọi biến thể ESP32, và không chọn chân ADC thay thế từ tên họ board.',
+    'Nguồn này mô tả cơ chế chia sẻ tài nguyên, không chứng minh bàn học đang chạy Wi-Fi hoặc ADC vật lý. Tài liệu 5.5 ở đây cũng không xác nhận SDK của thiết bị bạn dùng.',
+  ],'/boards','Đối chiếu đúng chip, board và nguồn',[{label:'Espressif · ESP-IDF 5.5 ESP32, ADC oneshot hardware limitations',href:'https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/api-reference/peripherals/adc_oneshot.html#hardware-limitations'}]),
+  sourcedArticle('mixed-logic-levels', 'Ghép thiết bị 3,3 V với module 5 V', [], [
+    'Trước hết, phân biệt điện áp nguồn cấp của module và mức logic trên chân tín hiệu. Module dùng nguồn 5 V có thể có mạch chuyển mức sẵn. Hãy đọc sơ đồ hoặc datasheet đúng mã module để biết mức ngõ ra và mức mà ngõ vào trên từng chân tín hiệu chấp nhận.',
+    'Không nối trực tiếp ngõ ra tín hiệu 5 V vào ngõ vào 3,3 V khi chưa xác nhận khả năng chịu áp. Chiều từ 3,3 V sang module cũng cần kiểm tra ngưỡng nhận mức HIGH của ngõ vào 5 V. Với I²C, kiểm tra điện áp mà điện trở kéo lên SDA/SCL đang nối tới và cách chuyển mức hai chiều cho bus open-drain.',
+    'Ghi đầy đủ mã board, mã module và giao tiếp đang dùng để đối chiếu. Chỉ từ hai mức điện áp chưa thể chọn bộ chuyển mức, điện trở hoặc sơ đồ dây cụ thể.',
+  ], '/boards', 'Đối chiếu hồ sơ board', [
+    { label: 'Tra linh kiện và module', href: '/components' },
+    { label: 'Espressif · Khả năng chịu áp của GPIO', href: 'https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html' },
+    { label: 'TI · Hướng dẫn chuyển mức logic', href: 'https://www.ti.com/lit/ml/scyb018h/scyb018h.pdf' },
+  ]),
+  sourcedArticle('atmega328p-io-current', 'ATmega328P: dòng trên chân I/O', [], [
+    'Datasheet Atmel ghi 40 mA mỗi chân I/O ở mục giới hạn tuyệt đối. Thiết kế phải chọn dòng làm việc theo yêu cầu mức logic và giới hạn vận hành của chip, với khoảng dự phòng cho tải.',
+    'Bảng đặc tính DC dùng độ lớn dòng 20 mA khi VCC = 5 V và 10 mA khi VCC = 3 V để kiểm mức HIGH và LOW đầu ra. Đó là các điều kiện thử. Khi chọn tải, đọc cả đặc tính điện áp ngõ ra và giới hạn tổng dòng qua từng nhóm chân, chân nguồn và chân GND.',
+    'Nội dung này dùng cho chip ATmega328P. Để áp dụng cho một board, đối chiếu chip, nguồn cấp, tải và mạch nối sẵn của đúng revision.',
+  ], '/boards', 'Đối chiếu hồ sơ board', [
+    { label: 'Atmel · ATmega328/P, giới hạn tuyệt đối', href: 'https://docs.arduino.cc/resources/datasheets/Atmel-42735-8-bit-AVR-Microcontroller-ATmega328-328P_Datasheet.pdf#page=365' },
+    { label: 'Atmel · ATmega328/P, điều kiện thử đầu ra và tổng dòng', href: 'https://docs.arduino.cc/resources/datasheets/Atmel-42735-8-bit-AVR-Microcontroller-ATmega328-328P_Datasheet.pdf#page=366' },
+  ]),
+  sourcedArticle('esp32-deep-sleep-current', 'ESP32: dòng tiêu thụ khi ngủ sâu', [], [
+    'Khi ESP32 gốc vào Deep-sleep, CPU và vô tuyến ngừng hoạt động. Dòng tiêu thụ của chip còn phụ thuộc phần RTC duy trì, nguồn đánh thức và chế độ giữ bộ nhớ. Tra bảng chế độ nguồn trong datasheet của đúng chip và so đúng điều kiện thử.',
+    'Dòng ở chip và dòng của toàn board được đo ở hai phạm vi khác nhau. Sơ đồ board cho biết những tải nào vẫn được cấp điện, chẳng hạn bộ ổn áp, LED nguồn, cầu USB–UART và cảm biến rời. ESP32-DevKitC V4 là một ví dụ có LED nguồn hoạt động khi có nguồn 5 V.',
+    'Để biết dòng của toàn board, đo ở đầu vào nguồn sau khi chế độ ngủ ổn định. Ghi mã board/revision, điện áp cấp, thiết bị đang nối và cách đánh thức để có thể so sánh các lần đo.',
+  ], '/boards', 'Chọn đúng chip và revision', [
+    { label: 'Espressif · Deep-sleep và các miền nguồn RTC', href: 'https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/sleep_modes.html#sleep-modes' },
+    { label: 'Espressif · ESP32-DevKitC V4 và LED nguồn', href: 'https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html#functional-description' },
+  ]),
+  sourcedArticle('freertos-priority','FreeRTOS: mức ưu tiên của task',['freertos','task priority','ưu tiên tác vụ'],[
+    'Task là một tác vụ được bộ lập lịch chọn chạy. Với lập lịch ưu tiên cố định, task sẵn sàng (ready) có ưu tiên cao nhất mà core có thể chạy sẽ được chọn. Trong IDF FreeRTOS đa core, affinity và việc task đang chạy ở core khác cũng ảnh hưởng lựa chọn.',
+    'Task ưu tiên cao chạy liên tục có thể làm task thấp hơn thiếu thời gian CPU. Khi debug, ghi trạng thái ready/blocked, priority, affinity và chỗ chờ sự kiện hoặc nhường CPU; không tăng priority hàng loạt để che lỗi.',
+    idfConceptScope,
+  ],'/tools/sketch','Xem phạm vi chạy code',[{label:'Espressif · ESP-IDF 6.1.1, Fixed Priority',href:'https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/api-reference/system/freertos_idf.html#fixed-priority'}]),
+  sourcedArticle('watchdog','Watchdog: phát hiện hệ thống không đáp ứng',['watchdog','wdt','bộ giám sát'],[
+    'Watchdog theo dõi hoạt động để phát hiện hệ thống không đáp ứng. Trong ESP-IDF, IWDT phát hiện ngắt bị chặn quá lâu; TWDT phát hiện task chạy quá lâu mà không nhường CPU. Hành vi cảnh báo/reset còn tùy loại watchdog và cấu hình.',
+    'Giữ log đầu tiên và backtrace, tên task/core và thời điểm lỗi. Kiểm tra vòng lặp chiếm CPU, đoạn chặn, critical section hoặc ISR quá dài. Chưa có log thì chưa kết luận nguyên nhân; không tắt watchdog hay chỉ tăng timeout để che triệu chứng.',
+    idfConceptScope,
+  ],'/tools/sketch','Đọc giới hạn runtime và thông báo lỗi',[{label:'Espressif · ESP-IDF 6.1.1, Watchdogs',href:'https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/api-reference/system/wdts.html'}]),
+  sourcedArticle('ota','OTA: cập nhật firmware qua mạng',['ota','cập nhật qua mạng'],[
+    'OTA cho phép thiết bị nhận dữ liệu cập nhật trong lúc firmware hiện tại đang chạy. Trong luồng cập nhật ứng dụng của ESP-IDF, ảnh firmware mới được ghi vào slot ứng dụng khác, xác minh rồi mới chọn cho lần khởi động tiếp theo.',
+    'Rollback là khả năng quay về ứng dụng trước khi bản mới có lỗi; cần cấu hình và kiểm tra riêng. Không suy rằng mọi cập nhật bootloader/partition đều chịu được mất nguồn. Cần biết target, ảnh firmware, bố trí partition, cách xác minh và phục hồi trước triển khai.',
+    'Đây là giải thích cơ chế; Mở chưa thực hiện kết nối mạng, OTA hay flash thiết bị từ câu hỏi tra cứu. ' + idfConceptScope,
+  ],'/tools/firmware-hex','Đọc phạm vi công cụ firmware',[{label:'Espressif · ESP-IDF 6.1.1, OTA và app rollback',href:'https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/api-reference/system/ota.html'}]),
+  sourcedArticle('mqtt-qos','MQTT: ba mức QoS',['mqtt','qos'],[
+    'MQTT truyền thông điệp giữa bên gửi và bên nhận. QoS 0 gửi tối đa một lần, có thể mất tin. QoS 1 bảo đảm ít nhất một lần theo giao thức, có thể nhận lặp. QoS 2 thêm trao đổi xác nhận để giao đúng một lần trong chặng giao thức đó.',
+    'Theo MQTT 5.0 mục 4.3, mỗi chặng sender–receiver và mỗi người nhận được xử lý riêng; QoS đầu ra có thể khác đầu vào. QoS không bảo đảm tác vụ vật lý như bật bơm xảy ra đúng một lần và không thay mã hóa, xác thực hay kiểm tra an toàn.',
+    'Khi phân tích mất/lặp tin, cần phiên bản giao thức, QoS từng chặng, session và log gửi/nhận. Tra cứu này không kết nối broker hoặc gửi lệnh tới thiết bị.',
+  ],'/topics','Quay về chủ đề học',[{label:'OASIS · MQTT 5.0, mục 4.3 Quality of Service',href:'https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html'}]),
+  sourcedArticle('esd','ESD: xung tĩnh điện ở đầu vào/ra',['esd','phóng tĩnh điện','xung tĩnh điện'],[
+    'ESD là phóng tĩnh điện; đầu nối/GPIO tiếp xúc bên ngoài có thể nhận xung gây hỏng mạch. Diode bảo vệ cần được xét theo đặc tính giao diện và linh kiện phía sau, không chọn chỉ vì cùng nhãn GPIO.',
+    'Theo TI SLVAFQ4, cần xét điện áp làm việc, cực tính, điện áp kẹp (clamping), điện dung và mức thử nghiệm. Giới hạn cụ thể phải lấy từ datasheet đúng chip/board và yêu cầu hệ thống; các ví dụ điện áp trong tài liệu không phải định mức chung của GPIO.',
+    'Cần đúng board/revision, giao diện đưa ra ngoài và điều kiện thử để chọn giải pháp. Mở chưa chọn diode, trị số hoặc layout. Chịu ESD ở cấp IC không chứng minh toàn hệ thống đã qua thử nghiệm; vết logic cũng không mô phỏng xung ESD.',
+  ],'/boards','Chọn hồ sơ board và nguồn',[{label:'Texas Instruments · SLVAFQ4, ESD Protection for GPIO Pins',href:'https://www.ti.com/document-viewer/lit/html/SLVAFQ4/GUID-E87DB142-562D-408B-802B-30488CFE68C5'}]),
+  sourcedArticle('brownout','Brownout reset: kiểm tra bối cảnh nguồn',['brownout','sụt nguồn','sụt áp reset'],[
+    'Brownout detector có thể reset chip khi nguồn xuống dưới mức an toàn. Log “Brownout detector was triggered” có thể bị in thiếu nếu nguồn sụt nhanh. Reset khi bật Wi-Fi là dấu hiệu cần kiểm tra nguồn, không đủ để kết luận nguyên nhân duy nhất là Wi-Fi hay code.',
+    'Giữ log từ lúc khởi động và thời điểm bật Wi-Fi, ghi đúng board/revision, SDK, nguồn, cáp và các tải đang dùng. Đối chiếu tài liệu nguồn của board; cần bằng chứng điện áp theo thời gian để xác nhận sụt nguồn, vết GPIO không đo được nguồn quá độ.',
+    'Không bỏ bảo vệ brownout hoặc tự chọn ngưỡng reset/tụ/nguồn khi chưa xác minh cấu hình. ' + idfConceptScope,
+  ],'/boards','Đối chiếu đúng board và nguồn',[
+    {label:'Espressif · ESP-IDF 6.1.1, Brownout',href:'https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/api-guides/fatal-errors.html#brownout'},
+    {label:'Espressif · ESP-FAQ, Debugging brownout',href:'https://docs.espressif.com/projects/esp-faq/en/latest/development-environment/debugging.html'},
+  ]),
+  sourcedArticle('debounce','Debounce: phân biệt một lần nhấn với dội tiếp điểm',['debounce','dội phím','dội nút','chống dội'],[
+    'Tiếp điểm cơ có thể đóng/mở nhiều lần trong một lần nhấn. Nếu coi mỗi chuyển mức là một sự kiện, chương trình có thể đếm nhiều lần. Debounce chỉ chấp nhận trạng thái mới sau khi nó ổn định trong khoảng quan sát phù hợp.',
+    'Quan sát chuỗi mức theo thời gian: nhiều cạnh sát lúc nhấn/thả gợi ý dội; mức đổi lung tung ngay cả khi không chạm nút còn có thể do đầu vào thả nổi hoặc kết nối. Pull-up định mức nghỉ, còn debounce lọc chuyển mức; hai việc không thay nhau.',
+    'Đọc ví dụ Arduino để hiểu cách lọc, rồi kiểm đúng board và runtime trước áp dụng. Mô hình nút lý tưởng của bài học không xác nhận tiếp điểm thật đã được chống dội.',
+  ],'/build?lesson=button-led&guided=1','Quan sát logic bài nút nhấn',[{label:'Arduino · Debounce on a Pushbutton',href:'https://docs.arduino.cc/built-in-examples/digital/Debounce/'}]),
+  sourcedArticle('button-noise','Nút nhấn đọc 0/1 không ổn định',['nút nhấn nhiễu','button noise','floating input'],[
+    'Đầu vào INPUT có trở kháng cao; khi thả nổi (floating), nhiễu có thể làm số đọc đổi dù không nhấn. Đối chiếu sơ đồ, đường về GND và trạng thái nghỉ đã định bởi pull-up/pull-down của đúng cấu hình.',
+    'Nếu các chuyển mức tập trung quanh lúc nhấn/thả, xem thêm dội tiếp điểm và debounce. Ghi riêng dữ liệu khi thả, khi nhấn và khi giữ yên để phân biệt; chưa có quan sát thì chưa kết luận chỉ do code.',
+    'Trong bài INPUT_PULLUP, thả thường đọc HIGH và nhấn nối về GND đọc LOW. Không mặc định mọi chân/board có pull-up nội; kiểm hồ sơ trước khi đổi cấu hình phần cứng.',
+  ],'/build?lesson=button-led&guided=1','Mở bài nút nhấn',[digitalInputSource,{label:'Arduino · Dội tiếp điểm và debounce',href:'https://docs.arduino.cc/built-in-examples/digital/Debounce/'}]),
+  sourcedArticle('adc-saturation','ADC luôn đọc 4095: kiểm tra miền số và đầu vào',['adc bão hòa','analogread luôn 4095'],[
+    'Nếu kết quả được cấu hình 12 bit không dấu, 4095 là đầu trên của miền số. Số đọc kẹt ở đó có thể là đầu vào chạm/vượt miền đo hoặc cấu hình/đường nối không như dự kiến; không chứng minh mọi board dùng 12 bit hay cảm biến đã hỏng.',
+    'Xác nhận đúng board, SDK, độ phân giải, miền đo/attenuation và kênh ADC trong code. Với LDR, đối chiếu bộ chia áp, điểm lấy tín hiệu và đường về GND. Ghi số đọc khi thay ánh sáng để xem có thay đổi; không suy điện áp thật chỉ từ số đếm.',
+    'Bài LDR của Mở dùng giả định giáo dục; đầu vào ảo không đo điện áp cảm biến thật. Kiểm datasheet và giới hạn đầu vào trước mọi thao tác đo/nối thật, không thử tăng nguồn để thoát bão hòa.',
+  ],'/learn/analog-ldr','Đối chiếu mô hình bài LDR',[{label:'Espressif · Arduino-ESP32 ADC, raw value và resolution',href:'https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html'}],['src/data/simulationTargets.ts','src/data/componentRegistry.ts: ldr']),
+  sourcedArticle('led-reversed','LED ngược chiều có hỏng không?',['led ngược chiều','led ngược cực'],[
+    'LED là diode có cực tính; mắc ngược thường không sáng, nhưng không thể kết luận chắc chắn không hỏng. Mở chưa xác minh giới hạn điện áp ngược của LED bạn dùng; hình không sáng trong mô hình không chứng minh LED thật còn tốt.',
+    'Với mạch học thấp áp, ngắt nguồn trước khi kiểm tra chiều anode/cathode, điện trở hạn dòng và đường nối theo bài. Nếu LED đã nóng hoặc có dấu hỏng, ngừng dùng và nhờ giáo viên kiểm tra; không đảo qua lại khi đang cấp nguồn.',
+    'Đối chiếu datasheet của LED thật; không dùng hình dạng/chân dài làm căn cứ duy nhất khi chân đã cắt hoặc package khác.',
+  ],'/components?component=led','Xem hồ sơ và cực tính LED',[ledSource]),
+  sourcedArticle('led-direct-power','Có nối pin thẳng vào LED được không?',['pin thẳng led','led trực tiếp nguồn'],[
+    'Không nối LED bất kỳ trực tiếp vào pin/nguồn để thử. Dòng quá lớn có thể làm hỏng LED; mạch bài học dùng điện trở nối tiếp để hạn dòng.',
+    'Cần biết nguồn, điện áp thuận và dòng mục tiêu theo datasheet LED trước khi tính điện trở và công suất. Ví dụ đặc biệt dùng pin cúc áo không chứng minh mọi pin hay LED đều dùng trực tiếp được.',
+    'Mở bộ tính LED để đọc các đầu vào và giả định; chưa có dữ kiện thì chưa có trị số an toàn cho mạch thật.',
+  ],'/tools/electronics-calculators','Bộ tính điện trở LED và giả định',[ledCurrentSource]),
+  sourcedArticle('servo-jitter','Servo giật: tách nguồn, tín hiệu và tải',['servo giật','servo rung'],[
+    'Servo có thể đòi dòng lớn lúc khởi động; nguồn sụt có thể làm board reset hoặc chuyển động thất thường. Tuy vậy chưa đủ bằng chứng để kết luận servo giật chỉ do nguồn: tín hiệu, kết nối và tải cơ cũng cần đối chiếu.',
+    'Ghi đúng servo và board/revision, nguồn/cáp, tải cơ, log reset và thời điểm giật. Đối chiếu nguồn cho servo, đường GND tham chiếu và yêu cầu tín hiệu theo tài liệu đúng thiết bị. Tên “chân 5V” không tự chứng minh đủ công suất cho servo.',
+    'Chưa chọn nguồn, tụ hay cấu hình đấu dây cho bạn. Mô hình servo hiện là minh họa, không kiểm dòng khởi động/kẹt, sụt nguồn hoặc tải cơ thật.',
+  ],'/components?component=servo','Xem servo và giới hạn mô hình',[{label:'Adafruit · Servo misbehaves: tải khởi động và nguồn',href:'https://learn.adafruit.com/adafruit-arduino-lesson-14-servo-motors/if-the-servo-misbehaves'}],['src/data/componentRegistry.ts: servo']),
+  article('irrigation-plan','Lập yêu cầu cho mô hình tưới cây',['tưới cây','tưới tự động'],[
+    'Một mô hình tưới cây cần nhóm cảm biến độ ẩm đất, board xử lý, tải bơm/van, mạch lái và nguồn phù hợp, cùng dây/đầu nối. Đây là danh sách chức năng để lập yêu cầu, chưa phải BOM hay cấu hình được duyệt.',
+    'Trước khi chọn linh kiện, ghi loại cây/đất, cách hiệu chuẩn cảm biến, lượng nước mong muốn, loại bơm/van, nguồn và cách ngừng khi lỗi. Không cấp bơm trực tiếp từ GPIO; tải và bảo vệ cần đối chiếu đúng thiết bị. Chỉ dùng mô hình thấp áp trong học tập.',
+    'Thư viện có cảm biến đất và driver để tìm hiểu; mức ADC cần hiệu chuẩn theo module/đất/nguồn. Mở chưa mô phỏng đầy đủ nước, bơm hay hệ tưới, chưa xác nhận một bộ phần cứng tương thích.',
+  ],'/components','Tra cứu cảm biến và mạch lái',['src/data/componentRegistry.ts: soil, dc-motor, h-bridge','src/data/componentReferences.ts: soil']),
+  article('electricity-basics','Điện trong mạch học tập',['điện là gì','dien la gi vay'],[
+    'Điện áp là độ chênh giữa hai điểm; dòng điện là dòng điện tích đi qua một đường dẫn kín. Nguồn thấp áp, đường đi và đường về tạo thành mạch học tập.',
+    'Bắt đầu bằng thử nghiệm mạch kín, sau đó thêm điện trở và LED. Quan sát mô hình giúp học khái niệm; không dùng điện lưới để thử.',
+  ],'/learn/basics','Thử mạch kín và LED',['src/data/beginnerCourse.ts']),
+  article('potentiometer-basics','Biến trở và chân giữa',['biến trở','biến chở'],[
+    'Biến trở trong mô hình có hai đầu dải điện trở và một chân giữa (wiper). Chân giữa lấy tín hiệu thay đổi khi xoay; bài biến trở đọc tín hiệu này qua đầu vào analog của target đã chọn.',
+    'Mở bài, chọn đúng board rồi đối chiếu sơ đồ. Vị trí chân thật và điện áp cho phép phụ thuộc đúng biến trở và board; không tự suy ra từ hình linh kiện.',
+  ],'/learn/analog-potentiometer','Mở bài biến trở',['src/data/builderLessons.ts: analog-potentiometer']),
+  article('teacher-workflow','Chuẩn bị kit và giao bài cho lớp',['giao bài','tiến độ học sinh','kit cho','bao nhiêu kit','giáo viên'],[
+    'Không cần đăng nhập để lập kế hoạch kit cục bộ: chọn board, bài học và số trạm thực hành. Số kit phụ thuộc cách chia nhóm, không mặc định một kit cho mỗi học sinh. Có thể xuất gói để chia sẻ thủ công.',
+    'Mục lớp học trực tuyến tùy chọn trên cùng trang yêu cầu đăng nhập để tạo/tham gia lớp, giao bài và xem số bài cùng project đã nộp. Bài đã nộp không chứng minh mức thành thạo. Kế hoạch kit cục bộ không tự đồng bộ hoặc biến thành hồ sơ học sinh; trạng thái dịch vụ và quyền tài khoản quyết định thao tác online.',
+    'BOM là kế hoạch tham khảo; trị số chưa biết phải được xác minh trước khi mua hoặc lắp, không tự thay bằng điện trở của một bài khác.',
+  ],'/app/classroom-kits','Mở lớp học và kế hoạch kit',['src/pages/ClassroomKitPage.tsx','src/components/ClassroomOnlinePanel.tsx']),
+  article('classroom-basics','Chọn hoạt động nhập môn cho lớp',['học sinh lớp 7','học sinh cấp 2','bài cho người mới'],[
+    'Có thể bắt đầu từ năm thử nghiệm nền tảng: mạch kín, breadboard, LED, nút nhấn và ngưỡng cảm biến. Giáo viên chọn theo kiến thức và điều kiện lớp; kho chưa chứng minh phù hợp cho mọi độ tuổi.',
+    'Cho học sinh dự đoán, quan sát mô hình rồi giải thích. Tiến độ cục bộ và checklist không chứng minh năng lực thao tác phần cứng thật.',
+  ],'/learn/basics','Mở năm hoạt động nền tảng',['src/data/beginnerCourse.ts']),
   article('debug-led','Kiểm tra LED không sáng',[],[
     'Chọn LED trên mạch 2D để xem anode và cathode. Lần từ chân OUTPUT qua điện trở nối tiếp tới anode, rồi từ cathode về GND. Trên breadboard, kiểm tra hai điểm cắm có chung dải và có bị tách bởi rãnh giữa.',
     'Chạy lại code rồi mở dạng sóng. Nếu chân OUTPUT không đổi mức như mong đợi, đối chiếu số chân và nhánh code. Nếu mức đã đúng, kiểm tra lại net, đầu dây và chiều LED. Kết quả của trình thông dịch hoặc emulator chỉ xác nhận hành vi mô phỏng.',
@@ -59,10 +182,11 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
     'Tín hiệu điện áp cần một mốc tham chiếu. Trong các bài thấp áp của ứng dụng, GND là mốc dùng chung cho board và phần mạch liên quan.',
     'Một đường tín hiệu đơn lẻ không thay thế đường hồi dòng. Hãy lần theo toàn bộ đường đi của bài mẫu. GND của mạch thấp áp không đồng nghĩa với dây đất bảo vệ của điện lưới.'
   ],'/learn/source-led','Bài nguồn, điện trở và LED',['src/data/builderLessons.ts: source-led']),
-  article('pullup','INPUT_PULLUP và nút nhấn',['input_pullup','pull up','pullup','nút nhấn','button','active low'],[
+  sourcedArticle('pullup','INPUT_PULLUP và nút nhấn',['input_pullup','pull up','pullup','nút nhấn','button','active low'],[
+    'INPUT là đầu vào trở kháng cao; nếu không có mạch định mức nghỉ, đầu vào có thể thả nổi và đọc nhiễu. INPUT_PULLUP bật kéo lên nội trên chân/board có hỗ trợ để định mức nghỉ HIGH; khả năng và trị số kéo lên phụ thuộc đúng chip.',
     'Trong bài nút nhấn dùng INPUT_PULLUP, khi thả nút đầu vào thường là HIGH; nhấn nút nối đầu vào về GND nên đọc LOW.',
     'Vì vậy điều kiện digitalRead(buttonPin) == LOW có thể có nghĩa là đang nhấn. Đây là logic của bài này; một module khác có thể có cách nối hoặc cực tính khác. Tiếp điểm cơ thật còn có dội phím.'
-  ],'/build?lesson=button-led&guided=1','Bài nút nhấn điều khiển LED',['src/data/builderLessons.ts: button-led']),
+  ],'/build?lesson=button-led&guided=1','Bài nút nhấn điều khiển LED',[digitalInputSource],['src/data/builderLessons.ts: button-led']),
   article('gpio','GPIO, số chân và đúng phiên bản board',['gpio','pinout','chân board','sơ đồ chân','mức logic'],[
     'GPIO là chân vào/ra có thể cấu hình. Chức năng, giới hạn điện áp và cách đánh số phụ thuộc đúng board, MCU và revision; tên chân học tập có thể chỉ là alias.',
     'Mở hồ sơ board đang chọn để đối chiếu chân và nguồn. Không suy ra chân vật lý của một board clone từ một board khác. Mở không tự chọn chân hoặc xác nhận phần cứng cho bạn.'
@@ -118,6 +242,8 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
 ]
 
 export function findGuideAnswers(question: string, snapshot?: GuideSnapshot): GuideSearchResult {
+  const safety = getGuideSafetyAdvice(question)
+  if (safety) return { kind: 'matches', articles: [{ ...safety, aliases: [], source: { label: 'Học bằng mô hình thấp áp', href: '/learn/basics' }, evidence: ['src/lib/guideSafety.ts'] }] }
   const intent = normalizeGuideText(question)
   if (snapshot?.circuit && intent === normalizeGuideText(CURRENT_CIRCUIT_QUESTION)) {
     return { kind: 'matches', articles: [{
@@ -162,6 +288,7 @@ export function guideRoute(pathname: string) {
   if(p==='/tools/firmware-hex')return {title:'Kiểm tra firmware HEX',steps:['Chọn tệp Intel HEX và xem checksum, vùng địa chỉ.','Xác nhận target MCU đích tương thích trước khi chạy emulator.','Đọc giới hạn quan sát của target; đây không phải thao tác flash board.'],href:p}
   if(p==='/tools/sketch')return {title:'Chạy code trên web',steps:['Chọn ví dụ đúng board và runtime đang hỗ trợ.','Sửa một đoạn nhỏ rồi Chạy; đọc lỗi theo dòng nếu có.','Quan sát Serial và GPIO; đây là runtime được ghi tên cạnh kết quả.'],href:p}
   if(p==='/tools/electronics-calculators')return {title:'Bộ tính điện tử',steps:['Chọn loại phép tính, nhập giá trị và đúng đơn vị.','Đọc kết quả cùng giả định và giới hạn.','Đối chiếu datasheet của linh kiện thật trước khi áp dụng.'],href:p}
+  if(p==='/app/classroom-kits')return {title:'Lớp học và kế hoạch kit',steps:['Chọn board, bài học và số trạm để lập kế hoạch kit cục bộ.','Xuất gói để chia sẻ thủ công; trị số chưa rõ cần xác minh trước khi mua hoặc lắp.','Mục lớp học trực tuyến tùy chọn yêu cầu đăng nhập; đọc trạng thái dịch vụ trước khi tạo lớp hoặc giao bài.'],href:p}
   if(p==='/projects')return {title:'Dự án của bạn',steps:['Mở project đã lưu hoặc nhập một bản xuất trước đó.','Đọc cảnh báo phiên bản hoặc xung đột bản nháp trước khi chọn giữ dữ liệu.','Xuất một bản sao để bảo vệ dữ liệu cục bộ.'],href:p}
   if(p==='/community'||p.startsWith('/community/')||p==='/app/community'||p.startsWith('/app/community/'))return {title:'Cộng đồng và nguồn dữ liệu',steps:['Xem nhãn nguồn để biết bạn đang dùng cộng đồng online hay bản xem trước trên thiết bị.','Bản xem trước giữ bài và tệp trên thiết bị, không tự tải bài cũ lên máy chủ.','Khi đăng lỗi, giữ nội dung/tệp và đọc thông báo; chưa coi là đã gửi thành công.'],href:'/community'}
   if(p==='/feedback'||p==='/app/feedback')return {title:'Góp ý và báo lỗi',steps:['Soạn nội dung, xem trước và bỏ thông tin riêng tư không cần thiết.','Sao chép hoặc tải báo cáo rồi tự gửi bằng kênh liên hệ đã chọn.','Nháp trong phiên tab hoặc bộ nhớ không phải biên nhận gửi góp ý.'],href:'/feedback'}

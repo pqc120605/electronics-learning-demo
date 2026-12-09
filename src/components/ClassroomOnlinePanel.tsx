@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { getBuilderLesson, type BuilderLessonId } from '../data/builderLessons'
 import { useAuth } from '../lib/auth'
 import { loginPath } from '../lib/communityStore'
-import type { ClassroomKitBundle } from '../lib/classroomKit'
+import { createClassroomCourseworkContext, type ClassroomKitBundle } from '../lib/classroomKit'
 import { listAccountProjects, selfHostedJson } from '../lib/onlineProjects'
 
 type Room = { id: string; title: string; role: 'teacher' | 'student' }
@@ -17,6 +17,7 @@ export function ClassroomOnlinePanel({ bundle }: { bundle: ClassroomKitBundle })
   const auth = useAuth()
   return <section className="saved-projects" aria-label="Lớp học online">
     <h2>Lớp học online</h2>
+    <p>Lớp online chỉ dùng board và danh sách bài theo nội dung hiện hành; không đồng bộ BOM, trị số, revision kit, giá hoặc ghi chú của kế hoạch cục bộ.</p>
     {auth.status === 'signed-in' ? <Rooms key={auth.user.id} bundle={bundle} />
       : <Link to={loginPath(pathname, pathname)}>Đăng nhập để tạo hoặc tham gia lớp</Link>}
   </section>
@@ -63,7 +64,8 @@ function Rooms({ bundle }: { bundle: ClassroomKitBundle }) {
   const nextLesson = availableLessons.includes(lesson as BuilderLessonId) ? lesson : availableLessons[0]
   return <>
     <button type="button" disabled={busy || bundle.lessonIds.length === 0} onClick={() => run(async () => {
-      const created = await request<Room>('', 'POST', { title: bundle.title, kit: bundle })
+      const courseworkContext = createClassroomCourseworkContext(bundle)
+      const created = await request<Room>('', 'POST', { title: bundle.title, kit: courseworkContext })
       setRooms(await request<Room[]>(''))
       setSelected(created.id)
       setNotice('Đã tạo lớp từ board và bài trong gói đang mở.')

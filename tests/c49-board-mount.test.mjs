@@ -6,13 +6,18 @@ import { createServer } from 'vite'
 
 const raw = readFileSync(new URL('../docs/research/2026-11-29-c49-direct-board-mount-r2-proposal.json', import.meta.url))
 const approved = JSON.parse(raw)
-let server, circuit, diagram, presentation, assembly, geometry, nets, edits, interpreter
+// Historical R2 proposal bytes stay immutable; new C3 seats explicitly select approved R5.
+const correctionR5=JSON.parse(readFileSync(new URL('../src/data/xiaoC3PinCorrectionR5.json', import.meta.url)))
+const workingProfiles=approved.profiles.map(profile=>profile.workspaceBoardId==='seeed-xiao-esp32c3' ? {...profile,
+  contacts:correctionR5.seating.contacts.map(contact=>[contact.pinId,contact.columnOffset,contact.occupiedRow,contact.freeSameStripRow,contact.localPthMm]),
+  acceptanceCircuit:correctionR5.seating.acceptanceCircuit} : profile)
+let server, circuit, diagram, presentation, assembly, geometry, nets, edits, interpreter, pins
 before(async () => {
   server = await createServer({ configFile: 'vite.config.ts', logLevel: 'silent', server: { middlewareMode: true } })
-  ;[circuit, diagram, presentation, assembly, geometry, nets, edits, interpreter] = await Promise.all([
+  ;[circuit, diagram, presentation, assembly, geometry, nets, edits, interpreter, pins] = await Promise.all([
     '/src/lib/freestyle/freestyleCircuit.ts', '/src/lib/breadboardDiagram.ts',
     '/src/lib/freestyle/freestylePresentation.ts', '/src/lib/freestyle/freestyleAssembly.ts',
-    '/src/lib/assemblyLayout.ts', '/src/lib/circuitNetsV2.ts', '/src/lib/circuitDocEdits.ts', '/src/lib/sketchInterpreter.ts',
+    '/src/lib/assemblyLayout.ts', '/src/lib/circuitNetsV2.ts', '/src/lib/circuitDocEdits.ts', '/src/lib/sketchInterpreter.ts', '/src/lib/boardCircuitPins.ts',
   ].map(path => server.ssrLoadModule(path)))
 })
 after(async () => { await server?.close() })
@@ -26,9 +31,10 @@ test('R2 loads the approved mechanical configuration verbatim', () => {
   assert.equal(approved.profiles.flatMap(profile => profile.contacts).length, 602)
 })
 
-for (const profile of approved.profiles) test(profile.boardId + ' seats, routes and drives a distinct LED circuit', () => {
+for (const profile of workingProfiles) test(profile.boardId + ' seats, routes and drives a distinct LED circuit', () => {
   const boardId = profile.workspaceBoardId
   const initial = circuit.workspaceWithFreestyleBoard(circuit.blankFreestyleWorkspace(), boardId)
+  if(boardId==='seeed-xiao-esp32c3'){delete initial.doc.parts[0].boardProfile.auxiliaryRevision;delete initial.doc.parts[0].boardProfile.auxiliarySha256}
   const state = { ...initial, doc: circuit.withFreestyleBreadboard(initial.doc, approved.breadboard.spec) }
   const mount = (current, column) => {
     const result = circuit.changeC49BoardSeat(current, column)
@@ -42,7 +48,11 @@ for (const profile of approved.profiles) test(profile.boardId + ' seats, routes 
     const art = presentation.freestylePresentation(boardId, next.pinMap, next.doc)
     const layout = diagram.buildBreadboardDiagram(next.doc, art)
     const plan = assembly.freestyleAssembly(next.doc, boardId, next.pinMap)
-    assert.equal(layout.boardPins.length, profile.contacts.length)
+    const boardProfile=next.doc.parts.find(part=>part.type==='board')?.boardProfile
+    const allPins=boardProfile?pins.getBenchBoardProfile(boardProfile.boardId,boardProfile).pins.map(pin=>pin.id):profile.contacts.map(contact=>contact[0])
+    assert.deepEqual(new Set(layout.boardPins.map(pin=>pin.pinId)),new Set(allPins),'A versioned full-pin board also exposes non-seated ICSP/test pads')
+    assert.equal(layout.boardPins.filter(pin=>pin.holeId).length,profile.contacts.length,'Only approved main header contacts become breadboard seats')
+    for(const marker of layout.boardPins.filter(pin=>!profile.contacts.some(contact=>contact[0]===pin.pinId))){assert.equal(marker.holeId,undefined);assert.equal(marker.exposedHoleId,undefined,'Auxiliary/test pads must never acquire a breadboard seat')}
     assert.equal(plan.placements.find(part => part.partId === 'board').rotationDeg, profile.placement.rotationDeg)
     const boxesPerPad = { source: 0, 'extend-tail': 1, 'add-male': 2 }[profile.header.mode]
     assert.equal(plan.boardHeaderBoxes.length, boxesPerPad * profile.contacts.length)

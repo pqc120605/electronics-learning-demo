@@ -2,6 +2,7 @@ import { findGuideAnswers, type GuideArticle, type GuideSnapshot, type GuideSour
 import { guideSourceKind, normalizeGuideText } from './guideSearch'
 import { selfHostedCsrf, selfHostedOAuthEnabled } from './selfHostedAuth'
 import { apiRequest, readApiJson } from './api'
+import { getGuideSafetyAdvice } from './guideSafety'
 
 export type GuideAiTurn = { question: string; answer: string }
 export type GuideAiEvidence = { id: string; title: string; text: string; sources: GuideSource[] }
@@ -12,7 +13,6 @@ export type GuideAiReply = { status: 'answered' | 'insufficient'; model: string;
 const endpoint = '/api/guide-ai'
 const knownModel = (value: unknown): value is string => typeof value === 'string' && /^[a-z0-9._:-]{1,64}$/i.test(value)
 const followup = /^(?:vi sao vay|tai sao vay|no hoat dong the nao|giai thich them|noi ro hon|cho vi du|cho mot vi du|toi nen thu gi tiep)$/
-const highRisk = /\b(?:dien luoi|cao ap|220\s*v|230\s*v|cau (?:tat|chi)|vo hieu hoa bao ve|noi truc tiep vao o cam)\b/
 
 function sourcesFor(article: GuideArticle) {
   const sources = [article.source, ...(article.sources ?? [])]
@@ -22,9 +22,10 @@ function sourcesFor(article: GuideArticle) {
 
 export function prepareGuideAi(question: string, previousQuestions: readonly string[], snapshot?: GuideSnapshot, provider?: GuideAiProvider, serverHosted = selfHostedOAuthEnabled) {
   const normalized = normalizeGuideText(question)
-  if (highRisk.test(normalized)) return { kind: 'unknown' as const, message: 'Phần hướng dẫn AI chỉ giải thích mạch điện tử điện áp thấp trên mô hình học tập. Hãy hỏi về linh kiện hoặc mạch mô phỏng đang học.' }
   const referencedQuestion = previousQuestions.findLast(text => !followup.test(normalizeGuideText(text)))
   const query = referencedQuestion && followup.test(normalized) ? referencedQuestion : question
+  const safety = getGuideSafetyAdvice(question) ?? getGuideSafetyAdvice(query)
+  if (safety) return { kind: 'unknown' as const, message: safety.paragraphs.join(' ') }
   const safeSnapshot = snapshot && { ...snapshot, issues: undefined, status: undefined }
   const result = findGuideAnswers(query, safeSnapshot)
   if (result.kind === 'unknown') return result

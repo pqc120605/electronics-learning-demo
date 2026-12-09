@@ -1,0 +1,728 @@
+{
+  "id": "MM-UNO-ANNULAR-PASSIVE-CONTACTS-R11",
+  "revision": "R11",
+  "date": "2026-11-30",
+  "status": "proposal-awaiting-user-approval",
+  "purpose": "Complete the twelve previously deferred Uno sites as twelve canonical source-pad contacts in2D3D; retain displaced testpoint names as aliases, not extra physical terminals.",
+  "boardId": "arduino-uno-r3",
+  "sources": [
+    {
+      "path": "docs/research/2026-11-30-uno-annular-canonical-surface-evidence-r11.json",
+      "sha256": "85cf18a5f7f07db3aec09b4354e2f49c0593e58f35962dc779f646a023c38ba5"
+    },
+    {
+      "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+      "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e"
+    },
+    {
+      "path": "assets/boards/arduino-reference/upstream-cad/UNO-TH_Rev3e.brd",
+      "sha256": "a115d48c855c442eb0d030765d64db444b462bae3a3c9433b1d4fec420d6d9b1"
+    },
+    {
+      "path": "public/models/arduino-uno-r3.glb",
+      "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6"
+    },
+    {
+      "path": "src/data/arduino-header-pins.json",
+      "sha256": "4a70d5ace17d471953e5f5686fd39046e294bb780e20b3dede9d538d63756f92"
+    },
+    {
+      "path": "src/data/benchBoardAuxPinsR2.json",
+      "sha256": "6b7016ae374110af580b2c39ee20525a518ae4998d28b79cb1d3905d49e9766e"
+    },
+    {
+      "path": "src/data/arduinoFlatContactsR8.json",
+      "sha256": "ae7d994d2d5ac83394c57947455fa76fc6ef3fc1a301671ed7bfcd3fe6214aa4"
+    },
+    {
+      "path": "docs/research/2026-11-30-uno-annular-contact-audit-r11.json",
+      "sha256": "a6b4cb011f9558ddab30978163a1f1554aa00010fbb9b34e3ca3b07fba54a236"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "aux-r11-jp2-1",
+      "canonicalReference": "JP2",
+      "canonicalPad": "1",
+      "sourceNet": "PB4",
+      "anchorMm": [
+        135.0391,
+        -0.03999999898951501,
+        91.7956
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.1",
+          "net": "PB4",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB4.X",
+          "net": "PB4",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-jp2-2",
+      "canonicalReference": "JP2",
+      "canonicalPad": "2",
+      "sourceNet": "PB6",
+      "anchorMm": [
+        132.4991,
+        -0.03999999898951501,
+        91.7956
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.2",
+          "net": "PB6",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB6.X",
+          "net": "PB6",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-jp2-3",
+      "canonicalReference": "JP2",
+      "canonicalPad": "3",
+      "sourceNet": "PB5",
+      "anchorMm": [
+        135.0391,
+        -0.03999999898951501,
+        89.2556
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.3",
+          "net": "PB5",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB5.X",
+          "net": "PB5",
+          "sourceAnnotationXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-jp2-4",
+      "canonicalReference": "JP2",
+      "canonicalPad": "4",
+      "sourceNet": "PB7",
+      "anchorMm": [
+        132.4991,
+        -0.03999999898951501,
+        89.2556
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "JP2.4",
+          "net": "PB7",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        },
+        {
+          "reference": "TP_PB7.X",
+          "net": "PB7",
+          "sourceAnnotationXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-x2-1",
+      "canonicalReference": "X2",
+      "canonicalPad": "1",
+      "sourceNet": "XUSB",
+      "anchorMm": [
+        122.7311,
+        -0.03999999898951501,
+        94.8236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_XUSB0.X",
+          "net": "XUSB",
+          "sourceAnnotationXzMm": [
+            122.7201,
+            94.8436
+          ],
+          "deltaToCanonicalXzMm": [
+            0.011,
+            -0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-x2-2",
+      "canonicalReference": "X2",
+      "canonicalPad": "2",
+      "sourceNet": "D-",
+      "anchorMm": [
+        122.7311,
+        -0.03999999898951501,
+        92.3236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_D-0.X",
+          "net": "D-",
+          "sourceAnnotationXzMm": [
+            122.7201,
+            92.3036
+          ],
+          "deltaToCanonicalXzMm": [
+            0.011,
+            0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-x2-3",
+      "canonicalReference": "X2",
+      "canonicalPad": "3",
+      "sourceNet": "D+",
+      "anchorMm": [
+        120.7311,
+        -0.03999999898951501,
+        92.3236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_D+0.X",
+          "net": "D+",
+          "sourceAnnotationXzMm": [
+            120.1801,
+            92.3036
+          ],
+          "deltaToCanonicalXzMm": [
+            0.551,
+            0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-x2-4",
+      "canonicalReference": "X2",
+      "canonicalPad": "4",
+      "sourceNet": "UGND",
+      "anchorMm": [
+        120.7311,
+        -0.03999999898951501,
+        94.8236
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.95,
+      "aliases": [
+        {
+          "reference": "TP_UGND0.X",
+          "net": "UGND",
+          "sourceAnnotationXzMm": [
+            120.1801,
+            94.8436
+          ],
+          "deltaToCanonicalXzMm": [
+            0.551,
+            -0.02
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.475,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-y1-1",
+      "canonicalReference": "Y1",
+      "canonicalPad": "1",
+      "sourceNet": "XT2",
+      "anchorMm": [
+        135.6741,
+        -0.03999999898951501,
+        105.5116
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT4.X",
+          "net": "XT2",
+          "sourceAnnotationXzMm": [
+            135.6741,
+            105.5116
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-y1-2",
+      "canonicalReference": "Y1",
+      "canonicalPad": "2",
+      "sourceNet": "XT1",
+      "anchorMm": [
+        130.5941,
+        -0.03999999898951501,
+        105.5116
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        1.6764,
+        1.6764
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT3.X",
+          "net": "XT1",
+          "sourceAnnotationXzMm": [
+            130.5941,
+            105.5116
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.8382,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-zu4-10",
+      "canonicalReference": "ZU4",
+      "canonicalPad": "10",
+      "sourceNet": "XTAL2",
+      "anchorMm": [
+        154.2161,
+        -0.03999999898951501,
+        111.4806
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        2.1336,
+        1.4224
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT2.X",
+          "net": "XTAL2",
+          "sourceAnnotationXzMm": [
+            154.2161,
+            111.4806
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.7112,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    },
+    {
+      "id": "aux-r11-zu4-9",
+      "canonicalReference": "ZU4",
+      "canonicalPad": "9",
+      "sourceNet": "XTAL1",
+      "anchorMm": [
+        156.7561,
+        -0.03999999898951501,
+        111.4806
+      ],
+      "side": "back",
+      "role": "passive",
+      "sourceType": "thru_hole",
+      "sourceSizeMm": [
+        2.1336,
+        1.4224
+      ],
+      "sourceDrillMm": 0.85,
+      "aliases": [
+        {
+          "reference": "TP_XT1.X",
+          "net": "XTAL1",
+          "sourceAnnotationXzMm": [
+            156.7561,
+            111.4806
+          ],
+          "deltaToCanonicalXzMm": [
+            0,
+            0
+          ]
+        }
+      ],
+      "interactionRegion": {
+        "kind": "circular-annular-interaction-subset-of-existing-pad",
+        "innerRadiusMm": 0.425,
+        "outerRadiusMm": 0.7112,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "planeYmm": -0.03999999898951501
+      },
+      "logicAnchorIsHoleCentre": true,
+      "geometryChange": false,
+      "breadboardSeat": false,
+      "newFirmware": false,
+      "newGpioDriver": false
+    }
+  ],
+  "semantics": {
+    "contactCount": 12,
+    "sourceCanonicalGroups": {
+      "X2": 4,
+      "JP2": 4,
+      "Y1": 2,
+      "ZU4": 2
+    },
+    "usbOffset": "Four TP annotations are displaced from actual X2 pad centres already in original Eagle. Canonical USB contact uses verified X2.1–4; alias details retain original annotation coordinates and delta. Do not claim a new physical pad or correct the PCB.",
+    "physicalAlias": "JP2/TP and crystal/MCU TP annotations that overlap an actual source pad retain one stable endpoint per canonical pad. No doubled contact count.",
+    "logicAnchor": "Source pad/hole centre at exact bottom-copper plane is the logical wiring position, not a fabricated metal disk. 3D picking uses nearest actual source-copper ray hit in the approved inscribed annulus; never move wire anchor to a probe point.",
+    "selectionRegion": "Inscribed circular annular interaction subset, not a replacement shape or new mesh. Outer radius=min(source pad width,height)/2, inner radius=source drill/2. Shape orientation need not be guessed. Actual copper/normal/occlusion must also pass; holes and nearby pads do not pick.",
+    "sourceNet": "Passive connection joins literal source CAD net within the same board only. UGND is separate from GND. XUSB/USB D+/D-/PB4–7/XT1/XT2/XTAL1/XTAL2 gain no GPIO, voltage source, USB, debug or oscillator execution.",
+    "side": "Bottom contact inspection/wiring only. Through-hole source may have top copper, but top-face interaction is not granted by this revision. No claim of physical accessibility under mounted parts or breadboard."
+  },
+  "preservation": {
+    "oldIdsCoordinatesAndNetsUnchanged": true,
+    "rawDrafts": "Legacy unmarked/R8 drafts retain their exact scope, IDs/code/wires/raw recovery. To add R11, require a separate preview/review copy, explicit adoption and stale-tab/quota-safe local storage. Never silently remap a TP or existing wire.",
+    "r8Upgrade": "R11 review for legacy workspaces requires explicitly adopted R8 first; new Uno documents declare both revisions. No old document acquires R8/R11 on read.",
+    "portability": "Retain exact revision/SHA and recovery through save/import/export/share; forged/future/other-board scope fails closed."
+  },
+  "scope": {
+    "localOnly": true,
+    "newGeometry": 0,
+    "newFootprints": 0,
+    "newFirmware": 0,
+    "newElectricalDrivers": 0,
+    "newBoardMounts": 0,
+    "physicalObservation": false,
+    "publicDeploy": false
+  },
+  "acceptance": [
+    "Rehash approved proposal and source Eagle/KiCad/GLB; exact12 canonical centres/nets, 192 actual bottom-copper samples, one endpoint per alias group; preserve R8.",
+    "Catalog/bench both2D3D expose all12 names/roles/source limits. Test every actual annular ray at375/1440; reject hole centre, outside region, wrong plane/side, nearer occluding geometry and wrong board. Do not fabricate geometry.",
+    "Stable passive net joins only; no added source/GPIO/USB/SWD/clock. Warn clearly when wiring a source-only contact unsupported by the runtime. Test board/USB ground separation.",
+    "Legacy→reviewcopy→cancel/adopt/reload/export/raw recovery and stale/quota/blocked-storage cases; no silent migration or lost raw draft.",
+    "Regression R1–R10 affected pin/model/bench/native/Chrome, existing LED firmware, TypeScript/local no-env build/ngspice gate; independent implementation review."
+  ],
+  "blockingUnknowns": [],
+  "reviewStatus": {
+    "independentProposalReview": "not-yet-run-workspace-reviewer-credit-unavailable",
+    "independentImplementationReview": "required; configuration approval is not QA"
+  },
+  "limits": [
+    "Source import and original Eagle agree on canonical pads; no physical board was measured.",
+    "PTH areas can be occupied by component leads; renderer must not assert physical insertion/access or expose hidden copper through a body.",
+    "This does not certify every contact on all28boards or implement the five remaining XIAO C3 bodies."
+  ]
+}

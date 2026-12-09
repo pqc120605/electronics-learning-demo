@@ -1,15 +1,48 @@
 import anchorsJson from '../data/board-pin-anchors.json'
 import { getInputAlias, type BuilderLessonId } from '../data/builderLessons'
 import { getComponentDefinition } from '../data/componentRegistry'
-import { getBreadboardGrid, getBreadboardMesh, getComponentMesh, type BreadboardGrid, type ComponentLeg } from '../data/componentModels'
+import { getCatalogPart } from '../data/catalogParts'
+import { approvedRemainingParts } from '../data/approvedRemainingParts'
+import { getKitPartProfile } from '../data/kitPartProfiles'
+import { catalogPackageAssets, getBreadboardGrid, getBreadboardMesh, getComponentMesh, type BreadboardGrid, type ComponentLeg, type ComponentMesh } from '../data/componentModels'
 import { getR2cBreadboard, type BreadboardSpec } from '../data/catalogR2cBoards'
 import { esp32DevkitModel } from '../data/esp32DevkitModel'
 import type { SimulationTarget } from '../data/simulationTargets'
 import type { CircuitDocV2, CircuitEndpointV2 } from './circuitDocV2'
+import type { AdafruitTestPadGeometry } from './arduinoTestPadSurfacesR38'
 import { holeToMm, parseHole } from './breadboardGrid'
 import type { AssemblyMount, CircuitConnection, CircuitPart } from '../types/circuitTopology'
 import { createNetIndex } from './circuitNets'
 import { breadboardPartRotation } from './mountResolve'
+
+const assemblyKitModels = new Map(approvedRemainingParts.flatMap(part => {
+  const profile = getKitPartProfile(part.catalogId)
+  const mesh = getComponentMesh(part.id)
+  if (!profile || mesh?.mount !== 'bench') return []
+  const pins = profile.pins.flatMap(pin => {
+    const approved = part.pins.find(candidate => candidate.id === pin.id && candidate.pad === pin.physicalPin)
+    const anchor = approved && mesh.pinsMm[approved.id]
+    return anchor ? [[pin.id, anchor] as const] : []
+  })
+  if (pins.length !== profile.pins.length) return []
+  // Keep the kit's existing bench mount and expose only its established logical contacts.
+  const assemblyMesh: ComponentMesh = { ...mesh, pinsMm: Object.fromEntries(pins), legsMm: [] }
+  const assetUrl = mesh.file + '?v=' + mesh.sha256.slice(0, 8)
+  const contacts = new Map(part.pins.map(pin => [
+    'Chân ' + pin.pad, { pad: pin.pad, pinId: assemblyMesh.pinsMm[pin.id] ? pin.id : undefined },
+  ]))
+  return [[part.catalogId, { mesh: assemblyMesh, assetUrl, contacts }] as const]
+}))
+
+export function getAssemblyComponentMesh(type: string) {
+  return getComponentMesh(type) ?? assemblyKitModels.get(type)?.mesh
+}
+
+/** A numbered contact belongs to this exact, already approved kit GLB. */
+export function getAssemblyKitContact(type: string, assetUrl: string, nodeName: string) {
+  const kit = assemblyKitModels.get(type)
+  return kit?.assetUrl === assetUrl ? kit.contacts.get(nodeName) : undefined
+}
 
 export type Vec3 = [number, number, number]
 export type Bounds = { min: Vec3; max: Vec3 }
@@ -36,7 +69,11 @@ export type AssemblyPlan = {
   pinPoints: Record<string, Vec3>
   wireEnds: Record<string, [Vec3, Vec3]>
   narrowJumperEnds?: Record<string, [boolean, boolean]>
+  /** Presentation only: a solder contact has no implicitly supplied Dupont housing. */
+  solderContactEnds?:Record<string, ['top'|'bottom'|null,'top'|'bottom'|null]>
   boardHeaderBoxes?: Array<{ kind: 'pin' | 'housing'; bounds: Bounds }>
+  arduinoTestPadsR38?: { partId: string; boardId: string }
+  adafruitTestPadGeometry?: AdafruitTestPadGeometry
   wireEvidence?: Record<string, { from: { kind: 'pin' | 'hole'; evidence: 'cad' | 'parametric' | 'unknown'; sourceKey: string }; to: { kind: 'pin' | 'hole'; evidence: 'cad' | 'parametric' | 'unknown'; sourceKey: string } }>
   diagnostics?: Array<{ code: 'UNRESOLVED_ENDPOINT'; wireId: string; message: string }>
   grid?: PlacedGrid
@@ -86,6 +123,31 @@ export function localToWorld(placement: Pick<AssemblyPlacement, 'originMm' | 'po
   return [p[0] + x, p[1] + local[1] - o[1], p[2] + z]
 }
 
+// Contact and mold colors in the approved KiCad STEP exports, in linear RGB.
+const STEP_PAD_COLOR = [0.64530849, 0.63828319, 0.57212269]
+const STEP_MOLD_COLOR = [0.01915070, 0.01847847, 0.01847847]
+
+/** Undefined leaves other geometry to the existing picker. A null pin is a body hit. */
+export function groupedSurfacePad(placement: AssemblyPlacement, point: Vec3, color: Vec3): { pinId: string | null } | undefined {
+  if (placement.kind !== 'component-cad') return undefined
+  const { originMm, positionMm } = placement
+  // The same seating-plane tolerance used to verify the source STEP contact areas.
+  if (Math.abs(point[1] - positionMm[1] + originMm[1]) > 0.06) return undefined
+  const hasColor = (signature: number[]) => color.every((value, axis) => Math.abs(value - signature[axis]) < 1e-6)
+  const isPad = hasColor(STEP_PAD_COLOR)
+  if (!isPad && !hasColor(STEP_MOLD_COLOR)) return undefined
+  const part = getCatalogPart(placement.type)
+  if (part?.id !== placement.type) return undefined
+  const { pads, sourceFile, sourceSha256, file, sha256, mount } = catalogPackageAssets[part.packageKey]
+  if (mount !== 'bench' || !sourceFile || !sourceSha256 || pads.some(pad => pad.drill !== 0) || placement.assetUrl !== `${file}?v=${sha256.slice(0, 8)}`) return undefined
+  if (!isPad) return { pinId: null }
+  const [x, z] = rotateXZ(point[0] - positionMm[0], point[2] - positionMm[2], -placement.rotationDeg)
+  const localX = x + originMm[0], localZ = z + originMm[2]
+  const padNumbers = new Set(pads.filter(pad => Math.abs(localX - pad.x) <= pad.width / 2 && Math.abs(localZ - pad.z) <= pad.height / 2).map(pad => pad.pad))
+  if (padNumbers.size !== 1) return { pinId: null }
+  return { pinId: part.pins.find(pin => padNumbers.has(pin.pad))?.id ?? null }
+}
+
 /** Column-major model matrix in metres; the same transform as localToWorld. */
 export function placementMatrix(placement: Pick<AssemblyPlacement, 'originMm' | 'positionMm' | 'rotationDeg'>): number[] {
   const [c, s] = rotateXZ(1, 0, placement.rotationDeg)
@@ -115,7 +177,7 @@ function modelFor(type: string, boardId: string, failed: boolean): Pick<Assembly
     const size = anchors ? anchors.boundsMm.max.map((value, axis) => value - anchors.boundsMm.min[axis]) : [52, 6, 28]
     return { kind: 'fallback-box', boundsMm: centeredBox(size) }
   }
-  const mesh = getComponentMesh(type)
+  const mesh = getAssemblyComponentMesh(type)
   if (mesh && failed) return { kind: 'fallback-box', boundsMm: centeredBox(mesh.sizeMm) }
   if (mesh) return { kind: mesh.kind === 'source-cad-mesh' ? 'component-cad' : 'component-parametric', assetUrl: `${mesh.file}?v=${mesh.sha256.slice(0, 8)}`, boundsMm: mesh.boundsMm as Bounds, legs: mesh.mount === 'breadboard' ? mesh.legsMm : undefined }
   const [width, depth, height] = getComponentDefinition(type)?.visual.dimensionsMm ?? [8, 6, 4]
@@ -338,7 +400,7 @@ export function getAssemblyPlan(rawParts: Part[], wires: CircuitConnection[], op
     if (leg && grid) point = holePoint(grid, leg.column, leg.row)
     else if (placement.type === 'breadboard' && grid) point = pinId === 'railPlus' ? [grid.originX + grid.firstColumnX, grid.topY, grid.originZ + grid.rails[0]] : pinId === 'railMinus' ? [grid.originX + grid.firstColumnX, grid.topY, grid.originZ + grid.rails[1]] : holePoint(grid, 0, pinId === 'rowA' ? 0 : 9)
     else {
-      const local = placement.kind === 'fallback-box' ? undefined : placement.type === 'board' ? boardPinLocal(boardId, options.target, options.lessonId, pinId) : getComponentMesh(placement.type)?.pinsMm?.[pinId]
+      const local = placement.kind === 'fallback-box' ? undefined : placement.type === 'board' ? boardPinLocal(boardId, options.target, options.lessonId, pinId) : getAssemblyComponentMesh(placement.type)?.pinsMm?.[pinId]
       if (placement.type === 'board' && local) boardPinsFound = true
       if (!local && placement.type !== 'board') illustrativeParts = true
       point = localToWorld(placement, local ?? illustrativePin(placement, pinId))
@@ -400,7 +462,7 @@ export function getAssemblyPlanV2(doc: CircuitDocV2, options: AssemblyOptions): 
   const wireEvidence: NonNullable<AssemblyPlan['wireEvidence']> = {}
   const diagnostics: NonNullable<AssemblyPlan['diagnostics']> = []
   const docPartById = new Map(doc.parts.map(part => [part.id, part]))
-  const meshByType = new Map(doc.parts.map(part => [part.type, getComponentMesh(part.type)]))
+  const meshByType = new Map(doc.parts.map(part => [part.type, getAssemblyComponentMesh(part.type)]))
   const resolveEndpoint = (endpoint: CircuitEndpointV2): { point: Vec3; evidence: 'cad' | 'parametric' | 'unknown'; sourceKey: string } | undefined => {
     if (endpoint.kind === 'hole') {
       const point = assemblyHolePoint(endpoint.holeId, plan.grid)

@@ -179,7 +179,14 @@
 .freestyle-wave-channel > span { grid-column:2;font-size:11px;color:var(--mm-muted); }
 .freestyle-wave-grid { stroke:var(--mm-line);fill:none;stroke-width:1; }
 .freestyle-wave-path { stroke:var(--mm-signal);fill:none;stroke-width:2;vector-effect:non-scaling-stroke; }
-.freestyle-assembly { height:100%;min-height:400px;display:grid;grid-template-rows:auto minmax(240px,1fr) auto auto;gap:8px; }
+.freestyle-assembly { height:auto;min-height:400px;min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(240px,48dvh,520px);grid-auto-rows:auto;align-content:start;gap:8px; }
+.freestyle-assembly > * { min-width:0;max-width:100%;overflow-wrap:anywhere; }
+.freestyle-stage .freestyle-feature-list label { display:grid;min-width:0;gap:4px; }
+.freestyle-stage .freestyle-feature-list :is(select, input[type="search"]) { width:100%;min-width:0;max-width:100%; }
+.freestyle-feature-actions { display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0; }
+.freestyle-feature-actions > span { flex:1 1 100%;overflow-wrap:anywhere; }
+/* Hover text must not resize the camera/picking surface or add a width jump. */
+.freestyle-stage { scrollbar-gutter:stable; }
 .freestyle-assembly canvas { position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;background:var(--mm-bg);border-radius:8px; }
 .freestyle-assembly-stage { position:relative;min-width:0;min-height:240px;overflow:hidden; }
 .freestyle-assembly-pin { position:absolute;transform:translate(-50%,-110%);padding:2px 7px;background:var(--mm-surface);color:var(--mm-ink);border:2px solid var(--mm-signal);border-radius:6px;font-size:12px;font-weight:700;pointer-events:none;white-space:nowrap; }
@@ -272,7 +279,42 @@
 .freestyle-share-link input { min-width: 0; width: 100%; }
 .freestyle-share-link p { width: 100%; margin: 0; }
 .freestyle-transfer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.freestyle-diagnostics { flex: 1 0 100%; min-width: 0; max-height: 130px; overflow: auto; padding: 6px 10px; border: 1px solid var(--mm-warning); border-radius: 6px; }
+.freestyle-diagnostics .freestyle-warning { margin: 4px 0; }
 .freestyle-kit-example { display: grid; gap: 6px; margin-block: 8px; }
 .freestyle-kit-example :where(h4, p) { margin: 0; }
 .freestyle-kit-example fieldset { min-inline-size: 0; display: grid; gap: 8px; }
 .freestyle-kit-example label { display: grid; gap: 4px; }
+.freestyle-pin-list > div { display:flex; flex-wrap:wrap; gap:6px; max-height:210px; overflow:auto; }
+.freestyle-pin-list button { min-height:40px; padding:6px 10px; }
+.freestyle-inspection-info { padding:10px 14px; border:1px solid #bbcdc8; border-radius:8px; background:#fffdf5; color:#203b43; max-height:190px; overflow:auto; }
+.freestyle-inspection-info p { margin:4px 0; }
+.freestyle-assembly > .circuit-part-popup { position:static; width:min(360px,100%); margin-top:0; }
+.freestyle-diagram-stage { position:relative; min-width:0; }
+.freestyle-part-preview-overlay {
+  position:absolute;
+  inset:8px 8px auto auto;
+  max-width:min(280px, calc(100% - 16px));
+  padding:8px 10px;
+  border:1px solid #bbcdc8;
+  border-radius:8px;
+  background:#fffdf5;
+  color:#203b43;
+  font-size:13px;
+  overflow-wrap:anywhere;
+  pointer-events:none;
+}
+.freestyle-part-preview-overlay p { margin:4px 0 0; }
+.freestyle-mapping-review { margin: 12px 0; padding: 16px; border: 1px solid #bd7a2b; border-radius: 8px; background: #fff8e8; color: #302512; }
+.freestyle-mapping-review button { margin: 6px; }
+.freestyle-mapping-review label { display: block; margin: 12px 0; }
+.freestyle-mapping-table { overflow: auto; max-height: 420px; }
+.freestyle-mapping-table table { border-collapse: collapse; min-width: 680px; font-size: 12px; }
+.freestyle-mapping-table td,.freestyle-mapping-table th { border: 1px solid #d5c6a9; padding: 6px; vertical-align: top; max-width: 320px; overflow-wrap: anywhere; }
+/* Review adds a variable-height section: do not squeeze the workbar into the
+   fourth row of the normal four-row desktop layout. */
+.freestyle-bench.has-mapping-review,
+.freestyle-page.mm-fit > .freestyle-bench.has-mapping-review { display:flex;flex-direction:column;overflow:auto;min-height:0; }
+.freestyle-bench.has-mapping-review > * { flex:0 0 auto; }
+.freestyle-bench.has-mapping-review > .freestyle-layout { flex:1 0 440px;min-height:440px;height:auto; }
+.freestyle-bench.has-mapping-review > .freestyle-mapping-review { max-height:min(52dvh,520px);overflow:auto; }

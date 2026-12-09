@@ -1,0 +1,1005 @@
+{
+  "version": 1,
+  "revision": "MM-NANO-EVERY-USB-TESTPOINTS-R26",
+  "approvalSha256": "200a63caaca8f8b011b200cba37c386487e82a8b4ee66882b2632c4a2411c195",
+  "target": {
+    "boardId": "arduino-nano-every",
+    "orderCode": "ABX00028",
+    "revision": "NANOEveryV4.0",
+    "baseAssetSha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+    "baseProfileSha256": "f6687d5b67c00fa88bdaa93ead2fbbd61192da46421b21d7cce8df1433180313",
+    "baseContactCount": 36,
+    "latestContactCount": 38
+  },
+  "contacts": [
+    {
+      "pinId": "aux-usb-d-plus",
+      "reference": "D+",
+      "pad": "X",
+      "net": "USB_P",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        -19.812,
+        0,
+        -2.921
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": false,
+      "copperGeometry": {
+        "nodeName": "R26_aux_usb_d_plus",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          -19.812,
+          -0.0175,
+          -2.921
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0319409Y0245295D03*",
+        "maskLine": "X0319409Y0245295D03*",
+        "IPCline": "327USB_P            D+    -X          A16X    700Y   4650X 394Y 394R  0         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    },
+    {
+      "pinId": "aux-usb-d-minus",
+      "reference": "D-",
+      "pad": "X",
+      "net": "USB_N",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        -19.812,
+        0,
+        -5.461
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": false,
+      "copperGeometry": {
+        "nodeName": "R26_aux_usb_d_minus",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          -19.812,
+          -0.0175,
+          -5.461
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0319409Y0255295D03*",
+        "maskLine": "X0319409Y0255295D03*",
+        "IPCline": "327USB_N            D-    -X          A16X    700Y   5650X 394Y 394R  0         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    },
+    {
+      "pinId": "aux-j2-1",
+      "reference": "J2",
+      "pad": "1",
+      "net": "+3V3",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        17.6784,
+        0,
+        2.54
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": true,
+      "copperGeometry": {
+        "nodeName": "R26_aux_j2_1",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          17.6784,
+          -0.0175,
+          2.54
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0467009Y0223795D03*",
+        "maskLine": "X0467009Y0223795D03*",
+        "IPCline": "327+3V3             J2    -1          A16X  15460Y   2500X 394Y 394R 90         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    },
+    {
+      "pinId": "aux-j2-2",
+      "reference": "J2",
+      "pad": "2",
+      "net": "D11_SWDIO",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        20.2184,
+        0,
+        2.54
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": true,
+      "copperGeometry": {
+        "nodeName": "R26_aux_j2_2",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          20.2184,
+          -0.0175,
+          2.54
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0477009Y0223795D03*",
+        "maskLine": "X0477009Y0223795D03*",
+        "IPCline": "327D11_SWDIO        J2    -2          A16X  16460Y   2500X 394Y 394R 90         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    },
+    {
+      "pinId": "aux-j2-3",
+      "reference": "J2",
+      "pad": "3",
+      "net": "D11_SWCLK",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        17.6784,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": true,
+      "copperGeometry": {
+        "nodeName": "R26_aux_j2_3",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          17.6784,
+          -0.0175,
+          0
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0467009Y0233795D03*",
+        "maskLine": "X0467009Y0233795D03*",
+        "IPCline": "327D11_SWCLK        J2    -3          A16X  15460Y   3500X 394Y 394R 90         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    },
+    {
+      "pinId": "aux-j2-4",
+      "reference": "J2",
+      "pad": "4",
+      "net": "UPDI",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        20.2184,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": true,
+      "copperGeometry": {
+        "nodeName": "R26_aux_j2_4",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          20.2184,
+          -0.0175,
+          0
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0477009Y0233795D03*",
+        "maskLine": "X0477009Y0233795D03*",
+        "IPCline": "327UPDI             J2    -4          A16X  16460Y   3500X 394Y 394R 90         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    },
+    {
+      "pinId": "aux-j2-5",
+      "reference": "J2",
+      "pad": "5",
+      "net": "GND",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        17.6784,
+        0,
+        -2.54
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": true,
+      "copperGeometry": {
+        "nodeName": "R26_aux_j2_5",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          17.6784,
+          -0.0175,
+          -2.54
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0467009Y0243795D03*",
+        "maskLine": "X0467009Y0243795D03*",
+        "IPCline": "327GND              J2    -5          A16X  15460Y   4500X 394Y 394R 90         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    },
+    {
+      "pinId": "aux-j2-6",
+      "reference": "J2",
+      "pad": "6",
+      "net": "D11_RESET",
+      "sourceSide": "bottom",
+      "anchorMm": [
+        20.2184,
+        0,
+        -2.54
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "existingPin": true,
+      "copperGeometry": {
+        "nodeName": "R26_aux_j2_6",
+        "type": "closed-cylinder-no-bore",
+        "axis": "Y",
+        "centreMm": [
+          20.2184,
+          -0.0175,
+          -2.54
+        ],
+        "diameterMm": 0.999998,
+        "heightMm": 0.035,
+        "segments": 128,
+        "colour": [
+          0.72,
+          0.49,
+          0.2
+        ],
+        "metallic": 0.85,
+        "roughness": 0.35
+      },
+      "sourceMaskOpeningDiameterMm": 1.203198,
+      "sourceEvidence": {
+        "copperLine": "X0477009Y0243795D03*",
+        "maskLine": "X0477009Y0243795D03*",
+        "IPCline": "327D11_RESET        J2    -6          A16X  16460Y   4500X 394Y 394R 90         "
+      },
+      "geometryLimits": "XY and copper/mask diameters from original source.35um thickness, colour/material and128-segment tessellation are declared reference rendering conventions, not manufacturer stackup or measured finish."
+    }
+  ],
+  "newPins": [
+    {
+      "id": "aux-usb-d-plus",
+      "label": "D+ · USB_P (SAMD11)",
+      "header": "USB-TP",
+      "pad": "X",
+      "net": "USB_P",
+      "anchorMm": [
+        -19.812,
+        0,
+        -2.921
+      ],
+      "status": "named",
+      "role": "passive",
+      "auxiliary": true,
+      "inspectionOnly": false,
+      "side": "bottom",
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "gpio": null,
+      "meaning": "Passive PCB solder testpoint on SAMD11 USB data net, not a USB connector mating contact, ATmega GPIO or voltage source."
+    },
+    {
+      "id": "aux-usb-d-minus",
+      "label": "D- · USB_N (SAMD11)",
+      "header": "USB-TP",
+      "pad": "X",
+      "net": "USB_N",
+      "anchorMm": [
+        -19.812,
+        0,
+        -5.461
+      ],
+      "status": "named",
+      "role": "passive",
+      "auxiliary": true,
+      "inspectionOnly": false,
+      "side": "bottom",
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "gpio": null,
+      "meaning": "Passive PCB solder testpoint on SAMD11 USB data net, not a USB connector mating contact, ATmega GPIO or voltage source."
+    }
+  ],
+  "existingPins": [
+    {
+      "id": "jp2-1",
+      "label": "D13 / SCK",
+      "header": "JP2",
+      "pad": "1",
+      "anchorMm": [
+        -17.78,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-2",
+      "label": "3V3",
+      "header": "JP2",
+      "pad": "2",
+      "anchorMm": [
+        -15.24,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "power",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-3",
+      "label": "AREF",
+      "header": "JP2",
+      "pad": "3",
+      "anchorMm": [
+        -12.7,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "power",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-4",
+      "label": "A0",
+      "header": "JP2",
+      "pad": "4",
+      "anchorMm": [
+        -10.16,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-5",
+      "label": "A1",
+      "header": "JP2",
+      "pad": "5",
+      "anchorMm": [
+        -7.62,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-6",
+      "label": "A2",
+      "header": "JP2",
+      "pad": "6",
+      "anchorMm": [
+        -5.08,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-7",
+      "label": "A3",
+      "header": "JP2",
+      "pad": "7",
+      "anchorMm": [
+        -2.54,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-8",
+      "label": "A4 / SDA",
+      "header": "JP2",
+      "pad": "8",
+      "anchorMm": [
+        0,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-9",
+      "label": "A5 / SCL",
+      "header": "JP2",
+      "pad": "9",
+      "anchorMm": [
+        2.54,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-10",
+      "label": "A6",
+      "header": "JP2",
+      "pad": "10",
+      "anchorMm": [
+        5.08,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-11",
+      "label": "A7",
+      "header": "JP2",
+      "pad": "11",
+      "anchorMm": [
+        7.62,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-12",
+      "label": "5V",
+      "header": "JP2",
+      "pad": "12",
+      "anchorMm": [
+        10.16,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "power",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-13",
+      "label": "RESET",
+      "header": "JP2",
+      "pad": "13",
+      "anchorMm": [
+        12.7,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "control",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-14",
+      "label": "GND",
+      "header": "JP2",
+      "pad": "14",
+      "anchorMm": [
+        15.24,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "ground",
+      "auxiliary": false
+    },
+    {
+      "id": "jp2-15",
+      "label": "VIN",
+      "header": "JP2",
+      "pad": "15",
+      "anchorMm": [
+        17.78,
+        1.66,
+        7.62
+      ],
+      "status": "named",
+      "role": "power",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-1",
+      "label": "D1 / TX",
+      "header": "JP3",
+      "pad": "1",
+      "anchorMm": [
+        17.78,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-2",
+      "label": "D0 / RX",
+      "header": "JP3",
+      "pad": "2",
+      "anchorMm": [
+        15.24,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-3",
+      "label": "RESET",
+      "header": "JP3",
+      "pad": "3",
+      "anchorMm": [
+        12.7,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "control",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-4",
+      "label": "GND",
+      "header": "JP3",
+      "pad": "4",
+      "anchorMm": [
+        10.16,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "ground",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-5",
+      "label": "D2",
+      "header": "JP3",
+      "pad": "5",
+      "anchorMm": [
+        7.62,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-6",
+      "label": "D3",
+      "header": "JP3",
+      "pad": "6",
+      "anchorMm": [
+        5.08,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-7",
+      "label": "D4",
+      "header": "JP3",
+      "pad": "7",
+      "anchorMm": [
+        2.54,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-8",
+      "label": "D5",
+      "header": "JP3",
+      "pad": "8",
+      "anchorMm": [
+        0,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-9",
+      "label": "D6",
+      "header": "JP3",
+      "pad": "9",
+      "anchorMm": [
+        -2.54,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-10",
+      "label": "D7",
+      "header": "JP3",
+      "pad": "10",
+      "anchorMm": [
+        -5.08,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-11",
+      "label": "D8",
+      "header": "JP3",
+      "pad": "11",
+      "anchorMm": [
+        -7.62,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-12",
+      "label": "D9",
+      "header": "JP3",
+      "pad": "12",
+      "anchorMm": [
+        -10.16,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-13",
+      "label": "D10",
+      "header": "JP3",
+      "pad": "13",
+      "anchorMm": [
+        -12.7,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-14",
+      "label": "D11 / MOSI",
+      "header": "JP3",
+      "pad": "14",
+      "anchorMm": [
+        -15.24,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "jp3-15",
+      "label": "D12 / MISO",
+      "header": "JP3",
+      "pad": "15",
+      "anchorMm": [
+        -17.78,
+        1.66,
+        -7.62
+      ],
+      "status": "named",
+      "role": "signal",
+      "auxiliary": false
+    },
+    {
+      "id": "aux-j2-1",
+      "label": "+3V3",
+      "header": "J2",
+      "pad": "1",
+      "net": "+3V3",
+      "anchorMm": [
+        17.6784,
+        0,
+        2.54
+      ],
+      "status": "named",
+      "role": "power",
+      "inspectionOnly": false,
+      "auxiliary": true
+    },
+    {
+      "id": "aux-j2-2",
+      "label": "SAMD11 SWDIO",
+      "header": "J2",
+      "pad": "2",
+      "net": "D11_SWDIO",
+      "anchorMm": [
+        20.2184,
+        0,
+        2.54
+      ],
+      "status": "named",
+      "role": "control",
+      "inspectionOnly": false,
+      "auxiliary": true
+    },
+    {
+      "id": "aux-j2-3",
+      "label": "SAMD11 SWCLK",
+      "header": "J2",
+      "pad": "3",
+      "net": "D11_SWCLK",
+      "anchorMm": [
+        17.6784,
+        0,
+        0
+      ],
+      "status": "named",
+      "role": "control",
+      "inspectionOnly": false,
+      "auxiliary": true
+    },
+    {
+      "id": "aux-j2-4",
+      "label": "ATmega4809 UPDI",
+      "header": "J2",
+      "pad": "4",
+      "net": "UPDI",
+      "anchorMm": [
+        20.2184,
+        0,
+        0
+      ],
+      "status": "named",
+      "role": "control",
+      "inspectionOnly": false,
+      "auxiliary": true
+    },
+    {
+      "id": "aux-j2-5",
+      "label": "GND",
+      "header": "J2",
+      "pad": "5",
+      "net": "GND",
+      "anchorMm": [
+        17.6784,
+        0,
+        -2.54
+      ],
+      "status": "named",
+      "role": "ground",
+      "inspectionOnly": false,
+      "auxiliary": true
+    },
+    {
+      "id": "aux-j2-6",
+      "label": "SAMD11 RESET",
+      "header": "J2",
+      "pad": "6",
+      "net": "D11_RESET",
+      "anchorMm": [
+        20.2184,
+        0,
+        -2.54
+      ],
+      "status": "named",
+      "role": "control",
+      "inspectionOnly": false,
+      "auxiliary": true
+    }
+  ],
+  "referenceConventions": {
+    "copperThicknessMm": 0.035,
+    "visibleSurfaceYmm": -0.035,
+    "canonicalWireAnchorYmm": 0,
+    "material": "Declared gold-coloured reference conductor; not proof of ENIG/HASL/physical finish.",
+    "circleSegments": 128,
+    "maxRadialChordErrorMm": 0.00015059,
+    "mask": "Mask opening diameter is evidence/lookup only; no invented soldermask cutout mesh or stackup."
+  },
+  "patchAssetPath": "/models/nanoevery-testpoints-r26.glb",
+  "patchSha256": "d0c618a47569f86eb0846776030f5917bae7385eff89536bb7e182dd3ff578e2",
+  "patchBuffers": [
+    {
+      "node": "R26_aux_usb_d_plus",
+      "positions": "0e57f835736daf37e0f694ace40f792a0ef0dd9dc7c65937aaf073baa7884a37",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    },
+    {
+      "node": "R26_aux_usb_d_minus",
+      "positions": "436668416e9a0d8edacd8b56ab74871a2730e441116ac35f0d1d0076bd5b0e50",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    },
+    {
+      "node": "R26_aux_j2_1",
+      "positions": "4fcab1fa70fa5a896a6c685fdcae97b67f114dd92a6a5a6e672ad984572aae42",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    },
+    {
+      "node": "R26_aux_j2_2",
+      "positions": "38f173717a7920be8ae7d499e796cf718d3e4426267041fe0ca285e194040473",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    },
+    {
+      "node": "R26_aux_j2_3",
+      "positions": "d365e62ce374bed9202ab9cab3a3abea960ae52c6c2fc68ae64ef2eee5509455",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    },
+    {
+      "node": "R26_aux_j2_4",
+      "positions": "0dafb70eb5ef4125c5d87d5ff631d0a18749abcd9aa38d881df6de5ca299dcc0",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    },
+    {
+      "node": "R26_aux_j2_5",
+      "positions": "266126715396cfba5f645315bbe2f7cfff50f8e8db6182f61c610baa30a60d22",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    },
+    {
+      "node": "R26_aux_j2_6",
+      "positions": "8ae69f7bd070a2813b406e6fe75d121372335791e48c7fe5c431a12dfa4f9310",
+      "normals": "b0caaeebcf2f03c3434c5671cbb244d5613a591abb91be7f43126aff449a3c63",
+      "indices": "8a5ce05546745681e116ac3ebeea93bf143c07d4419f877f909a054e1625b3aa"
+    }
+  ]
+}

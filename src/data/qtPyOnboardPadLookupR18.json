@@ -1,0 +1,2823 @@
+{
+  "schemaVersion": 1,
+  "id": "MM-QTPY-C3-ONBOARD-PAD-LOOKUP-R18",
+  "revision": "R18",
+  "approvalSha256": "a9f36d0c673b984f673677aed35e7160f84a517dd0c023fc2315ed3e6b75fe9d",
+  "scope": {
+    "boards": 1,
+    "existingDesignatorRecords": 35,
+    "newListOnlyRecords": 11,
+    "totalCadDesignatorRecords": 46,
+    "padRows": 164,
+    "boardSchematicNetNameMatches": 144,
+    "noNetInEitherSource": 20,
+    "newPhysicalPins": 0,
+    "newCoordinatesForPinPicking": 0,
+    "newWireEndpoints": 0,
+    "newMarkers": 0,
+    "newGeometry": 0,
+    "newGpioBindings": 0,
+    "newFirmwareOrSolver": 0
+  },
+  "attribution": "Adafruit Industries. Preserve the bundled source README/license notices. Source CAD does not prove fitted population or physical operation.",
+  "sources": [
+    {
+      "path": ".tmp/agent-checks/qtpy-source-pad-crosscheck-r18-research.json",
+      "sha256": "57f8ee3ebf00c17a25ef2f08f0ad4b8bfa5aa3c4f292ebd47cea92eab54e9968"
+    },
+    {
+      "path": ".tmp/agent-checks/qtpy-source-pad-crosscheck-r18-independent.json",
+      "sha256": "4832a9f70644d1c42806b551c82481ff4fdf474eb533ceb4b08555b2ea2aa2e7"
+    },
+    {
+      "path": ".tmp/agent-checks/qtpy-missing-records-r18-research.json",
+      "sha256": "25ea212fcca3c279acbfbaa565f7c8eea3940e0f57e16ac049aa9f18d3efcd8e"
+    },
+    {
+      "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.brd",
+      "sha256": "d9c5620930ac3b6500380f162366b1ce9b0c7a8be83dd7ec99f57aa68e0df580"
+    },
+    {
+      "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.sch",
+      "sha256": "63abf3c6cfcdb395d58183ce560a01dfced6e0fa0d6fadd27339aaee45e66a95"
+    },
+    {
+      "path": "src/data/adafruit-qtpy-esp32-c3-5405.mesh-inventory.json",
+      "sha256": "191cbdeb290e2891be36a4268a0bf57044e67e59da4cd163ca12961f788ad3c6"
+    },
+    {
+      "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/5405-qtpy-esp32-c3.step",
+      "sha256": "a220e20db7132d044a640680df0789c24ee89d7aa55e74a156cecac4bc25ebe8"
+    },
+    {
+      "path": "public/models/adafruit-qtpy-esp32-c3-5405.glb",
+      "sha256": "75030f7cdca39c06a58baed253b8b23e146a20f6797f224e45d2ab0107ced974"
+    },
+    {
+      "path": "src/data/adafruit-qtpy-esp32-c3-5405.pin-anchors.json",
+      "sha256": "15c1503b11efa5f6ce40a3addb6c57e0e27277f0ae851605e9224bb1b5f389af"
+    },
+    {
+      "path": "src/data/adafruitBoardModels.ts",
+      "sha256": "d925b0984d81a2f5dbbf22b273e210f6b215582303643715b13bcc368e603384"
+    },
+    {
+      "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/README.md",
+      "sha256": "4aa30bc211c84523ed49e7a1bf342101618ed864d406f290b4fa023dfbb8c29a"
+    },
+    {
+      "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/license.txt",
+      "sha256": "1f63e1f4676a433423b2c2ff1ccd9e80093f341f10b81f0ac0106342bc7bbe89"
+    },
+    {
+      "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/CAD_PARTS_LICENSE.txt",
+      "sha256": "befd078ab500155a0ea940b301693dad6b3e4a604956295c7094b7240ae24337"
+    }
+  ],
+  "board": {
+    "boardId": "adafruit-qtpy-esp32-c3-5405",
+    "revision": "Adafruit QT Py ESP32-C3 Rev B · #5405",
+    "assetPath": "/models/adafruit-qtpy-esp32-c3-5405.glb",
+    "assetSha256": "75030f7cdca39c06a58baed253b8b23e146a20f6797f224e45d2ab0107ced974",
+    "originalFeatureIds": [
+      "cad-c1",
+      "cad-c10",
+      "cad-c11",
+      "cad-c14",
+      "cad-c15",
+      "cad-c16",
+      "cad-c17",
+      "cad-c18",
+      "cad-c2",
+      "cad-c3",
+      "cad-c4",
+      "cad-c6",
+      "cad-c7",
+      "cad-c8",
+      "cad-c9",
+      "cad-cad-geometry-unidentified",
+      "cad-conn1",
+      "cad-d1",
+      "cad-d2",
+      "cad-l1",
+      "cad-l2",
+      "cad-led1",
+      "cad-pcb",
+      "cad-q1",
+      "cad-q2",
+      "cad-r1",
+      "cad-r2",
+      "cad-r3",
+      "cad-r4",
+      "cad-r5",
+      "cad-r6",
+      "cad-r7",
+      "cad-u1",
+      "cad-u2",
+      "cad-x1",
+      "cad-x6",
+      "cad-y1"
+    ],
+    "sourceFiles": [
+      {
+        "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.brd",
+        "sha256": "d9c5620930ac3b6500380f162366b1ce9b0c7a8be83dd7ec99f57aa68e0df580"
+      },
+      {
+        "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.sch",
+        "sha256": "63abf3c6cfcdb395d58183ce560a01dfced6e0fa0d6fadd27339aaee45e66a95"
+      }
+    ],
+    "cadByteProvenance": {
+      "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.brd",
+      "actualCheckoutByteSha256": "d9c5620930ac3b6500380f162366b1ce9b0c7a8be83dd7ec99f57aa68e0df580",
+      "inventoryRecordedLfTextSha256": "629effaf43d2b46e0b0d41e3e65eecc33b8e5d75da1336589cde89e68426bbe9",
+      "verifiedLfTextSha256": "629effaf43d2b46e0b0d41e3e65eecc33b8e5d75da1336589cde89e68426bbe9",
+      "explanation": "The current Windows checkout has CRLF. Replacing CRLF with LF gives exactly the hash recorded by the original inventory/anchors; original source files and metadata are not rewritten. Future generator must lock actual raw bytes and separately verify this explicitly declared text-equivalence check; never silently accept arbitrary source drift."
+    },
+    "records": [
+      {
+        "reference": "U$6",
+        "featureId": "cad-u-6",
+        "existingFeature": false,
+        "recordClass": "non-electrical-fiducial",
+        "package": "FIDUCIAL_1MM",
+        "valueLiteral": "FIDUCIAL_1MM",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          }
+        ],
+        "sourceLayers": [
+          "1",
+          "29",
+          "39",
+          "41"
+        ],
+        "sourcePlacement": {
+          "xMm": 6.1976,
+          "yMm": 19.4945,
+          "rotationDeg": 0,
+          "rotationLiteral": "R0",
+          "side": "front"
+        },
+        "sourcePackageSha256": "35e0dfaa32cf6fdeddd6d8d80ab170d63141ce1742e98858713ef4374ca51846"
+      },
+      {
+        "reference": "C8",
+        "featureId": "cad-c8",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "0805-NO",
+        "valueLiteral": "22uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C1",
+        "featureId": "cad-c1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "0805-NO",
+        "valueLiteral": "22uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "+5V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "+5V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "U$12",
+        "featureId": "cad-u-12",
+        "existingFeature": false,
+        "recordClass": "silkscreen-revision-mark",
+        "package": "PCBFEAT-REV-040",
+        "valueLiteral": "",
+        "pads": [],
+        "sourceLayers": [
+          "21"
+        ],
+        "sourcePlacement": {
+          "xMm": 13.9065,
+          "yMm": 4.9911,
+          "rotationDeg": 0,
+          "rotationLiteral": "MR0",
+          "side": "back"
+        },
+        "sourcePackageSha256": "0a8d1f535941ac6f7f80db5fcea2a6bd8768d1626e53134726d721e3d9ed6fc2"
+      },
+      {
+        "reference": "Q2",
+        "featureId": "cad-q2",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "BTN_KMR2_SLIM",
+        "valueLiteral": "reset",
+        "pads": [
+          {
+            "number": "A",
+            "padKind": "smd",
+            "net": "!RESET",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P",
+                "net": "!RESET"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "S",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B'",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "S1",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A'",
+            "padKind": "smd",
+            "net": "!RESET",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P1",
+                "net": "!RESET"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "X6",
+        "featureId": "cad-x6",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "USB_C_CUSB31-CFM2AX-01-X",
+        "valueLiteral": "USB TYPE C",
+        "pads": [
+          {
+            "number": "A1B12",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GND",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A4B9",
+            "padKind": "smd",
+            "net": "VBUS",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VBUS",
+                "net": "VBUS"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B8",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SBU2",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "A5",
+            "padKind": "smd",
+            "net": "CC1",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "CC1",
+                "net": "CC1"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B7",
+            "padKind": "smd",
+            "net": "D-",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "D-",
+                "net": "D-"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A6",
+            "padKind": "smd",
+            "net": "D+",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "D+",
+                "net": "D+"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A7",
+            "padKind": "smd",
+            "net": "D-",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "D-",
+                "net": "D-"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B6",
+            "padKind": "smd",
+            "net": "D+",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "D+",
+                "net": "D+"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A8",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SBU1",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "B5",
+            "padKind": "smd",
+            "net": "CC2",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "CC2",
+                "net": "CC2"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B4A9",
+            "padKind": "smd",
+            "net": "VBUS",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VBUS",
+                "net": "VBUS"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B1A12",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GND",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "M3",
+            "padKind": "pad",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "M4",
+            "padKind": "pad",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "M2",
+            "padKind": "pad",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "M1",
+            "padKind": "pad",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          }
+        ]
+      },
+      {
+        "reference": "R5",
+        "featureId": "cad-r5",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "5.1K",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "CC2",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "CC2"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "R6",
+        "featureId": "cad-r6",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "5.1K",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "CC1",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "CC1"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "JP1",
+        "featureId": "cad-jp1",
+        "existingFeature": false,
+        "recordClass": "existing-header-pad-group",
+        "package": "1X07_CASTEL",
+        "valueLiteral": "",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "pad",
+            "net": "A0",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "1",
+                "net": "A0"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "pad",
+            "net": "A1",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "2",
+                "net": "A1"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3",
+            "padKind": "pad",
+            "net": "A2",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "3",
+                "net": "A2"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4",
+            "padKind": "pad",
+            "net": "A3",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "4",
+                "net": "A3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "5",
+            "padKind": "pad",
+            "net": "SDA",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "5",
+                "net": "SDA"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "6",
+            "padKind": "pad",
+            "net": "SCL",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "6",
+                "net": "SCL"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "7",
+            "padKind": "pad",
+            "net": "TX",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "7",
+                "net": "TX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "1C",
+            "padKind": "pad",
+            "net": "A0",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "1",
+                "net": "A0"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2C",
+            "padKind": "pad",
+            "net": "A1",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "2",
+                "net": "A1"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3C",
+            "padKind": "pad",
+            "net": "A2",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "3",
+                "net": "A2"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4C",
+            "padKind": "pad",
+            "net": "A3",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "4",
+                "net": "A3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "5C",
+            "padKind": "pad",
+            "net": "SDA",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "5",
+                "net": "SDA"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "6C",
+            "padKind": "pad",
+            "net": "SCL",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "6",
+                "net": "SCL"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "7C",
+            "padKind": "pad",
+            "net": "TX",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "7",
+                "net": "TX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ],
+        "sourceLayers": [
+          "25",
+          "27",
+          "51"
+        ],
+        "sourcePlacement": {
+          "xMm": 1.27,
+          "yMm": 10.3505,
+          "rotationDeg": 270,
+          "rotationLiteral": "R270",
+          "side": "front"
+        },
+        "sourcePackageSha256": "d6a9da735b4c3573f2a69db8aaa3b0473b21d577e8b57e049628ee82fdd11131"
+      },
+      {
+        "reference": "CONN1",
+        "featureId": "cad-conn1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "JST_SH4_SKINNY",
+        "valueLiteral": "STEMMA_I2C_QTSKINNY",
+        "pads": [
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "V+",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3",
+            "padKind": "smd",
+            "net": "SDA",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SDA",
+                "net": "SDA"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GND",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4",
+            "padKind": "smd",
+            "net": "SCL",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SCL",
+                "net": "SCL"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "MT1",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$2",
+                "pin": "MT",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "MT2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$3",
+                "pin": "MT",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "U1",
+        "featureId": "cad-u1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "SOT23-5",
+        "valueLiteral": "AP2112K-3.3",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "+5V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "IN",
+                "net": "+5V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GND",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3",
+            "padKind": "smd",
+            "net": "+5V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "EN",
+                "net": "+5V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P4",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "5",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "OUT",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "LED1",
+        "featureId": "cad-led1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "SK6805_1515",
+        "valueLiteral": "WS2812B_SK6805_1515",
+        "pads": [
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDD",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "DO",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "4",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GND",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "NEOPIX",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "DI",
+                "net": "NEOPIX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "JP3",
+        "featureId": "cad-jp3",
+        "existingFeature": false,
+        "recordClass": "existing-header-pad-group",
+        "package": "1X07_CASTEL",
+        "valueLiteral": "",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "pad",
+            "net": "RX",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "1",
+                "net": "RX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "pad",
+            "net": "SCK",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "2",
+                "net": "SCK"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3",
+            "padKind": "pad",
+            "net": "MISO",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "3",
+                "net": "MISO"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4",
+            "padKind": "pad",
+            "net": "MOSI",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "4",
+                "net": "MOSI"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "5",
+            "padKind": "pad",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "5",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "6",
+            "padKind": "pad",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "6",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "7",
+            "padKind": "pad",
+            "net": "+5V",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "7",
+                "net": "+5V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "1C",
+            "padKind": "pad",
+            "net": "RX",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "1",
+                "net": "RX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2C",
+            "padKind": "pad",
+            "net": "SCK",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "2",
+                "net": "SCK"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3C",
+            "padKind": "pad",
+            "net": "MISO",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "3",
+                "net": "MISO"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4C",
+            "padKind": "pad",
+            "net": "MOSI",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "4",
+                "net": "MOSI"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "5C",
+            "padKind": "pad",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "5",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "6C",
+            "padKind": "pad",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "6",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "7C",
+            "padKind": "pad",
+            "net": "+5V",
+            "schematicPins": [
+              {
+                "gate": "A",
+                "pin": "7",
+                "net": "+5V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ],
+        "sourceLayers": [
+          "25",
+          "27",
+          "51"
+        ],
+        "sourcePlacement": {
+          "xMm": 16.51,
+          "yMm": 10.3505,
+          "rotationDeg": 90,
+          "rotationLiteral": "R90",
+          "side": "front"
+        },
+        "sourcePackageSha256": "d6a9da735b4c3573f2a69db8aaa3b0473b21d577e8b57e049628ee82fdd11131"
+      },
+      {
+        "reference": "D1",
+        "featureId": "cad-d1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "SOD-323_MINI",
+        "valueLiteral": "  NSR0320",
+        "pads": [
+          {
+            "number": "C",
+            "padKind": "smd",
+            "net": "+5V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "C",
+                "net": "+5V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A",
+            "padKind": "smd",
+            "net": "VBUS",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "A",
+                "net": "VBUS"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "SWC1",
+        "featureId": "cad-swc1",
+        "existingFeature": false,
+        "recordClass": "source-testpoint",
+        "package": "B1,27",
+        "valueLiteral": "TPB1,27",
+        "pads": [
+          {
+            "number": "TP",
+            "padKind": "smd",
+            "net": "!RESET",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "TP",
+                "net": "!RESET"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ],
+        "sourceLayers": [
+          "1",
+          "25",
+          "27",
+          "37"
+        ],
+        "sourcePlacement": {
+          "xMm": 2.54,
+          "yMm": 19.558,
+          "rotationDeg": 0,
+          "rotationLiteral": "MR0",
+          "side": "back"
+        },
+        "sourcePackageSha256": "7e5a110a76f627bafe673abe84dcf6a12d5c654b987f89967cdf7ec946272dfa"
+      },
+      {
+        "reference": "U$8",
+        "featureId": "cad-u-8",
+        "existingFeature": false,
+        "recordClass": "non-electrical-fiducial",
+        "package": "FIDUCIAL_1MM",
+        "valueLiteral": "FIDUCIAL_1MM",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          }
+        ],
+        "sourceLayers": [
+          "1",
+          "29",
+          "39",
+          "41"
+        ],
+        "sourcePlacement": {
+          "xMm": 10.8585,
+          "yMm": 0.762,
+          "rotationDeg": 0,
+          "rotationLiteral": "R0",
+          "side": "front"
+        },
+        "sourcePackageSha256": "35e0dfaa32cf6fdeddd6d8d80ab170d63141ce1742e98858713ef4374ca51846"
+      },
+      {
+        "reference": "L1",
+        "featureId": "cad-l1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402",
+        "valueLiteral": "2nH",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "VDD3P3",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "VDD3P3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C6",
+        "featureId": "cad-c6",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "0805-NO",
+        "valueLiteral": "22uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C7",
+        "featureId": "cad-c7",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "TBD",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "LNA",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "LNA"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C9",
+        "featureId": "cad-c9",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "TBD",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "N$3",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "N$3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "L2",
+        "featureId": "cad-l2",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402",
+        "valueLiteral": "0 ohm",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "N$3",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "N$3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "LNA",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "LNA"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C10",
+        "featureId": "cad-c10",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "0.1uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C11",
+        "featureId": "cad-c11",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "1uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "VDD_SPI",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "VDD_SPI"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C14",
+        "featureId": "cad-c14",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "0.1uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C15",
+        "featureId": "cad-c15",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "1uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C16",
+        "featureId": "cad-c16",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "0.01uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "Y1",
+        "featureId": "cad-y1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "CRYSTAL_2X1.6",
+        "valueLiteral": "40MHz",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "N$7",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "N$7"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "3",
+            "padKind": "smd",
+            "net": "N$6",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "N$6"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          }
+        ]
+      },
+      {
+        "reference": "C17",
+        "featureId": "cad-c17",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "16pF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "N$6",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "N$6"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C18",
+        "featureId": "cad-c18",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "16pF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "N$7",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "N$7"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "R3",
+        "featureId": "cad-r3",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "0",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "N$7",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "N$7"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "N$5",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "N$5"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "X1",
+        "featureId": "cad-x1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "ANT_2450AT18B100",
+        "valueLiteral": "2.4GHz",
+        "pads": [
+          {
+            "number": "FP",
+            "padKind": "smd",
+            "net": "N$3",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P$1",
+                "net": "N$3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "NC",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [],
+            "crosscheck": "no-net-in-either-source"
+          }
+        ]
+      },
+      {
+        "reference": "C3",
+        "featureId": "cad-c3",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "1uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "!RESET",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "!RESET"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "Q1",
+        "featureId": "cad-q1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "BTN_KMR2_4.6X2.8",
+        "valueLiteral": "BOOT0",
+        "pads": [
+          {
+            "number": "A",
+            "padKind": "smd",
+            "net": "BOOT",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P",
+                "net": "BOOT"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "B",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "S",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "B'",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "S1",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A'",
+            "padKind": "smd",
+            "net": "BOOT",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P1",
+                "net": "BOOT"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "R1",
+        "featureId": "cad-r1",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "10K",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "!RESET",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "!RESET"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "SWC2",
+        "featureId": "cad-swc2",
+        "existingFeature": false,
+        "recordClass": "source-testpoint",
+        "package": "B1,27",
+        "valueLiteral": "TPB1,27",
+        "pads": [
+          {
+            "number": "TP",
+            "padKind": "smd",
+            "net": "BOOT",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "TP",
+                "net": "BOOT"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ],
+        "sourceLayers": [
+          "1",
+          "25",
+          "27",
+          "37"
+        ],
+        "sourcePlacement": {
+          "xMm": 14.5034,
+          "yMm": 13.9065,
+          "rotationDeg": 0,
+          "rotationLiteral": "MR0",
+          "side": "back"
+        },
+        "sourcePackageSha256": "7e5a110a76f627bafe673abe84dcf6a12d5c654b987f89967cdf7ec946272dfa"
+      },
+      {
+        "reference": "VBAT",
+        "featureId": "cad-vbat",
+        "existingFeature": false,
+        "recordClass": "source-testpoint",
+        "package": "TESTPOINT_PLUS_1X3MM",
+        "valueLiteral": "",
+        "pads": [
+          {
+            "number": "P$1",
+            "padKind": "smd",
+            "net": "VBAT",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P$1",
+                "net": "VBAT"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ],
+        "sourceLayers": [
+          "1",
+          "25",
+          "27",
+          "29",
+          "39",
+          "41"
+        ],
+        "sourcePlacement": {
+          "xMm": 10.795,
+          "yMm": 18.923,
+          "rotationDeg": 270,
+          "rotationLiteral": "MR270",
+          "side": "back"
+        },
+        "sourcePackageSha256": "2362dd2ad9564b761c9e624705631b94faad8aceca2dfa6d53827cecd4ef33bb"
+      },
+      {
+        "reference": "GND",
+        "featureId": "cad-gnd",
+        "existingFeature": false,
+        "recordClass": "source-testpoint",
+        "package": "TESTPOINT_MINUS_1X3MM",
+        "valueLiteral": "",
+        "pads": [
+          {
+            "number": "P$1",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "P$1",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ],
+        "sourceLayers": [
+          "1",
+          "25",
+          "27",
+          "29",
+          "39",
+          "41"
+        ],
+        "sourcePlacement": {
+          "xMm": 6.985,
+          "yMm": 18.923,
+          "rotationDeg": 270,
+          "rotationLiteral": "MR270",
+          "side": "back"
+        },
+        "sourcePackageSha256": "c51ac56ae33828494b2bcc18861d468c77fe1cfa0ef42d90a902a027878e1609"
+      },
+      {
+        "reference": "D2",
+        "featureId": "cad-d2",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "SOD-323_MINI",
+        "valueLiteral": "  NSR0320",
+        "pads": [
+          {
+            "number": "C",
+            "padKind": "smd",
+            "net": "+5V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "C",
+                "net": "+5V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "A",
+            "padKind": "smd",
+            "net": "VBAT",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "A",
+                "net": "VBAT"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "U2",
+        "featureId": "cad-u2",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "QFN32_5MM",
+        "valueLiteral": "ESP32-C3FH4",
+        "pads": [
+          {
+            "number": "9",
+            "padKind": "smd",
+            "net": "A0",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "MTMS/GPIO4",
+                "net": "A0"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "10",
+            "padKind": "smd",
+            "net": "SDA",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "MTDI/GPIO5",
+                "net": "SDA"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "11",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDD3P3_RTC",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "12",
+            "padKind": "smd",
+            "net": "SCL",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "MTCK/GPIO6",
+                "net": "SCL"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "13",
+            "padKind": "smd",
+            "net": "MOSI",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "MTDO/GPIO7",
+                "net": "MOSI"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "14",
+            "padKind": "smd",
+            "net": "MISO",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO8",
+                "net": "MISO"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "15",
+            "padKind": "smd",
+            "net": "BOOT",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "BOOT/GPIO9",
+                "net": "BOOT"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "16",
+            "padKind": "smd",
+            "net": "SCK",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO10",
+                "net": "SCK"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "25",
+            "padKind": "smd",
+            "net": "D-",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO18",
+                "net": "D-"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "26",
+            "padKind": "smd",
+            "net": "D+",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO19",
+                "net": "D+"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "27",
+            "padKind": "smd",
+            "net": "RX",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "U0RXD/GPIO20",
+                "net": "RX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "28",
+            "padKind": "smd",
+            "net": "N$1",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "U0TXD/GPIO21",
+                "net": "N$1"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "29",
+            "padKind": "smd",
+            "net": "N$5",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "XTAL_N",
+                "net": "N$5"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "30",
+            "padKind": "smd",
+            "net": "N$6",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "XTAL_P",
+                "net": "N$6"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "31",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDDA",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "32",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDDA",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "LNA",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "LNA_IN",
+                "net": "LNA"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "VDD3P3",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDD3P3",
+                "net": "VDD3P3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "3",
+            "padKind": "smd",
+            "net": "VDD3P3",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDD3P3",
+                "net": "VDD3P3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "4",
+            "padKind": "smd",
+            "net": "A3",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO0/XTAL_32K+",
+                "net": "A3"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "5",
+            "padKind": "smd",
+            "net": "A2",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO1/XTAL_32K-",
+                "net": "A2"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "6",
+            "padKind": "smd",
+            "net": "NEOPIX",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO2",
+                "net": "NEOPIX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "7",
+            "padKind": "smd",
+            "net": "!RESET",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "CHIP_EN",
+                "net": "!RESET"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "8",
+            "padKind": "smd",
+            "net": "A1",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GPIO3",
+                "net": "A1"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "17",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDD3P3_CPU",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "18",
+            "padKind": "smd",
+            "net": "VDD_SPI",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "VDD_SPI",
+                "net": "VDD_SPI"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "19",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SPIHD",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "20",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SPIWP",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "21",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SPICS0",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "22",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SPICLK",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "23",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SPID",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "24",
+            "padKind": "smd",
+            "net": null,
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "SPIQ",
+                "net": null
+              }
+            ],
+            "crosscheck": "no-net-in-either-source"
+          },
+          {
+            "number": "33",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "GND",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "R2",
+        "featureId": "cad-r2",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "10K",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "NEOPIX",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "NEOPIX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "U$18",
+        "featureId": "cad-u-18",
+        "existingFeature": false,
+        "recordClass": "source-documentation-drawing-layer201",
+        "package": "QTPYC3_BOT",
+        "valueLiteral": "",
+        "pads": [],
+        "sourceLayers": [
+          "201"
+        ],
+        "sourcePlacement": {
+          "xMm": 17.78,
+          "yMm": 0,
+          "rotationDeg": 0,
+          "rotationLiteral": "MR0",
+          "side": "back"
+        },
+        "sourcePackageSha256": "7e9cd29eb78250bd453503509fdbc357fc02b44646a7247e4a14e5ce7bfc6d2c"
+      },
+      {
+        "reference": "C2",
+        "featureId": "cad-c2",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "1uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "C4",
+        "featureId": "cad-c4",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "0.1uF",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "GND",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "GND"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "R4",
+        "featureId": "cad-r4",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0402NO",
+        "valueLiteral": "1k",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "N$1",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "N$1"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "TX",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "TX"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "R7",
+        "featureId": "cad-r7",
+        "existingFeature": true,
+        "recordClass": "existing-source-feature",
+        "package": "_0603MP_TWO6MIL",
+        "valueLiteral": "10K",
+        "pads": [
+          {
+            "number": "1",
+            "padKind": "smd",
+            "net": "3.3V",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "1",
+                "net": "3.3V"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          },
+          {
+            "number": "2",
+            "padKind": "smd",
+            "net": "MISO",
+            "schematicPins": [
+              {
+                "gate": "G$1",
+                "pin": "2",
+                "net": "MISO"
+              }
+            ],
+            "crosscheck": "exact-cad-schematic-net-name-match"
+          }
+        ]
+      },
+      {
+        "reference": "U$3",
+        "featureId": "cad-u-3",
+        "existingFeature": false,
+        "recordClass": "source-documentation-drawing-layer200",
+        "package": "QTPYC3_TOP",
+        "valueLiteral": "",
+        "pads": [],
+        "sourceLayers": [
+          "200"
+        ],
+        "sourcePlacement": {
+          "xMm": 0,
+          "yMm": 0,
+          "rotationDeg": 0,
+          "rotationLiteral": "R0",
+          "side": "front"
+        },
+        "sourcePackageSha256": "3cec4450f09d4eba53ebc87cff97f1c67fd5eabed6fb5658c7b7f2b320c2b9ba"
+      }
+    ]
+  }
+}

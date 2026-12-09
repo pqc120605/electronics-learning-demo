@@ -1,0 +1,1331 @@
+{
+  "revision": "MM-BENCH-AUX-PIN-INSPECT-R2",
+  "date": "2026-11-29",
+  "status": "proposal-only; not approved; not implemented",
+  "target": "local only",
+  "parent": {
+    "revision": "MM-BENCH-FULL-PIN-INSPECT-R1",
+    "approvalSha256": "39188D078174C39247B80673F2AD4CA17EAB3648623AB7133AF006C352591433",
+    "snapshot": "docs/research/2026-11-29-bench-full-pin-inspection-r1-snapshot.json",
+    "snapshotSha256": "4CC518C6F0BE40D2831050DAD3B9B13E4AAA884CB38AF11E6628D5702C3D2246"
+  },
+  "scope": {
+    "boards": 10,
+    "newPositions": 76,
+    "reusedDuplicateRows": 28,
+    "meaning": "These are newly exposed existing source locations, not new physical board designs. No guessed electrical binding, meshes, PCB or firmware."
+  },
+  "reused": [
+    {
+      "boardId": "arduino-nano-classic",
+      "connector": "J4",
+      "pads": "1-6",
+      "stableIds": [
+        "pin-J4-1",
+        "pin-J4-2",
+        "pin-J4-3",
+        "pin-J4-4",
+        "pin-J4-5",
+        "pin-J4-6"
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "connector": "ICSP0",
+      "pads": "1-6",
+      "stableIds": [
+        "pin-ICSP0-1",
+        "pin-ICSP0-2",
+        "pin-ICSP0-3",
+        "pin-ICSP0-4",
+        "pin-ICSP0-5",
+        "pin-ICSP0-6"
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "connector": "ICSP1",
+      "pads": "1-6",
+      "stableIds": [
+        "pin-ICSP1-1",
+        "pin-ICSP1-2",
+        "pin-ICSP1-3",
+        "pin-ICSP1-4",
+        "pin-ICSP1-5",
+        "pin-ICSP1-6"
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "connector": "JP6",
+      "pads": "1-10",
+      "stableIds": [
+        "pin-JP6-1",
+        "pin-JP6-2",
+        "pin-JP6-3",
+        "pin-73",
+        "pin-14",
+        "pin-13",
+        "pin-12",
+        "pin-11",
+        "pin-10",
+        "pin-9"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+      "sha256": "4FB7EB838BC706DF4BBC270A8BCFA5473E08EA86D3F6D581DB6C4F408A49C216"
+    },
+    {
+      "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+      "sha256": "EA023DFF4DD53AA2C331E7B853031E411C1524D663BD84D922B2B0B65F16B248"
+    },
+    {
+      "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/Adafruit ESP32-S3 TFT Feather.brd",
+      "sha256": "ED99375C1643C7B829075918F84C6D3CCA69DA2C295636C812301E5521CBBADD"
+    },
+    {
+      "path": "assets/boards/vendor/nucleo-f401re/source/mb1136_bdp.zip",
+      "sha256": "66E2AA6A1CA58E787EA1717C0736A1853777F93A20A95E4D2E0273DC234EB52D"
+    },
+    {
+      "path": "assets/boards/vendor/nucleo-f401re/source/mb1136-default-c04_schematic.pdf",
+      "sha256": "401F40CA598B008050E7749B5847E93CA8AA83E9A0BAE4CBCBE7A016159E57C1"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/nano-every-cad.zip",
+      "sha256": "677B2A708410B5BA54C226DD5AB043B4333CF5F634EF4E0362FBFBABEB76B222"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-board-visuals/arduino-nano-every.pdf",
+      "sha256": "028F44DD75001DCDFE181E581EA8A51385AF2CCC65E68012F87DC9CC1252F2BB"
+    },
+    {
+      "path": "src/data/stm32-blue-pill-f103.pads.json",
+      "sha256": "FEB8DBEB349BDCA7493B1A956EC80EE7A240D4CB852C6CB46F010CF7D1ED5FF1"
+    },
+    {
+      "path": "public/cad/raspberry-pi-pico-2.step",
+      "sha256": "D49ADA10D893CFCB07CB4ABCED0A0A0CADCA4C4150F153D874268CA06171A24F"
+    },
+    {
+      "path": "public/cad/raspberry-pi-pico-2-h-step-source/rpi_pico2h.step",
+      "sha256": "E1D6614BD8E5BB94AAE2EEF9452BE244DA56D48F4F1C363E71F19EFF1FE69D4F"
+    }
+  ],
+  "boards": [
+    {
+      "id": "adafruit-feather-esp32-s3-tft-5483",
+      "revision": "Adafruit Feather ESP32-S3 TFT · PID #5483 · 4 MB flash · 2 MB PSRAM",
+      "assetSha256": "f4136a50fb5621bbc5546fbc1c32adaf65f6de24acb23dea68db6b461200184b",
+      "pins": [
+        {
+          "id": "aux-conn1-1",
+          "connector": "CONN1",
+          "padNumber": "1",
+          "anchorMm": [
+            15.978,
+            -0.785,
+            1.559
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "GND",
+          "functionalSignal": "GND",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-conn1-2",
+          "connector": "CONN1",
+          "padNumber": "2",
+          "anchorMm": [
+            14.978,
+            -0.785,
+            1.559
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "VSENSOR",
+          "functionalSignal": "VSENSOR",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-conn1-3",
+          "connector": "CONN1",
+          "padNumber": "3",
+          "anchorMm": [
+            13.978,
+            -0.785,
+            1.559
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "SDA",
+          "functionalSignal": "SDA",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-conn1-4",
+          "connector": "CONN1",
+          "padNumber": "4",
+          "anchorMm": [
+            12.978,
+            -0.785,
+            1.559
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "SCL",
+          "functionalSignal": "SCL",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-conn1-MT1",
+          "connector": "CONN1",
+          "padNumber": "MT1",
+          "anchorMm": [
+            11.678,
+            -0.785,
+            -0.9892
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "GND",
+          "functionalSignal": "GND",
+          "connection": "inspection-only mounting solder pad, not a cable contact"
+        },
+        {
+          "id": "aux-conn1-MT2",
+          "connector": "CONN1",
+          "padNumber": "MT2",
+          "anchorMm": [
+            17.278,
+            -0.785,
+            -0.9892
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "GND",
+          "functionalSignal": "GND",
+          "connection": "inspection-only mounting solder pad, not a cable contact"
+        }
+      ],
+      "notes": [
+        "Eagle JST_SH4_RA / CONN1, back MR180 at39.878,11.557mm. Model[X,Y,Z]=[EagleX-25.4,-.785,11.43-EagleY].",
+        "Positions are solder-pad centres on PCB underside. The source GLB does not contain a CONN1 body; no mating-tip claim."
+      ]
+    },
+    {
+      "id": "arduino-mega-2560-r3",
+      "revision": "Mega 2560 Rev3",
+      "assetSha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408",
+      "pins": [
+        {
+          "id": "aux-jp5-1",
+          "connector": "JP5",
+          "padNumber": "1",
+          "anchorMm": [
+            118.5547,
+            1.55,
+            91.7828
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "8PB4",
+          "functionalSignal": "ATmega16U2 PB4",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-2",
+          "connector": "JP5",
+          "padNumber": "2",
+          "anchorMm": [
+            116.0147,
+            1.55,
+            91.7828
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "8PB6",
+          "functionalSignal": "ATmega16U2 PB6",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-3",
+          "connector": "JP5",
+          "padNumber": "3",
+          "anchorMm": [
+            118.5547,
+            1.55,
+            89.2428
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "8PB5",
+          "functionalSignal": "ATmega16U2 PB5",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-4",
+          "connector": "JP5",
+          "padNumber": "4",
+          "anchorMm": [
+            116.0147,
+            1.55,
+            89.2428
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "8PB7",
+          "functionalSignal": "ATmega16U2 PB7",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        }
+      ],
+      "notes": [
+        "DNP2X02 on USB ATmega16U2 side, not ATmega2560 GPIO. TransformPCBXY+[97.5741,78.2066].",
+        "Y1.55mm is source GLB copper pad top, not the populated header tip. No GPIO runtime mapping."
+      ]
+    },
+    {
+      "id": "stm32-nucleo",
+      "revision": "MB1136-F401RE-C04 · project package v1.1",
+      "assetSha256": "d6b48bdaa9a396921ff68e7e640ab1ae90e1c90f5e3d247638ca93cb57b5e8c6",
+      "pins": [
+        {
+          "id": "aux-cn2-1",
+          "connector": "CN2",
+          "padNumber": "1",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_1",
+          "functionalSignal": "T_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-2",
+          "connector": "CN2",
+          "padNumber": "2",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -35.93
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_2",
+          "functionalSignal": "STM_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-3",
+          "connector": "CN2",
+          "padNumber": "3",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -33.39
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_3",
+          "functionalSignal": "T_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-4",
+          "connector": "CN2",
+          "padNumber": "4",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -30.85
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_4",
+          "functionalSignal": "STM_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-1",
+          "connector": "JP5",
+          "padNumber": "1",
+          "anchorMm": [
+            13.335,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP5_1",
+          "functionalSignal": "USB U5V branch",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-2",
+          "connector": "JP5",
+          "padNumber": "2",
+          "anchorMm": [
+            10.795,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+5V",
+          "functionalSignal": "+5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-3",
+          "connector": "JP5",
+          "padNumber": "3",
+          "anchorMm": [
+            8.255,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "E5V",
+          "functionalSignal": "E5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-1",
+          "connector": "JP1",
+          "padNumber": "1",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3_ST_LINK",
+          "functionalSignal": "+3V3_ST_LINK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-2",
+          "connector": "JP1",
+          "padNumber": "2",
+          "anchorMm": [
+            0.635,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP1_2",
+          "functionalSignal": "JP1 pad2; circuit purpose not independently assigned",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-1",
+          "connector": "JP6",
+          "padNumber": "1",
+          "anchorMm": [
+            0.635,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3",
+          "functionalSignal": "+3V3",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-2",
+          "connector": "JP6",
+          "padNumber": "2",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "VDD",
+          "functionalSignal": "VDD",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        }
+      ],
+      "notes": [
+        "MB1136C04 shared PCB geometry; model subtracts source centre[148.5011,105.0036]. Y5.8mm is the existing generated jumper post top.",
+        "CN2 schematic page4:1-2 SWCLK,3-4 SWDIO. Do NOT short them by default; jumper state must be explicit.",
+        "JP5/JP1/JP6 contacts remain independent by their actual CAD net. No automatic power-source selection or flashing.",
+        "CN2 -90degree footprint coordinates verified through pcbnew.GetPosition(), not the existing generic positive-rotation helper."
+      ]
+    },
+    {
+      "id": "stm32-nucleo-f411re",
+      "revision": "NUCLEO-F411RE · MB1136-F411RE-C04",
+      "assetSha256": "de63773bd9b55f65c78b88902f3ed55c961f3f17c8add58afc23781278bff454",
+      "pins": [
+        {
+          "id": "aux-cn2-1",
+          "connector": "CN2",
+          "padNumber": "1",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_1",
+          "functionalSignal": "T_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-2",
+          "connector": "CN2",
+          "padNumber": "2",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -35.93
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_2",
+          "functionalSignal": "STM_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-3",
+          "connector": "CN2",
+          "padNumber": "3",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -33.39
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_3",
+          "functionalSignal": "T_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-4",
+          "connector": "CN2",
+          "padNumber": "4",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -30.85
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_4",
+          "functionalSignal": "STM_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-1",
+          "connector": "JP5",
+          "padNumber": "1",
+          "anchorMm": [
+            13.335,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP5_1",
+          "functionalSignal": "USB U5V branch",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-2",
+          "connector": "JP5",
+          "padNumber": "2",
+          "anchorMm": [
+            10.795,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+5V",
+          "functionalSignal": "+5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-3",
+          "connector": "JP5",
+          "padNumber": "3",
+          "anchorMm": [
+            8.255,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "E5V",
+          "functionalSignal": "E5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-1",
+          "connector": "JP1",
+          "padNumber": "1",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3_ST_LINK",
+          "functionalSignal": "+3V3_ST_LINK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-2",
+          "connector": "JP1",
+          "padNumber": "2",
+          "anchorMm": [
+            0.635,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP1_2",
+          "functionalSignal": "JP1 pad2; circuit purpose not independently assigned",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-1",
+          "connector": "JP6",
+          "padNumber": "1",
+          "anchorMm": [
+            0.635,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3",
+          "functionalSignal": "+3V3",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-2",
+          "connector": "JP6",
+          "padNumber": "2",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "VDD",
+          "functionalSignal": "VDD",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        }
+      ],
+      "notes": [
+        "MB1136C04 shared PCB geometry; model subtracts source centre[148.5011,105.0036]. Y5.8mm is the existing generated jumper post top.",
+        "CN2 schematic page4:1-2 SWCLK,3-4 SWDIO. Do NOT short them by default; jumper state must be explicit.",
+        "JP5/JP1/JP6 contacts remain independent by their actual CAD net. No automatic power-source selection or flashing.",
+        "CN2 -90degree footprint coordinates verified through pcbnew.GetPosition(), not the existing generic positive-rotation helper."
+      ]
+    },
+    {
+      "id": "stm32-nucleo-l476rg",
+      "revision": "NUCLEO-L476RG · MB1136-L476RG-C04",
+      "assetSha256": "9ac6fe7f6256c610bd93e5de6278f9ad9a3a7ea02554d70ab670d3b768a0701d",
+      "pins": [
+        {
+          "id": "aux-cn2-1",
+          "connector": "CN2",
+          "padNumber": "1",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_1",
+          "functionalSignal": "T_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-2",
+          "connector": "CN2",
+          "padNumber": "2",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -35.93
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_2",
+          "functionalSignal": "STM_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-3",
+          "connector": "CN2",
+          "padNumber": "3",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -33.39
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_3",
+          "functionalSignal": "T_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-4",
+          "connector": "CN2",
+          "padNumber": "4",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -30.85
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_4",
+          "functionalSignal": "STM_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-1",
+          "connector": "JP5",
+          "padNumber": "1",
+          "anchorMm": [
+            13.335,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP5_1",
+          "functionalSignal": "USB U5V branch",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-2",
+          "connector": "JP5",
+          "padNumber": "2",
+          "anchorMm": [
+            10.795,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+5V",
+          "functionalSignal": "+5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-3",
+          "connector": "JP5",
+          "padNumber": "3",
+          "anchorMm": [
+            8.255,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "E5V",
+          "functionalSignal": "E5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-1",
+          "connector": "JP1",
+          "padNumber": "1",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3_ST_LINK",
+          "functionalSignal": "+3V3_ST_LINK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-2",
+          "connector": "JP1",
+          "padNumber": "2",
+          "anchorMm": [
+            0.635,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP1_2",
+          "functionalSignal": "JP1 pad2; circuit purpose not independently assigned",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-1",
+          "connector": "JP6",
+          "padNumber": "1",
+          "anchorMm": [
+            0.635,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3",
+          "functionalSignal": "+3V3",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-2",
+          "connector": "JP6",
+          "padNumber": "2",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "VDD",
+          "functionalSignal": "VDD",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        }
+      ],
+      "notes": [
+        "MB1136C04 shared PCB geometry; model subtracts source centre[148.5011,105.0036]. Y5.8mm is the existing generated jumper post top.",
+        "CN2 schematic page4:1-2 SWCLK,3-4 SWDIO. Do NOT short them by default; jumper state must be explicit.",
+        "JP5/JP1/JP6 contacts remain independent by their actual CAD net. No automatic power-source selection or flashing.",
+        "CN2 -90degree footprint coordinates verified through pcbnew.GetPosition(), not the existing generic positive-rotation helper."
+      ]
+    },
+    {
+      "id": "stm32-nucleo-f446re",
+      "revision": "NUCLEO-F446RE · MB1136-F446RE-C04",
+      "assetSha256": "b803c7ad4c20f31d0bc4b38278af31ed2ad2023eebdc1235392b9000b5f05db2",
+      "pins": [
+        {
+          "id": "aux-cn2-1",
+          "connector": "CN2",
+          "padNumber": "1",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_1",
+          "functionalSignal": "T_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-2",
+          "connector": "CN2",
+          "padNumber": "2",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -35.93
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_2",
+          "functionalSignal": "STM_JTCK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-3",
+          "connector": "CN2",
+          "padNumber": "3",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -33.39
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_3",
+          "functionalSignal": "T_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-cn2-4",
+          "connector": "CN2",
+          "padNumber": "4",
+          "anchorMm": [
+            -12.7,
+            5.8,
+            -30.85
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetCN2_4",
+          "functionalSignal": "STM_JTMS",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-1",
+          "connector": "JP5",
+          "padNumber": "1",
+          "anchorMm": [
+            13.335,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP5_1",
+          "functionalSignal": "USB U5V branch",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-2",
+          "connector": "JP5",
+          "padNumber": "2",
+          "anchorMm": [
+            10.795,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+5V",
+          "functionalSignal": "+5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp5-3",
+          "connector": "JP5",
+          "padNumber": "3",
+          "anchorMm": [
+            8.255,
+            5.8,
+            -6.085
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "E5V",
+          "functionalSignal": "E5V",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-1",
+          "connector": "JP1",
+          "padNumber": "1",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3_ST_LINK",
+          "functionalSignal": "+3V3_ST_LINK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp1-2",
+          "connector": "JP1",
+          "padNumber": "2",
+          "anchorMm": [
+            0.635,
+            5.8,
+            -38.47
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "NetJP1_2",
+          "functionalSignal": "JP1 pad2; circuit purpose not independently assigned",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-1",
+          "connector": "JP6",
+          "padNumber": "1",
+          "anchorMm": [
+            0.635,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3",
+          "functionalSignal": "+3V3",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-jp6-2",
+          "connector": "JP6",
+          "padNumber": "2",
+          "anchorMm": [
+            -1.905,
+            5.8,
+            0.265
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "VDD",
+          "functionalSignal": "VDD",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        }
+      ],
+      "notes": [
+        "MB1136C04 shared PCB geometry; model subtracts source centre[148.5011,105.0036]. Y5.8mm is the existing generated jumper post top.",
+        "CN2 schematic page4:1-2 SWCLK,3-4 SWDIO. Do NOT short them by default; jumper state must be explicit.",
+        "JP5/JP1/JP6 contacts remain independent by their actual CAD net. No automatic power-source selection or flashing.",
+        "CN2 -90degree footprint coordinates verified through pcbnew.GetPosition(), not the existing generic positive-rotation helper."
+      ]
+    },
+    {
+      "id": "arduino-nano-every",
+      "revision": "ABX00028 · NANOEveryV4.0",
+      "assetSha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+      "pins": [
+        {
+          "id": "aux-j2-1",
+          "connector": "J2",
+          "padNumber": "1",
+          "anchorMm": [
+            17.6784,
+            0,
+            2.54
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "+3V3",
+          "functionalSignal": "+3V3",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-j2-2",
+          "connector": "J2",
+          "padNumber": "2",
+          "anchorMm": [
+            20.2184,
+            0,
+            2.54
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "D11_SWDIO",
+          "functionalSignal": "SAMD11 SWDIO",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-j2-3",
+          "connector": "J2",
+          "padNumber": "3",
+          "anchorMm": [
+            17.6784,
+            0,
+            0
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "D11_SWCLK",
+          "functionalSignal": "SAMD11 SWCLK",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-j2-4",
+          "connector": "J2",
+          "padNumber": "4",
+          "anchorMm": [
+            20.2184,
+            0,
+            0
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "UPDI",
+          "functionalSignal": "ATmega4809 UPDI",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-j2-5",
+          "connector": "J2",
+          "padNumber": "5",
+          "anchorMm": [
+            17.6784,
+            0,
+            -2.54
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "GND",
+          "functionalSignal": "GND",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        },
+        {
+          "id": "aux-j2-6",
+          "connector": "J2",
+          "padNumber": "6",
+          "anchorMm": [
+            20.2184,
+            0,
+            -2.54
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": "D11_RESET",
+          "functionalSignal": "SAMD11 RESET",
+          "connection": "source-pad-endpoint; no peripheral execution added"
+        }
+      ],
+      "notes": [
+        "Correct the current absent-pad4 description: both official full pinout page3 and NANOEveryV4.0 IPC declare4UPDI.",
+        "J2 bottom DNP2X03-TP. TransformPCBXY→[X-21.59,0,8.89-Y], PCB undersideY0. No pad meshes or connector body currently rendered.",
+        "Keep SAMD11 SWD separate from ATmega4809 UPDI. No new programming engine or firmware action."
+      ]
+    },
+    {
+      "id": "stm32-blue-pill-f103",
+      "revision": "Họ board clone · revision/vendor chưa xác định",
+      "assetSha256": "a520c6f436e242e3c4b9032e3efcf90e180c1d41c09a8adf86f849c1c0932ec2",
+      "pins": [
+        {
+          "id": "aux-j4-1",
+          "connector": "J4",
+          "padNumber": "1",
+          "anchorMm": [
+            41,
+            1.6,
+            10.16
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j4-2",
+          "connector": "J4",
+          "padNumber": "2",
+          "anchorMm": [
+            41,
+            1.6,
+            7.62
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j4-3",
+          "connector": "J4",
+          "padNumber": "3",
+          "anchorMm": [
+            43.54,
+            1.6,
+            10.16
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j4-4",
+          "connector": "J4",
+          "padNumber": "4",
+          "anchorMm": [
+            43.54,
+            1.6,
+            7.62
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j4-5",
+          "connector": "J4",
+          "padNumber": "5",
+          "anchorMm": [
+            46.08,
+            1.6,
+            10.16
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j4-6",
+          "connector": "J4",
+          "padNumber": "6",
+          "anchorMm": [
+            46.08,
+            1.6,
+            7.62
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j5-1",
+          "connector": "J5",
+          "padNumber": "1",
+          "anchorMm": [
+            50.8,
+            1.6,
+            7.62
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j5-2",
+          "connector": "J5",
+          "padNumber": "2",
+          "anchorMm": [
+            50.8,
+            1.6,
+            10.16
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j5-3",
+          "connector": "J5",
+          "padNumber": "3",
+          "anchorMm": [
+            50.8,
+            1.6,
+            12.7
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-j5-4",
+          "connector": "J5",
+          "padNumber": "4",
+          "anchorMm": [
+            50.8,
+            1.6,
+            15.24
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        }
+      ],
+      "notes": [
+        "Existing educational reconstruction, not vendor CAD; pads and numbers from pinned KiCad-footprint JSON.",
+        "J4 BOOT pad-to-signal assignments and J5 numbered SWD binding are unresolved. Every new pad is inspection-only.",
+        "Y1.6mm is the educational PCB marker plane, not a validated horizontal connector mating tip."
+      ]
+    },
+    {
+      "id": "raspberry-pi-pico-2",
+      "revision": "Pico 2 · thiết kế tham chiếu chính hãng · không header",
+      "assetSha256": "38ba3e6ddefb82bc71a5cf7d610f799876bfc866022ee02e8a0ee44788992846",
+      "pins": [
+        {
+          "id": "aux-swd-x-negative",
+          "connector": "SWD",
+          "padNumber": null,
+          "anchorMm": [
+            -2.54,
+            0.95,
+            23.9
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-swd-x-centre",
+          "connector": "SWD",
+          "padNumber": null,
+          "anchorMm": [
+            0,
+            0.95,
+            23.9
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-swd-x-positive",
+          "connector": "SWD",
+          "padNumber": null,
+          "anchorMm": [
+            2.54,
+            0.95,
+            23.9
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        }
+      ],
+      "notes": [
+        "Source STEP/GLB proves three copper contact locations. Mechanical records do not prove pin1 or signal orientation.",
+        "Names describe model X ordering only, never electrical numbering. Inspection-only until manufacturer orientation evidence is resolved.",
+        "Pico2 anchors are STEP circle centres after[x,z,-y]. Pico2H anchors are source GLB solder-pad tops, not JST mating tips."
+      ]
+    },
+    {
+      "id": "raspberry-pi-pico-2-h",
+      "revision": "Pico 2 H · SC1632 · with headers",
+      "assetSha256": "b3ce57f26b5267be6d64ff899846b8c6db2bccb4c5186434317870e48e94395a",
+      "pins": [
+        {
+          "id": "aux-swd-x-negative",
+          "connector": "SWD",
+          "padNumber": null,
+          "anchorMm": [
+            -1,
+            3.575,
+            20.125
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-swd-x-centre",
+          "connector": "SWD",
+          "padNumber": null,
+          "anchorMm": [
+            0,
+            3.575,
+            20.125
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        },
+        {
+          "id": "aux-swd-x-positive",
+          "connector": "SWD",
+          "padNumber": null,
+          "anchorMm": [
+            1,
+            3.575,
+            20.125
+          ],
+          "coordinateUnit": "mm",
+          "cadNet": null,
+          "functionalSignal": null,
+          "connection": "inspection-only; electrical assignment unresolved"
+        }
+      ],
+      "notes": [
+        "Source STEP/GLB proves three copper contact locations. Mechanical records do not prove pin1 or signal orientation.",
+        "Names describe model X ordering only, never electrical numbering. Inspection-only until manufacturer orientation evidence is resolved.",
+        "Pico2 anchors are STEP circle centres after[x,z,-y]. Pico2H anchors are source GLB solder-pad tops, not JST mating tips."
+      ]
+    }
+  ],
+  "invariants": [
+    "Reuse partId/pinId without deleting old drafts. Preserve R1 anchors and aliases byte-for-byte in meaning.",
+    "No union by matching labels acrossMCUs. CAD net equality only on one exact board. Unknown electrical binding and mounting pads are inspection-only.",
+    "Show individual source pad markers and source/basis in both2D/3D; bottom pads remain keyboard/list-selectable when occluded. No invented mesh body.",
+    "No jumper/power/BOOT state is inferred or switched automatically. No new firmware, device flashing, remote service, physical connection or public deployment.",
+    "The ESP32-S2 USB/UART text references existing MCU GPIO header pads; those are not USB mating contacts. Keep that distinction.",
+    "Do not declare every connector or BOM component verified from this bounded set. Continue unresolved source research."
+  ],
+  "openEvidence": [
+    {
+      "scope": "Blue Pill J4/J5 and Pico2/H SWD",
+      "impact": "16positions have geometry but no proved source-specific numbered electrical assignment; keep inspection-only; do not wire."
+    },
+    {
+      "scope": "USB and other mating contacts",
+      "impact": "This proposal does not add contacts without source pad identities and transforms."
+    }
+  ],
+  "acceptance": [
+    "Per-position source/hash/transform review; verify exact board/model coordinates, orientation and no false signal bindings.",
+    "All new and reused positions discoverable via pointer/focus/touch and accessible list in2D/3D; geometry-only and mounting pads cannot be wired.",
+    "Old R1 drafts, source aliases, fixed firmware fixtures and C49 seats retain topology and storage recovery; compare before/after roundtrips.",
+    "Test runtime boundaries and jumper isolation, targeted per-board checks, Chrome desktop/mobile, typecheck/build with ngspice gate. No public release."
+  ],
+  "approvalRequired": "AGENTS.md: before any hardware pin assignment ... obtain explicit user approval of the exact configuration revision/hash. This file is the configuration proposal, not approval to build."
+}

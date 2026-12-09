@@ -1,0 +1,32 @@
+{
+  "id": "MM-J5-SOURCE-GEOMETRY-DISPOSITION-RESEARCH",
+  "status": "source-research-only-not-approved-configuration",
+  "date": "2026-12-01",
+  "reviewer": "/root/r18_config_review",
+  "sourceResearch": [
+    { "path": ".tmp/agent-checks/j5-pdf-drawings-research.json", "sha256": "c23e8f22cba8c498bac8583f919bada547ae95e84b5788ef203b3fcad22905b5" },
+    { "path": ".tmp/agent-checks/j5-source-registration-research.json", "sha256": "8271a7d63f1a3f54cbf76a8c7295d1c8d3c886ded351bf52021a2e2296a8c860" }
+  ],
+  "verifiedFacts": {
+    "numberToNetMethod": "Printed physical numbers in layout p1 plus copper routing to U2 output/module power rail; schematic jumper symbol omits numbers and has a different left-right presentation.",
+    "physicalPad1": "Source-right, VCC_3V3",
+    "physicalPad2": "Source-left, ESP_3V3",
+    "c6CopperShape": "Both lands are circular four-cubic paths18.571PDFpoints, drill11.408points. Earlier square-pad1 raster impression withdrawn; composite route/clearance is not standalone pad shape.",
+    "h2CopperShape": "Pad1 explicit rectangle18.262points;pad2 circular four-cubic path18.262points;drill11.218points.",
+    "independentRegistration": "32C6/30H2 source header drill centers reproduce currentmodel frame with maxresidual<0.00004mm. CandidateJ5XZ and pitch independently reproduced,not approved assignments.",
+    "currentModel": "Each sourcePCBnode has24triangles(two solid boxes);noJ5node. At all4J5candidatepositions actualrays hit PCBtopY1.6mm andbottomY0. No real throughholes exist there."
+  },
+  "correctionHistory": "Do not transfer schematic visual left/right to PCB left/right. Do not call C6 standalone pad1 square from composited raster. Both corrections were made during source research before proposal/implementation.",
+  "unapprovedEngineeringDirection": "Prefer actual holes through both existing PCB layers plus source-shaped copper lands, preserving every other source mesh/material/transform. A surface ring alone is insufficient to claim throughhole geometry. This direction still requires exact configuration/hash approval, migration plan and bounded CAD/software review before any generation.",
+  "remainingInputsForExactProposal": [
+    "Explicit reconstruction conventions for copper thickness,top/bottom offsets,colors and tessellation tolerance;actual source stackup/finish not known.",
+    "Single stablephysicalpin ID perpad,interactive annulus targets andwireanchor conventions across faces;do not addduplicatepins perface.",
+    "Preserve legacyraw drafts andalloldIDs/positions;newendpoints through explicit review/copy,never silent rewrite.",
+    "No automatic jumper closure,power-net joining,GPIOalias or firmware/solver support from geometry. Define unsupportedpowered contexts truthfully.",
+    "Actualangled/straightheaderbody,shunt/mating-tipdimensions andheights remain unknown;do not reuse existing main-header height as J5 proof.",
+    "C6layoutv1.2/schematicv1.4 andH2layoutv1.2/schematicv1.3 remain separate source revisions,not certifiedsameproductionlot."
+  ],
+  "productMutation": false,
+  "modelOrFirmwareArtifactsGenerated": false,
+  "publicActions": false
+}

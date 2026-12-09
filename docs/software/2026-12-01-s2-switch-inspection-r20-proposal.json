@@ -1,0 +1,67 @@
+{
+  "id": "MM-S2-SWITCH-INSPECTION-CORRECTION-R20",
+  "date": "2026-12-01",
+  "status": "proposal-for-user-approval-not-implemented",
+  "purpose": "Correct verified source-backed ESP32-S2 onboard switch labels and distinguish existing logical USB/UART references from physical connector contacts in 2D/3D inspection.",
+  "target": { "catalogId": "esp32-s2-devkitc-1", "orderCode": "ESP32-S2-DevKitC-1-N8R2", "reference": "PCB V1, schematic 2022-08-17", "mode": "local-only descriptive metadata correction; no geometry/pins/electrical execution changes" },
+  "sourceEvidence": [
+    { "path": "docs/research/downloads/2026-11-26-catalog-remaining/s2-schematic.pdf", "sha256": "eea5e87c8420d1bc8ca2eb4f9b6842125978e7ea3344d2495d9505ad322c769c", "url": "https://dl.espressif.com/dl/schematics/esp-idf/SCH_ESP32-S2-DEVKITC-1_V1_20220817.pdf", "publisher": "Espressif Systems", "page": 2, "facts": "SW1 connects GPIO0 to ground (BOOT); SW2 connects CHIP_PU to ground (RESET). J2 is USB-to-UART via CP2102 U3; J4 is native USB via GPIO19/20." },
+    { "path": "docs/research/downloads/2026-11-26-catalog-remaining/s2-layout.pdf", "sha256": "f54b06980ed68e7c79de8181ab5878eb813d87e53bbe15af581f3d036a6375f6", "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-S2-DevKitC-1_V1_20210508.pdf", "publisher": "Espressif Systems", "page": 3, "facts": "Component-side antenna-up drawing: SW1/BOOT on left; SW2/RESET on right; J2/UART left and J4/USB right. No physical measurement claimed." },
+    { "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html", "accessed": "2026-12-01", "facts": "Header J3.2 TX/GPIO43, J3.3 RX/GPIO44, J3.19 GPIO20/USB_D+, J3.20 GPIO19/USB_D-. These existing header functions do not enumerate USB mating contacts." }
+  ],
+  "currentSourceLocks": [
+    { "path": "src/data/remaining-catalog-board-assets.json", "sha256": "f9d14256148ce567cc5f84c83d23bcc2e982df32fef9a119aeae0647dbf43874" },
+    { "path": "scripts/generate-remaining-catalog-boards.mjs", "sha256": "a3867e778fe75872b5821680f1ce455655342829ef2d31dd2fbb0ed5510c533e" },
+    { "path": "src/data/remainingCatalogBoardModels.ts", "sha256": "e42435c545699952412cd5de5303bccd6286ad73680780cc37102d2ff263cd94" },
+    { "path": "src/lib/boardAuxConnectors.ts", "sha256": "7ca343d7624724ce0d1f16ffa4c2eafb08917b4898dce18c21c98d1ecdb7b936" },
+    { "path": "public/models/board-catalog-remaining-1/esp32-s2-devkitc-1.glb", "sha256": "66f531d8a643169865f29e98d70087f1a3bd0986139a40f01ac51c66cc03091f" }
+  ],
+  "verifiedGeometryDisposition": {
+    "sourceNodeOrderAlreadyCorrect": true,
+    "SW1": { "existingFeatureId": "model-sw1", "existingNodeName": "SW1", "approximateExistingCenterMmXZForEvidenceOnly": [-5.17603, 17.43702], "sourceSide": "left", "correctFunction": "BOOT" },
+    "SW2": { "existingFeatureId": "model-sw2", "existingNodeName": "SW2", "approximateExistingCenterMmXZForEvidenceOnly": [5.20684, 17.43702], "sourceSide": "right", "correctFunction": "RESET" },
+    "contract": "Keep all model bytes, buffers, source-node names, transforms, bounds and anchors exactly unchanged. The listed rounded centers are observations only, not new geometry or assignment inputs. Do not swap bodies or nodes."
+  },
+  "featureTextChanges": [
+    { "reference": "SW1", "featureId": "model-sw1", "before": "Nút RESET", "after": "Nút BOOT" },
+    { "reference": "SW2", "featureId": "model-sw2", "before": "Nút BOOT", "after": "Nút RESET" },
+    { "reference": "J2", "featureId": "model-j2", "before": "Cổng micro-USB 1", "after": "J2 · micro-USB tới cầu USB–UART" },
+    { "reference": "J4", "featureId": "model-j4", "before": "Cổng micro-USB 2", "after": "J4 · micro-USB native ESP32-S2" }
+  ],
+  "generatorMaintenance": "Correct only the corresponding S2 output labels in generate-remaining-catalog-boards.mjs, including removing the S2-only SW1/SW2 text reversal. Do not execute/regenerate models, rewrite other boards, or change marks, positions, dimensions, node names, material or meshes.",
+  "logicalLookupTextChanges": [
+    {
+      "existingGroupId": "USB",
+      "title": "USB native · tín hiệu trên MCU",
+      "note": "J4 là cổng USB native của ESP32-S2. GPIO19 (D−) và GPIO20 (D+) cũng có ở header J3.20/J3.19. Hai dòng dưới đây chỉ là tra cứu chức năng, không phải danh sách tiếp điểm vật lý của J4. Chưa mô phỏng cáp hoặc giao thức USB.",
+      "preserveLabels": ["GPIO19 / USB D−", "GPIO20 / USB D+"],
+      "newAnchorsOrIds": false
+    },
+    {
+      "existingGroupId": "USB-UART",
+      "title": "UART0 · phía MCU của cầu USB–UART",
+      "note": "J2 là cổng USB nối cầu CP2102 U3; các dòng GPIO43/TX và GPIO44/RX mô tả phía UART giữa MCU và cầu, không phải tiếp điểm D+/D− của J2. Các tín hiệu cũng có ở header J3.2/J3.3. Chỉ tra cứu, không thêm chân hay mô phỏng USB.",
+      "preserveLabels": ["GPIO43 / UART0 TX", "GPIO44 / UART0 RX"],
+      "newAnchorsOrIds": false
+    }
+  ],
+  "preservation": [
+    "All44 S2 main-header IDs, labels, functions, coordinates, connectivity and profiles remain unchanged; no USB cable/contact endpoints added.",
+    "Keep model-sw1/model-sw2/model-j2/model-j4 IDs and their current physical targets. Correct descriptions do not alter button execution or draft meaning.",
+    "No firmware, boot/reset execution, GPIO assignment, net, solver, jumper, power-path, footprint, CAD generation or electrical simulation changes.",
+    "Keep guest data, raw drafts, mounted-board position and existing inspection selections.",
+    "C6/H2 switch labels were independently source-checked and remain SW1BOOT/SW2RESET; do not modify their models or jumper contacts.",
+    "No public/GitHub/Vercel/MiniPC/device action."
+  ],
+  "acceptanceAfterApproval": [
+    "Native current adapter/manifest exposes exact four corrected S2 feature names and two logical lookup descriptions; preserves every other property, all44 header pins and every other board entry.",
+    "GLB SHA remains exactly66f531d8a643169865f29e98d70087f1a3bd0986139a40f01ac51c66cc03091f; actual source-node bounds and hotspot IDs remain unchanged.",
+    "Actual local 2D/3D inspection in catalog and mounted bench at375/1440 correctly shows SW1BOOT at original left body and SW2RESET at original right body, plus J2/J4 descriptions. Logical USB/UART labels stay lookup-only.",
+    "Affected source-role/board/aux regression, raw-draft preservation, TypeScript and internal build; independent QA on final snapshot.",
+    "No generator/model artifact execution as part of this correction."
+  ],
+  "reviewEvidence": "Independent read-only source assessment matched pinned schematic/layout and actual source-node center order; S2-only reversed labels verified, C6/H2 reversal excluded. Exact proposal review remains separate from source assessment and runtime acceptance.",
+  "blockingUnknowns": [],
+  "outsideScope": ["Physical operation or measured switch placement", "Missing individual USB mating/shield contacts and C6/H2 J5 pad coordinates", "Unresolved BluePill source revision, R14 and wider onboard functional analysis"],
+  "approvalRequiredBeforeImplementation": true
+}

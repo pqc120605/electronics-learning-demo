@@ -1,0 +1,116 @@
+{
+  "id": "MM-LOOSE-MANDATORY-OPEN-CONTACTS-R29",
+  "revision": "R29",
+  "scope": "local",
+  "configurationState": "proposal",
+  "capabilities": [
+    "WRK-06",
+    "WRK-07"
+  ],
+  "bindings": [
+    {
+      "type": "ref5025-r3",
+      "revision": "R3",
+      "mpn": "REF5025IDR",
+      "packageName": "SOIC8 · D",
+      "pinId": "dnc1",
+      "pad": 1,
+      "sourceLabel": "DNC",
+      "source": "https://www.ti.com/lit/ds/symlink/ref50.pdf#page=4",
+      "locator": "TI REF50xx Rev. O, table 5-1, REF50xxI pins 1 and 8",
+      "sourceRequirement": "Keep electrically unconnected",
+      "afterApproval": "Selectable and inspectable; reject creating or retargeting a wire to this contact"
+    },
+    {
+      "type": "ref5025-r3",
+      "revision": "R3",
+      "mpn": "REF5025IDR",
+      "packageName": "SOIC8 · D",
+      "pinId": "dnc8",
+      "pad": 8,
+      "sourceLabel": "DNC",
+      "source": "https://www.ti.com/lit/ds/symlink/ref50.pdf#page=4",
+      "locator": "TI REF50xx Rev. O, table 5-1, REF50xxI pins 1 and 8",
+      "sourceRequirement": "Keep electrically unconnected",
+      "afterApproval": "Selectable and inspectable; reject creating or retargeting a wire to this contact"
+    },
+    {
+      "type": "vl53l0x-r4",
+      "revision": "R4",
+      "mpn": "VL53L0CXV0DH/1",
+      "packageName": "Optical LGA-12",
+      "pinId": "dnc",
+      "pad": 8,
+      "sourceLabel": "DNC",
+      "source": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf#page=4",
+      "locator": "ST DS11555 Rev. 6, pinout, pin 8",
+      "sourceRequirement": "Keep electrically unconnected",
+      "afterApproval": "Selectable and inspectable; reject creating or retargeting a wire to this contact"
+    },
+    {
+      "type": "drv8825-r5",
+      "revision": "R5",
+      "mpn": "DRV8825PWPR",
+      "packageName": "HTSSOP-28 PWP0028V",
+      "pinId": "nc23",
+      "pad": 23,
+      "sourceLabel": "NC23",
+      "source": "https://www.ti.com/lit/ds/symlink/drv8825.pdf#page=3",
+      "locator": "TI SLVSA73F, pin functions, pin 23",
+      "sourceRequirement": "Keep electrically unconnected",
+      "afterApproval": "Selectable and inspectable; reject creating or retargeting a wire to this contact"
+    }
+  ],
+  "implementation": {
+    "identity": "Use exact part type/revision and existing pin ID. Preserve the current marker, geometry, role in raw source data and physical pin number.",
+    "views": "2D and 3D keep hover, focus and tap/pointer inspection. Show the mandatory-open instruction and do not begin wire placement from this contact.",
+    "newEdits": "Reject new wires and retention of a newly introduced restricted endpoint through retarget in the shared editor. Check both ends, click/drag, keyboard and touch. Do not forbid saving unrelated edits.",
+    "oldData": "Import, open, export and display existing wires byte-for-byte. Report existing violations with affected wire and pad. Permit deletion and retargeting away. Undo/redo historical edits remain recoverable; validation never silently removes or remaps a wire.",
+    "runtime": "While an existing violating wire is present, show an actionable circuit warning and do not report validation or simulation as successful for that circuit. The warning clears after the offending wire is repaired.",
+    "scopeLimit": "Do not use a general NC regex for edit rules. No CAD, footprint, netlist, firmware fixture, board pin profile, sample or public deployment changes."
+  },
+  "controls": [
+    "All eight DS3231 pads marked NC → GND remain ground",
+    "HDC1080 NC pins 3/4 can be left open or grounded",
+    "LM4040DBZ pin 3 can be left open or connected to anode",
+    "REF5025 pin 7 keeps its existing role and endpoint behavior"
+  ],
+  "checks": [
+    "Both directions and both editor views on every binding",
+    "Exact same pin IDs and visible indicators in 2D/3D",
+    "Previously saved violating circuit still opens/exports with original wire keys, alerts, supports correction and undo",
+    "Ordinary pin and source exception regressions"
+  ],
+  "reproduction": "All four contacts accepted new and retargeted wires through the current shared editor with no error. Read-only scratch checks used isolated documents.",
+  "independentReview": "Pending",
+  "inputs": [
+    {
+      "path": "src/data/catalogParts.ts",
+      "sha256": "4ff2d56afb8dbd77321bfd0a8c72c8685bab285d1dd15885d3796b9b1ff5bf40"
+    },
+    {
+      "path": "src/data/catalogR3Parts.ts",
+      "sha256": "cae3f094b9342deba7f3388530e450434a8f4ccbbd3d3f3ebbd97c04ab07a5c3"
+    },
+    {
+      "path": "src/data/catalogR4Parts.ts",
+      "sha256": "52521abda81290ed0157bc8ad5f5b08eb4b10ecd996e4c8e5f1ec6062cac622c"
+    },
+    {
+      "path": "src/data/catalogR5Parts.ts",
+      "sha256": "553e3faaab4e46a320cc0265e239e950a3cb54d30bc5e4cad48d265594bbdcb2"
+    },
+    {
+      "path": "src/lib/circuitDocEdits.ts",
+      "sha256": "6eb8c6eb2887658dc8693e6bc34f0701e2d899cf352310aa6fdd14569eb7a8db"
+    },
+    {
+      "path": "src/lib/circuitDocV2.ts",
+      "sha256": "3e5508a37b17d0e31929d66ebf8cd4da46986f8fe933a27bc625a640e36ec70f"
+    },
+    {
+      "path": "src/lib/freestyle/freestyleCircuit.ts",
+      "sha256": "fddb50b85301f293a6ebaf00ed7c409ed58bc881f14ac70bbf1fa443be288eee"
+    }
+  ]
+}

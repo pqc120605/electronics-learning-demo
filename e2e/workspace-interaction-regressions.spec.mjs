@@ -67,7 +67,7 @@ test('read-only lesson preview never renders wire mutation controls until a loca
 
   await migrationGate.getByRole('button', { name: 'Chấp nhận preview và tạo v5', exact: true }).click()
   await expect(page.getByText('Đã tạo bản nháp để chỉnh dây. Bản cũ vẫn có thể khôi phục.')).toBeVisible()
-  const circuitGatePanel = page.locator('[aria-label="Kiểm tra mạch CircuitDocV2"]')
+  const circuitGatePanel = page.getByRole('region', { name: 'Kiểm tra mạch', exact: true, includeHidden: true })
   await expect(circuitGatePanel).toBeAttached()
   const structureGate = circuitGatePanel.locator('.circuit-gate-list > li[data-status]').first()
   await expect(structureGate).not.toContainText('expect.netCount')
@@ -284,7 +284,7 @@ for (const width of [375, 1440]) test(`diagnostic pin and LED inspection preserv
   await editor.locator('.breadboard-wire-list').getByRole('button', { name: /^w-resistor-to-led:/ }).click()
   await editor.getByRole('button', { name: 'Xóa dây w-resistor-to-led', exact: true }).click()
   await expect(editor.locator('[data-diagram-wire]')).toHaveCount(3)
-  const panel = page.getByRole('region', { name: 'Kiểm tra mạch CircuitDocV2', exact: true })
+  const panel = page.getByRole('region', { name: 'Kiểm tra mạch', exact: true })
   const pinFinding = panel.locator('.circuit-gate-diagnostics li').filter({ hasText: 'led-1:anode' })
   const pinAction = pinFinding.getByRole('button', { name: 'Xem chân', exact: true })
   await expect(pinAction).toHaveCount(1)

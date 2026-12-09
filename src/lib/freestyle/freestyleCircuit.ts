@@ -1,23 +1,42 @@
+import {hasR6Auxiliary,XIAO_C3_R6,XIAO_C3_R6_SHA} from '../xiaoC3AuxRevision'
+import {ARDUINO_R8,ARDUINO_R8_SHA,r8Target,r8ContactScope,hasR8Contacts} from '../arduinoFlatContactsR8'
+import type {ArduinoR8Upgrade} from './arduinoR8Upgrade'
+import {ARDUINO_R11,ARDUINO_R11_SHA,unoR11,r11ContactScope,hasR11Contacts} from '../unoAnnularContactsR11'
+import type {ArduinoR11Upgrade} from './arduinoR11Upgrade'
+import type {XiaoC3AuxUpgrade} from './xiaoC3AuxUpgrade'
 import { componentRegistry } from '../../data/componentRegistry'
 import { keypadContact } from '../../data/kitPartProfiles'
-import { createNetIndexV2 } from '../circuitNetsV2'
+import { createNetIndexV2, type CircuitNetIndexV2 } from '../circuitNetsV2'
 import { C49_SPEC, c49Position, createC49Seat, getC49Fit, getC49R2Profile, isC49Seat } from '../c49BoardMount'
 import { getCatalogPart } from '../../data/catalogParts'
 import { getR4PartByType } from '../../data/catalogR4Parts'
 import { canMount, footprintHoles, occupancy, resolvePartGeometry } from '../mountResolve'
 import { LEGACY_BREADBOARD, type BreadboardSpec } from '../../data/catalogR2cBoards'
 import { breadboardCounts, formatHole, holeNet, parseHole, type GridHole } from '../breadboardGrid'
-import { sketchBoards, type SketchBoard } from '../sketchInterpreter'
+import { sketchBoards } from '../sketchInterpreter'
 import { validateCircuitDoc, type CircuitDocV2, type CircuitEndpointV2, type CircuitPartV2 } from '../circuitDocV2'
 import type { LivePinState } from '../avrLiveMachine'
 import { readWireLayout, type FreestyleWireLayout } from './freestyleWireLayout'
 import { freestyleSamples, sampleLanguage, type FreestyleSampleId } from './freestyleSampleLibrary'
-import { SIGNAL_PINS, freestyleBoards, getFreestyleBoard, type FreestyleLanguage, type PinMap, type SignalPin } from './freestyleBoards'
+import { sketchBoardFor, pinCodeName, SIGNAL_PINS, freestyleBoards, getFreestyleBoard, type FreestyleLanguage, type PinMap, type SignalPin } from './freestyleBoards'
+import { boardProfileIssue, getBenchBoardProfile, withBoardPinProfile, installFreshXiaoC3Profile } from '../boardCircuitPins'
+import { freestylePresentation } from './freestylePresentation'
 import { getA3Board } from './a3EspProfiles'
 import { getA11Board } from './a11EspRuntime'
 import { getA12Board } from './a12Profiles'
+import { freestyleDiagnostics } from './freestyleDiagnostics'
+import { XIAO_C3, XIAO_C3_R5, XIAO_C3_R5_SHA, xiaoC3DocIssue } from '../xiaoC3PinRevision'
+import type { XiaoC3Upgrade } from './xiaoC3MappingUpgrade'
+import {XIAO_S3,XIAO_S3_R13,XIAO_S3_R13_SHA,r13Mapping,xiaoS3DocIssue} from '../xiaoS3PinRevision'
+import type {XiaoS3Upgrade} from './xiaoS3MappingUpgrade'
+import {j5WireContactFacesIssue,reconcileJ5WireContactFaces} from './j5WireContactFaces'
+import {getJ5R21Target,hasJ5R21,j5R21Revision,j5R21ApprovalSha256} from '../j5MeasurementContactsR21'
+import {boardContactRecoveryIssue,boardContactRuntimeIssue,hasNanoEveryR26,nanoEveryR26Revision,nanoEveryR26ApprovalSha256,nanoEveryUsbRuntimeIssue,nanoEveryR26Scope,nanoEveryR26Target} from '../nanoEveryUsbTestpointsR26'
+import { testPadScopeForBoard } from '../arduinoTestPadSurfacesR38'
+import type {NanoEveryR26Upgrade} from './nanoEveryR26Upgrade'
+import type {J5R21Upgrade} from './j5R21Upgrade'
 export { freestyleSamples, type FreestyleSampleId } from './freestyleSampleLibrary'
-export { SIGNAL_PINS, SIGNAL_PIN_LABELS, freestyleBoards, getFreestyleBoard } from './freestyleBoards'
+export { sketchBoardFor, pinDisplayName, pinCodeName, SIGNAL_PINS, SIGNAL_PIN_LABELS, freestyleBoards, getFreestyleBoard } from './freestyleBoards'
 export type { FreestyleBoard, FreestyleEngine, FreestyleLanguage, PinMap, SignalPin } from './freestyleBoards'
 
 /**
@@ -27,38 +46,8 @@ export type { FreestyleBoard, FreestyleEngine, FreestyleLanguage, PinMap, Signal
  * Đánh giá mạch dưới đây là mô hình logic giáo dục (mức HIGH/LOW, có/không điện trở), KHÔNG phải mô phỏng điện.
  */
 
-export function sketchBoardFor(boardId: string): SketchBoard {
-  const existing = sketchBoards.find(board => board.id === boardId)
-  if (existing) return existing
-  const profile = getC49R2Profile(boardId)
-  if (!profile) return sketchBoards[0]
-  return { id: boardId, name: profile.name, mcu: profile.name,
-    pins: [profile.acceptanceCircuit.simulationPin], analogAliases: {}, adcPins: [], adcBits: 10, pwmBits: 8,
-    note: 'Mô hình rút gọn của mạch LED trên Adafruit #239.' }
-}
-
-/** Nhãn chân như người dùng viết trong code: D13/A0 cho Arduino, GP15 cho Pico, PA5 cho Blue Pill, GPIO 23 cho ESP32. */
-export function pinDisplayName(boardId: string, pin: number): string {
-  const profile = getA3Board(boardId)
-  const pad = profile && [profile.button, profile.led].find(item => item.gpio === pin)
-  if (pad) return `${pad.label} · GPIO${pin}`
-  const board = sketchBoardFor(boardId)
-  const named = Object.entries(board.nameAliases ?? {}).find(([name, value]) => value === pin && /^P[A-C]\d+$/.test(name))?.[0]
-  if (boardId === 'stm32-blue-pill-f103') return named ?? `#${pin}`
-  const analog = Object.entries(board.analogAliases).find(([, value]) => value === pin)?.[0]
-  if (boardId.startsWith('arduino') || boardId === 'stm32-nucleo-f401re') return analog ?? `D${pin}${named ? ` · ${named}` : ''}`
-  if (boardId === 'raspberry-pi-pico') return `GP${pin}`
-  return `GPIO ${pin}`
-}
-
-/** Tên chân để chèn vào code C++ mẫu. */
-export function pinCodeName(boardId: string, pin: number): string {
-  const board = sketchBoardFor(boardId)
-  if (boardId === 'stm32-blue-pill-f103') return Object.entries(board.nameAliases ?? {}).find(([name, value]) => value === pin && /^P[A-C]\d+$/.test(name))?.[0] ?? String(pin)
-  return Object.entries(board.analogAliases).find(([, value]) => value === pin)?.[0] ?? String(pin)
-}
-
 export function availablePins(boardId: string, signal?: SignalPin): number[] {
+  if (getFreestyleBoard(boardId).inspectionOnly) return []
   const profile = getA3Board(boardId)
   if (profile) return signal === 'input' ? [profile.button.gpio] : signal === 'ledOut' ? [profile.led.gpio] : signal ? [] : [profile.button.gpio, profile.led.gpio]
   const fixedBoard = getA12Board(boardId) ?? (boardId === 'esp32-devkitm-1' ? getA11Board(boardId) : undefined)
@@ -155,7 +144,12 @@ export function placePart(doc: CircuitDocV2, type: string, at?: { col: number; r
 /** Tránh tự động đặt linh kiện chung dải 5 lỗ với linh kiện khác (dễ chập ngoài ý muốn). */
 function touchesUsedStrip(doc: CircuitDocV2, part: CircuitPartV2): boolean {
   const board = doc.breadboards[0]
-  const used = new Set(doc.parts.flatMap(other => (footprintHoles(other, componentRegistry, board?.spec) ?? []).map(hole => holeNet(hole, board))))
+  const partStrips = doc.parts.flatMap(other => (footprintHoles(other, componentRegistry, board?.spec) ?? []).map(hole => holeNet(hole, board)))
+  const wireStrips = doc.wires.flatMap(wire => [wire.from, wire.to].flatMap(endpoint => {
+    const hole = endpoint.kind === 'hole' ? parseHole(endpoint.holeId, board?.spec) : undefined
+    return hole ? [holeNet(hole, board)] : []
+  }))
+  const used = new Set([...partStrips, ...wireStrips])
   return (footprintHoles(part, componentRegistry, board?.spec) ?? []).some(hole => used.has(holeNet(hole, board)))
 }
 
@@ -224,6 +218,7 @@ export function removePartAndWires(doc: CircuitDocV2, partId: string): CircuitDo
 }
 
 export function addFreestyleWire(doc: CircuitDocV2, from: CircuitEndpointV2, to: CircuitEndpointV2, role: 'power' | 'ground' | 'signal' = 'signal'): CircuitDocV2 {
+  if (xiaoC3DocIssue(doc)||xiaoS3DocIssue(doc)) return doc
   const board = doc.breadboards[0]
   if ([from,to].some(endpoint => endpoint.kind === 'hole' && (!board || !parseHole(endpoint.holeId,board.spec)))) return doc
   return withExpect({ ...doc, wires: [...doc.wires, { id: nextId(doc, 'w'), from, to, role }] })
@@ -405,15 +400,24 @@ export function buildSampleCircuit(sampleId: FreestyleSampleId, boardId: string)
       led(4, 12, { part: output, pin: 'no' })
     }
   }
-  return { doc: withExpect(doc), pinMap }
+  return { doc: installFreshC3Profile(withExpect(doc), board.id, pinMap), pinMap }
+}
+
+function installFreshC3Profile(doc:CircuitDocV2,boardId:string,pinMap:PinMap) {
+  if(boardId===XIAO_S3){
+    const base=getBenchBoardProfile(XIAO_S3)!
+    const marked={...doc,parts:doc.parts.map(part=>part.type==='board'?{...part,boardProfile:{version:1 as const,boardId:XIAO_S3,revision:base.revision,aliases:{},...r13Mapping}}:part)}
+    return withBoardPinProfile(marked,XIAO_S3,freestylePresentation(XIAO_S3,pinMap,marked).pinAnchors,r13Mapping)
+  }
+  return boardId === XIAO_C3 ? installFreshXiaoC3Profile(doc,pinMap) : doc
 }
 
 /** Topology disclosure only: never infers electrical ratings or rewrites drafts. */
-export function getMotorProtection(doc: CircuitDocV2): { independentSupply: boolean; commonGround: boolean; flyback: boolean } {
+export function getMotorProtection(doc: CircuitDocV2, netIndex?: CircuitNetIndexV2): { independentSupply: boolean; commonGround: boolean; flyback: boolean } {
   const motors = doc.parts.filter(part => part.type === 'dc-motor')
   if (motors.length !== 1) return { independentSupply: false, commonGround: false, flyback: false }
   const motor = motors[0], board = doc.parts.find(part => part.type === 'board')
-  const index = createNetIndexV2(doc)
+  const index = netIndex ?? createNetIndexV2(doc)
   const sameNet = (a: string, b: string) => {
     const key = index.netOf(a)?.key
     return Boolean(key && key === index.netOf(b)?.key)
@@ -510,6 +514,7 @@ export type CircuitEvaluation = {
   litPartIds: Set<string>
   activeWireIds: Set<string>
   warnings: string[]
+  topologyWarnings: string[]
   peripherals: import('../sketchInterpreter').SketchPeripheral[]
 }
 
@@ -542,21 +547,47 @@ export function controlsFor(doc: CircuitDocV2): ControlSpec[] {
   })
 }
 
-export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinStates: Readonly<Record<number, LivePinState>> | undefined, controls: ControlState, boardId?: string): CircuitEvaluation {
-  const index = createNetIndexV2(doc)
+export function evaluateFreestyleCircuit(
+  doc: CircuitDocV2, pinMap: PinMap, pinStates: Readonly<Record<number, LivePinState>> | undefined,
+  controls: ControlState, boardId?: string, netIndex?: CircuitNetIndexV2,
+): CircuitEvaluation {
+  const blocked = boardContactRuntimeIssue(doc)??xiaoC3DocIssue(doc, boardId)??xiaoS3DocIssue(doc,boardId)
+  if (blocked) return { outputs: [], inputs: [], netLevels: new Map(), litPartIds: new Set(), activeWireIds: new Set(), warnings: [blocked], topologyWarnings: [blocked], peripherals: [] }
+  const index = netIndex ?? createNetIndexV2(doc)
   const net = (partId: string, pinId: string) => index.netOf(`${partId}:${pinId}`)?.key ?? `${partId}:${pinId}`
   const warnings: string[] = []
   const edges: Edge[] = []
   const sources: Source[] = []
 
   const board = doc.parts.find(part => part.type === 'board')
+  const runtimeBoard = sketchBoards.find(profile=>profile.id===boardId)
+  const physical = board?.boardProfile && runtimeBoard ? getBenchBoardProfile(board.boardProfile.boardId,board.boardProfile)?.pins.filter(pin=>pin.status==='named'&&pin.role==='signal'&&!pin.auxiliary).flatMap(pin=>{
+    let gpio=pin.gpio??undefined
+    if(gpio===undefined)for(const label of pin.label.split(/[ /·]+/)){
+      const named=runtimeBoard.nameAliases?.[label] ?? runtimeBoard.analogAliases[label]
+      const digital=boardId?.startsWith('arduino-')&&/^D\d+$/.test(label)?Number(label.slice(1)):undefined
+      if(named!==undefined||digital!==undefined){gpio=named??digital;break}
+    }
+    return gpio!==undefined&&runtimeBoard.pins.includes(gpio)?[{id:pin.id,pin:gpio}]:[]
+  })??[]:[]
+  const descriptors = board ? [...SIGNAL_PINS.filter(role=>!board.boardProfile||Object.hasOwn(board.boardProfile.aliases,role)).map(role=>({id:role,pin:pinMap[role]})),...physical]
+    .filter((point,index,all)=>point.pin>=0&&all.findIndex(other=>other.pin===point.pin&&net(board.id,other.id)===net(board.id,point.id))===index) : []
+  const outputAllowed = (pin:number) => !(boardId==='esp32-devkit'&&pin>=34) && !(boardId==='arduino-nano'&&pin>=20)
+  if(board?.boardProfile){
+    const supportedNets=new Set(descriptors.map(point=>net(board.id,point.id)))
+    const used=new Set(doc.wires.flatMap(wire=>[wire.from,wire.to]).filter(end=>end.kind==='pin'&&end.partId===board.id).map(end=>(end as {pinId:string}).pinId))
+    for(const pin of getBenchBoardProfile(board.boardProfile.boardId,board.boardProfile)?.pins??[])if(used.has(pin.id)&&['signal','control'].includes(pin.role)&&!supportedNets.has(net(board.id,pin.id)))warnings.push(`${pin.label}: đã nối chân vật lý nhưng runtime đang chọn chưa mô phỏng chức năng của chân này. Không coi trạng thái chưa chạy là phép đo.`)
+    if(hasR8Contacts(board.boardProfile))for(const pin of getBenchBoardProfile(board.boardProfile.boardId,board.boardProfile)?.pins??[])if(used.has(pin.id)&&pin.role==='passive')warnings.push(`${pin.label} · ${pin.header}.${pin.pad}: tiếp điểm thụ động chỉ truyền net đã có. Chưa thêm nguồn/GPIO/reset/USB; mức hiển thị ở net chưa có mô hình không xác nhận điện áp thực.`)
+  }
   if (board) {
+    if(hasR6Auxiliary(board.boardProfile))for(const id of ['aux-bat0-1','aux-tp6-t'])if(doc.wires.some(wire=>[wire.from,wire.to].some(end=>end.kind==='pin'&&end.partId===board.id&&end.pinId===id)))warnings.push(id+': tiếp điểm nguồn theo CAD; chưa mô phỏng cấp nguồn pin/reset/flash.')
     sources.push({ net: net(board.id, 'gnd'), high: false, rail: 'gnd' })
     sources.push({ net: net(board.id, 'vcc'), high: true, rail: 'vcc' })
     sources.push({ net: net(board.id, 'v5'), high: true, rail: 'vcc' })
-    for (const signal of SIGNAL_PINS) {
-      const state = pinStates?.[pinMap[signal]]
-      if (state?.mode === 'output') sources.push({ net: net(board.id, signal), high: state.pwm !== undefined ? state.pwm > 0 : state.level, ...(state.pwm !== undefined ? { pwm: state.pwm } : {}) })
+    for (const endpoint of descriptors) {
+      const state = pinStates?.[endpoint.pin]
+      if (state?.mode === 'output'&&outputAllowed(endpoint.pin)) sources.push({ net: net(board.id, endpoint.id), high: state.pwm !== undefined ? state.pwm > 0 : state.level, ...(state.pwm !== undefined ? { pwm: state.pwm } : {}) })
+      else if(state?.mode==='output')warnings.push(`Chân ${endpoint.pin} trên ${boardId} chỉ là đầu vào; không tạo mức xuất giả.`)
     }
   }
   const on = (id: string) => Boolean(controls[id])
@@ -582,6 +613,7 @@ export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinS
 
   // Lan truyền mức: lặp vài lần để transistor/MOSFET/relay đóng theo mức cực điều khiển.
   let levels = new Map<string, NetLevel>()
+  let conductingEdges = edges
   const switchParts = doc.parts.filter(part => ['transistor', 'mosfet', 'relay'].includes(part.type))
   for (let pass = 0; pass < 3; pass += 1) {
     const dynamic: Edge[] = []
@@ -593,8 +625,11 @@ export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinS
       if (part.type === 'mosfet' && closed) dynamic.push({ a: n('drain'), b: n('source'), strong: true })
       if (part.type === 'relay') dynamic.push({ a: n('com'), b: n(closed ? 'no' : 'nc'), strong: true })
     }
-    levels = propagate([...edges, ...dynamic], sources)
+    conductingEdges = [...edges, ...dynamic]
+    levels = propagate(conductingEdges, sources)
   }
+  const diagnostics = freestyleDiagnostics(doc, index, conductingEdges, [...SIGNAL_PINS.filter(role => role !== 'input' && role !== 'echo' && pinMap[role] >= 0),...physical.filter(point=>outputAllowed(point.pin)).map(point=>point.id)])
+  warnings.push(...diagnostics.warnings)
   const level = (key: string): NetLevel => levels.get(key) ?? { level: 'float', strong: false }
 
   const outputs: PartOutput[] = []
@@ -602,8 +637,8 @@ export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinS
   const litPartIds = new Set<string>()
   const pinOnNet = (key: string) => {
     if (!board) return undefined
-    const roles = SIGNAL_PINS.filter(signal => net(board.id, signal) === key)
-    return roles.length === 1 ? pinMap[roles[0]] : undefined
+    const pins = [...new Set(descriptors.filter(point=>net(board.id,point.id)===key).map(point=>point.pin))]
+    return pins.length === 1 ? pins[0] : undefined
   }
   const resistors = doc.parts.filter(part => part.type === 'resistor')
   const resistance = (a: string, b: string) => resistors.find(part => {
@@ -616,8 +651,7 @@ export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinS
     if (part.type === 'led') {
       const anode = level(n('anode')), cathode = level(n('cathode'))
       const lit = anode.level === 'high' && cathode.level === 'low'
-      const missingResistor = lit && anode.strong && cathode.strong
-      if (missingResistor) warnings.push(`${part.id}: LED nối thẳng giữa nguồn và GND, thiếu điện trở hạn dòng — mạch thật có thể hỏng LED hoặc chân GPIO.`)
+      const missingResistor = diagnostics.missingResistors.has(part.id)
       if (lit) litPartIds.add(part.id)
       outputs.push({ partId: part.id, kind: 'led', on: lit, brightness: lit ? anode.pwm ?? 1 : 0, missingResistor })
     } else if (part.type === 'rgb-led') {
@@ -658,7 +692,8 @@ export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinS
         const volts = 5 * bottom / (top + bottom)
         return volts >= 2.4 && volts <= 3.3 && !level(key).rail
       })
-      const pin = typeof echo === 'string' ? pinMap[echo] : echo
+      const echoSignal = SIGNAL_PINS.find(signal => signal === echo)
+      const pin = typeof echo === 'number' ? echo : echoSignal ? pinMap[echoSignal] : undefined
       if (powered() && fiveVoltSupply && trigger !== undefined && pin !== undefined && trigger !== pin &&
           !level(n('trig')).rail && !level(n('echo')).rail) {
         peripherals.push({ kind: 'ultrasonic', pin, trigger, distanceCm: peripheralValue(controls, part.id, 'distance') })
@@ -675,11 +710,11 @@ export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinS
   // Đầu vào cho firmware: mức của net nối với chân board đang là INPUT.
   const inputs: InputDrive[] = []
   if (board) {
-    for (const signal of SIGNAL_PINS) {
-      const pin = pinMap[signal]
+    for (const point of descriptors) {
+      const pin = point.pin
       const state = pinStates?.[pin]
       if (state?.mode === 'output') continue
-      const key = net(board.id, signal)
+      const key = net(board.id, point.id)
       const connected = index.netOf(key)
       if (!connected || connected.wireIds.size === 0) continue
       const value = level(key)
@@ -700,7 +735,7 @@ export function evaluateFreestyleCircuit(doc: CircuitDocV2, pinMap: PinMap, pinS
     const value = key ? levels.get(key) : undefined
     if (value?.level === 'high' && !value.rail) activeWireIds.add(wire.id)
   }
-  return { outputs, inputs, netLevels: levels, litPartIds, activeWireIds, warnings: [...new Set(warnings)], peripherals }
+  return { outputs, inputs, netLevels: levels, litPartIds, activeWireIds, warnings: [...new Set(warnings)], topologyWarnings: [...new Set(diagnostics.warnings)], peripherals }
 }
 
 function propagate(edges: Edge[], sources: Source[]): Map<string, NetLevel> {
@@ -758,13 +793,24 @@ export type FreestyleWorkspace = {
   sampleId?: FreestyleSampleId
   updatedAt: string
   wireLayout?: FreestyleWireLayout
+  /** Retain rejected presentation values for recovery; use the strict reader before use. */
+  wireContactFaces?: unknown
+  j5R21Upgrade?:J5R21Upgrade
+  nanoEveryR26Upgrade?:NanoEveryR26Upgrade
+  identity?: { id: string; revision: number }
+  xiaoC3Upgrade?: XiaoC3Upgrade
+  xiaoS3Upgrade?:XiaoS3Upgrade
+  xiaoC3AuxUpgrade?:XiaoC3AuxUpgrade
+  arduinoR8Upgrade?:ArduinoR8Upgrade
+  arduinoR11Upgrade?:ArduinoR11Upgrade
 }
 
 export function defaultFreestyleWorkspace(boardId = 'arduino-uno-r3', sampleId: FreestyleSampleId = 'blink'): FreestyleWorkspace {
   const board = getFreestyleBoard(boardId)
   const { doc, pinMap } = buildSampleCircuit(sampleId, board.id)
   const language = sampleLanguage(sampleId, board.languages[0])
-  return { version: 1, boardId: board.id, doc, pinMap, language, code: sampleCode(sampleId, board.id, language, pinMap), sampleId, updatedAt: new Date(0).toISOString() }
+  const freshDoc=r8Target(board.id)?withBoardPinProfile(doc,board.id,freestylePresentation(board.id,pinMap,doc).pinAnchors,{...r8ContactScope,...(board.id===unoR11.boardId?r11ContactScope:{})}):doc
+  return { version: 1, boardId: board.id, doc:freshDoc, pinMap, language, code: sampleCode(sampleId, board.id, language, pinMap), sampleId, updatedAt: new Date(0).toISOString() }
 }
 
 /** A new bench is a choice, not an implicit Uno/Blink example. Version 1 drafts remain readable. */
@@ -774,8 +820,11 @@ export function blankFreestyleWorkspace(): FreestyleWorkspace {
 
 /** Atomic board selection for both UI events and a combined board/part URL intent. */
 export function workspaceWithFreestyleBoard(current: FreestyleWorkspace, nextId: string): FreestyleWorkspace {
+  if(current.nanoEveryR26Upgrade?.state==='review')return current
+  if(j5WireContactFacesIssue(current))return current
   const next=getFreestyleBoard(nextId)
-  const fromSample=current.sampleId && current.code===sampleCode(current.sampleId,current.boardId,current.language,current.pinMap)?current.sampleId:undefined
+  if (next.id !== current.boardId && current.doc.parts.some(part => part.boardProfile && current.doc.wires.some(wire => [wire.from,wire.to].some(end=>end.kind==='pin'&&end.partId===part.id&&!Object.hasOwn(part.boardProfile!.aliases,end.pinId))))) return current
+  const fromSample=!next.inspectionOnly && current.sampleId && current.code===sampleCode(current.sampleId,current.boardId,current.language,current.pinMap)?current.sampleId:undefined
   const replacement=fromSample?buildSampleCircuit(fromSample,next.id):undefined
   const hasSeat = current.doc.parts.some(part => part.type === 'board' && part.boardSeat)
   const pinMap=hasSeat && next.id === current.boardId ? current.pinMap : replacement?.pinMap??{...next.defaultPins}
@@ -786,7 +835,23 @@ export function workspaceWithFreestyleBoard(current: FreestyleWorkspace, nextId:
   const doc=hasSeat && next.id !== current.boardId
     ? withExpect({ ...boardDoc, parts: boardDoc.parts.map(part => part.type === 'board' ? { ...part, boardSeat: undefined } : part) })
     : pristineSonar&&replacement?replacement.doc:boardDoc
-  return {...current,boardId:next.id,doc,pinMap,language,sampleId:fromSample,...(fromSample?{code:sampleCode(fromSample,next.id,language,pinMap)}:{})}
+  const selectedDoc = next.id === current.boardId ? doc : { ...doc, parts: doc.parts.map(part => part.type === 'board' ? { ...part, boardProfile: undefined } : part) }
+  const freshDoc=next.id!==current.boardId&&r8Target(next.id)?withBoardPinProfile(selectedDoc,next.id,freestylePresentation(next.id,pinMap,selectedDoc).pinAnchors,{...r8ContactScope,...(next.id===unoR11.boardId?r11ContactScope:{})}):selectedDoc
+  return {...current,...(next.id !== current.boardId ? {nanoEveryR26Upgrade:undefined,j5R21Upgrade:undefined,wireContactFaces:undefined,xiaoS3Upgrade:undefined,xiaoC3Upgrade:undefined,xiaoC3AuxUpgrade:undefined,arduinoR8Upgrade:undefined,arduinoR11Upgrade:undefined} : {}),boardId:next.id,doc:next.id !== current.boardId ? installFreshC3Profile(freshDoc,next.id,pinMap) : freshDoc,pinMap,language,sampleId:fromSample,...(fromSample?{code:sampleCode(fromSample,next.id,language,pinMap)}:{})}
+}
+
+/** New UI board selection uses the approved latest contacts. Historical factories
+ * and a resumed/reselected board retain their exact original scope. */
+export function workspaceWithLatestFreestyleBoard(current:FreestyleWorkspace,nextId:string):FreestyleWorkspace{
+  if(getFreestyleBoard(nextId).id===current.boardId||current.nanoEveryR26Upgrade?.state==='review'||current.j5R21Upgrade?.state==='review'
+    ||current.doc.parts.some(part=>part.type==='board'&&part.boardProfile&&boardProfileIssue(part.boardProfile)))return current
+  const next=workspaceWithFreestyleBoard(current,nextId)
+  if(next===current)return next
+  const scope=next.boardId===nanoEveryR26Target.boardId?nanoEveryR26Scope:getJ5R21Target(next.boardId)?{measurementContactsRevision:j5R21Revision,measurementContactsSha256:j5R21ApprovalSha256}:testPadScopeForBoard(next.boardId)
+  if(!scope)return next
+  const view=freestylePresentation(next.boardId,next.pinMap,next.doc)
+  const doc=withBoardPinProfile(next.doc,next.boardId,view.pinAnchors,scope)
+  return {...next,doc}
 }
 
 export function changeEsp32C49Seat(workspace: FreestyleWorkspace, column: number | null): { doc: CircuitDocV2; error?: string } {
@@ -794,8 +859,10 @@ export function changeEsp32C49Seat(workspace: FreestyleWorkspace, column: number
     : { doc: workspace.doc, error: 'Cấu hình R1 dùng ESP32 DevKit V1 30 chân.' }
 }
 
-export function changeC49BoardSeat(workspace: FreestyleWorkspace, column: number | null): { doc: CircuitDocV2; pinMap?: PinMap; error?: string } {
+export function changeC49BoardSeat(workspace: FreestyleWorkspace, column: number | null): { doc: CircuitDocV2; pinMap?: PinMap; code?: string; error?: string } {
   const { doc, boardId, pinMap } = workspace
+  const legacy = xiaoC3DocIssue(doc, boardId)??xiaoS3DocIssue(doc,boardId)
+  if (legacy) return { doc, error: legacy }
   const board = doc.parts.find(part => part.type === 'board')
   const fit = getC49Fit(boardId)
   if (!board || !fit || doc.breadboards[0]?.spec !== C49_SPEC) return { doc, error: 'Cần board có cấu hình cắm và mẫu Adafruit #239.' }
@@ -810,8 +877,22 @@ export function changeC49BoardSeat(workspace: FreestyleWorkspace, column: number
   const selected = { ...board, boardSeat }
   const result = canMount(selected, selected.mount, doc)
   if (!result.ok) return { doc, error: result.reason }
-  return { doc: withExpect({ ...doc, parts: doc.parts.map(part => part.id === board.id ? selected : part) }),
-    ...(mapped === pinMap ? {} : { pinMap: mapped }) }
+  // Seating may select a different approved output (for example S3 GPIO4 -> GPIO6).
+  // Refresh only an exact generated sample; user code must never be rewritten.
+  const refreshSample = mapped !== pinMap && workspace.sampleId
+    && workspace.code === sampleCode(workspace.sampleId, boardId, workspace.language, pinMap)
+  // The approved seat is a single-LED fixture. Do not silently collapse two
+  // distinct signals of a retained generated program onto its fixed output.
+  const companion: SignalPin | undefined = workspace.sampleId === 'dual-led' ? 'trig'
+    : workspace.sampleId === 'button-led' || workspace.sampleId === 'pot-dimmer' || workspace.sampleId === 'night-light' || workspace.sampleId === 'keypad-five' ? 'input' : undefined
+  if (refreshSample && companion && mapped[companion] === mapped.ledOut) {
+    return { doc, error: `Mạch mẫu đang dùng hai tín hiệu khác nhau nhưng cấu hình cắm sẽ làm trùng tại chân ${pinCodeName(boardId, mapped.ledOut)}. Giữ nguyên mạch và code; hãy mở bàn LED đơn riêng để dùng cấu hình cắm này.` }
+  }
+  const seatedDoc = withExpect({ ...doc, parts: doc.parts.map(part => part.id === board.id ? selected : part) })
+  const profiledDoc = board.boardProfile ? withBoardPinProfile(seatedDoc, boardId, freestylePresentation(boardId, mapped, seatedDoc).pinAnchors) : seatedDoc
+  return { doc: profiledDoc,
+    ...(mapped === pinMap ? {} : { pinMap: mapped }),
+    ...(refreshSample ? { code: sampleCode(workspace.sampleId!, boardId, workspace.language, mapped) } : {}) }
 }
 
 export function updateC49PinMap(doc: CircuitDocV2, pinMap: PinMap): CircuitDocV2 {
@@ -852,6 +933,8 @@ export function parseFreestyleWorkspace(raw: string | null): FreestyleWorkspace 
     const doc = value.doc
     if (!doc || doc.schema !== 2 || !Array.isArray(doc.parts) || !Array.isArray(doc.wires) || !Array.isArray(doc.breadboards)) return null
     if (value.boardId && (getFreestyleBoard(value.boardId).id !== value.boardId || !doc.parts.some(part => part?.type === 'board'))) return null
+    if (doc.parts.some(part => part?.boardProfile && part.boardProfile.boardId !== getBenchBoardProfile(value.boardId!)?.id)) return null
+    if (value.boardId === 'stm32-nucleo-f401re' && doc.parts.some(part=>part?.boardProfile)) return null
     if (!value.boardId && doc.parts.some(part => part?.type === 'board')) return null
     if (!doc.parts.every(part => typeof part?.id === 'string' && componentRegistry.some(item => item.id === part.type))) return null
     const {doc:restoredDoc,renamedWires}=normalizeR4Draft({...doc,lessonId:'freestyle'})
@@ -859,14 +942,119 @@ export function parseFreestyleWorkspace(raw: string | null): FreestyleWorkspace 
     const board = getFreestyleBoard(value.boardId)
     const pinMap = { ...board.defaultPins }
     for (const signal of SIGNAL_PINS) if (Number.isInteger(value.pinMap?.[signal])) pinMap[signal] = Number(value.pinMap![signal])
+    if (restoredDoc.parts.some(part=>part.boardProfile)) {
+      const basis={...restoredDoc,parts:restoredDoc.parts.map(part=>part.boardProfile?{...part,boardProfile:undefined}:part)}
+      const expected=withBoardPinProfile(basis,value.boardId,freestylePresentation(value.boardId,pinMap,restoredDoc).pinAnchors,
+        restoredDoc.parts.find(part=>part.boardProfile)?.boardProfile)
+      for (const part of restoredDoc.parts.filter(part=>part.boardProfile)) {
+        const aliases=expected.parts.find(candidate=>candidate.id===part.id)?.boardProfile?.aliases
+        if (!aliases || Object.keys(aliases).length!==Object.keys(part.boardProfile!.aliases).length || Object.entries(aliases).some(([key,id])=>part.boardProfile!.aliases[key]!==id)) return null
+      }
+    }
     if (restoredDoc.parts.some(part => part.boardSeat && (value.boardId !== c49Position(part.boardSeat).boardId
       || SIGNAL_PINS.some(signal => part.boardSeat?.pinMap[signal] !== pinMap[signal])))) return null
+    if (value.identity !== undefined && (!value.identity || typeof value.identity.id !== 'string' || !value.identity.id || value.identity.id.length > 120 || !Number.isSafeInteger(value.identity.revision) || value.identity.revision < 1)) return null
+    const migration = value.xiaoC3Upgrade
+    if (migration !== undefined) {
+      if (!migration || migration.version !== 1 || migration.revision !== XIAO_C3_R5 || migration.approvalSha256 !== XIAO_C3_R5_SHA
+        || !['review','adopted'].includes(migration.state) || typeof migration.originalRaw !== 'string' || migration.originalRaw.length > 1024*1024
+        || !value.identity || value.boardId !== XIAO_C3 || xiaoC3DocIssue(restoredDoc, value.boardId)) return null
+      const original = JSON.parse(migration.originalRaw)
+      if (original?.version !== 1 || original.boardId !== XIAO_C3 || original.xiaoC3Upgrade !== undefined || !original.doc || !Array.isArray(original.doc.parts)) return null
+      const parsedOriginal = parseFreestyleWorkspace(migration.originalRaw)
+      if (!parsedOriginal || !xiaoC3DocIssue(parsedOriginal.doc,XIAO_C3) || parsedOriginal.identity?.id === value.identity.id) return null
+      if (migration.state === 'adopted' && migration.reviewed !== true) return null
+    }
+    const s3Migration = value.xiaoS3Upgrade
+    if (s3Migration !== undefined) {
+      if (!s3Migration || s3Migration.version !== 1 || s3Migration.revision !== XIAO_S3_R13 || s3Migration.approvalSha256 !== XIAO_S3_R13_SHA
+        || !['review','adopted'].includes(s3Migration.state) || typeof s3Migration.originalRaw !== 'string' || s3Migration.originalRaw.length > 1024*1024
+        || !value.identity || value.boardId !== XIAO_S3 || xiaoS3DocIssue(restoredDoc, value.boardId)) return null
+      const original = JSON.parse(s3Migration.originalRaw)
+      if (original?.version !== 1 || original.boardId !== XIAO_S3 || original.xiaoS3Upgrade !== undefined || !original.doc || !Array.isArray(original.doc.parts)) return null
+      const parsedOriginal = parseFreestyleWorkspace(s3Migration.originalRaw)
+      if (!parsedOriginal || !xiaoS3DocIssue(parsedOriginal.doc,XIAO_S3) || parsedOriginal.identity?.id === value.identity.id) return null
+      if (s3Migration.state === 'adopted' && s3Migration.reviewed !== true) return null
+    }
+    const auxiliaryMigration=value.xiaoC3AuxUpgrade
+    if(auxiliaryMigration!==undefined){
+      if(!auxiliaryMigration||auxiliaryMigration.version!==1||auxiliaryMigration.revision!==XIAO_C3_R6||auxiliaryMigration.approvalSha256!==XIAO_C3_R6_SHA
+        ||!['review','adopted'].includes(auxiliaryMigration.state)||typeof auxiliaryMigration.originalRaw!=='string'||auxiliaryMigration.originalRaw.length>1536*1024
+        ||!value.identity||value.boardId!==XIAO_C3||!hasR6Auxiliary(restoredDoc.parts.find(part=>part.type==='board')?.boardProfile)||xiaoC3DocIssue(restoredDoc,value.boardId))return null
+      const source=JSON.parse(auxiliaryMigration.originalRaw)
+      if(source?.xiaoC3AuxUpgrade!==undefined)return null
+      const prior=parseFreestyleWorkspace(auxiliaryMigration.originalRaw)
+      if(!prior||prior.boardId!==XIAO_C3||xiaoC3DocIssue(prior.doc,prior.boardId)||prior.xiaoC3Upgrade?.state==='review'
+        ||hasR6Auxiliary(prior.doc.parts.find(part=>part.type==='board')?.boardProfile)||prior.identity?.id===value.identity.id)return null
+      if(auxiliaryMigration.state==='adopted'&&auxiliaryMigration.reviewed!==true)return null
+      if(JSON.stringify(prior.xiaoC3Upgrade)!==JSON.stringify(value.xiaoC3Upgrade))return null
+    }
+    const arduinoMigration=value.arduinoR8Upgrade
+    if(arduinoMigration!==undefined){
+      if(!arduinoMigration||arduinoMigration.version!==1||arduinoMigration.revision!==ARDUINO_R8||arduinoMigration.approvalSha256!==ARDUINO_R8_SHA
+        ||!['review','adopted'].includes(arduinoMigration.state)||typeof arduinoMigration.originalRaw!=='string'||arduinoMigration.originalRaw.length>1536*1024
+        ||!value.identity||!r8Target(value.boardId)||!hasR8Contacts(restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+      const source=JSON.parse(arduinoMigration.originalRaw)
+      if(source?.arduinoR8Upgrade!==undefined||source?.xiaoC3Upgrade!==undefined||source?.xiaoC3AuxUpgrade!==undefined)return null
+      const original=parseFreestyleWorkspace(arduinoMigration.originalRaw)
+      if(!original||original.boardId!==value.boardId||hasR8Contacts(original.doc.parts.find(p=>p.type==='board')?.boardProfile)||original.identity?.id===value.identity.id)return null
+      if(arduinoMigration.state==='adopted'&&arduinoMigration.reviewed!==true)return null
+    }
+    const annularMigration=value.arduinoR11Upgrade
+    if(annularMigration!==undefined){
+      if(!annularMigration||annularMigration.version!==1||annularMigration.revision!==ARDUINO_R11||annularMigration.approvalSha256!==ARDUINO_R11_SHA
+        ||!['review','adopted'].includes(annularMigration.state)||typeof annularMigration.originalRaw!=='string'||annularMigration.originalRaw.length>1536*1024
+        ||!value.identity||value.boardId!==unoR11.boardId||!hasR11Contacts(restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+      const source=JSON.parse(annularMigration.originalRaw)
+      if(source?.arduinoR11Upgrade!==undefined)return null
+      const original=parseFreestyleWorkspace(annularMigration.originalRaw),priorProfile=original?.doc.parts.find(p=>p.type==='board')?.boardProfile
+      if(!original||original.boardId!==unoR11.boardId||!hasR8Contacts(priorProfile)||hasR11Contacts(priorProfile)||original.arduinoR8Upgrade?.state==='review'||original.identity?.id===value.identity.id)return null
+      if(JSON.stringify(original.arduinoR8Upgrade)!==JSON.stringify(value.arduinoR8Upgrade)||annularMigration.state==='adopted'&&annularMigration.reviewed!==true)return null
+    }
+    const j5Migration=value.j5R21Upgrade
+    if(j5Migration!==undefined){
+      if(!j5Migration||j5Migration.version!==1||j5Migration.revision!==j5R21Revision||j5Migration.approvalSha256!==j5R21ApprovalSha256
+        ||!['review','adopted'].includes(j5Migration.state)||typeof j5Migration.originalRaw!=='string'||j5Migration.originalRaw.length>2*1024*1024
+        ||!value.identity||j5Migration.state==='review'&&value.identity.revision!==1||j5Migration.state==='adopted'&&value.identity.revision<2||!getJ5R21Target(value.boardId)||restoredDoc.parts.filter(p=>p.type==='board').length!==1
+        ||!hasJ5R21(value.boardId,restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+      const source=JSON.parse(j5Migration.originalRaw)
+      if(source?.j5R21Upgrade!==undefined)return null
+      const original=parseFreestyleWorkspace(j5Migration.originalRaw)
+      if(!original||original.boardId!==value.boardId||original.doc.parts.filter(p=>p.type==='board').length!==1||hasJ5R21(original.boardId,original.doc.parts.find(p=>p.type==='board')?.boardProfile)
+        ||original.identity?.id===value.identity.id||j5WireContactFacesIssue(original)||j5Migration.state==='adopted'&&j5Migration.reviewed!==true
+        ||j5Migration.state==='review'&&boardContactRecoveryIssue(restoredDoc))return null
+    }
+    const nanoMigration=value.nanoEveryR26Upgrade
+    if(nanoMigration!==undefined){
+      if(!nanoMigration||nanoMigration.version!==1||nanoMigration.revision!==nanoEveryR26Revision||nanoMigration.approvalSha256!==nanoEveryR26ApprovalSha256
+        ||!['review','adopted'].includes(nanoMigration.state)||typeof nanoMigration.originalRaw!=='string'||nanoMigration.originalRaw.length>2*1024*1024
+        ||!value.identity||value.boardId!=='arduino-nano-every'||nanoMigration.state==='review'&&value.identity.revision!==1||nanoMigration.state==='adopted'&&(value.identity.revision<2||nanoMigration.reviewed!==true)
+        ||restoredDoc.parts.filter(p=>p.type==='board').length!==1||!hasNanoEveryR26(value.boardId,restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+      const source=JSON.parse(nanoMigration.originalRaw)
+      if(source?.nanoEveryR26Upgrade!==undefined)return null
+      const original=parseFreestyleWorkspace(nanoMigration.originalRaw)
+      if(!original||original.boardId!==value.boardId||original.doc.parts.filter(p=>p.type==='board').length!==1||original.identity?.id===value.identity.id
+        ||hasNanoEveryR26(original.boardId,original.doc.parts.find(p=>p.type==='board')?.boardProfile)||nanoMigration.state==='review'&&nanoEveryUsbRuntimeIssue(restoredDoc))return null
+    }
     const language = board.languages.includes(value.language as FreestyleLanguage) ? value.language as FreestyleLanguage : board.languages[0]
     const layout=value.wireLayout
     const restoredLayout=renamedWires.size&&layout&&typeof layout==='object'&&!Array.isArray(layout)
       ? Object.fromEntries(Object.entries(layout).map(([id,bend])=>[renamedWires.get(id)??id,bend])) : layout
     const wireLayout = readWireLayout(restoredLayout, restoredDoc.wires)
     const sampleId = freestyleSamples.find(sample => sample.id === value.sampleId)?.id
-    return { version: 1, boardId: value.boardId, doc: restoredDoc, pinMap, language, code: value.code, ...(wireLayout ? { wireLayout } : {}), ...(sampleId ? { sampleId } : {}), updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : new Date(0).toISOString() }
+    return { version: 1, boardId: value.boardId, doc: restoredDoc, pinMap, language, code: value.code, ...(nanoMigration?{nanoEveryR26Upgrade:nanoMigration}:{}), ...(j5Migration?{j5R21Upgrade:j5Migration}:{}), ...(Object.hasOwn(value,'wireContactFaces')?{wireContactFaces:value.wireContactFaces}:{}), ...(value.identity ? {identity:value.identity} : {}), ...(s3Migration?{xiaoS3Upgrade:s3Migration}:{}), ...(migration ? {xiaoC3Upgrade:migration} : {}), ...(auxiliaryMigration?{xiaoC3AuxUpgrade:auxiliaryMigration}:{}), ...(arduinoMigration?{arduinoR8Upgrade:arduinoMigration}:{}), ...(annularMigration?{arduinoR11Upgrade:annularMigration}:{}), ...(wireLayout ? { wireLayout } : {}), ...(sampleId ? { sampleId } : {}), updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : new Date(0).toISOString() }
   } catch { return null }
+}
+
+/** Apply a bench edit; full replacement semantics are covered by lifecycle regressions. */
+export function applyFreestyleWorkspaceUpdate(current:FreestyleWorkspace,patch:Partial<FreestyleWorkspace>):FreestyleWorkspace {
+  // version:1 denotes a complete workspace replacement. Optional provenance and
+  // identity fields belong to that workspace, never to the document being left.
+  if(patch.version!==1&&(current.nanoEveryR26Upgrade?.state==='review'||current.j5R21Upgrade?.state==='review'||j5WireContactFacesIssue(current)))return current
+  const next=patch.version===1 ? patch as FreestyleWorkspace : {...current,...patch,
+    ...(patch.doc&&!Object.hasOwn(patch,'wireContactFaces')?{wireContactFaces:reconcileJ5WireContactFaces(current.wireContactFaces,current.doc,patch.doc)}:{})}
+  if(patch.version!==1&&j5WireContactFacesIssue(next))return current
+  return {...next,
+    ...(patch.doc?{wireLayout:readWireLayout(Object.hasOwn(patch,'wireLayout')||patch.version?patch.wireLayout:current.wireLayout,patch.doc.wires)}:{}),
+    updatedAt:new Date().toISOString()}
 }

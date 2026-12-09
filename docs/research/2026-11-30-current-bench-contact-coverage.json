@@ -1,0 +1,2179 @@
+{
+  "date": "2026-11-30T08:43:06.708Z",
+  "scope": "Current local registry census for full bench goal; read-only, no hardware configuration or geometry created",
+  "sourceSnapshot": {
+    "path": ".tmp/agent-checks/current-contact-audit-sources.json",
+    "sha256": "4ff7673f8c699cb6c8a495e00fc345e8944d196e7818c45b6ed5d100fad12959",
+    "files": 341
+  },
+  "summary": {
+    "boards": 28,
+    "registeredContactIds": 1469,
+    "missingRegisteredAnchors": 0,
+    "inspectionOnlyOrUnresolved": 77,
+    "listedRowsWithoutCoordinates": 4,
+    "missingBodyFeatureRows": 144
+  },
+  "boards": [
+    {
+      "boardId": "esp32-devkit",
+      "revision": null,
+      "registeredContactIds": 30,
+      "catalogContactIds": 30,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "revision": "Arduino Uno Rev3 · source CAD import",
+      "registeredContactIds": 74,
+      "catalogContactIds": 74,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "pin-ICSP0-1",
+          "label": "CIPO",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-ICSP0-4",
+          "label": "COPI",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-ICSP1-1",
+          "label": "CIPO",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-ICSP1-4",
+          "label": "COPI",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-POWER0-1",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [
+        {
+          "id": "component-FD1",
+          "reference": "FD1",
+          "value": "FIDUCIALMOUNT",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD2",
+          "reference": "FD2",
+          "value": "FIDUCIALMOUNT",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD3",
+          "reference": "FD3",
+          "value": "FIDUCIALMOUNT",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FRAME1",
+          "reference": "FRAME1",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GND_TP0",
+          "reference": "GND_TP0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GND_TP1",
+          "reference": "GND_TP1",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GROUND0",
+          "reference": "GROUND0",
+          "value": "",
+          "side": "back",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-JP2",
+          "reference": "JP2",
+          "value": "2x2 M - NM",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-ORIGIN0",
+          "reference": "ORIGIN0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-RESET-EN0",
+          "reference": "RESET-EN0",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_0",
+          "reference": "TP_0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_1",
+          "reference": "TP_1",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_10",
+          "reference": "TP_10",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_11",
+          "reference": "TP_11",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_12",
+          "reference": "TP_12",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_13",
+          "reference": "TP_13",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_2",
+          "reference": "TP_2",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_3",
+          "reference": "TP_3",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_3V3",
+          "reference": "TP_3V3",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_4",
+          "reference": "TP_4",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_5",
+          "reference": "TP_5",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_5V0",
+          "reference": "TP_5V0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_5V1",
+          "reference": "TP_5V1",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_6",
+          "reference": "TP_6",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_7",
+          "reference": "TP_7",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_8",
+          "reference": "TP_8",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_9",
+          "reference": "TP_9",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A0",
+          "reference": "TP_A0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A1",
+          "reference": "TP_A1",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A2",
+          "reference": "TP_A2",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A3",
+          "reference": "TP_A3",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A4",
+          "reference": "TP_A4",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A5",
+          "reference": "TP_A5",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_AREF0",
+          "reference": "TP_AREF0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_CMP0",
+          "reference": "TP_CMP0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_D+0",
+          "reference": "TP_D+0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_D-0",
+          "reference": "TP_D-0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_DTR0",
+          "reference": "TP_DTR0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_GATE0",
+          "reference": "TP_GATE0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_LCMD0",
+          "reference": "TP_LCMD0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_LL0",
+          "reference": "TP_LL0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_MISO2",
+          "reference": "TP_MISO2",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_MOSI2",
+          "reference": "TP_MOSI2",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_ONL0",
+          "reference": "TP_ONL0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB4",
+          "reference": "TP_PB4",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB5",
+          "reference": "TP_PB5",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB6",
+          "reference": "TP_PB6",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB7",
+          "reference": "TP_PB7",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PWRIN0",
+          "reference": "TP_PWRIN0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RESET0",
+          "reference": "TP_RESET0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RESET2",
+          "reference": "TP_RESET2",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RX0",
+          "reference": "TP_RX0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RXL0",
+          "reference": "TP_RXL0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_SCK2",
+          "reference": "TP_SCK2",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_SCL0",
+          "reference": "TP_SCL0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_SDA0",
+          "reference": "TP_SDA0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_TX0",
+          "reference": "TP_TX0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_TXL0",
+          "reference": "TP_TXL0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_UGND0",
+          "reference": "TP_UGND0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_USBVCC0",
+          "reference": "TP_USBVCC0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_USH0",
+          "reference": "TP_USH0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_VIN0",
+          "reference": "TP_VIN0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_VUCAP0",
+          "reference": "TP_VUCAP0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT1",
+          "reference": "TP_XT1",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT2",
+          "reference": "TP_XT2",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT3",
+          "reference": "TP_XT3",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT4",
+          "reference": "TP_XT4",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XUSB0",
+          "reference": "TP_XUSB0",
+          "value": "TP_SP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_0",
+          "reference": "UNK_HOLE_0",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_1",
+          "reference": "UNK_HOLE_1",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_2",
+          "reference": "UNK_HOLE_2",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_3",
+          "reference": "UNK_HOLE_3",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        }
+      ],
+      "sourceUnverifiedReferencesRetained": [
+        "FD1",
+        "FD2",
+        "FD3",
+        "FRAME1",
+        "GND_TP0",
+        "GND_TP1",
+        "GROUND0",
+        "JP2",
+        "ORIGIN0",
+        "RESET-EN0",
+        "TP_0",
+        "TP_1",
+        "TP_10",
+        "TP_11",
+        "TP_12",
+        "TP_13",
+        "TP_2",
+        "TP_3",
+        "TP_3V3",
+        "TP_4",
+        "TP_5",
+        "TP_5V0",
+        "TP_5V1",
+        "TP_6",
+        "TP_7",
+        "TP_8",
+        "TP_9",
+        "TP_A0",
+        "TP_A1",
+        "TP_A2",
+        "TP_A3",
+        "TP_A4",
+        "TP_A5",
+        "TP_AREF0",
+        "TP_CMP0",
+        "TP_D+0",
+        "TP_D-0",
+        "TP_DTR0",
+        "TP_GATE0",
+        "TP_LCMD0",
+        "TP_LL0",
+        "TP_MISO2",
+        "TP_MOSI2",
+        "TP_ONL0",
+        "TP_PB4",
+        "TP_PB5",
+        "TP_PB6",
+        "TP_PB7",
+        "TP_PWRIN0",
+        "TP_RESET0",
+        "TP_RESET2",
+        "TP_RX0",
+        "TP_RXL0",
+        "TP_SCK2",
+        "TP_SCL0",
+        "TP_SDA0",
+        "TP_TX0",
+        "TP_TXL0",
+        "TP_UGND0",
+        "TP_USBVCC0",
+        "TP_USH0",
+        "TP_VIN0",
+        "TP_VUCAP0",
+        "TP_XT1",
+        "TP_XT2",
+        "TP_XT3",
+        "TP_XT4",
+        "TP_XUSB0",
+        "UNK_HOLE_0",
+        "UNK_HOLE_1",
+        "UNK_HOLE_2",
+        "UNK_HOLE_3"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "revision": "Arduino Nano classic · source CAD import (V3.3)",
+      "registeredContactIds": 38,
+      "catalogContactIds": 38,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "pin-J4-1",
+          "label": "CIPO",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-J4-4",
+          "label": "COPI",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [
+        {
+          "id": "component-D+0",
+          "reference": "D+0",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-D-0",
+          "reference": "D-0",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FRAME1",
+          "reference": "FRAME1",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-J4",
+          "reference": "J4",
+          "value": "",
+          "side": "front",
+          "limits": "Board mẫu tham chiếu Arduino Nano classic; clone/revision khác có thể đổi linh kiện. Mức logic tham chiếu 5 V."
+        },
+        {
+          "id": "component-U$4",
+          "reference": "U$4",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$5",
+          "reference": "U$5",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$53",
+          "reference": "U$53",
+          "value": "DNP",
+          "side": "back",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$54",
+          "reference": "U$54",
+          "value": "DNP",
+          "side": "back",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_0",
+          "reference": "UNK_HOLE_0",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_1",
+          "reference": "UNK_HOLE_1",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_2",
+          "reference": "UNK_HOLE_2",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_3",
+          "reference": "UNK_HOLE_3",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        }
+      ],
+      "sourceUnverifiedReferencesRetained": [
+        "D+0",
+        "D-0",
+        "FRAME1",
+        "J4",
+        "U$4",
+        "U$5",
+        "U$53",
+        "U$54",
+        "UNK_HOLE_0",
+        "UNK_HOLE_1",
+        "UNK_HOLE_2",
+        "UNK_HOLE_3"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "revision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "registeredContactIds": 106,
+      "catalogContactIds": 102,
+      "additionalAuxiliaryContactIds": 4,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "pin-ICSP0-1",
+          "label": "CIPO",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-ICSP0-4",
+          "label": "COPI",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-ICSP1-1",
+          "label": "CIPO",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-ICSP1-4",
+          "label": "COPI",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "pin-POWER0-1",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [
+        {
+          "id": "component-FD1",
+          "reference": "FD1",
+          "value": "FIDUCIALMOUNT",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD2",
+          "reference": "FD2",
+          "value": "FIDUCIALMOUNT",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD3",
+          "reference": "FD3",
+          "value": "FIDUCIALMOUNT",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD4",
+          "reference": "FD4",
+          "value": "FIDUCIALMOUNT",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GROUND0",
+          "reference": "GROUND0",
+          "value": "",
+          "side": "back",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-JP5",
+          "reference": "JP5",
+          "value": "2x2M - NM",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-RESET-EN0",
+          "reference": "RESET-EN0",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$1",
+          "reference": "U$1",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$2",
+          "reference": "U$2",
+          "value": "DNP",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_0",
+          "reference": "UNK_HOLE_0",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_1",
+          "reference": "UNK_HOLE_1",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_2",
+          "reference": "UNK_HOLE_2",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_3",
+          "reference": "UNK_HOLE_3",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_4",
+          "reference": "UNK_HOLE_4",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_5",
+          "reference": "UNK_HOLE_5",
+          "value": "",
+          "side": "front",
+          "limits": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        }
+      ],
+      "sourceUnverifiedReferencesRetained": [
+        "FD1",
+        "FD2",
+        "FD3",
+        "FD4",
+        "GROUND0",
+        "JP5",
+        "RESET-EN0",
+        "U$1",
+        "U$2",
+        "UNK_HOLE_0",
+        "UNK_HOLE_1",
+        "UNK_HOLE_2",
+        "UNK_HOLE_3",
+        "UNK_HOLE_4",
+        "UNK_HOLE_5"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "arduino-uno-r4-minima",
+      "revision": "ABX00080 · STEP và PCB Arduino chính hãng",
+      "registeredContactIds": 48,
+      "catalogContactIds": 32,
+      "additionalAuxiliaryContactIds": 16,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "janalog-1",
+          "label": "Dành riêng",
+          "inspectionOnly": false,
+          "status": "reserved",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "arduino-uno-r4-wifi",
+      "revision": "ABX00087 · STEP và PCB Arduino chính hãng",
+      "registeredContactIds": 51,
+      "catalogContactIds": 32,
+      "additionalAuxiliaryContactIds": 19,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "janalog-1",
+          "label": "Dành riêng",
+          "inspectionOnly": false,
+          "status": "reserved",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "revision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "registeredContactIds": 30,
+      "catalogContactIds": 30,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "jp1-3",
+          "label": "B0",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "jp1-12",
+          "label": "VUSB",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "jp1-13",
+          "label": "B1",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "raspberry-pi-pico",
+      "revision": "Pico R3 · CAD tham chiếu chính hãng",
+      "registeredContactIds": 43,
+      "catalogContactIds": 40,
+      "additionalAuxiliaryContactIds": 3,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "j0-35",
+          "label": "ADC_VREF",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "j0-37",
+          "label": "3V3_EN",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [
+        "CAD_GEOMETRY_002",
+        "CAD_GEOMETRY_003",
+        "CAD_GEOMETRY_004",
+        "CAD_GEOMETRY_005",
+        "CAD_GEOMETRY_006"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "revision": "Pico W · CAD tham chiếu chính hãng",
+      "registeredContactIds": 43,
+      "catalogContactIds": 40,
+      "additionalAuxiliaryContactIds": 3,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "j0-35",
+          "label": "ADC_VREF",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "j0-37",
+          "label": "3V3_EN",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [
+        "CAD_GEOMETRY_004",
+        "CAD_GEOMETRY_005",
+        "CAD_GEOMETRY_006",
+        "CAD_GEOMETRY_007",
+        "CAD_GEOMETRY_008",
+        "CAD_GEOMETRY_009",
+        "CAD_GEOMETRY_010",
+        "CAD_GEOMETRY_011",
+        "CAD_GEOMETRY_012",
+        "CAD_GEOMETRY_013",
+        "CAD_GEOMETRY_014",
+        "CAD_GEOMETRY_015",
+        "CAD_GEOMETRY_019",
+        "CAD_GEOMETRY_020",
+        "CAD_GEOMETRY_021",
+        "CAD_GEOMETRY_022"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "revision": "Pico 2 · CAD tham chiếu chính hãng",
+      "registeredContactIds": 43,
+      "catalogContactIds": 40,
+      "additionalAuxiliaryContactIds": 3,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "j0-35",
+          "label": "ADC_VREF",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "j0-37",
+          "label": "3V3_EN",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "revision": "Pico 2 H · SC1632 · with headers",
+      "registeredContactIds": 43,
+      "catalogContactIds": 40,
+      "additionalAuxiliaryContactIds": 3,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "j0-35",
+          "label": "ADC_VREF",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        },
+        {
+          "id": "j0-37",
+          "label": "3V3_EN",
+          "inspectionOnly": false,
+          "status": "named",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "adafruit-qtpy-esp32-c3-5405",
+      "revision": "Adafruit QT Py ESP32-C3 Rev B · #5405",
+      "registeredContactIds": 18,
+      "catalogContactIds": 14,
+      "additionalAuxiliaryContactIds": 4,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [
+        "CAD_GEOMETRY_UNIDENTIFIED"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-5323",
+      "revision": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · no PSRAM",
+      "registeredContactIds": 32,
+      "catalogContactIds": 28,
+      "additionalAuxiliaryContactIds": 4,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [
+        {
+          "id": "cad-u-34",
+          "reference": "U$34",
+          "value": "FIDUCIAL_1MM",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-35",
+          "reference": "U$35",
+          "value": "FIDUCIAL_1MM",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-31",
+          "reference": "U$31",
+          "value": "MOUNTINGHOLE2.5",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-32",
+          "reference": "U$32",
+          "value": "MOUNTINGHOLE2.5",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-jp1",
+          "reference": "JP1",
+          "value": "",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-jp3",
+          "reference": "JP3",
+          "value": "",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-tp1",
+          "reference": "TP1",
+          "value": "",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u4",
+          "reference": "U4",
+          "value": "BME280",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-15",
+          "reference": "U$15",
+          "value": "",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-53",
+          "reference": "U$53",
+          "value": "",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-14",
+          "reference": "U$14",
+          "value": "",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        }
+      ],
+      "sourceUnverifiedReferencesRetained": [
+        "PCB",
+        "CAD_GEOMETRY_UNIDENTIFIED",
+        "U$34",
+        "U$35",
+        "U$31",
+        "U$32",
+        "JP1",
+        "JP3",
+        "TP1",
+        "U4",
+        "U$15",
+        "U$53",
+        "U$14"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-tft-5483",
+      "revision": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM",
+      "registeredContactIds": 34,
+      "catalogContactIds": 28,
+      "additionalAuxiliaryContactIds": 6,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "aux-conn1-MT1",
+          "label": "GND",
+          "inspectionOnly": true,
+          "status": "named",
+          "role": "ground"
+        },
+        {
+          "id": "aux-conn1-MT2",
+          "label": "GND",
+          "inspectionOnly": true,
+          "status": "named",
+          "role": "ground"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [
+        {
+          "id": "cad-u-34",
+          "reference": "U$34",
+          "value": "FIDUCIAL_1MM",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-35",
+          "reference": "U$35",
+          "value": "FIDUCIAL_1MM",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-31",
+          "reference": "U$31",
+          "value": "MOUNTINGHOLE2.5",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-32",
+          "reference": "U$32",
+          "value": "MOUNTINGHOLE2.5",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-jp1",
+          "reference": "JP1",
+          "value": "",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-jp3",
+          "reference": "JP3",
+          "value": "",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-tp1",
+          "reference": "TP1",
+          "value": "",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u4",
+          "reference": "U4",
+          "value": "BME280",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-54",
+          "reference": "U$54",
+          "value": "",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-55",
+          "reference": "U$55",
+          "value": "FIDUCIAL_1MM",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-56",
+          "reference": "U$56",
+          "value": "FIDUCIAL_1MM",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-7",
+          "reference": "U$7",
+          "value": "",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-9",
+          "reference": "U$9",
+          "value": "",
+          "side": "back",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-ic2",
+          "reference": "IC2",
+          "value": "BME680",
+          "side": "front",
+          "limits": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        }
+      ],
+      "sourceUnverifiedReferencesRetained": [
+        "PCB",
+        "CAD_GEOMETRY_UNIDENTIFIED",
+        "U$34",
+        "U$35",
+        "U$31",
+        "U$32",
+        "JP1",
+        "JP3",
+        "TP1",
+        "U4",
+        "U$54",
+        "U$55",
+        "U$56",
+        "U$7",
+        "U$9",
+        "IC2"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "seeed-xiao-esp32c3",
+      "revision": "Seeed Studio XIAO ESP32-C3 · KiCad v1.3",
+      "registeredContactIds": 22,
+      "catalogContactIds": 22,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [
+        {
+          "id": "cad-bat0",
+          "reference": "BAT0",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-boot0",
+          "reference": "BOOT0",
+          "value": "TD-1183SN-A3N-D1R",
+          "side": "front",
+          "limits": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-c11",
+          "reference": "C11",
+          "value": "DNP",
+          "side": "front",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-c12",
+          "reference": "C12",
+          "value": "DNP",
+          "side": "front",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-c13",
+          "reference": "C13",
+          "value": "DNP",
+          "side": "front",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-gnd0",
+          "reference": "GND0",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-j1",
+          "reference": "J1",
+          "value": "DNP",
+          "side": "front",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-j2",
+          "reference": "J2",
+          "value": "DNP",
+          "side": "front",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-r3",
+          "reference": "R3",
+          "value": "DNP",
+          "side": "front",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-r21",
+          "reference": "R21",
+          "value": "DNP",
+          "side": "front",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-rst0",
+          "reference": "RST0",
+          "value": "TD-1183SN-A3N-D1R",
+          "side": "front",
+          "limits": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-tp1",
+          "reference": "TP1",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp2",
+          "reference": "TP2",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp3",
+          "reference": "TP3",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp4",
+          "reference": "TP4",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp5",
+          "reference": "TP5",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp6",
+          "reference": "TP6",
+          "value": "DNP",
+          "side": "back",
+          "limits": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-u$2",
+          "reference": "U$2",
+          "value": "",
+          "side": "back",
+          "limits": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-usb0",
+          "reference": "USB0",
+          "value": "UBF31-0171",
+          "side": "front",
+          "limits": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-x4",
+          "reference": "X4",
+          "value": "40MHz/306011483",
+          "side": "front",
+          "limits": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        }
+      ],
+      "sourceUnverifiedReferencesRetained": [
+        "BAT0",
+        "BOOT0",
+        "C11",
+        "C12",
+        "C13",
+        "GND0",
+        "J1",
+        "J2",
+        "Q1",
+        "R3",
+        "R21",
+        "RST0",
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4",
+        "TP5",
+        "TP6",
+        "U$2",
+        "USB0",
+        "X4"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "seeed-xiao-esp32-s3",
+      "revision": "Seeed Studio XIAO ESP32-S3 · STEP chính hãng v2 · bản thường (không phải Sense/Plus)",
+      "registeredContactIds": 14,
+      "catalogContactIds": 14,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [
+        "CAD_GEOMETRY_UNIDENTIFIED"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "esp32-s3-devkitc-1",
+      "revision": "Espressif ESP32-S3-DevKitC-1 · PCB V1.1 · PADS reference import",
+      "registeredContactIds": 44,
+      "catalogContactIds": 44,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [
+        "C13",
+        "C14",
+        "C15",
+        "R14"
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "stm32-blue-pill-f103",
+      "revision": "Tái dựng giáo dục · bản Blue Pill phổ biến 53,34 × 22,86 mm",
+      "registeredContactIds": 50,
+      "catalogContactIds": 40,
+      "additionalAuxiliaryContactIds": 10,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "aux-j4-1",
+          "label": "J4 · 1 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j4-2",
+          "label": "J4 · 2 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j4-3",
+          "label": "J4 · 3 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j4-4",
+          "label": "J4 · 4 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j4-5",
+          "label": "J4 · 5 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j4-6",
+          "label": "J4 · 6 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j5-1",
+          "label": "J5 · 1 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j5-2",
+          "label": "J5 · 2 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j5-3",
+          "label": "J5 · 3 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        },
+        {
+          "id": "aux-j5-4",
+          "label": "J5 · 4 · Chưa gán tín hiệu",
+          "inspectionOnly": true,
+          "status": "unresolved",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "esp32-c3-devkitm-1",
+      "revision": "ESP32-C3-DevKitM-1-N4X · PCB V1.0",
+      "registeredContactIds": 30,
+      "catalogContactIds": 30,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "esp32-devkitm-1",
+      "revision": "ESP32-DevKitM-1 · PCB V1.0",
+      "registeredContactIds": 34,
+      "catalogContactIds": 34,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "esp32-c6-devkitc-1",
+      "revision": "ESP32-C6-DevKitC-1-N8 · PCB v1.2, schematic v1.4",
+      "registeredContactIds": 32,
+      "catalogContactIds": 32,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "j1-16",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "j3-16",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "esp32-s2-devkitc-1",
+      "revision": "ESP32-S2-DevKitC-1-N8R2 · PCB V1, schematic 2022-08-17",
+      "registeredContactIds": 44,
+      "catalogContactIds": 44,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [
+        {
+          "connector": "USB",
+          "number": null,
+          "label": "GPIO19 / USB D−",
+          "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html",
+          "note": "Cổng này dùng USB trực tiếp của ESP32-S2."
+        },
+        {
+          "connector": "USB",
+          "number": null,
+          "label": "GPIO20 / USB D+",
+          "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html",
+          "note": "Cổng này dùng USB trực tiếp của ESP32-S2."
+        },
+        {
+          "connector": "USB-UART",
+          "number": null,
+          "label": "GPIO43 / UART0 TX",
+          "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html",
+          "note": "Cầu USB–UART nối đến UART0. Danh sách dưới đây ghi tên tín hiệu phía ESP32-S2."
+        },
+        {
+          "connector": "USB-UART",
+          "number": null,
+          "label": "GPIO44 / UART0 RX",
+          "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html",
+          "note": "Cầu USB–UART nối đến UART0. Danh sách dưới đây ghi tên tín hiệu phía ESP32-S2."
+        }
+      ],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "esp32-h2-devkitm-1",
+      "revision": "ESP32-H2-DevKitM-1-N4 · PCB v1.2, schematic v1.3",
+      "registeredContactIds": 30,
+      "catalogContactIds": 30,
+      "additionalAuxiliaryContactIds": 0,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "j1-7",
+          "label": "NC (XTAL / IO13)",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "j1-8",
+          "label": "NC (XTAL / IO14)",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "j1-11",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "stm32-nucleo",
+      "revision": "NUCLEO-F401RE · MB1136-F401RE-C04",
+      "registeredContactIds": 125,
+      "catalogContactIds": 108,
+      "additionalAuxiliaryContactIds": 17,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "cn6-1",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-9",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-11",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-26",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-18",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-36",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-38",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "stm32-nucleo-f411re",
+      "revision": "NUCLEO-F411RE · MB1136-F411RE-C04",
+      "registeredContactIds": 125,
+      "catalogContactIds": 108,
+      "additionalAuxiliaryContactIds": 17,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "cn6-1",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-9",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-11",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-26",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-18",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-36",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-38",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "stm32-nucleo-l476rg",
+      "revision": "NUCLEO-L476RG · MB1136-L476RG-C04",
+      "registeredContactIds": 125,
+      "catalogContactIds": 108,
+      "additionalAuxiliaryContactIds": 17,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "cn6-1",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-9",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-11",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-26",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-36",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-38",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [
+        "Gói nguồn chưa có BOM riêng L476RG-C04. Các linh kiện lắp/DNP phụ chưa được tái dựng."
+      ],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "stm32-nucleo-f446re",
+      "revision": "NUCLEO-F446RE · MB1136-F446RE-C04",
+      "registeredContactIds": 125,
+      "catalogContactIds": 108,
+      "additionalAuxiliaryContactIds": 17,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [
+        {
+          "id": "cn6-1",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-9",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-11",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn7-26",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-10",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-18",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-36",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        },
+        {
+          "id": "cn10-38",
+          "label": "NC",
+          "inspectionOnly": false,
+          "status": "nc",
+          "role": "unresolved"
+        }
+      ],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    },
+    {
+      "boardId": "arduino-nano-every",
+      "revision": "ABX00028 · NANOEveryV4.0",
+      "registeredContactIds": 36,
+      "catalogContactIds": 30,
+      "additionalAuxiliaryContactIds": 6,
+      "missingRegisteredAnchorIds": [],
+      "inspectionOnlyOrUnresolved": [],
+      "listedRowsWithoutCoordinates": [],
+      "missingBodyFeatures": [],
+      "sourceUnverifiedReferencesRetained": [],
+      "limits": "Registered source positions are not a physical completeness certificate. Listed rows may be jumper state summaries rather than distinct physical contacts; audit exact source before adding endpoints. Missing-body rows can include DNP/graphics; not all are populated electronic components."
+    }
+  ],
+  "notProven": [
+    "All physical contacts defined",
+    "Allregisteredcontactsselectableonbothviewsindependentofocclusion",
+    "Allonboardcomponentsidentified",
+    "Electrical/FW executionfornewcontacts",
+    "Physicalboardvalidation"
+  ]
+}

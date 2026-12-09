@@ -1,0 +1,1036 @@
+{
+  "date": "2026-11-30T02:15:03.401Z",
+  "status": "research-only-not-an-approved-configuration",
+  "previousResearch": {
+    "path": "docs/research/2026-11-30-arduino-omitted-contact-sites-evidence.json",
+    "sha256": "825b7da706ece6fa6ba57e7710b4d30a03dc181e0e8db5bf6a6ae97f3f308eee"
+  },
+  "finding": "Footprint side alone is not pad copper side in the imported CAD. Actual pad layers govern each proposed contact face. Previous sourceLayer/candidatePlaneYmm fields are superseded here; no runtime registry was changed.",
+  "boards": [
+    {
+      "boardId": "arduino-uno-r3",
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+          "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e"
+        },
+        {
+          "path": "src/data/board-components/arduino-uno-r3.json",
+          "sha256": "f51e09603aaddaef9c364e984df3bf088fdf4c2453ae8a960e20926415b51c46"
+        },
+        {
+          "path": "public/models/arduino-uno-r3.glb",
+          "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6"
+        }
+      ],
+      "sites": [
+        {
+          "rawReference": "TP_DTR0.X",
+          "sourceNet": "DTR",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            140.1191,
+            101.8286
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_VUCAP0.X",
+          "sourceNet": "TP_VUCAP",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            129.1971,
+            89.7636
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_D-0.X",
+          "sourceNet": "D-",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            122.7201,
+            92.3036
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_USH0.X",
+          "sourceNet": "USHIELD",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            123.2281,
+            88.8746
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_CMP0.X",
+          "sourceNet": "CMP",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            144.1831,
+            108.3056
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_D+0.X",
+          "sourceNet": "D+",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            120.1801,
+            92.3036
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_XT4.X",
+          "sourceNet": "XT2",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            135.6741,
+            105.5116
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "RESET-EN0.1",
+          "sourceNet": "RESET",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            141.3891,
+            104.3686
+          ],
+          "side": "front",
+          "sourcePlaneYmm": 1.550000044517219,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "RESET-EN0.2",
+          "sourceNet": "RESET",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            142.9131,
+            104.3686
+          ],
+          "side": "front",
+          "sourcePlaneYmm": 1.550000044517219,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_XT1.X",
+          "sourceNet": "XTAL1",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            156.7561,
+            111.4806
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_XT2.X",
+          "sourceNet": "XTAL2",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            154.2161,
+            111.4806
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "JP2.3",
+          "sourceNet": "PB5",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "*.Cu",
+            "*.Mask"
+          ],
+          "padType": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "sourceXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "side": "both-or-unresolved",
+          "sourcePlaneYmm": null,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_PB5.X",
+          "sourceNet": "PB5",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "JP2.4",
+          "sourceNet": "PB7",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "*.Cu",
+            "*.Mask"
+          ],
+          "padType": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "sourceXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "side": "both-or-unresolved",
+          "sourcePlaneYmm": null,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_PB7.X",
+          "sourceNet": "PB7",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_LCMD0.X",
+          "sourceNet": "L13",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            133.1341,
+            110.5916
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_TXL0.X",
+          "sourceNet": "N$36",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            145.5801,
+            92.9386
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_LL0.X",
+          "sourceNet": "N$1",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            139.7381,
+            88.4936
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_GATE0.X",
+          "sourceNet": "GATE_CMD",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            126.2761,
+            110.2106
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_PWRIN0.X",
+          "sourceNet": "PWRIN",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            127.4191,
+            123.4186
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_RX0.X",
+          "sourceNet": "M8RXD",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            166.6621,
+            97.5106
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_XUSB0.X",
+          "sourceNet": "XUSB",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            122.7201,
+            94.8436
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_ONL0.X",
+          "sourceNet": "N$3",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            170.8531,
+            96.6216
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_RXL0.X",
+          "sourceNet": "N$35",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            145.5801,
+            95.9866
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "JP2.1",
+          "sourceNet": "PB4",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "*.Cu",
+            "*.Mask"
+          ],
+          "padType": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "sourceXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "side": "both-or-unresolved",
+          "sourcePlaneYmm": null,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_PB4.X",
+          "sourceNet": "PB4",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_UGND0.X",
+          "sourceNet": "UGND",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            120.1801,
+            94.8436
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "JP2.2",
+          "sourceNet": "PB6",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "*.Cu",
+            "*.Mask"
+          ],
+          "padType": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "sourceXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "side": "both-or-unresolved",
+          "sourcePlaneYmm": null,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_PB6.X",
+          "sourceNet": "PB6",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_XT3.X",
+          "sourceNet": "XT1",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            130.5941,
+            105.5116
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+          "scope": "defer-overlap-or-annular-contract"
+        },
+        {
+          "rawReference": "TP_USBVCC0.X",
+          "sourceNet": "USBVCC",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            124.1171,
+            100.8126
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "TP_TX0.X",
+          "sourceNet": "M8TXD",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "sourceXzMm": [
+            165.2651,
+            99.6696
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "GROUND0.1",
+          "sourceNet": "GND",
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            126.4031,
+            91.0336
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "GROUND0.2",
+          "sourceNet": "UGND",
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            124.8791,
+            91.0336
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+          "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216"
+        },
+        {
+          "path": "src/data/board-components/arduino-nano-classic.json",
+          "sha256": "e7df807660db7be99603d960356c4c4d9b23a44f7143192600032a1092084fbc"
+        },
+        {
+          "path": "public/models/arduino-nano-classic.glb",
+          "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55"
+        }
+      ],
+      "sites": [
+        {
+          "rawReference": "D+0.X",
+          "sourceNet": "N$5",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "sourceXzMm": [
+            128.6891,
+            102.0826
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "D-0.X",
+          "sourceNet": "N$6",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "sourceXzMm": [
+            128.6891,
+            99.5426
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": true,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+          "sha256": "ea023dff4dd53aa2c331e7b853031e411c1524d663bd84d922b2b0b65f16b248"
+        },
+        {
+          "path": "src/data/board-components/arduino-mega-2560-r3.json",
+          "sha256": "1d37d70aaf097ca51b4b72e255b61f8d0cc9ecbfa348d3aa8c1784bd3bc9b8c9"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3.glb",
+          "sha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408"
+        }
+      ],
+      "sites": [
+        {
+          "rawReference": "RESET-EN0.1",
+          "sourceNet": "RESET",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            124.9047,
+            115.9128
+          ],
+          "side": "front",
+          "sourcePlaneYmm": 1.550000044517219,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "RESET-EN0.2",
+          "sourceNet": "RESET",
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            126.4287,
+            115.9128
+          ],
+          "side": "front",
+          "sourcePlaneYmm": 1.550000044517219,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "GROUND0.1",
+          "sourceNet": "UGND",
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            107.7597,
+            98.6408
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        },
+        {
+          "rawReference": "GROUND0.2",
+          "sourceNet": "GND",
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "padType": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "sourceXzMm": [
+            109.2837,
+            98.6408
+          ],
+          "side": "back",
+          "sourcePlaneYmm": -0.03999999898951501,
+          "priorFootprintLayerWasIncorrectForPad": false,
+          "centreSurface": "existing-source-copper-per-independent-ray-audit",
+          "scope": "standalone-flat-candidate-for-next-proposal"
+        }
+      ]
+    }
+  ]
+}

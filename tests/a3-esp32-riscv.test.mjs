@@ -12,7 +12,7 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const approval = '9518d9f6aad764021e448763534a185c098c37643e56d6f587e6cbf81a542dd5'
 let server
 before(async () => {
-  server = await createServer({ configFile: 'vite.config.ts', envFile: false, logLevel: 'silent', server: { middlewareMode: true } })
+  server = await createServer({ configFile: false, envDir: false, logLevel: 'silent', server: { middlewareMode: true, watch: null, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] } })
 })
 after(async () => { await server?.close() })
 

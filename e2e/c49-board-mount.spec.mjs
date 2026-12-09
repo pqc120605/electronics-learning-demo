@@ -2,11 +2,22 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 
+// Local-only regression isolation: never compile on an external service.
+test.beforeEach(async({page})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort())
+ await page.route('**/api/local-tools/**',route=>route.fulfill({status:404,body:'Local-only test: no tool service'}))
+})
+
 const config = JSON.parse(readFileSync(new URL('../docs/research/2026-11-29-c49-direct-board-mount-r2-proposal.json', import.meta.url)))
+// Historical R2 proposal bytes stay immutable; new C3 seats explicitly select approved R5.
+const correctionR5=JSON.parse(readFileSync(new URL('../src/data/xiaoC3PinCorrectionR5.json', import.meta.url)))
+const workingProfiles=config.profiles.map(profile=>profile.workspaceBoardId==='seeed-xiao-esp32c3' ? {...profile,
+  contacts:correctionR5.seating.contacts.map(contact=>[contact.pinId,contact.columnOffset,contact.occupiedRow,contact.freeSameStripRow,contact.localPthMm]),
+  acceptanceCircuit:correctionR5.seating.acceptanceCircuit} : profile)
 const moveCoverage = new Set(['seeed-xiao-esp32-s3', 'arduino-nano-classic', 'raspberry-pi-pico',
   'adafruit-feather-esp32-s3-tft-5483', 'esp32-s2-devkitc-1', 'stm32-blue-pill-f103'])
 
-for (const width of [1440, 375]) for (const profile of config.profiles) {
+for (const width of [1440, 375]) for (const profile of workingProfiles) {
   test(`${profile.boardId} mounted LED circuit at ${width} px`, async ({ page }, testInfo) => {
     test.setTimeout(110_000)
     page.setDefaultTimeout(12_000)
@@ -22,7 +33,7 @@ for (const width of [1440, 375]) for (const profile of config.profiles) {
     const seat = page.locator('[aria-label^="Cắm "][aria-label$=" lên Adafruit #239"]')
     const column = seat.getByLabel(/^Cột đầu của /)
     const confirm = seat.getByRole('button', { name: /^Xác nhận cắm / })
-    const parts = page.getByRole('tab', { name: 'Thêm linh kiện' })
+    const parts = page.getByRole('tab', { name: /Thêm linh kiện/ })
     const view2d = page.getByRole('button', { name: 'Lắp mạch 2D' })
     const view3d = page.getByRole('button', { name: 'Lắp mạch 3D' })
     const svg = page.locator('.breadboard-diagram-svg')
@@ -43,7 +54,10 @@ for (const width of [1440, 375]) for (const profile of config.profiles) {
     const art = board.locator('image')
     await expect(art).toBeVisible()
     await expect(art).toHaveAttribute('href', profile.model.topImagePath.slice('public'.length))
-    if (p.rotationDeg) await expect(art).toHaveAttribute('transform', new RegExp(`^rotate\\(${(360 - p.rotationDeg) % 360} `))
+    // Rotation is inherited from the board-art group, not duplicated on the image.
+    const basis = await art.evaluate(image => { const m=image.getCTM(); if(!m)throw Error('Image transform unavailable');const x=Math.hypot(m.a,m.b),y=Math.hypot(m.c,m.d);return [m.a/x,m.b/x,m.c/y,m.d/y] })
+    const radians = ((360-p.rotationDeg)%360)*Math.PI/180
+    for(const [index,expected]of [Math.cos(radians),Math.sin(radians),-Math.sin(radians),Math.cos(radians)].entries())expect(basis[index]).toBeCloseTo(expected,5)
 
     if (moveCoverage.has(profile.boardId)) {
       await parts.click()

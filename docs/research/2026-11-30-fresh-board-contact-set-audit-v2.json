@@ -1,0 +1,292 @@
+{
+  "at": "2026-11-30T12:31:31.760Z",
+  "scope": "Fresh workspace contact identity set against catalog and source-position auxiliary registry. No new configuration/geometry/runtime generated. Not a browser or physical completeness check.",
+  "rows": [
+    {
+      "id": "esp32-devkit",
+      "expected": 30,
+      "actual": 30,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "arduino-uno-r3",
+      "expected": 74,
+      "actual": 74,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "arduino-nano-classic",
+      "expected": 38,
+      "actual": 38,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "arduino-mega-2560-r3",
+      "expected": 106,
+      "actual": 106,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "arduino-uno-r4-minima",
+      "expected": 48,
+      "actual": 48,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "arduino-uno-r4-wifi",
+      "expected": 51,
+      "actual": 51,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "arduino-nano-esp32",
+      "expected": 30,
+      "actual": 30,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "raspberry-pi-pico",
+      "expected": 43,
+      "actual": 43,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "raspberry-pi-pico-w",
+      "expected": 43,
+      "actual": 43,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "raspberry-pi-pico-2",
+      "expected": 43,
+      "actual": 43,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "raspberry-pi-pico-2-h",
+      "expected": 43,
+      "actual": 43,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "adafruit-qtpy-esp32-c3-5405",
+      "expected": 18,
+      "actual": 18,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "adafruit-feather-esp32-s3-5323",
+      "expected": 32,
+      "actual": 32,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "adafruit-feather-esp32-s3-tft-5483",
+      "expected": 34,
+      "actual": 34,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "seeed-xiao-esp32c3",
+      "expected": 22,
+      "actual": 22,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "seeed-xiao-esp32-s3",
+      "expected": 14,
+      "actual": 14,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "esp32-s3-devkitc-1",
+      "expected": 44,
+      "actual": 44,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "stm32-blue-pill-f103",
+      "expected": 50,
+      "actual": 50,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "esp32-c3-devkitm-1",
+      "expected": 30,
+      "actual": 30,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "esp32-devkitm-1",
+      "expected": 34,
+      "actual": 34,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "esp32-c6-devkitc-1",
+      "expected": 32,
+      "actual": 32,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "esp32-s2-devkitc-1",
+      "expected": 44,
+      "actual": 44,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "esp32-h2-devkitm-1",
+      "expected": 30,
+      "actual": 30,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "stm32-nucleo",
+      "expected": 125,
+      "actual": 125,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "stm32-nucleo-f411re",
+      "expected": 125,
+      "actual": 125,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "stm32-nucleo-l476rg",
+      "expected": 125,
+      "actual": 125,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "stm32-nucleo-f446re",
+      "expected": 125,
+      "actual": 125,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    },
+    {
+      "id": "arduino-nano-every",
+      "expected": 36,
+      "actual": 36,
+      "boardPartId": "board",
+      "hasProfile": true,
+      "missing": [],
+      "extra": [],
+      "parseable": true
+    }
+  ],
+  "totals": {
+    "boards": 28,
+    "expected": 1469,
+    "actual": 1469,
+    "withGaps": 0
+  }
+}

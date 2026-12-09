@@ -74,7 +74,8 @@ test('feature evidence separates source-backed identity, footprints and unidenti
   const tft = adafruit.adafruitBoardModels.find((model) => model.id === 'adafruit-feather-esp32-s3-tft-5483')
   const label = (id) => evidence.getFeatureEvidence(tft.features.find((feature) => feature.id === id)).labels
   assert.deepEqual(label('cad-disp1'), ['Có nguồn CAD', 'Designator/value trong CAD', 'Có mesh 3D'])
-  assert.deepEqual(label('cad-u6'), ['Có nguồn CAD', 'Designator/value trong CAD', 'Footprint/pad, không có mesh'])
+  assert.deepEqual(label('cad-u6'), ['Có nguồn CAD', 'Designator/value trong CAD', 'Có mesh 3D'])
+  assert.deepEqual(label('cad-u4'), ['Có nguồn CAD', 'Designator/value trong CAD', 'Footprint/pad, không có mesh'])
   assert.deepEqual(label('cad-cad-geometry-unidentified'), ['Chưa xác minh chức năng', 'Mesh chưa định danh'])
 })
 
@@ -88,18 +89,18 @@ test('generic passives keep their CAD identity without claiming a verified role'
 
 test('board model counts come from the CAD inventory, not the feature list length', () => {
   const tft = adafruit.adafruitBoardModels.find((model) => model.id === 'adafruit-feather-esp32-s3-tft-5483')
-  assert.deepEqual(evidence.getBoardModelStats(tft), { withMesh: 37, withoutMesh: 17, otherGroups: 2 })
+  assert.deepEqual(evidence.getBoardModelStats(tft), { withMesh: 40, withoutMesh: 14, otherGroups: 2 })
   const feather = adafruit.adafruitBoardModels.find((model) => model.id === 'adafruit-feather-esp32-s3-5323')
-  assert.deepEqual(evidence.getBoardModelStats(feather), { withMesh: 33, withoutMesh: 14, otherGroups: 2 })
+  assert.deepEqual(evidence.getBoardModelStats(feather), { withMesh: 36, withoutMesh: 11, otherGroups: 2 })
   const uno = arduino.arduinoBoardModels.find((model) => model.id === 'arduino-uno-r3')
-  // 87 before 2026-11-14; headers, ICSP, jack, USB-B, crystal, resonator, reset, D1, T1 now have bodies.
-  assert.equal(evidence.getBoardModelStats(uno).withoutMesh, 74)
+  // Source inventory plus the two explicitly approved nominal R7 reference bodies.
+  assert.equal(evidence.getBoardModelStats(uno).withoutMesh, 72)
 })
 
 test('catalog notes repeat the inventory counts and official hosts', () => {
   const note = (id) => catalog.boards.find((board) => board.id === id).modelNote
-  assert.match(note('adafruit-feather-esp32-s3-5323'), /33\/47/)
-  assert.match(note('adafruit-feather-esp32-s3-tft-5483'), /37\/54/)
+  assert.match(note('adafruit-feather-esp32-s3-5323'), /36\/47/)
+  assert.match(note('adafruit-feather-esp32-s3-tft-5483'), /40\/54/)
   const urls = catalog.boards.flatMap((board) => [board.sourceUrl, board.sourceEvidenceUrl, ...(board.referenceDocs ?? []).map((doc) => doc.url)]).filter(Boolean)
   assert.equal(urls.filter((url) => url.includes('pip.raspberry.com')).length, 0)
 })

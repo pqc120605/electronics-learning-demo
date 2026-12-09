@@ -2,7 +2,8 @@ import { boards } from '../data/boards'
 import { componentRegistry } from '../data/componentRegistry'
 import { curriculumLessons, simulationModeLabels } from '../data/curriculumSchema'
 import type { BuilderLessonId } from '../data/builderLessons'
-import { circuitForLesson } from '../data/lessonCircuits'
+import { circuitForLesson, circuitForLessonLegacy } from '../data/lessonCircuits'
+import { LESSON_PRESET_REVISION, LESSON_PRESET_CONFIGURATION_SHA256, LESSON_PRESET_LIMITS, assertLessonPresetRevision } from '../data/lessonPresetRevision'
 import { getLessonEntryRoute } from '../data/learningPath'
 import { resolveResistorVariant } from './componentCatalog'
 
@@ -23,8 +24,12 @@ export type ClassroomKitVariantOverride = {
 }
 
 export type ClassroomKitBundle = ClassroomKitFields & {
-  schemaVersion: 1 | 2
-  /** Present only for v2 bundles; keys use the canonical component catalog bomKey. */
+  schemaVersion: 1 | 2 | 3
+  presetRevision?: string
+  configurationSHA256?: string
+  planId?: string
+  planRevision?: number
+  /** Present for v2/v3 bundles; keys use the canonical component catalog bomKey. */
   variantOverrides?: Record<string, ClassroomKitVariantOverride>
 }
 
@@ -92,14 +97,14 @@ function normalizeVariantOverrides(value: unknown): Record<string, ClassroomKitV
   return result
 }
 
-function getLessonResistorNeeds(lessonIds: readonly string[]) {
+function getLessonResistorNeeds(lessonIds: readonly string[], current = false) {
   const maximum = new Map<string, { perStation: number; value: number; package: string }>()
   let maximumUnknown = 0
   for (const lessonId of new Set(lessonIds)) {
     if (!isKnownLesson(lessonId)) continue
     const counts = new Map<string, { count: number; value: number; package: string }>()
     let unknownCount = 0
-    for (const part of circuitForLesson(lessonId).placed) {
+    for (const part of (current ? circuitForLesson : circuitForLessonLegacy)(lessonId).placed) {
       if (part.type !== 'resistor') continue
       const resolved = resolveResistorVariant({ type: 'resistor', value: part.value }, { lessonId })
       if ((resolved?.status === 'known' || resolved?.status === 'custom') && 'nominal' in resolved && resolved.bomKey) {
@@ -126,6 +131,7 @@ export function getKitInventory(
   quantityOverrides: Readonly<Record<string, number>> = {},
   boardId?: string,
   variantOverrides: Readonly<Record<string, ClassroomKitVariantOverride>> = {},
+  current = false,
 ): KitInventoryRow[] {
   if (!Number.isInteger(stationCount) || stationCount < 1 || stationCount > 100) return []
   const lessons = [...new Set(lessonIds)].filter(isKnownLesson)
@@ -133,7 +139,7 @@ export function getKitInventory(
   const maximumPerStation = new Map<string, number>()
   for (const lessonId of lessons) {
     const counts = new Map<string, number>()
-    for (const part of circuitForLesson(lessonId).placed) {
+    for (const part of (current ? circuitForLesson : circuitForLessonLegacy)(lessonId).placed) {
       if (part.type === 'resistor' || !knownComponents.has(part.type)) continue
       counts.set(part.type, (counts.get(part.type) ?? 0) + 1)
     }
@@ -143,7 +149,7 @@ export function getKitInventory(
     if (componentId !== 'resistor' && knownComponents.has(componentId) && !maximumPerStation.has(componentId)) maximumPerStation.set(componentId, 0)
   }
 
-  const { maximum: resistorNeeds, maximumUnknown } = getLessonResistorNeeds(lessons)
+  const { maximum: resistorNeeds, maximumUnknown } = getLessonResistorNeeds(lessons, current)
   for (const [bomKey, override] of Object.entries(variantOverrides)) {
     if (!resistorNeeds.has(bomKey)) resistorNeeds.set(bomKey, { perStation: 0, value: override.value, package: override.package })
   }
@@ -184,7 +190,7 @@ export function getKitInventory(
   parts.sort((a, b) => a.label.localeCompare(b.label, 'vi'))
   const selectedBoard = boards.find(board => board.id === boardId)
   if (selectedBoard) parts.unshift({ componentId: `board:${selectedBoard.id}`, label: selectedBoard.name, quantity: stationCount, kind: 'board' })
-  const wiresPerStation = Math.max(...lessons.map(id => circuitForLesson(id).wires.length))
+  const wiresPerStation = Math.max(...lessons.map(id => (current ? circuitForLesson : circuitForLessonLegacy)(id).wires.length))
   const connector = boardId && usbConnectors[boardId]
   parts.push({ componentId: 'accessory:jumper', label: 'Dây jumper cắm thử', quantity: (wiresPerStation + 2) * stationCount, kind: 'accessory', note: `${wiresPerStation} dây theo bài nhiều dây nhất + 2 dây dự phòng/trạm. Chọn đầu đực/cái theo header thực tế; dây nguồn đỏ, GND đen chỉ là quy ước.` })
   parts.push({ componentId: 'accessory:usb', label: connector ? `Cáp USB dữ liệu · ${connector}` : 'Cáp USB dữ liệu · kiểm tra cổng board', quantity: stationCount, kind: 'accessory', note: '1 cáp/trạm; chọn đầu phía máy tính và kiểm tra đúng board/revision. Cáp phải truyền dữ liệu, không chỉ sạc; xác nhận nhu cầu nguồn riêng cho tải.' })
@@ -223,14 +229,22 @@ export function parseClassroomKitBundle(source: string): ClassroomKitBundle {
   if (!value || typeof value !== 'object' || Array.isArray(value)) invalid('Gói lớp học không hợp lệ.')
   const candidate = value as Record<string, unknown>
   const version = candidate.schemaVersion
-  if (version !== 1 && version !== 2) invalid('Phiên bản gói lớp học chưa được hỗ trợ bởi bản này.')
-  const allowedKeys = version === 1
+  if (version !== 1 && version !== 2 && version !== 3) invalid('Phiên bản gói lớp học chưa được hỗ trợ bởi bản này.')
+  const allowedKeys = version === 3
+    ? ['schemaVersion', 'title', 'boardId', 'lessonIds', 'stationCount', 'quantityOverrides', 'configurationLicense', 'variantOverrides', 'presetRevision', 'configurationSHA256', 'planId', 'planRevision']
+    : version === 1
     ? ['schemaVersion', 'title', 'boardId', 'lessonIds', 'stationCount', 'quantityOverrides', 'configurationLicense']
     : ['schemaVersion', 'title', 'boardId', 'lessonIds', 'stationCount', 'quantityOverrides', 'configurationLicense', 'variantOverrides']
   if (Object.keys(candidate).some(key => !allowedKeys.includes(key)) || allowedKeys.some(key => !(key in candidate))) invalid('Gói lớp học không hợp lệ: có trường lạ hoặc thiếu trường bắt buộc; dữ liệu học sinh/tài khoản không được hỗ trợ.')
   const common = validateCommon(candidate)
   if (version === 1) return { schemaVersion: 1, ...common }
   const variantOverrides = normalizeVariantOverrides(candidate.variantOverrides)
+  if (version === 3) {
+    assertLessonPresetRevision(candidate.presetRevision, candidate.configurationSHA256)
+    if (typeof candidate.planId !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(candidate.planId) || !Number.isSafeInteger(candidate.planRevision) || Number(candidate.planRevision) < 1) invalid('Identity hoặc revision kế hoạch không hợp lệ.')
+    if ('resistor' in common.quantityOverrides) invalid('Schema 3 cần override theo biến thể; hãy chọn cách xử lý override resistor cũ.')
+    return { schemaVersion: 3, ...common, variantOverrides, presetRevision: LESSON_PRESET_REVISION, configurationSHA256: LESSON_PRESET_CONFIGURATION_SHA256, planId: candidate.planId, planRevision: Number(candidate.planRevision) }
+  }
   // Empty v2 maps carry no variant-specific data; canonical output stays v1.
   if (Object.keys(variantOverrides).length === 0) return { schemaVersion: 1, ...common }
   return { schemaVersion: 2, ...common, variantOverrides }
@@ -262,6 +276,7 @@ export function serializeClassroomKitCsv(bundle: ClassroomKitBundle, inventory: 
     ['Revision tham chiếu', board?.revision ?? 'Chưa ghi nhận'],
     ['Số trạm', normalized.stationCount],
     ['Bài học', lessonNames.join(' | ')],
+    ...(normalized.schemaVersion === 3 ? [['Revision preset giáo dục', normalized.presetRevision!], ['SHA-256 cấu hình', normalized.configurationSHA256!], ['Identity kế hoạch', normalized.planId!], ['Revision kế hoạch', normalized.planRevision!], ['Giới hạn', LESSON_PRESET_LIMITS]] : []),
     [],
     ['Loại', 'Linh kiện / board', 'Mã', 'Số lượng tổng', 'Trị số', 'Đơn vị', 'Package'],
     ...inventory.map(row => [row.kind === 'board' ? 'Board' : row.kind === 'accessory' ? 'Phụ kiện' : 'Linh kiện', row.label, row.bomKey ?? row.componentId, row.quantity, row.value ?? '', row.unit ?? '', row.package ?? '']),
@@ -364,15 +379,16 @@ export function serializeClassroomKitSharePack(value: ClassroomKitBundle): strin
     } : { id: bundle.boardId, name: bundle.boardId, revision: 'Chưa ghi nhận', logicLevel: 'Cần đối chiếu datasheet' },
     lessons,
     stationCount: bundle.stationCount,
-    inventory: getKitInventory(bundle.lessonIds, bundle.stationCount, bundle.quantityOverrides, bundle.boardId, bundle.variantOverrides),
+    inventory: getKitInventoryForBundle(bundle),
     safetyNotes: [...new Set(lessons.flatMap(lesson => lesson.safetyNotes))],
     attribution: { name: 'Mạch Mở', project: 'Kế hoạch kit giáo dục do giáo viên tạo', url: '/' },
     license: bundle.configurationLicense,
     limitations: [
+      ...(bundle.schemaVersion === 3 ? [LESSON_PRESET_LIMITS] : []),
       'Gói chỉ chia sẻ kế hoạch kit và liên kết bài học; không chứa dữ liệu học sinh, tiến độ cá nhân hoặc tài khoản.',
       'Nhãn mô phỏng mô tả phạm vi giáo dục của từng bài; không khẳng định firmware MCU hoặc hành vi phần cứng đã được mô phỏng.',
       'Board/revision và lưu ý an toàn cần được đối chiếu với datasheet của phần cứng thực tế.',
-      'Đây là tệp để người dùng tự gửi/nhận; Mạch Mở chưa có bảng tin cộng đồng hay tải nội dung lên máy chủ.',
+      'Đây là tệp để người dùng tự gửi/nhận; gói này không tự đăng lên Cộng đồng hoặc tải nội dung lên máy chủ.',
     ],
   }, null, 2)
 }
@@ -397,5 +413,107 @@ export function parseClassroomKitImport(source: string): ClassroomKitBundle {
 export function createDefaultClassroomKitBundle(): ClassroomKitBundle {
   const boardId = knownBoards.has('esp32-devkit') ? 'esp32-devkit' : boards[0]?.id ?? ''
   const firstLesson = curriculumLessons[0]?.id ?? ''
-  return { schemaVersion: 1, title: 'Bộ thực hành Mạch Mở', boardId, lessonIds: [firstLesson], stationCount: 4, quantityOverrides: {}, configurationLicense: 'private' }
+  return { schemaVersion: 3, title: 'Bộ thực hành Mạch Mở', boardId, lessonIds: [firstLesson], stationCount: 4, quantityOverrides: {}, variantOverrides: {}, configurationLicense: 'private', presetRevision: LESSON_PRESET_REVISION, configurationSHA256: LESSON_PRESET_CONFIGURATION_SHA256, planId: newPlanId(), planRevision: 1 }
+}
+
+function newPlanId(): string {
+  return `kit-${globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`}`
+}
+
+/** Legacy direct inventory API stays frozen; callers with a saved plan use this version-aware entry. */
+export function getKitInventoryForBundle(value: ClassroomKitBundle): KitInventoryRow[] {
+  const bundle = value
+  if (bundle.schemaVersion === 3) assertLessonPresetRevision(bundle.presetRevision, bundle.configurationSHA256)
+  return getKitInventory(bundle.lessonIds, bundle.stationCount, bundle.quantityOverrides, bundle.boardId, bundle.variantOverrides, bundle.schemaVersion === 3)
+}
+
+type PresetUpgradeChoice = { kind: 'map'; bomKey: string } | { kind: 'leave-old' }
+export function previewClassroomKitUpgrade(value: ClassroomKitBundle) {
+  const bundle = parseClassroomKitBundle(JSON.stringify(value))
+  const quantityOverrides = { ...bundle.quantityOverrides }
+  delete quantityOverrides.resistor
+  return {
+    before: getKitInventoryForBundle(bundle),
+    after: getKitInventory(bundle.lessonIds, bundle.stationCount, quantityOverrides, bundle.boardId, bundle.variantOverrides, true),
+    requiresOverrideChoice: bundle.quantityOverrides.resistor !== undefined,
+    legacyQuantity: bundle.quantityOverrides.resistor,
+  }
+}
+
+/** Creates a new identity; never mutates or silently migrates the original bundle. */
+export function createUpdatedClassroomKitCopy(value: ClassroomKitBundle, choice?: PresetUpgradeChoice): ClassroomKitBundle {
+  const bundle = parseClassroomKitBundle(JSON.stringify(value))
+  const preview = previewClassroomKitUpgrade(bundle)
+  if ((preview.requiresOverrideChoice && !choice) || (choice && choice.kind !== 'map' && choice.kind !== 'leave-old')) invalid('Cần lựa chọn rõ: gán override cũ hoặc để lại ở kế hoạch gốc.')
+  const quantityOverrides = { ...bundle.quantityOverrides }
+  const variantOverrides = { ...bundle.variantOverrides }
+  if (choice?.kind === 'map') {
+    const target = preview.after.find(row => row.bomKey === choice.bomKey)
+    if (!target?.bomKey || target.value === undefined || preview.legacyQuantity === undefined) invalid('Chỉ được gán override vào biến thể có trong preview.')
+    variantOverrides[target.bomKey] = { value: target.value, unit: 'ohm', package: target.package ?? 'unknown', quantity: preview.legacyQuantity }
+  }
+  delete quantityOverrides.resistor
+  return parseClassroomKitBundle(JSON.stringify({ ...bundle, schemaVersion: 3, planId: newPlanId(), planRevision: 1, presetRevision: LESSON_PRESET_REVISION, configurationSHA256: LESSON_PRESET_CONFIGURATION_SHA256, quantityOverrides, variantOverrides }))
+}
+
+export const CLASSROOM_KIT_STORAGE_KEY = 'mach-mo-classroom-kit-plan-v1'
+export const CLASSROOM_KIT_ORIGINALS_KEY = 'mach-mo-classroom-kit-originals-v1'
+type KitStorage = Pick<Storage, 'getItem' | 'setItem'>
+export function readClassroomKitOriginals(storage: Pick<Storage, 'getItem'>): string[] {
+  const source = storage.getItem(CLASSROOM_KIT_ORIGINALS_KEY)
+  if (source === null) return []
+  const originals: unknown = JSON.parse(source)
+  if (!Array.isArray(originals) || originals.some(item => typeof item !== 'string')) invalid('Kho bản gốc chưa thể đọc; chưa ghi đè dữ liệu.')
+  return originals as string[]
+}
+export function preserveClassroomKitOriginal(storage: KitStorage, raw: string): string[] {
+  const originals = readClassroomKitOriginals(storage)
+  if (!originals.includes(raw)) originals.push(raw)
+  // Write even an existing entry before adoption, so storage failure cannot bypass the gate.
+  storage.setItem(CLASSROOM_KIT_ORIGINALS_KEY, JSON.stringify(originals))
+  return originals
+}
+export class ClassroomKitStorageConflict extends Error {
+  readonly expectedSource: string | null
+  readonly currentSource: string | null
+  constructor(expectedSource: string | null, currentSource: string | null) {
+    super('Kế hoạch đang lưu đã thay đổi ở tab khác. Tự động lưu đã tạm dừng; bản đang lưu được giữ nguyên.')
+    this.name = 'ClassroomKitStorageConflict'
+    this.expectedSource = expectedSource
+    this.currentSource = currentSource
+  }
+}
+
+/** Compare against a base captured on load or the last successful write, never a fresh read promoted to a base. */
+export function assertClassroomKitPersistedBase(storage: Pick<Storage, 'getItem'>, expectedBase: string | null | undefined): void {
+  if (expectedBase !== null && typeof expectedBase !== 'string') invalid('Chưa đọc được persisted base của kế hoạch; chưa ghi dữ liệu.')
+  const current = storage.getItem(CLASSROOM_KIT_STORAGE_KEY)
+  if (current !== expectedBase) throw new ClassroomKitStorageConflict(expectedBase, current)
+}
+
+export function saveClassroomKitBundle(storage: KitStorage, bundle: ClassroomKitBundle, expectedBase: string | null | undefined, rawOriginals: readonly string[] = []): string {
+  const serialized = serializeClassroomKitBundle(bundle)
+  assertClassroomKitPersistedBase(storage, expectedBase)
+  if (serialized === expectedBase) {
+    for (const raw of rawOriginals) preserveClassroomKitOriginal(storage, raw)
+    assertClassroomKitPersistedBase(storage, expectedBase)
+    return serialized
+  }
+  // Preserve both imported source bytes and the exact persisted version being replaced.
+  for (const raw of [...rawOriginals, ...(typeof expectedBase === 'string' ? [expectedBase] : [])]) preserveClassroomKitOriginal(storage, raw)
+  // Backup writes may fail or another writer may have changed the main key during backup.
+  assertClassroomKitPersistedBase(storage, expectedBase)
+  storage.setItem(CLASSROOM_KIT_STORAGE_KEY, serialized)
+  return serialized
+}
+
+export function storeUpdatedClassroomKitCopy(storage: KitStorage, originalRaw: string, copy: ClassroomKitBundle, expectedBase: string | null | undefined): string {
+  if (copy.schemaVersion !== 3) invalid('Bản cập nhật phải có revision preset rõ ràng.')
+  return saveClassroomKitBundle(storage, copy, expectedBase, [originalRaw])
+}
+
+/** Existing online coursework stores current board/lesson context, never a kit/BOM snapshot. */
+export function createClassroomCourseworkContext(value: ClassroomKitBundle): { schemaVersion: 1; boardId: string; lessonIds: BuilderLessonId[] } {
+  const bundle = parseClassroomKitBundle(JSON.stringify(value))
+  return { schemaVersion: 1, boardId: bundle.boardId, lessonIds: [...bundle.lessonIds] }
 }

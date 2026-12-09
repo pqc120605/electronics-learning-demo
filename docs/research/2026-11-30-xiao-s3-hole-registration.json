@@ -1,0 +1,464 @@
+{
+  "at": "2026-11-30T09:07:27.249Z",
+  "scope": "Read-only cylinder registration measurement; not an approved configuration, new CAD, or physical verification",
+  "sources": [
+    {
+      "path": "public/models/seeed-xiao-esp32-s3.glb",
+      "sha256": "866adb2f4068574976bd1b5f7763a07e1d800bbc2e489a3efdfe473dbf5424d2"
+    },
+    {
+      "path": "docs/research/2026-11-30-xiao-s3-header-centre-audit.json",
+      "sha256": "e143cf46c1b3b797c2358dd1151fd90091fd7f03620ef6ab362b27ed3f86430a"
+    }
+  ],
+  "method": "Enumerate source PCB hole-wall vertex triples; retain radius0.375±0.002mm with >=18 unique cylinder samples and >=7 angular octants. Reject unrelated outer-edge samples by radial residual<0.00001mm. No source mesh changed.",
+  "rows": [
+    {
+      "pinId": "xiao-s3-d0",
+      "sourceNet": "D0/A0",
+      "centerXzMm": [
+        7.556500146165505,
+        -7.620000047609223
+      ],
+      "radiusMm": 0.3750000614673755,
+      "inlierCount": 52,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 6.77794000869536e-7,
+      "sourcePthInOldFrameMm": [
+        7.646999999999991,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        7.647,
+        0.625,
+        -8.255
+      ],
+      "c49ExistingMm": [
+        7.647,
+        0.625,
+        -7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049985383448611,
+        -4.760921878954605e-8
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d1",
+      "sourceNet": "D1/A1",
+      "centerXzMm": [
+        5.016503337348035,
+        -7.619999163590521
+      ],
+      "radiusMm": 0.3750035013507805,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.00000710297139666638,
+      "sourcePthInOldFrameMm": [
+        5.106999999999999,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        5.107,
+        0.625,
+        -8.255
+      ],
+      "c49ExistingMm": [
+        5.107,
+        0.625,
+        -7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049666265196432,
+        8.364094838952951e-7
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d2",
+      "sourceNet": "D2/A2",
+      "centerXzMm": [
+        2.4765039953749786,
+        -7.6199990698168145
+      ],
+      "radiusMm": 0.3749959476884245,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.000008230418341581558,
+      "sourcePthInOldFrameMm": [
+        2.566999999999993,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        2.5669999999999997,
+        0.625,
+        -8.255
+      ],
+      "c49ExistingMm": [
+        2.567,
+        0.625,
+        -7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.0904960046250145,
+        9.301831900287993e-7
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d3",
+      "sourceNet": "D3/A3",
+      "centerXzMm": [
+        -0.06349970998526744,
+        -7.6200000007163196
+      ],
+      "radiusMm": 0.37499972448973123,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 6.48275082282268e-7,
+      "sourcePthInOldFrameMm": [
+        0.027000000000001023,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        0.027,
+        0.625,
+        -8.255
+      ],
+      "c49ExistingMm": [
+        0.027,
+        0.625,
+        -7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049970998526846,
+        -7.163150073097313e-10
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d4",
+      "sourceNet": "D4/I2C_SDA",
+      "centerXzMm": [
+        -2.6034960363649033,
+        -7.6199990698169
+      ],
+      "radiusMm": 0.37499594768883304,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.000008230417515908695,
+      "sourcePthInOldFrameMm": [
+        -2.5130000000000052,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        -2.513,
+        0.625,
+        -8.255
+      ],
+      "c49ExistingMm": [
+        -2.513,
+        0.625,
+        -7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049603636489811,
+        9.301831047636711e-7
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d5",
+      "sourceNet": "D5/I2C_SCL",
+      "centerXzMm": [
+        -5.1435036059144,
+        -7.6200009316342445
+      ],
+      "radiusMm": 0.37500350136951655,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.000007103008776987441,
+      "sourcePthInOldFrameMm": [
+        -5.0530000000000115,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        -5.053,
+        0.625,
+        -8.255
+      ],
+      "c49ExistingMm": [
+        -5.053,
+        0.625,
+        -7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09050360591438888,
+        -9.31634239975665e-7
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d6",
+      "sourceNet": "D6/TX",
+      "centerXzMm": [
+        -7.683503388953303,
+        -7.6200009316342445
+      ],
+      "radiusMm": 0.3750035013693265,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.0000073454620341251164,
+      "sourcePthInOldFrameMm": [
+        -7.5930000000000035,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        -7.593,
+        0.625,
+        -8.255
+      ],
+      "c49ExistingMm": [
+        -7.593,
+        0.625,
+        -7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09050338895329979,
+        -9.31634239975665e-7
+      ]
+    },
+    {
+      "pinId": "xiao-s3-5v",
+      "sourceNet": "VBUS",
+      "centerXzMm": [
+        7.556504253143527,
+        7.620002025728461
+      ],
+      "radiusMm": 0.37499548883448364,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.00000911165265365943,
+      "sourcePthInOldFrameMm": [
+        7.646999999999991,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        7.647,
+        0.625,
+        8.255
+      ],
+      "c49ExistingMm": [
+        7.647,
+        0.625,
+        7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049574685646444,
+        0.000002025728456089837
+      ]
+    },
+    {
+      "pinId": "xiao-s3-gnd",
+      "sourceNet": "GND",
+      "centerXzMm": [
+        5.016496457582047,
+        7.619999163590549
+      ],
+      "radiusMm": 0.37500350135091814,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.000007102971661121504,
+      "sourcePthInOldFrameMm": [
+        5.106999999999999,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        5.107,
+        0.625,
+        8.255
+      ],
+      "c49ExistingMm": [
+        5.107,
+        0.625,
+        7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09050354241795233,
+        -8.364094554735857e-7
+      ]
+    },
+    {
+      "pinId": "xiao-s3-3v3",
+      "sourceNet": "VCC_3V3",
+      "centerXzMm": [
+        2.4765039953544994,
+        7.620001025394175
+      ],
+      "radiusMm": 0.3749959477101178,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.000008230374985984668,
+      "sourcePthInOldFrameMm": [
+        2.566999999999993,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        2.5669999999999997,
+        0.625,
+        8.255
+      ],
+      "c49ExistingMm": [
+        2.567,
+        0.625,
+        7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049600464549368,
+        0.0000010253941704618796
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d10",
+      "sourceNet": "D10/A10/MOSI",
+      "centerXzMm": [
+        -0.06349970998609089,
+        7.620000094501751
+      ],
+      "radiusMm": 0.374999724490613,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 7.104648320210849e-7,
+      "sourcePthInOldFrameMm": [
+        0.027000000000001023,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        0.027,
+        0.625,
+        8.255
+      ],
+      "c49ExistingMm": [
+        0.027,
+        0.625,
+        7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049970998609191,
+        9.450174687231083e-8
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d9",
+      "sourceNet": "D9/A9/MISO",
+      "centerXzMm": [
+        -2.6034960363851747,
+        7.620001025393873
+      ],
+      "radiusMm": 0.3749959477103185,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.000008230374518025663,
+      "sourcePthInOldFrameMm": [
+        -2.5130000000000052,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        -2.513,
+        0.625,
+        8.255
+      ],
+      "c49ExistingMm": [
+        -2.513,
+        0.625,
+        7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049603638516945,
+        0.000001025393868481217
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d8",
+      "sourceNet": "D8/A8/SCK",
+      "centerXzMm": [
+        -5.143503605896847,
+        7.619999163590521
+      ],
+      "radiusMm": 0.37500350135086574,
+      "inlierCount": 26,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 0.000007102971564698635,
+      "sourcePthInOldFrameMm": [
+        -5.0530000000000115,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        -5.053,
+        0.625,
+        8.255
+      ],
+      "c49ExistingMm": [
+        -5.053,
+        0.625,
+        7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09050360589683581,
+        -8.364094838952951e-7
+      ]
+    },
+    {
+      "pinId": "xiao-s3-d7",
+      "sourceNet": "D7/RX",
+      "centerXzMm": [
+        -7.683499716222284,
+        7.619999814778279
+      ],
+      "radiusMm": 0.37499982863664894,
+      "inlierCount": 52,
+      "angularOctants": 8,
+      "maxRadialResidualMm": 8.798789742914259e-7,
+      "sourcePthInOldFrameMm": [
+        -7.5930000000000035,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldMarkerMm": [
+        -7.593,
+        0.625,
+        8.255
+      ],
+      "c49ExistingMm": [
+        -7.593,
+        0.625,
+        7.62
+      ],
+      "modelMinusOldPthFrameXzMm": [
+        -0.09049971622228004,
+        -1.8522172595680786e-7
+      ]
+    }
+  ],
+  "registration": {
+    "xOffsetRangeMm": [
+      -0.09050360591438888,
+      -0.09049574685646444
+    ],
+    "zOffsetRangeMm": [
+      -9.31634239975665e-7,
+      0.000002025728456089837
+    ],
+    "nominalModelToPcb": "modelX = 104.9136 - PCB_Y; modelZ = PCB_X - 148.5011; reference topY0.625mm",
+    "limit": "Derived from existing STEP geometry and corresponding OPL header ordering; PCB vs STEP manufactured revision and1.6/1.25mm thickness mismatch unresolved. Do not treat alignment as same manufactured revision, exact solder/copper geometry or physical fit."
+  },
+  "conclusion": "Existing free markers average PTH/castellation centres (0.635mm row offset). Existing seated profile uses PTH row spacing but retains old outline registration: longitudinal offset about0.0905mm from STEP hole centres. Any correction requires explicit exact configuration approval, versioned draft protection and tests of both free/seated views."
+}

@@ -1,4 +1,5 @@
 import type { BoardFeature, BoardModelManifest } from '../components/board/boardSceneTypes'
+import { cadComponentLabel } from '../lib/cadComponentLabel'
 import inventory from './adafruit-qtpy-esp32-c3-5405.mesh-inventory.json'
 import { adafruitQtPyEsp32C3Pins, adafruitQtPyEsp32C3PinoutEvidence } from './adafruitQtPyEsp32C3Pinout'
 import { adafruitFeatherEsp32S3BoardModel } from './adafruitFeatherEsp32S3Models'
@@ -22,7 +23,7 @@ function explanation(part: MeshEntry): Pick<BoardFeature, 'name' | 'plainDescrip
   if (reference === 'U1') return { name: `Bộ ổn áp · ${reference}`, plainDescription: `IC ${identity}; mã linh kiện được ghi trong CAD Eagle.`, technicalRole: 'IC AP2112K-3.3 theo value trên board CAD.', connection: 'Mesh ghép với footprint U1; đường nguồn và net chưa được hiển thị ở viewer này.', roleEvidence: 'source-backed' }
   if (reference === 'LED1') return { name: `LED RGB địa chỉ · ${reference}`, plainDescription: `Linh kiện ${identity}; value CAD ghi mã SK6805.`, technicalRole: 'LED RGB địa chỉ hóa theo design CAD.', connection: 'Designator, package và vị trí lấy từ CAD; không mô phỏng màu/trạng thái LED trên board.', roleEvidence: 'source-backed' }
   if (reference === 'Q1' || reference === 'Q2') return { name: `${reference === 'Q1' ? 'Nút BOOT' : 'Nút RESET'} · ${reference}`, plainDescription: `Nút nhấn ${identity}; vai trò được ghi trong value CAD.`, technicalRole: reference === 'Q1' ? 'Nút BOOT0 theo thiết kế CAD.' : 'Nút reset theo thiết kế CAD.', connection: 'Footprint và mesh có cùng designator theo CAD; chưa mô phỏng thao tác nút hay net trên board.', roleEvidence: 'source-backed' }
-  return { name: `${reference} · ${value}`, plainDescription: `Footprint ${identity} được đối chiếu theo designator và tọa độ với CAD Eagle.`, technicalRole: 'Có thể xem đúng tên CAD, value, package và vị trí; chức năng cụ thể chưa được xác minh từ BOM/netlist.', connection: 'Mesh STEP được ghép với designator theo tâm hình học và tọa độ board CAD (ngưỡng ≤0,015 mm), ngoại trừ đầu nối X6 được ghép bằng tên package chính xác.', roleEvidence: 'unverified' }
+  return { name: cadComponentLabel(reference,value,footprint), plainDescription: `Footprint ${identity} được đối chiếu theo designator và tọa độ với CAD Eagle. Loại và trị số hiển thị theo tên nguồn; không xác nhận vai trò điện hoặc định mức.`, technicalRole: 'Có thể xem đúng tên CAD, value, package và vị trí; chức năng cụ thể chưa được xác minh từ BOM/netlist.', connection: 'Mesh STEP được ghép với designator theo tâm hình học và tọa độ board CAD (ngưỡng ≤0,015 mm), ngoại trừ đầu nối X6 được ghép bằng tên package chính xác.', roleEvidence: 'unverified' }
 }
 
 const sourceRefs = [

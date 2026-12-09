@@ -1,0 +1,9 @@
+Arduino ABX00080 · ABX00080-cad-files/Additional files/PCB(ABX00080).step
+STEP: https://docs.arduino.cc/static/ae97aad5c05de6a565c7f93a28c04717/ABX00080-cad-files.zip
+PCB: https://docs.arduino.cc/static/ae97aad5c05de6a565c7f93a28c04717/ABX00080-cad-files.zip
+Original GLB SHA-256: e95cc50ab51524c6a699d5590065b6cd8772a7fd85ae73850fbb01cb1cecd15e
+R23: source-owned node names only; source geometry is unchanged.
+
+This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/deed.en
+
+

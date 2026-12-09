@@ -1,0 +1,85 @@
+{
+  "id": "MM-ESP32-CLONE-POWER-SOURCE-CAVEAT-R22",
+  "revision": "R22",
+  "approvalSha256": "df5e06417117b1966895d917dfb6d07f411ea1bee1f5d0d5190f194f50031873",
+  "target": {
+    "catalogId": "esp32-devkit",
+    "modelId": "esp32-devkit-v1-30pin",
+    "variant": "Brij Modi ESP32 Dev Kit Clone; not every retail ESP32 DevKit V1",
+    "assetPath": "/models/esp32-devkit-v1-30pin.glb",
+    "assetSha256": "b3d0a6b0be0900f4ec6dc2e23ec2bd3a180ab78c359ade9a52b9604723c82f21"
+  },
+  "evidence": [
+    {
+      "path": ".tmp/agent-checks/clone-cp2102-power-source-research.json",
+      "sha256": "23ea18470cf092f72598747db3661ca0d286b1f8ae03be6cc339f6eb89fbb25d"
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/upstream/ESP32 Dev Kit.kicad_sch",
+      "sha256": "8066429b23c6f45bb5bd2436a408f78948276f76791c7eadfdce2b27af148b21"
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/esp32-devkit-v1-30pin.kicad_pcb",
+      "sha256": "2e83000844ac05297de6e5b4839d8e5c05f2b5d108fc9338b79ca86ffaecc0ec"
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/upstream/ESP32 Dev Kit.kicad_pcb",
+      "sha256": "dbd0bce6a159279381d41f02485be3dea15053311b5955a090ac65f51e09845b"
+    },
+    {
+      "path": "src/data/esp32IndividualInspectionR19.json",
+      "sha256": "4f5b135a8d1c42dcdd2ae9ba93395f07d9117d89bfe7d81b9944ca5076600ba3"
+    },
+    {
+      "path": "public/models/esp32-devkit-v1-30pin.glb",
+      "sha256": "b3d0a6b0be0900f4ec6dc2e23ec2bd3a180ab78c359ade9a52b9604723c82f21"
+    }
+  ],
+  "manufacturer": {
+    "url": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf",
+    "revision": "1.8,January2017",
+    "sourceKind": "OfficialPDF viewed through webtool;no localPDF bytehash claimed",
+    "pinDefinitionsPage": 11,
+    "pins": {
+      "6": "VDD,3.0-3.6Vsupplyinput/3.3Vregulatoroutput",
+      "7": "REGIN,5Vregulatorinput",
+      "8": "VBUS,USBbusdetectinput"
+    },
+    "absoluteMaximumVddV": 4.2,
+    "absoluteMaximumPage": 6,
+    "checked": "2026-12-01",
+    "table9": "VDD6 power input3.0–3.6V or regulator output3.3V; REGIN7 regulator input5V; VBUS8 USB sense. Table2 maximum VDD4.2V; do not apply generic USB bus-powered5V headline to VDD."
+  },
+  "boardEvidence": {
+    "appendSummary": "Chỉ đúng PCB tham chiếu ESP32 Dev Kit Clone của Brij Modi: U3.6 VDD nối net /5v, U3.7 REGIN được khai báo không nối. Nếu /5v được cấp 5 V, VDD vượt dải làm việc 3,0–3,6 V và giới hạn tuyệt đối 4,2 V của CP2102. U3.8 VBUS là chân nhận biết USB riêng. Chưa đo board thật; không dùng model này làm hướng dẫn cấp nguồn hoặc bằng chứng USB–UART/auto-reset hoạt động trên phần cứng.",
+    "addSourceLink": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf"
+  },
+  "featureUpdates": [
+    {
+      "id": "usb-uart",
+      "plainDescription": "CP2102 là chip cầu USB–UART theo mã U3 của schematic nguồn. Chưa xác minh đường cấp nguồn của PCB clone này đáp ứng datasheet, nên chưa xác nhận khả năng nạp chương trình hoặc gửi log trên phần cứng.",
+      "appendConnection": "PCB nguồn: U3.6 VDD = /5v; U3.7 REGIN = unconnected-(U3-REGIN-Pad7); U3.8 VBUS = /5v. Đây là ba chân khác nhau, không phải chứng cứ điện áp đo được.",
+      "appendSafetyNote": "Chỉ đúng PCB tham chiếu ESP32 Dev Kit Clone của Brij Modi: U3.6 VDD nối net /5v, U3.7 REGIN được khai báo không nối. Nếu /5v được cấp 5 V, VDD vượt dải làm việc 3,0–3,6 V và giới hạn tuyệt đối 4,2 V của CP2102. U3.8 VBUS là chân nhận biết USB riêng. Chưa đo board thật; không dùng model này làm hướng dẫn cấp nguồn hoặc bằng chứng USB–UART/auto-reset hoạt động trên phần cứng."
+    },
+    {
+      "id": "usb-connector",
+      "plainDescription": "Cổng Micro-B J1 đưa VBUS vào nhánh nguồn và mang D+/D− tới U3 CP2102 theo PCB nguồn. Hoạt động USB–UART trên phần cứng chưa được xác nhận do bất nhất nguồn U3.",
+      "appendSafetyNote": "Chỉ đúng PCB tham chiếu ESP32 Dev Kit Clone của Brij Modi: U3.6 VDD nối net /5v, U3.7 REGIN được khai báo không nối. Nếu /5v được cấp 5 V, VDD vượt dải làm việc 3,0–3,6 V và giới hạn tuyệt đối 4,2 V của CP2102. U3.8 VBUS là chân nhận biết USB riêng. Chưa đo board thật; không dùng model này làm hướng dẫn cấp nguồn hoặc bằng chứng USB–UART/auto-reset hoạt động trên phần cứng."
+    },
+    {
+      "id": "boot-button",
+      "appendConnection": "Chu trình tự động qua CP2102 chỉ là chức năng dự kiến theo mạch nguồn; bất nhất VDD U3 chưa được giải quyết.",
+      "appendSafetyNote": "Chỉ đúng PCB tham chiếu ESP32 Dev Kit Clone của Brij Modi: U3.6 VDD nối net /5v, U3.7 REGIN được khai báo không nối. Nếu /5v được cấp 5 V, VDD vượt dải làm việc 3,0–3,6 V và giới hạn tuyệt đối 4,2 V của CP2102. U3.8 VBUS là chân nhận biết USB riêng. Chưa đo board thật; không dùng model này làm hướng dẫn cấp nguồn hoặc bằng chứng USB–UART/auto-reset hoạt động trên phần cứng."
+    },
+    {
+      "id": "reset-button",
+      "appendConnection": "Chưa xác nhận đường auto-reset USB–UART hoạt động trên PCB tham chiếu này.",
+      "appendSafetyNote": "Chỉ đúng PCB tham chiếu ESP32 Dev Kit Clone của Brij Modi: U3.6 VDD nối net /5v, U3.7 REGIN được khai báo không nối. Nếu /5v được cấp 5 V, VDD vượt dải làm việc 3,0–3,6 V và giới hạn tuyệt đối 4,2 V của CP2102. U3.8 VBUS là chân nhận biết USB riêng. Chưa đo board thật; không dùng model này làm hướng dẫn cấp nguồn hoặc bằng chứng USB–UART/auto-reset hoạt động trên phần cứng."
+    },
+    {
+      "id": "boot-reset-control",
+      "plainDescription": "Q1/Q2 nằm trên đường RTS/DTR tới BOOT/EN theo net nguồn; auto-reset là chức năng dự kiến, chưa được xác minh trên phần cứng của PCB clone này.",
+      "appendSafetyNote": "Chỉ đúng PCB tham chiếu ESP32 Dev Kit Clone của Brij Modi: U3.6 VDD nối net /5v, U3.7 REGIN được khai báo không nối. Nếu /5v được cấp 5 V, VDD vượt dải làm việc 3,0–3,6 V và giới hạn tuyệt đối 4,2 V của CP2102. U3.8 VBUS là chân nhận biết USB riêng. Chưa đo board thật; không dùng model này làm hướng dẫn cấp nguồn hoặc bằng chứng USB–UART/auto-reset hoạt động trên phần cứng."
+    }
+  ]
+}

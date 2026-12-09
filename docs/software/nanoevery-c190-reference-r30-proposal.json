@@ -1,0 +1,302 @@
+{
+  "id": "MM-NANO-EVERY-C190-REFERENCE-BODIES-R30",
+  "revision": "R30",
+  "state": "proposal",
+  "scope": "local",
+  "capabilities": [
+    "CAT-01",
+    "CAT-02",
+    "WRK-06",
+    "WRK-07"
+  ],
+  "board": "Arduino Nano Every ABX00028 · NANOEveryV4.0",
+  "registration": {
+    "path": ".tmp/agent-checks/nanoevery-c190-registration-audit.json",
+    "sha256": "2654369adec30612effd87d2f0027a94d4fbe104624fc5de6da3332b0604cffa"
+  },
+  "package": {
+    "manufacturer": "Avago (Arduino BOM) / Broadcom (datasheet)",
+    "name": "Broadcom HSMx-C190",
+    "primarySource": "https://docs.broadcom.com/doc/AV02-0551EN#page=3",
+    "nominalSizeMm": [
+      1.6,
+      0.8,
+      0.8
+    ]
+  },
+  "referenceGeometry": {
+    "parentModelY": 1.6,
+    "axisU": "toward cathode",
+    "axisW": "transverse in PCB plane",
+    "unit": "mm",
+    "packageEnvelopeUHeightW": [
+      1.6,
+      0.8,
+      0.8
+    ],
+    "packageBaseOffsetFromPcb": 0,
+    "verticesAndColors": "Reference approximation. Model boxes and colors are display conventions, not manufacturer STEP, optical behavior, solder geometry or measured assembly.",
+    "primitives": [
+      {
+        "name": "Upper substrate",
+        "centerUHeightW": [
+          0,
+          0.135,
+          0
+        ],
+        "sizeUHeightW": [
+          1.6,
+          0.09,
+          0.8
+        ],
+        "srgb": "#ddddd3"
+      },
+      {
+        "name": "Lower substrate",
+        "centerUHeightW": [
+          0,
+          0.045,
+          0
+        ],
+        "sizeUHeightW": [
+          1,
+          0.09,
+          0.8
+        ],
+        "srgb": "#ddddd3"
+      },
+      {
+        "name": "Diffused epoxy",
+        "centerUHeightW": [
+          0,
+          0.485,
+          0
+        ],
+        "sizeUHeightW": [
+          1,
+          0.61,
+          0.8
+        ],
+        "srgb": "#eeeeea"
+      },
+      {
+        "name": "Anode terminal",
+        "centerUHeightW": [
+          -0.65,
+          0.045,
+          0
+        ],
+        "sizeUHeightW": [
+          0.3,
+          0.09,
+          0.8
+        ],
+        "srgb": "#b1b8be"
+      },
+      {
+        "name": "Cathode terminal",
+        "centerUHeightW": [
+          0.65,
+          0.045,
+          0
+        ],
+        "sizeUHeightW": [
+          0.3,
+          0.09,
+          0.8
+        ],
+        "srgb": "#b1b8be"
+      },
+      {
+        "name": "Cathode line",
+        "centerUHeightW": [
+          0.31,
+          0.795,
+          0
+        ],
+        "sizeUHeightW": [
+          0.1,
+          0.01,
+          0.6
+        ],
+        "srgb": "#535452"
+      }
+    ],
+    "keepUntintedWhenUnpowered": true
+  },
+  "parts": [
+    {
+      "reference": "DL1",
+      "featureId": "model-dl1",
+      "meshName": "R30_DL1",
+      "mpn": "HSMY-C190",
+      "modelCentreMm": [
+        -19.69,
+        5.79
+      ],
+      "cathodeAxis": "+X",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$3",
+          "ipcMm": [
+            1.09982,
+            3.0988
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        },
+        {
+          "terminal": "C",
+          "net": "GND",
+          "ipcMm": [
+            2.70002,
+            3.0988
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.0012
+    },
+    {
+      "reference": "DL2",
+      "featureId": "model-dl2",
+      "meshName": "R30_DL2",
+      "mpn": "HSMG-C190",
+      "modelCentreMm": [
+        -19.69,
+        -5.81
+      ],
+      "cathodeAxis": "+X",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$2",
+          "ipcMm": [
+            1.09982,
+            14.69898
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        },
+        {
+          "terminal": "C",
+          "net": "GND",
+          "ipcMm": [
+            2.70002,
+            14.69898
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.00102
+    },
+    {
+      "reference": "DL3",
+      "featureId": "model-dl3",
+      "meshName": "R30_DL3",
+      "mpn": "HSMY-C190",
+      "modelCentreMm": [
+        4.01,
+        0.44
+      ],
+      "cathodeAxis": "-Z",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$11",
+          "ipcMm": [
+            25.60066,
+            7.65048
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        },
+        {
+          "terminal": "C",
+          "net": "RX_D11",
+          "ipcMm": [
+            25.60066,
+            9.25068
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.00066
+    },
+    {
+      "reference": "DL4",
+      "featureId": "model-dl4",
+      "meshName": "R30_DL4",
+      "mpn": "HSMY-C190",
+      "modelCentreMm": [
+        2.46,
+        0.44
+      ],
+      "cathodeAxis": "-Z",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$12",
+          "ipcMm": [
+            24.05126,
+            7.65048
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        },
+        {
+          "terminal": "C",
+          "net": "TX_D11",
+          "ipcMm": [
+            24.05126,
+            9.25068
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.00126
+    }
+  ],
+  "behavior": [
+    "Add a separate mesh overlay to the exact local Nano Every base. Reuse the four existing R25.2 information IDs in list, 2D selection and 3D selection.",
+    "Source BOM records the nominal fitted ordering options, but no physical sample was inspected. Show source provenance and reference approximation with each body.",
+    "Retain the lookup-only row if overlay fails to load or its source binding is invalid; never use a guessed clickable region.",
+    "Allow hover and pointer selection, keyboard focus and touch in the established 2D/3D inspection flows. Use the current inspection priority when wire or board geometry occludes the body.",
+    "Keep R25.2 source pad/net rows and all R26 contact data, geometry, drafts and behavior. No selectable wire endpoints, model for LED illumination, PCB changes or firmware claims."
+  ],
+  "tests": [
+    "Check exact 4 BOM references, MPNs, 8 source pads, centers, cathode directions and reference envelopes",
+    "Each body is individually selectable from the visible face in 2D and 3D on desktop and emulated touch, with distinct information and shared identity",
+    "Verify overlay fail-closed with list fallback, scene fit, R25.2 records, R26 below-board wiring and unchanged legacy drafts"
+  ],
+  "review": "Source registration reproduced locally. Independent review and exact user approval pending; no CAD created."
+}

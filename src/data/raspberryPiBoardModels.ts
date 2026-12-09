@@ -40,7 +40,7 @@ function labelFor(boardId: string, nodeName: string, sourceName: string, mcu: st
   if (key.includes('usb_c')) return backed('Đầu nối USB-C', 'Đầu nối cấp nguồn và giao tiếp USB của board.')
   if (key.includes('usb_micro') || key.includes('690-005-298-486')) return backed('Đầu nối USB', 'Đầu nối cấp nguồn và nạp chương trình; kiểu chân/định danh lấy theo CAD.')
   if (key.includes('generic_res')) return unknown(`Điện trở SMD · ${nodeName.match(/c(\d{4})/i)?.[1] ? `package ${nodeName.match(/c(\d{4})/i)?.[1]}` : 'package CAD'}`, 'CAD chỉ cho biết hình học/package. Chưa xác minh designator, trị số hoặc chức năng trên mạch.')
-  if (key.includes('generic_cap')) return unknown(`Tụ gốm SMD · ${nodeName.match(/c(\d{4})/i)?.[1] ? `package ${nodeName.match(/c(\d{4})/i)?.[1]}` : 'package CAD'}`, 'CAD chỉ cho biết hình học/package. Chưa xác minh designator, điện dung hoặc vị trí trong nhánh mạch.')
+  if (key.includes('generic_cap')) return unknown(`Tụ điện SMD · ${nodeName.match(/c(\d{4})/i)?.[1] ? `package ${nodeName.match(/c(\d{4})/i)?.[1]}` : 'package CAD'}`, 'CAD chỉ cho biết hình học/package. Chưa xác minh designator, điện dung, vật liệu điện môi hoặc vị trí trong nhánh mạch.')
   if (key.includes('generic_sod') || key.includes('diodes')) return unknown(`Diode SMD · ${nodeName}`, 'Tên/package CAD chưa cho biết loại diode, cực tính hay chức năng; cần đối chiếu schematic và BOM.')
   if (key.includes('generic_sot')) return unknown(`Linh kiện bán dẫn SMD · ${nodeName}`, 'Package nhỏ trong CAD; chưa xác định được mã linh kiện hoặc chức năng.')
   if (key.includes('generic_xtal') || key.includes('xtal')) return unknown(`Thạch anh · ${nodeName}`, 'CAD nhận diện dạng linh kiện tạo xung; tần số và mạch sử dụng cần đối chiếu schematic/BOM.')
@@ -55,13 +55,32 @@ function labelFor(boardId: string, nodeName: string, sourceName: string, mcu: st
   return unknown(`Linh kiện CAD · ${nodeName}`, `Tên lấy nguyên trạng từ CAD tham chiếu ${mcu}; chức năng và kết nối chưa xác minh từ schematic/BOM.`)
 }
 
+const picoWD2AssetVersion = '28757a63380a'
+const picoWD2Nodes = ['CAD_GEOMETRY_004', 'CAD_GEOMETRY_005', 'CAD_GEOMETRY_006', 'CAD_GEOMETRY_007', 'CAD_GEOMETRY_008']
+const picoWD2Id = 'component-cad-geometry-005'
+const picoWD2LegacyIds = ['component-cad-geometry-004', 'component-cad-geometry-006', 'component-cad-geometry-007', 'component-cad-geometry-008']
+const picoWD2Source = 'https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#wireless-board-layout'
+
 function makeManifest(source: ModelSource): BoardModelManifest {
   const assetVersion = getBoardAssetVersion(`/models/${source.id}.glb`)
   const assetUrl = `/models/${source.id}.glb?v=${assetVersion}`
   const pinout = getRaspberryPiPicoPinout(source.id)
+  // R40 is an inspection identity change for the exact existing Pico W GLB.
+  const hasPicoWD2 = source.id === 'raspberry-pi-pico-w' && assetVersion === picoWD2AssetVersion
+    && picoWD2Nodes.every(name => source.inventory.nodes.some(node => node.nodeName === name))
   const features: BoardFeature[] = source.inventory.nodes.map((node) => {
     const label = labelFor(source.id, node.nodeName, node.sourceName, source.mcu)
     const id = `component-${node.nodeName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+    if (hasPicoWD2 && id === picoWD2Id) return {
+      id, designator: 'D2', name: 'D2 · LED trạng thái', inspectionAliases: picoWD2LegacyIds,
+      plainDescription: 'LED trạng thái trên Pico W do chip vô tuyến điều khiển qua WL_GPIO0 và điện trở nối tiếp R3.',
+      technicalRole: 'Đèn báo do WL_GPIO0 trên chip vô tuyến điều khiển.',
+      connection: 'Pad 1 nối GND. Pad 2 nối qua R3 tới WL_GPIO0 theo PCB Pico W R3.',
+      placementReason: 'Cụm LED nằm cạnh trái cổng Micro USB trong model Pico W.',
+      placementEvidence: 'cad', roleEvidence: 'source-backed',
+      safetyNote: 'Tra cứu linh kiện gắn trên PCB. Chức năng riêng và vật liệu của phần nằm bên trong vỏ LED chưa được xác minh.',
+      relatedLessonPartIds: [],
+    }
     return {
       id,
       name: label.name,
@@ -75,12 +94,15 @@ function makeManifest(source: ModelSource): BoardModelManifest {
       relatedLessonPartIds: [],
     }
   })
-  const hotspots = features.map((feature, index) => ({ id: `hotspot-${index}`, featureId: feature.id, label: feature.name, nodeNames: [source.inventory.nodes[index].nodeName] }))
+  const hotspots = features.map((feature, index) => ({ id: `hotspot-${index}`, featureId: feature.id, label: feature.name,
+    nodeNames: hasPicoWD2 && feature.id === picoWD2Id ? picoWD2Nodes : [source.inventory.nodes[index].nodeName],
+  })).filter(spot => !hasPicoWD2 || !picoWD2LegacyIds.includes(spot.featureId))
+  const inspectionFeatures = hasPicoWD2 ? features.filter(feature => !picoWD2LegacyIds.includes(feature.id)) : features
   return {
     id: source.id,
     assetUrl,
     assetVersion,
-    features,
+    features: inspectionFeatures,
     hotspots,
     pins: pinout?.pins ?? [],
     signalFlows: [],
@@ -91,16 +113,18 @@ function makeManifest(source: ModelSource): BoardModelManifest {
       sourceRefs: [
         { path: source.inventory.sourceFile, sha256: source.inventory.sourceSha256, license: source.id === 'raspberry-pi-pico-2-h' ? 'MIT; original license and accuracy disclaimer bundled with STEP source and board notice' : 'Raspberry Pi model-file terms; see bundled notice and board-specific restrictions', role: 'Official mechanical STEP; converted locally to GLB' },
         ...(pinout ? [{ url: pinout.evidence.sourceUrl, role: 'Official pinout; physical labels, alternate functions and electrical notes' }] : []),
+        ...(hasPicoWD2 ? [{ url: picoWD2Source, role: 'Official Pico W LED location and WL_GPIO0 function' }] : []),
         ...(source.id === 'raspberry-pi-pico' ? [{ path: 'assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3a-PUBLIC.brd', sha256: 'C9C6D1E95409B68B77501093EF42EA266D7F30025F907E4A962167E088BEDEBD', role: 'Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7' }] : []),
         ...(source.id === 'raspberry-pi-pico-w' ? [{ path: 'assets/boards/vendor/raspberry-pi/official-allegro/rpi-picow-r3-2.brd', sha256: '574C6112A3418DFF77717F87E62839F5205CF9FD1899350F4CE16610DEE731A5', role: 'Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7' }] : []),
         ...(source.id === 'raspberry-pi-pico-2' || source.id === 'raspberry-pi-pico-2-h' ? [{ url: 'https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html', role: 'Manufacturer states Pico 2 and Pico 2 with headers share physical layout and pinout with non-wireless Pico; used to transfer the 40-pin layout, not as a board-specific Allegro source' }] : []),
       ],
-      unverifiedReferences: source.inventory.nodes.filter((node) => node.sourceName === 'Hình học không có tên trong CAD').map((node) => node.nodeName),
+      unverifiedReferences: source.inventory.nodes.filter(node => node.sourceName === 'Hình học không có tên trong CAD'
+        && (!hasPicoWD2 || !picoWD2Nodes.includes(node.nodeName) || node.nodeName === 'CAD_GEOMETRY_007')).map(node => node.nodeName),
       auditNotes: [`${source.inventory.meshCount} source meshes grouped into ${source.inventory.componentCount} selectable CAD nodes.`, 'Color in the viewer is an educational contrast aid for the originally monochrome Pico CAD; it does not claim the physical package color. Verified labels are limited to roles documented by Raspberry Pi; vendor-only and generic package geometry stays explicitly unverified. No netlist-based electrical mapping is included.', ...(pinout ? [pinout.evidence.summary, 'Selectable pin anchors correspond to the J0 through-hole pad centers. Pin function labels are sourced separately from Raspberry Pi pinout diagrams. Selection is informational only; it does not imply a live net, copper trace, firmware signal, or electrical simulation.'] : []), ...(source.id === 'raspberry-pi-pico-w' ? ['Pico W documentation lists an antenna licensing exception; the viewer is not an antenna model or RF simulation.'] : []), ...(source.id === 'raspberry-pi-pico-2-h' ? ['Raspberry Pi distributes this Pico 2 H STEP with an MIT license and warns that CAD models are guidance only, may not reflect current revisions, and require physical measurements for fitment.'] : [])],
     },
     scenes: [{
       id: 'pcb', label: 'PCB · mô hình CAD', assetUrl, assetVersion, hotspots,
-      note: `Mô hình CAD tham chiếu ${source.revision}. Có thể xoay, zoom và chọn ${features.length} nhóm hình học. Màu được tăng tương phản để dễ phân biệt chi tiết, không khẳng định màu linh kiện thật. Mesh chưa có tên trong nguồn được đánh dấu chưa định danh. Không mô phỏng firmware, tín hiệu hay điện áp.`,
+      note: `Mô hình CAD tham chiếu ${source.revision}. Có thể xoay, zoom và chọn ${inspectionFeatures.length} nhóm hình học. Màu được tăng tương phản để dễ phân biệt chi tiết, không khẳng định màu linh kiện thật. Mesh chưa có tên trong nguồn được đánh dấu chưa định danh. Không mô phỏng firmware, tín hiệu hay điện áp.`,
     }],
   }
 }

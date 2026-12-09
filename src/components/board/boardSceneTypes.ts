@@ -7,12 +7,27 @@ export type BoardFeature = {
   safetyNote: string
   relatedLessonPartIds: string[]
   designator?: string
+  /** Old feature identities for a single source component now presented together. */
+  inspectionAliases?: readonly string[]
   placementReason?: string
   placementEvidence?: 'cad' | 'principle'
   /** Exact CAD reference exists, but a mesh body may still be absent from the 3D model. */
   cadFootprint?: { reference: string; value: string; footprint: string; x: number; y: number; rotation: number; side: 'front' | 'back'; has3dBody: boolean; pads?: Array<{ number: string; net: string | null }> }
+  pcbLookup?: { boardId: string; revision: string; drawingOnly: boolean; source?: 'PCB' | 'MNT và sơ đồ' }
+  sourceInspection?: { groupId: string; nodeName?: string }
+  topReference?: {
+    nodeName: string
+    source: string
+    sourceLabel?: string
+    note: string
+    verifiedBoardOverlay?: true
+    allowImageEdgeRounding?: true
+    primitives: { center: number[]; size: number[]; color: string; shape?: 'ellipse' }[]
+  }
   roleEvidence?: 'source-backed' | 'unverified'
 }
+
+export type BoardFeatureSelection = { assetUrl: string; feature: BoardFeature }
 
 export type BoardModelEvidence = {
   status: 'source-verified-cad' | 'educational-reconstruction' | 'preview-only'
@@ -44,7 +59,11 @@ export type BoardSceneDefinition = {
 }
 
 export type BoardPin = {
+  surfaceSide?: 'top' | 'bottom'
+  normal?: [number,number,number]
   id: string
+  /** Source position exists but has no reviewed electrical binding or is a mounting pad. */
+  inspectionOnly?: boolean
   side: 'left' | 'right' | 'reference'
   position: number
   label: string
@@ -59,7 +78,7 @@ export type BoardPin = {
     revision: string
     sourceUrl?: string
     status: 'named' | 'nc' | 'reserved' | 'unresolved'
-    role: 'signal' | 'power' | 'ground' | 'control' | 'unresolved'
+    role: 'signal' | 'power' | 'ground' | 'control' | 'unresolved' | 'passive'
   }
   /** Present only when a pad center has been derived from the matching board CAD. */
   anchor?: [number, number, number]
@@ -88,6 +107,9 @@ export type BoardPinoutEvidence = {
 
 export type BoardModelManifest = {
   id: string
+  sourceInspectionUnavailable?: true
+  /** Source records for splitting the model are missing. A pad table may fail independently. */
+  sourceGeometryRecordsUnavailable?: true
   assetUrl: string
   assetVersion: string
   features: BoardFeature[]

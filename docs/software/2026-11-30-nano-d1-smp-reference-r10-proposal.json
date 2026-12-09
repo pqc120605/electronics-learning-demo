@@ -1,0 +1,179 @@
+{
+  "id": "MM-NANO-D1-SMP-REFERENCE-R10",
+  "revision": "R10",
+  "date": "2026-11-30",
+  "status": "proposal-awaiting-user-approval",
+  "purpose": "Add source manufacturer SMP body for missing Nano D1 in local2D3D inspection, preserving exact source geometry and R9.",
+  "sources": [
+    {
+      "path": "docs/research/2026-11-30-nano-d1-smp-registration-evidence.json",
+      "sha256": "fdf92c835d677b44669332056f95aa299ffe761b8d13a59cdde4f574170d3fba"
+    },
+    {
+      "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+      "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216"
+    },
+    {
+      "path": "src/data/board-components/arduino-nano-classic.json",
+      "sha256": "e7df807660db7be99603d960356c4c4d9b23a44f7143192600032a1092084fbc"
+    },
+    {
+      "path": "assets/boards/arduino-reference/upstream-cad/nano-classic/A00005-cad-files/NanoV3.3.brd",
+      "sha256": "9b52fd449778eadb29f79560ac661f6713aea51027e5bc2493e088908c27c3d4"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-30-vishay-smp-reference/SMP Package.STEP",
+      "sha256": "47d887db8b938b223175260a2f1e372cd218e226dd7815d25f0b767afbc2398f"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/vishay-ss1p3l-88915.pdf",
+      "sha256": "1a381fec8a8616c4cc31c2d90280d8a3181f8c481d88388d3489e39e73872514"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-30-vishay-smp-reference/99917_read_me_3D_disclaimer.pdf",
+      "sha256": "566fbd6ab1389adbae92b9aa9f2f4b313efdf1c17febf24fc3e32bf29623a194"
+    },
+    {
+      "path": "public/models/arduino-nano-classic.glb",
+      "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55"
+    },
+    {
+      "path": "public/models/arduino-nano-classic-taj-reference-r9.glb",
+      "sha256": "6057818cb8bca89fa34b2688be6381e4d1da9885cfb774f7cea538b0f8eafc4f"
+    },
+    {
+      "path": "src/data/nanoTajReferenceBodiesR9.json",
+      "sha256": "ee99b41554daa32900e7d9a50cac579b0f6cfc6c3d7dced77250e66e8d52937f"
+    }
+  ],
+  "target": {
+    "boardId": "arduino-nano-classic",
+    "reference": "D1",
+    "featureId": "component-D1",
+    "nodeName": "REFERENCE_R10_D1",
+    "sourceValue": "SS1P3L",
+    "sourceMpn": "SS1P3L-M3/84A",
+    "sourceSide": "back",
+    "sourceFootprint": "DO220AAL",
+    "sourceRotationDeg": 90,
+    "sourcePads": [
+      {
+        "id": "P$1",
+        "net": "+5V",
+        "sourcePcbXzMm": [
+          155.4861,
+          102.2746
+        ]
+      },
+      {
+        "id": "P$2",
+        "net": "VUSB",
+        "sourcePcbXzMm": [
+          155.4861,
+          99.9246
+        ]
+      }
+    ],
+    "cathodePad": "P$1",
+    "anodePad": "P$2"
+  },
+  "geometry": {
+    "kind": "manufacturer-package-STEP-with-explicit-reference-registration",
+    "stepUnits": "mm",
+    "stepModelOriginalBounds": {
+      "min": [
+        14.511777093131874,
+        -2.9252782793547587e-15,
+        -23.86216245227054
+      ],
+      "max": [
+        18.361777093131874,
+        1,
+        -21.832162452270524
+      ]
+    },
+    "stepSizeMm": [
+      3.8499999999999996,
+      1.0000000000000029,
+      2.0300000000000153
+    ],
+    "stepDatumXyzMm": [
+      16.436777093131873,
+      0,
+      -22.84716245227053
+    ],
+    "sourcePcbDatumXzMm": [
+      155.4861,
+      101.5746
+    ],
+    "basis": {
+      "stepX": [
+        0,
+        0,
+        -1
+      ],
+      "stepY": [
+        0,
+        -1,
+        0
+      ],
+      "stepZ": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "transform": "worldX=pcbX-(stepZ-datumZ); worldY=-0.08499999898951501-stepY; worldZ=pcbZ-(stepX-datumX). Rigid rotation determinant+1; no scale, no pad-midpoint centring.",
+    "nearestBodyYmm": -0.084999998989515,
+    "selectedCopperGapMm": 0.045,
+    "registrationConvention": "Align centre of the full STEP X/Z envelope to symmetric source package-outline origin; not pad midpoint, not exact measured package seating. This is an explicit reference registration convention. STEP thermal-terminal centre and solder-land centre are not identical; do not rescale the STEP to make them coincide.",
+    "colors": "Preserve original STEP face colors, including generic blue tones; not photographed finish. Do not add a guessed cathode-band mesh or change topology; disclose polarity using source CAD/datasheet labels.",
+    "limitations": "Manufacturer STEP package reference is not a full exact as-built diode or board scan. No physical standoff, solder fillet, print marking, fit or electrical/thermal behavior is validated."
+  },
+  "sourcesPublic": [
+    {
+      "publisher": "Vishay",
+      "url": "https://www.vishay.com/docs/88915/ss1p3l.pdf",
+      "revision": "08-Mar-2022",
+      "pages": [
+        2,
+        4
+      ]
+    },
+    {
+      "publisher": "Vishay",
+      "url": "https://www.vishay.com/docs/87405/smp.zip",
+      "stepDate": "2017-12-20",
+      "disclaimer": "99917 Rev20-Feb-2017; model dimensional/latest-version limits remain explicit."
+    }
+  ],
+  "preservation": {
+    "separateOverlayAsset": "public/models/arduino-nano-classic-smp-reference-r10.glb",
+    "originalGlbUnchanged": true,
+    "r9OverlayUnchanged": true,
+    "rawInventoriesUnchanged": true,
+    "stableIds": true,
+    "pinNetFirmwareDraftChanges": 0
+  },
+  "scope": {
+    "localOnly": true,
+    "newContacts": 0,
+    "newFootprints": 0,
+    "newFirmware": 0,
+    "newElectricalModel": false,
+    "physicalObservation": false,
+    "publicDeploy": false
+  },
+  "acceptance": [
+    "Rehash exact approved proposal, STEP and PCB/inventories/R9; preserve all STEP triangles/normals/colors under the approved rigid transform.",
+    "Validate thermal-cathode end maps toward P$1/+5V; anode toward P$2/VUSB. Preserve package asymmetry, explicit chosen datum and no rescale.",
+    "Source-aligned2D bottom projection and actual3D ray hover/select use component-D1; no front-image or PCB click-through. Test375/1440 and R7/R8/R9 integration.",
+    "Preserve original buffers, R9, pins, nets, seat positions and raw drafts; reject missing/hash-mismatched/duplicate or wrongly transformed body.",
+    "Typecheck/localbuild/ngspice gate and independent implementation review; no physical or public completion claim."
+  ],
+  "blockingUnknowns": [],
+  "reviewStatus": {
+    "independentProposalReview": "not-yet-run-workspace-reviewer-credit-unavailable",
+    "independentImplementationReview": "required; user approval not QA"
+  }
+}

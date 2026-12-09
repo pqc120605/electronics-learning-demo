@@ -1,0 +1,226 @@
+{
+  "id": "MM-LESSON-RESISTOR-PRESETS-R1",
+  "status": "proposal-for-user-approval",
+  "date": "2026-11-30",
+  "purpose": "Resolve persona L-14 unknown resistor BOM using an explicitly NEW educational preset revision, not a claim of recovering original omitted BOM or physical verification.",
+  "scope": {
+    "newLessonPresetRevision": "mm-lesson-resistor-presets-r1",
+    "newClassroomKitSchema": 3,
+    "lessons": 10,
+    "resistorPlacements": 16,
+    "mode": "educational nominal values only",
+    "noPinWireBoardFirmwareChanges": true
+  },
+  "sourceEvidence": [
+    {
+      "path": "src/data/lessonCircuits.ts",
+      "sha256": "81fd7219b7067b28e08bd359315a7d4e78e9b11341cc7856f5cc18583bfe00e2"
+    },
+    {
+      "path": "src/data/lessonCircuitDocs.ts",
+      "sha256": "09363f91fd975edee00846b46046c68f8ee5afaffc8e5ed38e7a6e2b900ccfe4"
+    },
+    {
+      "path": "src/data/lessons.ts",
+      "sha256": "ffd97a64902bb1771f0fe0dd963593b6cabec25ba88cb3a83534e53368deaf5c"
+    },
+    {
+      "path": "src/data/componentRegistry.ts",
+      "sha256": "8bb09291033577786bdd0272acf6cab63bf1d83014be1ab5b73604554517d264"
+    },
+    {
+      "path": "src/lib/classroomKit.ts",
+      "sha256": "1a830bf695a4ea66ce61751e61112aa8f0b631d9949736cfa597c8c8a388060c"
+    },
+    {
+      "path": "src/pages/ClassroomKitPage.tsx",
+      "sha256": "b484523bac9dc9fb6c493f298a398947ec12f5e933d7c8217e3f1a00ba66ba7d"
+    },
+    {
+      "path": "src/pages/CircuitBuilderPage.tsx",
+      "sha256": "4f73dae62ecb55e42838a280fc7902823f0a500dc611ee437eb57020d1856a4e"
+    },
+    {
+      "path": "src/lib/migrateV1toV2.ts",
+      "sha256": "62df6e39b87b550da48ed620fefc08003c43144d1aef827fe5149fc4093c9250"
+    },
+    {
+      "path": "tests/classroom-kit-variants.test.mjs",
+      "sha256": "defae425a0c80c91dbfb72d27e18b183df2a399d3f6a88258e90344f0360474a"
+    }
+  ],
+  "rationale": [
+    "Existing LED teaching nominal220ohm is explicit in lessons.ts87-111 and canonical blink/button CircuitDocV2 res-1. Applying it to omitted preset values is a new revision choice.",
+    "Seven segment resistor220ohm each and MOSFET gate-series220ohm are new educational choices; no original omitted value, exact display/MOSFET SKU, dynamic switching or physical current budget has been verified.",
+    "Variable source/converter examples remain conceptual.220ohm is not a physical recommendation for arbitrary supply settings; existing datasheet/supply verification warning remains."
+  ],
+  "assignments": [
+    {
+      "lessonId": "blink",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "button-led",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "ir-alert",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "ultrasonic-distance",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "analog-potentiometer",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "analog-ldr",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "source-led",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "buck-boost-concept",
+      "partId": "res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "LED-series"
+    },
+    {
+      "lessonId": "seven-segment-counter",
+      "partId": "seg-res-0",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "one-resistor-per-segment"
+    },
+    {
+      "lessonId": "seven-segment-counter",
+      "partId": "seg-res-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "one-resistor-per-segment"
+    },
+    {
+      "lessonId": "seven-segment-counter",
+      "partId": "seg-res-2",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "one-resistor-per-segment"
+    },
+    {
+      "lessonId": "seven-segment-counter",
+      "partId": "seg-res-3",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "one-resistor-per-segment"
+    },
+    {
+      "lessonId": "seven-segment-counter",
+      "partId": "seg-res-4",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "one-resistor-per-segment"
+    },
+    {
+      "lessonId": "seven-segment-counter",
+      "partId": "seg-res-5",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "one-resistor-per-segment"
+    },
+    {
+      "lessonId": "seven-segment-counter",
+      "partId": "seg-res-6",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "one-resistor-per-segment"
+    },
+    {
+      "lessonId": "mosfet-switch",
+      "partId": "resistor-1",
+      "value": 220,
+      "unit": "ohm",
+      "kind": "gate-series-new-teaching-choice"
+    }
+  ],
+  "unchangedExplicitValues": [
+    {
+      "lessonId": "analog-ldr",
+      "partId": "resistor-ldr-1",
+      "ohm": 10000
+    },
+    {
+      "lessonId": "mosfet-switch",
+      "partId": "resistor-pd-1",
+      "ohm": 10000
+    },
+    {
+      "lessonId": "ultrasonic-distance",
+      "partId": "echo-res-top",
+      "ohm": 1000
+    },
+    {
+      "lessonId": "ultrasonic-distance",
+      "partId": "echo-res-bottom",
+      "ohm": 2000
+    }
+  ],
+  "physicalMetadata": {
+    "tolerance": "unknown",
+    "powerRating": "unknown",
+    "package": "unknown",
+    "manufacturer": "unknown",
+    "SKU": "unknown",
+    "footprint": "unknown",
+    "physicalValidation": "not performed",
+    "purchaseOrDeviceAction": "not authorized by this proposal"
+  },
+  "migration": {
+    "legacy": "Freeze current presets for classroom schema1/2 and saved plans without preset revision; retain unknown resistor rows and existing family/variant overrides. Do not reinterpret legacy plans using new defaults.",
+    "new": "New schema3 records exact preset revision and configurationSHA256 computed over the exact UTF-8 bytes of this proposal file. New plans/presets use approved revision; unknown revision/hash rejects with recovery, never fallback-autosave.",
+    "upgrade": "Explicit create-updated-copy preview shows before/after values, quantities and unmapped overrides. Preserve raw original and original plan unchanged before and after adoption; updated copy receives a distinct identity/revision. Any legacy family resistor override requires explicit mapping or leave-old choice even with only one destination.",
+    "workspace": "Never backfill saved/imported parts without value; keep custom values/code/stablepartId-pinId/revision unchanged. Fresh presets and explicit reset/update copies only; preserve recovery/export.",
+    "storage": "Browser local storage subject to retention/quota, not durable cloud sync. Explicit exports remain portable recovery."
+  },
+  "acceptance": [
+    "All16 new-revision resistor placements numeric; unchanged10k and1k/2k not collapsed into220ohm.",
+    "New LDR at3stations yields3x220ohm+3x10kohm and no unknown resistor row.",
+    "All11lessons at3stations yield21x220ohm+3x10kohm+3x1kohm+3x2kohm using existing maximum simultaneous circuit reuse semantics, not sum of all lessons.",
+    "JSON/CSV/share packs retain exact revision/hash and distinct nominal variants; supported board/lesson validation unchanged.",
+    "Existing unknown-value tests retained as legacy fixtures, new-revision tests added; legacy family overrides unchanged without explicit mapping.",
+    "Cancelled/failed upgrades, invalid revision/hash, storage quota and reload preserve original data; exports identify educational revision and unknown physical metadata.",
+    "Saved unknown/custom workspace values and wires/code survive reopen/import/migration; no automatic physical BOM or geometry selection.",
+    "Local unit,375px/1440px browser new-plan/legacy-import/preview-cancel/copy-adopt/export checks; no deployment."
+  ],
+  "blockingUnknowns": [],
+  "residualLimits": [
+    "Original unspecified values not recovered; this explicitly chooses a new teaching revision.",
+    "No verified physical LED/display/MOSFET package,current,power,switching or supply compatibility.",
+    "No firmware or circuit-solver change, no board pin assignment, no hardware build, deployment or purchase."
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+  "revision": "MM-ARDUINO-FLAT-CONTACTS-R8",
+  "approvalSha256": "0918afb49318c2e370c4810254f70b3a676661dc55f285d7e5693d19abe1eefe",
+  "targets": [
+    {
+      "boardId": "arduino-uno-r3",
+      "assetPath": "/models/arduino-uno-r3.glb",
+      "assetSha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6",
+      "source": {
+        "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+        "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e"
+      },
+      "contacts": [
+        {
+          "pinId": "aux-r8-tp-dtr0-x",
+          "sourceReference": "TP_DTR0.X",
+          "sourceNet": "DTR",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            140.1191,
+            -0.03999999898951501,
+            101.8286
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-dtr0-x",
+          "reference": "TP_DTR0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-vucap0-x",
+          "sourceReference": "TP_VUCAP0.X",
+          "sourceNet": "TP_VUCAP",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            129.1971,
+            -0.03999999898951501,
+            89.7636
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-vucap0-x",
+          "reference": "TP_VUCAP0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-ush0-x",
+          "sourceReference": "TP_USH0.X",
+          "sourceNet": "USHIELD",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            123.2281,
+            -0.03999999898951501,
+            88.8746
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-ush0-x",
+          "reference": "TP_USH0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-cmp0-x",
+          "sourceReference": "TP_CMP0.X",
+          "sourceNet": "CMP",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            144.1831,
+            -0.03999999898951501,
+            108.3056
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-cmp0-x",
+          "reference": "TP_CMP0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-resetminusen0-1",
+          "sourceReference": "RESET-EN0.1",
+          "sourceNet": "RESET",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            141.3891,
+            1.550000044517219,
+            104.3686
+          ],
+          "side": "front",
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [
+            "pin-ICSP0-5",
+            "pin-25"
+          ],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-resetminusen0-1",
+          "reference": "RESET-EN0",
+          "pad": "1"
+        },
+        {
+          "pinId": "aux-r8-resetminusen0-2",
+          "sourceReference": "RESET-EN0.2",
+          "sourceNet": "RESET",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            142.9131,
+            1.550000044517219,
+            104.3686
+          ],
+          "side": "front",
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [
+            "pin-ICSP0-5",
+            "pin-25"
+          ],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-resetminusen0-2",
+          "reference": "RESET-EN0",
+          "pad": "2"
+        },
+        {
+          "pinId": "aux-r8-tp-lcmd0-x",
+          "sourceReference": "TP_LCMD0.X",
+          "sourceNet": "L13",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            133.1341,
+            -0.03999999898951501,
+            110.5916
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-lcmd0-x",
+          "reference": "TP_LCMD0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-txl0-x",
+          "sourceReference": "TP_TXL0.X",
+          "sourceNet": "N$36",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            145.5801,
+            -0.03999999898951501,
+            92.9386
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-txl0-x",
+          "reference": "TP_TXL0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-ll0-x",
+          "sourceReference": "TP_LL0.X",
+          "sourceNet": "N$1",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            139.7381,
+            -0.03999999898951501,
+            88.4936
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-ll0-x",
+          "reference": "TP_LL0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-gate0-x",
+          "sourceReference": "TP_GATE0.X",
+          "sourceNet": "GATE_CMD",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            126.2761,
+            -0.03999999898951501,
+            110.2106
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-gate0-x",
+          "reference": "TP_GATE0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-pwrin0-x",
+          "sourceReference": "TP_PWRIN0.X",
+          "sourceNet": "PWRIN",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            127.4191,
+            -0.03999999898951501,
+            123.4186
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 2
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-pwrin0-x",
+          "reference": "TP_PWRIN0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-rx0-x",
+          "sourceReference": "TP_RX0.X",
+          "sourceNet": "M8RXD",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            166.6621,
+            -0.03999999898951501,
+            97.5106
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-rx0-x",
+          "reference": "TP_RX0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-onl0-x",
+          "sourceReference": "TP_ONL0.X",
+          "sourceNet": "N$3",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            170.8531,
+            -0.03999999898951501,
+            96.6216
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-onl0-x",
+          "reference": "TP_ONL0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-rxl0-x",
+          "sourceReference": "TP_RXL0.X",
+          "sourceNet": "N$35",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            145.5801,
+            -0.03999999898951501,
+            95.9866
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-rxl0-x",
+          "reference": "TP_RXL0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-usbvcc0-x",
+          "sourceReference": "TP_USBVCC0.X",
+          "sourceNet": "USBVCC",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            124.1171,
+            -0.03999999898951501,
+            100.8126
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 2
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-usbvcc0-x",
+          "reference": "TP_USBVCC0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-tp-tx0-x",
+          "sourceReference": "TP_TX0.X",
+          "sourceNet": "M8TXD",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            165.2651,
+            -0.03999999898951501,
+            99.6696
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            0.8,
+            0.8
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-tp-tx0-x",
+          "reference": "TP_TX0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-ground0-1",
+          "sourceReference": "GROUND0.1",
+          "sourceNet": "GND",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            126.4031,
+            -0.03999999898951501,
+            91.0336
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [
+            "pin-ICSP0-6",
+            "pin-ICSP1-6",
+            "pin-23",
+            "pin-POWER0-6",
+            "pin-POWER0-7"
+          ],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-ground0-1",
+          "reference": "GROUND0",
+          "pad": "1"
+        },
+        {
+          "pinId": "aux-r8-ground0-2",
+          "sourceReference": "GROUND0.2",
+          "sourceNet": "UGND",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            124.8791,
+            -0.03999999898951501,
+            91.0336
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-ground0-2",
+          "reference": "GROUND0",
+          "pad": "2"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "assetPath": "/models/arduino-nano-classic.glb",
+      "assetSha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55",
+      "source": {
+        "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+        "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216"
+      },
+      "contacts": [
+        {
+          "pinId": "aux-r8-dplus0-x",
+          "sourceReference": "D+0.X",
+          "sourceNet": "N$5",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            128.6891,
+            -0.03999999898951501,
+            102.0826
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1,
+            1
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:11]",
+              "materialIndex": 12,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-dplus0-x",
+          "reference": "D+0",
+          "pad": "X"
+        },
+        {
+          "pinId": "aux-r8-dminus0-x",
+          "sourceReference": "D-0.X",
+          "sourceNet": "N$6",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            128.6891,
+            -0.03999999898951501,
+            99.5426
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1,
+            1
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:11]",
+              "materialIndex": 12,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-dminus0-x",
+          "reference": "D-0",
+          "pad": "X"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "assetPath": "/models/arduino-mega-2560-r3.glb",
+      "assetSha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408",
+      "source": {
+        "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+        "sha256": "ea023dff4dd53aa2c331e7b853031e411c1524d663bd84d922b2b0b65f16b248"
+      },
+      "contacts": [
+        {
+          "pinId": "aux-r8-resetminusen0-1",
+          "sourceReference": "RESET-EN0.1",
+          "sourceNet": "RESET",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            124.9047,
+            1.550000044517219,
+            115.9128
+          ],
+          "side": "front",
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [
+            "pin-ICSP0-5",
+            "pin-75"
+          ],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-resetminusen0-1",
+          "reference": "RESET-EN0",
+          "pad": "1"
+        },
+        {
+          "pinId": "aux-r8-resetminusen0-2",
+          "sourceReference": "RESET-EN0.2",
+          "sourceNet": "RESET",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            126.4287,
+            1.550000044517219,
+            115.9128
+          ],
+          "side": "front",
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "footprintLayer": "F.Cu",
+          "padLayers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [
+            "pin-ICSP0-5",
+            "pin-75"
+          ],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 1
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-resetminusen0-2",
+          "reference": "RESET-EN0",
+          "pad": "2"
+        },
+        {
+          "pinId": "aux-r8-ground0-1",
+          "sourceReference": "GROUND0.1",
+          "sourceNet": "UGND",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            107.7597,
+            -0.03999999898951501,
+            98.6408
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 2
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-ground0-1",
+          "reference": "GROUND0",
+          "pad": "1"
+        },
+        {
+          "pinId": "aux-r8-ground0-2",
+          "sourceReference": "GROUND0.2",
+          "sourceNet": "GND",
+          "role": "passive",
+          "status": "named",
+          "inspectionOnly": false,
+          "gpio": null,
+          "anchorMm": [
+            109.2837,
+            -0.03999999898951501,
+            98.6408
+          ],
+          "side": "back",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "footprintLayer": "B.Cu",
+          "padLayers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "sourcePadType": "smd",
+          "sourcePadShape": "roundrect",
+          "sourcePadSizeMm": [
+            1.1684,
+            1.6002
+          ],
+          "existingSourceNetPins": [
+            "pin-ICSP0-6",
+            "pin-ICSP1-6",
+            "pin-73",
+            "pin-POWER0-6",
+            "pin-POWER0-7",
+            "pin-XIO0-35",
+            "pin-XIO0-36"
+          ],
+          "existingSourceNetAuxPins": [],
+          "sourceSurfaceHits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "triangles": 2
+            }
+          ],
+          "displayRule": "Show the literal source net, side and passive test/solder-contact nature. Never label this as an extra MCU GPIO, header pin, automatic power source, reset or USB runtime.",
+          "id": "aux-r8-ground0-2",
+          "reference": "GROUND0",
+          "pad": "2"
+        }
+      ]
+    }
+  ]
+}

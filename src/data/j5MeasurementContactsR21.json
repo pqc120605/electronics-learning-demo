@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "revision": "MM-C6-H2-J5-SOLDER-CONTACTS-R21",
+  "approvalSha256": "67dd2fbde5d67e4a81351cc724712caea0981157acec81bf614f6aab57b2c83c",
+  "geometry": {
+    "units": "mm;GLB coordinates convert to metres once",
+    "pcbYmm": [
+      0,
+      1.6
+    ],
+    "copper": {
+      "topPlaneYmm": 1.6,
+      "bottomPlaneYmm": 0,
+      "thicknessMm": 0.035,
+      "topOuterYmm": 1.635,
+      "bottomOuterYmm": -0.035,
+      "colorRgb": [
+        0.76,
+        0.55,
+        0.22
+      ],
+      "finishEvidence": "Nominal visualization convention,not measured finish or manufacturer stackup."
+    },
+    "holeMethod": "Replace exactly both existing PCB box primitives by source-frame solids with two throughholes. Keep each source layer extents/materials; every other primitive buffer/transform/color stays identical. Preserve original GLB bytes and attach a separate verified derived replacement/overlay.",
+    "sourceLayerOverlap": "The two original PCB boxes overlap. Preserve that existing reference convention; do not call them a measured stackup or one globally watertight BRep.",
+    "tessellation": {
+      "minimumCircleSegments": 68,
+      "maximumCircleSagittaMm": 0.001,
+      "additionalSegments": "May add only angles needed to close rectangular boundaries/conforming seams; never displace approved centres/land/drill dimensions.",
+      "errorContract": "For each elliptical land or drill, require max(a,b) * (1 - cos(maxAngularInterval/2)) <= 0.001 mm, independently of segment count. Use at least 68 uniform segments, including cardinal extrema, plus any conforming seam/corner angles. Preserve all approved centres and dimensions."
+    },
+    "surfaces": "True top/bottom copper lands with open elliptical drills; source-circle becomes minuscule registered ellipse from independent X/Z fits. H2 pad1 rectangular land with open drill. No copper disc at hole centre; no metalized-barrel thickness or mating-pin body is asserted.",
+    "limits": "Pad centre and X/Z dimensions derive from scaled source PDF vectors;Y/copperthickness/color are declared nominal conventions. Model/source production revisions are not certified equivalent."
+  },
+  "normalImport": "Existing GLB parser renormalizes float32 normals (bounded component difference 1e-6); position/index buffers and materials remain exact. Fingerprints describe the parsed consumer geometry.",
+  "sources": [
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/c6-layout.pdf",
+      "sha256": "de37074086fb6d80111fc27bb63c2732015ee59d12074a9952d9c7c84f956266"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/c6-schematic.pdf",
+      "sha256": "ac01136198f286f11a3628e1ca39d22714aa6ce059cba85bd0c39e641c415a8a"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/h2-layout.pdf",
+      "sha256": "6e5c7b7d60b8a8fa7ecaa66bd6c7520b941d9c3d1fa35d1fae093e279f5b0a13"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/h2-schematic.pdf",
+      "sha256": "92c2c27462d4f669746966ad572548c98f6e2581e9e113eabedc16861cf7e811"
+    },
+    {
+      "path": "public/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb",
+      "sha256": "ea5bd7c660861e1ffb91ca7d6cee5733f65bde0e48dbcb796ce5ac6717ee2d68"
+    },
+    {
+      "path": "public/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb",
+      "sha256": "4915ce24eeab5c8e9ede9a1752b92581544f2ceda264b233018d33049f3b1707"
+    },
+    {
+      "path": "docs/software/evidence/2026-12-02-j5-pdf-drawings-research.json",
+      "sha256": "c23e8f22cba8c498bac8583f919bada547ae95e84b5788ef203b3fcad22905b5",
+      "historicalReference": ".tmp/agent-checks/j5-pdf-drawings-research.json"
+    },
+    {
+      "path": "docs/software/evidence/2026-12-02-j5-source-registration-research.json",
+      "sha256": "8271a7d63f1a3f54cbf76a8c7295d1c8d3c886ded351bf52021a2e2296a8c860",
+      "historicalReference": ".tmp/agent-checks/j5-source-registration-research.json"
+    },
+    {
+      "path": "docs/software/evidence/2026-12-02-j5-source-disposition.json",
+      "sha256": "7eef0c77ef3ecb678c6de61bac40817c3d6241478d2986faa30703495a9ee3d7",
+      "historicalReference": ".tmp/agent-checks/j5-source-disposition.json"
+    }
+  ],
+  "targets": [
+    {
+      "boardId": "esp32-c6-devkitc-1",
+      "layoutRevision": "v1.2",
+      "schematicRevision": "v1.4",
+      "baseAssetPath": "/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb",
+      "baseSha256": "ea5bd7c660861e1ffb91ca7d6cee5733f65bde0e48dbcb796ce5ac6717ee2d68",
+      "registration": {
+        "method": "Independent X/Z affine fit to every existing named J1/J3 source drill centre and registered header anchor; no model generation or new pin assignment.",
+        "headerCentres": 32,
+        "transform": [
+          {
+            "slopeMmPerPoint": 0.09573866610826091,
+            "interceptMm": -28.106928874463406,
+            "maximumResidualMm": 0
+          },
+          {
+            "slopeMmPerPoint": 0.095738932922446,
+            "interceptMm": -42.36356431831357,
+            "maximumResidualMm": 0.00003555010662759095
+          }
+        ],
+        "maximumResidualMm": 0.00003555010662759095,
+        "sourcePitchMm": 2.540042550518269
+      },
+      "existingPcb": {
+        "nodeName": "PCB",
+        "primitives": [
+          {
+            "sourceMaterial": 0,
+            "positions": {
+              "bufferView": 0,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0,
+                -0.02590000070631504
+              ],
+              "max": [
+                0.01269999984651804,
+                0.0015999999595806003,
+                0.02590000070631504
+              ]
+            },
+            "indexCount": 36
+          },
+          {
+            "sourceMaterial": 1,
+            "positions": {
+              "bufferView": 3,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0.000004999999873689376,
+                -0.02590000070631504
+              ],
+              "max": [
+                0.01269999984651804,
+                0.00013499999477062374,
+                0.02590000070631504
+              ]
+            },
+            "indexCount": 36
+          }
+        ],
+        "preserveAllOtherPrimitives": true
+      },
+      "contacts": [
+        {
+          "id": "aux-j5-1",
+          "connector": "J5",
+          "pad": "1",
+          "sourceNet": "VCC_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            238.0122,
+            412.1988
+          ],
+          "sourceCentreModelXzMm": [
+            -5.319958328970788,
+            -2.900091054400839
+          ],
+          "landShape": "ellipse",
+          "landSizeXzMm": [
+            1.7779627682965136,
+            1.7779677233027447
+          ],
+          "drillSizeXzMm": [
+            1.0921867029630405,
+            1.0921897467792638
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -5.319958328970788,
+            1.635,
+            -2.900091054400839
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -4.599958328970788,
+              1.635,
+              -2.900091054400839
+            ],
+            "bottom": [
+              -4.599958328970788,
+              -0.035,
+              -2.900091054400839
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        },
+        {
+          "id": "aux-j5-2",
+          "connector": "J5",
+          "pad": "2",
+          "sourceNet": "ESP_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            211.4812,
+            412.1988
+          ],
+          "sourceCentreModelXzMm": [
+            -7.860000879489057,
+            -2.900091054400839
+          ],
+          "landShape": "ellipse",
+          "landSizeXzMm": [
+            1.7779627682965136,
+            1.7779677233027447
+          ],
+          "drillSizeXzMm": [
+            1.0921867029630405,
+            1.0921897467792638
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -7.860000879489057,
+            1.635,
+            -2.900091054400839
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -7.140000879489057,
+              1.635,
+              -2.900091054400839
+            ],
+            "bottom": [
+              -7.140000879489057,
+              -0.035,
+              -2.900091054400839
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        }
+      ],
+      "patchAssetPath": "/models/j5-contacts-r21/esp32-c6-devkitc-1-pcb.glb",
+      "patchSha256": "5606fb24f60e3002c9a9d04e6c2cc18e26d7147fd6a0e4bcb32f36c23b4f873d",
+      "anglesByPin": {
+        "aux-j5-2": [
+          0,
+          0.0923997839291113,
+          0.1847995678582235,
+          0.2771993517873348,
+          0.3695991357164461,
+          0.4619989196455574,
+          0.5543987035746696,
+          0.6467984875037809,
+          0.7391982714328922,
+          0.8315980553620044,
+          0.9239978392911157,
+          1.016397623220227,
+          1.1087974071493392,
+          1.2011971910784505,
+          1.2935969750075618,
+          1.385996758936673,
+          1.4783965428657853,
+          1.5267269348554393,
+          1.5707963267948966,
+          1.6631961107240079,
+          1.7372959503164953,
+          1.7555958946531192,
+          1.8479956785822313,
+          1.9403954625113435,
+          2.032795246440454,
+          2.125195030369566,
+          2.2175948142986783,
+          2.3099945982277887,
+          2.402394382156901,
+          2.494794166086013,
+          2.5871939500151235,
+          2.6795937339442357,
+          2.771993517873346,
+          2.8643933018024583,
+          2.9567930857315705,
+          3.0491928696606827,
+          3.141592653589793,
+          3.2339924375189035,
+          3.3263922214480157,
+          3.418792005377128,
+          3.5111917893062383,
+          3.6035915732353505,
+          3.6959913571644627,
+          3.788391141093573,
+          3.8807909250226853,
+          3.9731907089517975,
+          4.065590492880908,
+          4.15799027681002,
+          4.250390060739132,
+          4.342789844668243,
+          4.435189628597355,
+          4.504979093888475,
+          4.527589412526467,
+          4.6199891964555775,
+          4.71238898038469,
+          4.767551647452328,
+          4.804788764313802,
+          4.897188548242912,
+          4.9895883321720245,
+          5.081988116101137,
+          5.174387900030247,
+          5.2667876839593575,
+          5.3591874678884714,
+          5.451587251817582,
+          5.543987035746692,
+          5.636386819675806,
+          5.728786603604917,
+          5.821186387534029,
+          5.913586171463141,
+          6.005985955392251,
+          6.098385739321364,
+          6.190785523250476
+        ],
+        "aux-j5-1": [
+          0,
+          0.0923997839291113,
+          0.1847995678582235,
+          0.2771993517873348,
+          0.3695991357164461,
+          0.4619989196455574,
+          0.5543987035746696,
+          0.6467984875037809,
+          0.7391982714328922,
+          0.8315980553620044,
+          0.9239978392911157,
+          1.0116990146982072,
+          1.016397623220227,
+          1.1087974071493392,
+          1.2011971910784505,
+          1.2935969750075618,
+          1.385996758936673,
+          1.4783965428657853,
+          1.5707963267948966,
+          1.6148657187343538,
+          1.6631961107240079,
+          1.7555958946531192,
+          1.8479956785822313,
+          1.9403954625113435,
+          2.032795246440454,
+          2.125195030369566,
+          2.2175948142986783,
+          2.3099945982277887,
+          2.402394382156901,
+          2.494794166086013,
+          2.5871939500151235,
+          2.6795937339442357,
+          2.771993517873346,
+          2.8643933018024583,
+          2.9567930857315705,
+          3.0491928696606827,
+          3.141592653589793,
+          3.2339924375189035,
+          3.3263922214480157,
+          3.418792005377128,
+          3.5111917893062383,
+          3.6035915732353505,
+          3.6959913571644627,
+          3.788391141093573,
+          3.8807909250226853,
+          3.9731907089517975,
+          4.065590492880908,
+          4.15799027681002,
+          4.250390060739132,
+          4.342789844668243,
+          4.435189628597355,
+          4.527589412526467,
+          4.6199891964555775,
+          4.657226313317051,
+          4.71238898038469,
+          4.804788764313802,
+          4.897188548242912,
+          4.9895883321720245,
+          5.081988116101137,
+          5.174387900030247,
+          5.2667876839593575,
+          5.3591874678884714,
+          5.3769763220289954,
+          5.451587251817582,
+          5.543987035746692,
+          5.636386819675806,
+          5.728786603604917,
+          5.821186387534029,
+          5.913586171463141,
+          6.005985955392251,
+          6.098385739321364,
+          6.190785523250476
+        ]
+      },
+      "sourcePcbBuffers": [
+        {
+          "node": "PCB",
+          "positions": "5753fb08a8f624b529f311b5d6ad4fcf5f01fb12201ba6a38195b5f36df79314",
+          "normals": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "indices": "15e4544087ac886e83ea2c6f84406b56b09370208d305b0ed3c2a2cae4bdf76b"
+        },
+        {
+          "node": "PCB",
+          "positions": "a9238117b6bc5f9e1a47ee77a99f11856c8fed2d55f5cdc00bcbd657c26b9f26",
+          "normals": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "indices": "15e4544087ac886e83ea2c6f84406b56b09370208d305b0ed3c2a2cae4bdf76b"
+        }
+      ],
+      "patchBuffers": [
+        {
+          "node": "PCB",
+          "positions": "a821516d7022e01b1f2743b597422271cf0bc2a2cba1bad6e4333dec43e5a984",
+          "normals": "bf7f113ba4c37aa00037cc9c8705a09e22c5671dd3b26464206dde5b4403b466",
+          "indices": "a4f0d7450deefb3d7558272f9d913f38bd67dd0dd16d6f84c11d1c3aa645264c"
+        },
+        {
+          "node": "PCB",
+          "positions": "287b18fb13fb7633e8388fe1ff8e887d1d0389822c10d4004c2da4fb3e799220",
+          "normals": "bf7f113ba4c37aa00037cc9c8705a09e22c5671dd3b26464206dde5b4403b466",
+          "indices": "a4f0d7450deefb3d7558272f9d913f38bd67dd0dd16d6f84c11d1c3aa645264c"
+        },
+        {
+          "node": "R21_J5_1_TOP",
+          "positions": "7b40a376ac27a1943cbcb09b0c643333918ae021cba4a357700fa779312beb67",
+          "normals": "3504480d46a68973af179ae50723a962df29fed8321913f6da3cbcc22065778d",
+          "indices": "cccdf6af06b710d8cd63fefdb237a5f5a2120aa87d3928c84c32e319815511e5"
+        },
+        {
+          "node": "R21_J5_1_BOTTOM",
+          "positions": "c424cd6ad56ad84ce892cf91da7239c04dde5a52884a4942e71c15bd55819c64",
+          "normals": "3504480d46a68973af179ae50723a962df29fed8321913f6da3cbcc22065778d",
+          "indices": "cccdf6af06b710d8cd63fefdb237a5f5a2120aa87d3928c84c32e319815511e5"
+        },
+        {
+          "node": "R21_J5_2_TOP",
+          "positions": "10dcb334c5f879c802a9740e90c10b2b92028870b3cdb02ebb0e5a2c4fcaaa26",
+          "normals": "bf7a1596fba5c82e9dfa6d5b599e0e67fd5c3490af7756aa6ae60fdca7bac5f4",
+          "indices": "cccdf6af06b710d8cd63fefdb237a5f5a2120aa87d3928c84c32e319815511e5"
+        },
+        {
+          "node": "R21_J5_2_BOTTOM",
+          "positions": "ea84ffcdbc142b9f6a8c6c54f881bd1701c528294dd361f3d703973d77f03473",
+          "normals": "bf7a1596fba5c82e9dfa6d5b599e0e67fd5c3490af7756aa6ae60fdca7bac5f4",
+          "indices": "cccdf6af06b710d8cd63fefdb237a5f5a2120aa87d3928c84c32e319815511e5"
+        }
+      ]
+    },
+    {
+      "boardId": "esp32-h2-devkitm-1",
+      "layoutRevision": "v1.2",
+      "schematicRevision": "v1.3",
+      "baseAssetPath": "/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb",
+      "baseSha256": "4915ce24eeab5c8e9ede9a1752b92581544f2ceda264b233018d33049f3b1707",
+      "registration": {
+        "method": "Independent X/Z affine fit to every existing named J1/J3 source drill centre and registered header anchor; no model generation or new pin assignment.",
+        "headerCentres": 30,
+        "transform": [
+          {
+            "slopeMmPerPoint": 0.09736111347723132,
+            "interceptMm": -27.916566261776186,
+            "maximumResidualMm": 3.552713678800501e-15
+          },
+          {
+            "slopeMmPerPoint": 0.09736127934192998,
+            "interceptMm": -41.84770219691165,
+            "maximumResidualMm": 0.000038944607705815315
+          }
+        ],
+        "maximumResidualMm": 0.000038944607705815315,
+        "sourcePitchMm": 2.540054089507489
+      },
+      "existingPcb": {
+        "nodeName": "PCB",
+        "primitives": [
+          {
+            "sourceMaterial": 0,
+            "positions": {
+              "bufferView": 0,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0,
+                -0.024129999801516533
+              ],
+              "max": [
+                0.01269999984651804,
+                0.0015999999595806003,
+                0.024129999801516533
+              ]
+            },
+            "indexCount": 36
+          },
+          {
+            "sourceMaterial": 1,
+            "positions": {
+              "bufferView": 3,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0.000004999999873689376,
+                -0.024129999801516533
+              ],
+              "max": [
+                0.01269999984651804,
+                0.00013499999477062374,
+                0.024129999801516533
+              ]
+            },
+            "indexCount": 36
+          }
+        ],
+        "preserveAllOtherPrimitives": true
+      },
+      "contacts": [
+        {
+          "id": "aux-j5-1",
+          "connector": "J5",
+          "pad": "1",
+          "sourceNet": "VCC_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            240.4252,
+            363.2936
+          ],
+          "sourceCentreModelXzMm": [
+            -4.5085010817901505,
+            -6.476972524176276
+          ],
+          "landShape": "rectangle",
+          "landSizeXzMm": [
+            1.7780086543211984,
+            1.7780116833423254
+          ],
+          "drillSizeXzMm": [
+            1.092196970987581,
+            1.0921988316577704
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -4.5085010817901505,
+            1.635,
+            -6.476972524176276
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -3.7885010817901508,
+              1.635,
+              -6.476972524176276
+            ],
+            "bottom": [
+              -3.7885010817901508,
+              -0.035,
+              -6.476972524176276
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        },
+        {
+          "id": "aux-j5-2",
+          "connector": "J5",
+          "pad": "2",
+          "sourceNet": "ESP_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            214.3362,
+            363.2936
+          ],
+          "sourceCentreModelXzMm": [
+            -7.0485551712976395,
+            -6.476972524176276
+          ],
+          "landShape": "ellipse",
+          "landSizeXzMm": [
+            1.7780086543211984,
+            1.7780116833423254
+          ],
+          "drillSizeXzMm": [
+            1.092196970987581,
+            1.0921988316577704
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -7.0485551712976395,
+            1.635,
+            -6.476972524176276
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -6.32855517129764,
+              1.635,
+              -6.476972524176276
+            ],
+            "bottom": [
+              -6.32855517129764,
+              -0.035,
+              -6.476972524176276
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        }
+      ],
+      "patchAssetPath": "/models/j5-contacts-r21/esp32-h2-devkitm-1-pcb.glb",
+      "patchSha256": "5ee53936356b2c02f8236bc0a94708ceba3e2dc15d91ba4390d27ccbe4711a62",
+      "anglesByPin": {
+        "aux-j5-2": [
+          0,
+          0.0923997839291113,
+          0.1847995678582235,
+          0.2771993517873348,
+          0.3695991357164461,
+          0.4619989196455574,
+          0.5543987035746696,
+          0.6467984875037809,
+          0.7391982714328922,
+          0.7853981633974492,
+          0.8315980553620044,
+          0.9239978392911157,
+          1.016397623220227,
+          1.1087974071493392,
+          1.2011971910784505,
+          1.2935969750075618,
+          1.385996758936673,
+          1.4783965428657853,
+          1.5293253499136403,
+          1.5707963267948966,
+          1.6631961107240079,
+          1.7533857636799581,
+          1.7555958946531192,
+          1.8479956785822313,
+          1.9403954625113435,
+          2.032795246440454,
+          2.125195030369566,
+          2.2175948142986783,
+          2.3099945982277887,
+          2.402394382156901,
+          2.494794166086013,
+          2.5871939500151235,
+          2.6795937339442357,
+          2.771993517873346,
+          2.8643933018024583,
+          2.9567930857315705,
+          3.0491928696606827,
+          3.141592653589793,
+          3.2339924375189035,
+          3.3263922214480157,
+          3.418792005377128,
+          3.5111917893062383,
+          3.6035915732353505,
+          3.6959913571644627,
+          3.788391141093573,
+          3.8807909250226853,
+          3.9731907089517975,
+          4.065590492880908,
+          4.15799027681002,
+          4.250390060739132,
+          4.342789844668243,
+          4.402558318286286,
+          4.435189628597355,
+          4.527589412526467,
+          4.6199891964555775,
+          4.71238898038469,
+          4.784209228038584,
+          4.804788764313802,
+          4.897188548242912,
+          4.9895883321720245,
+          5.081988116101137,
+          5.174387900030247,
+          5.2667876839593575,
+          5.3591874678884714,
+          5.451587251817582,
+          5.497787143782138,
+          5.543987035746692,
+          5.636386819675806,
+          5.728786603604917,
+          5.821186387534029,
+          5.913586171463141,
+          6.005985955392251,
+          6.098385739321364,
+          6.190785523250476
+        ],
+        "aux-j5-1": [
+          0,
+          0.0923997839291113,
+          0.1847995678582235,
+          0.2771993517873348,
+          0.3695991357164461,
+          0.4619989196455574,
+          0.5543987035746696,
+          0.6467984875037809,
+          0.7391982714328922,
+          0.7853981633974483,
+          0.8315980553620044,
+          0.9239978392911157,
+          1.016397623220227,
+          1.0586027543208258,
+          1.1087974071493392,
+          1.2011971910784505,
+          1.2935969750075618,
+          1.385996758936673,
+          1.4783965428657853,
+          1.5707963267948966,
+          1.6122673036761537,
+          1.6631961107240079,
+          1.7555958946531192,
+          1.8479956785822313,
+          1.9403954625113435,
+          2.032795246440454,
+          2.125195030369566,
+          2.2175948142986783,
+          2.3099945982277887,
+          2.356194490192344,
+          2.402394382156901,
+          2.494794166086013,
+          2.5871939500151235,
+          2.6795937339442357,
+          2.771993517873346,
+          2.8643933018024583,
+          2.9567930857315705,
+          3.0491928696606827,
+          3.141592653589793,
+          3.2339924375189035,
+          3.3263922214480157,
+          3.418792005377128,
+          3.5111917893062383,
+          3.6035915732353505,
+          3.6959913571644627,
+          3.788391141093573,
+          3.8807909250226853,
+          3.9269908169872414,
+          3.9731907089517975,
+          4.065590492880908,
+          4.15799027681002,
+          4.250390060739132,
+          4.342789844668243,
+          4.435189628597355,
+          4.527589412526467,
+          4.6199891964555775,
+          4.640568732730795,
+          4.71238898038469,
+          4.804788764313802,
+          4.897188548242912,
+          4.9895883321720245,
+          5.081988116101137,
+          5.174387900030247,
+          5.2667876839593575,
+          5.3591874678884714,
+          5.451587251817582,
+          5.4850374854474255,
+          5.497787143782138,
+          5.543987035746692,
+          5.636386819675806,
+          5.728786603604917,
+          5.821186387534029,
+          5.913586171463141,
+          6.005985955392251,
+          6.098385739321364,
+          6.190785523250476
+        ]
+      },
+      "sourcePcbBuffers": [
+        {
+          "node": "PCB",
+          "positions": "4a27b258848866ec15ec4634b2a7061aa10728147a3a32f8169f669d1c6d5afe",
+          "normals": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "indices": "15e4544087ac886e83ea2c6f84406b56b09370208d305b0ed3c2a2cae4bdf76b"
+        },
+        {
+          "node": "PCB",
+          "positions": "73244484610b176b8f33f7bfe3ae1de9d701fc314fad16c34e0fc2636b6ff7fb",
+          "normals": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "indices": "15e4544087ac886e83ea2c6f84406b56b09370208d305b0ed3c2a2cae4bdf76b"
+        }
+      ],
+      "patchBuffers": [
+        {
+          "node": "PCB",
+          "positions": "5ef4b4b760941993da5f77c90126c50339f04e29e5d624ca7be917ea3fd731fb",
+          "normals": "56c5874b64ecee007f97a37db4ebf65d728a3144cb11c230aefcc61bdfd8e011",
+          "indices": "30974c10d3bdb798049580a441f38c082384562e831e348c6acb5ac6449a4213"
+        },
+        {
+          "node": "PCB",
+          "positions": "27b676ed194b1f439e9be3e51f454aa2cfef91b277efac9e0667074ce59e700e",
+          "normals": "56c5874b64ecee007f97a37db4ebf65d728a3144cb11c230aefcc61bdfd8e011",
+          "indices": "30974c10d3bdb798049580a441f38c082384562e831e348c6acb5ac6449a4213"
+        },
+        {
+          "node": "R21_J5_1_TOP",
+          "positions": "ee17dbaa1a2b957f8a59859ac58afb632bea639f13f8fcb5030af21aefa08acd",
+          "normals": "432e9970ef0369251312d8077da9d2a3b2e56ad0de1f1c19dc19eda7e5b3f375",
+          "indices": "35646089e355765e615f77f0ac6a90e1274a52467f1442b8f66cb0b4d09d18df"
+        },
+        {
+          "node": "R21_J5_1_BOTTOM",
+          "positions": "17c5abd7e5c2d9f9c85e755d5c016f3c5fc023f5786cfebd8a483e0f39ed7292",
+          "normals": "432e9970ef0369251312d8077da9d2a3b2e56ad0de1f1c19dc19eda7e5b3f375",
+          "indices": "35646089e355765e615f77f0ac6a90e1274a52467f1442b8f66cb0b4d09d18df"
+        },
+        {
+          "node": "R21_J5_2_TOP",
+          "positions": "f8c75236efc71eea35a4285fbd602aaf938d2246cad6574a28542bd9e14ce384",
+          "normals": "89f54624f445a1dd3834b27b4720d96b6bb1afa783044addf375e2cd54c0f616",
+          "indices": "bd6ba16c17a01984e73e2b6533901786f407c68c8dd056ab8a94aea76f024029"
+        },
+        {
+          "node": "R21_J5_2_BOTTOM",
+          "positions": "4ad94c03d18d9bf5d8cf274efe7d559bfe7dc0c760386238cd036636a5707f8a",
+          "normals": "89f54624f445a1dd3834b27b4720d96b6bb1afa783044addf375e2cd54c0f616",
+          "indices": "bd6ba16c17a01984e73e2b6533901786f407c68c8dd056ab8a94aea76f024029"
+        }
+      ]
+    }
+  ]
+}

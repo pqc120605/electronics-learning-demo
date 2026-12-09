@@ -1,0 +1,1795 @@
+{
+  "boardId": "arduino-nano-every",
+  "revision": "NANOEveryV4.0",
+  "approval": "8c4a01812b60558a9c780842f07167ae717f42b1df876195ceeae19e0458cbc2",
+  "assetPath": "/models/board-catalog-remaining-1/arduino-nano-every.glb",
+  "sha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+  "sourceNode": "SMT",
+  "groupId": "source-group:SMT",
+  "items": [
+    {
+      "reference": "C1",
+      "featureId": "model-c1",
+      "nodeName": "C1",
+      "value": "4n7-0805-R2013X50N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        6.87,
+        6.48
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$1"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        160,
+        161,
+        162
+      ]
+    },
+    {
+      "reference": "C2",
+      "featureId": "model-c2",
+      "nodeName": "C2",
+      "value": "100n-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        11.27,
+        12.5
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "RESETN"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        163,
+        164,
+        165
+      ]
+    },
+    {
+      "reference": "C3",
+      "featureId": "model-c3",
+      "nodeName": "C3",
+      "value": "22u-0805-R2013X50N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        14.16,
+        13.25
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "net": "+5V"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        166,
+        167,
+        168
+      ]
+    },
+    {
+      "reference": "C4",
+      "featureId": "model-c4",
+      "nodeName": "C4",
+      "value": "22u-0805-R2013X50N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        41.63,
+        8.89
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "VIN"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        169,
+        170,
+        171
+      ]
+    },
+    {
+      "reference": "C5",
+      "featureId": "model-c5",
+      "nodeName": "C5",
+      "value": "4u7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        7.24,
+        3.51
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "AREF"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        172,
+        173,
+        174
+      ]
+    },
+    {
+      "reference": "C6",
+      "featureId": "model-c6",
+      "nodeName": "C6",
+      "value": "1u-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        22.01,
+        5.34
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "+3V3"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        175,
+        176,
+        177
+      ]
+    },
+    {
+      "reference": "C7",
+      "featureId": "model-c7",
+      "nodeName": "C7",
+      "value": "100n-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        6.26,
+        3.51
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "AREF"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        178,
+        179,
+        180
+      ]
+    },
+    {
+      "reference": "C8",
+      "featureId": "model-c8",
+      "nodeName": "C8",
+      "value": "100n-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        37.87,
+        8.89
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        181,
+        182,
+        183
+      ]
+    },
+    {
+      "reference": "C9",
+      "featureId": "model-c9",
+      "nodeName": "C9",
+      "value": "4u7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        26.13,
+        4.36
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        184,
+        185,
+        186
+      ]
+    },
+    {
+      "reference": "C10",
+      "featureId": "model-c10",
+      "nodeName": "C10",
+      "value": "100n-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        26.13,
+        5.4
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        187,
+        188,
+        189
+      ]
+    },
+    {
+      "reference": "C11",
+      "featureId": "model-c11",
+      "nodeName": "C11",
+      "value": "100n-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        18.6,
+        13.1
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        190,
+        191,
+        192
+      ]
+    },
+    {
+      "reference": "C12",
+      "featureId": "model-c12",
+      "nodeName": "C12",
+      "value": "8n2-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        15.6,
+        11.5
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "net": "VIN"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        193,
+        194,
+        195
+      ]
+    },
+    {
+      "reference": "C13",
+      "featureId": "model-c13",
+      "nodeName": "C13",
+      "value": "8n2-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        17.5,
+        13.1
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "+3V3"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "materials": [
+        196,
+        197,
+        198
+      ]
+    },
+    {
+      "reference": "C14",
+      "featureId": "model-c14",
+      "nodeName": "C14",
+      "value": "100n-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        31.7,
+        14.8
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        199,
+        200,
+        201
+      ]
+    },
+    {
+      "reference": "C15",
+      "featureId": "model-c15",
+      "nodeName": "C15",
+      "value": "100n-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        34.3,
+        14.75
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "D11_RESET"
+        }
+      ],
+      "materials": [
+        202,
+        203,
+        204
+      ]
+    },
+    {
+      "reference": "D1",
+      "featureId": "model-d1",
+      "nodeName": null,
+      "value": "PRTR5V-SOT190P230X110-4N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        7.23,
+        9.2
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$1"
+        },
+        {
+          "number": "2",
+          "net": "USB_P"
+        },
+        {
+          "number": "3",
+          "net": "USB_N"
+        },
+        {
+          "number": "4",
+          "net": "VUSB"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "D2",
+      "featureId": "model-d2",
+      "nodeName": null,
+      "value": "PMEG6020-SODFL3517X110N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        7.9,
+        12.95
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "A",
+          "net": "VUSB"
+        },
+        {
+          "number": "C",
+          "net": "+5V"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "D3",
+      "featureId": "model-d3",
+      "nodeName": null,
+      "value": "DNP-SODFL3517X110N",
+      "population": "explicit-source-DNP",
+      "sourcePlacementMm": [
+        41.65,
+        13
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "A",
+          "net": "TX_UPDI"
+        },
+        {
+          "number": "C",
+          "net": "+3V3"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "DL1",
+      "featureId": "model-dl1",
+      "nodeName": null,
+      "value": "YELLOW-LEDC1608X80N-AK",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        1.9,
+        3.1
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "A",
+          "net": "N$3"
+        },
+        {
+          "number": "C",
+          "net": "GND"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "DL2",
+      "featureId": "model-dl2",
+      "nodeName": null,
+      "value": "GREEN-LEDC1608X80N-AK",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        1.9,
+        14.7
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "A",
+          "net": "N$2"
+        },
+        {
+          "number": "C",
+          "net": "GND"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "DL3",
+      "featureId": "model-dl3",
+      "nodeName": null,
+      "value": "YELLOW-LEDC1608X80N-AK",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        25.6,
+        8.45
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "A",
+          "net": "N$11"
+        },
+        {
+          "number": "C",
+          "net": "RX_D11"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "DL4",
+      "featureId": "model-dl4",
+      "nodeName": null,
+      "value": "YELLOW-LEDC1608X80N-AK",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        24.05,
+        8.45
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "A",
+          "net": "N$12"
+        },
+        {
+          "number": "C",
+          "net": "TX_D11"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "FD1",
+      "featureId": "model-fd1",
+      "nodeName": null,
+      "value": "DNP-FD-1-1.5",
+      "population": "fiducial-not-electrical-body",
+      "sourcePlacementMm": [
+        7.94,
+        12.99
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "P$1",
+          "net": null
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "FD2",
+      "featureId": "model-fd2",
+      "nodeName": null,
+      "value": "DNP-FD-1-1.5",
+      "population": "fiducial-not-electrical-body",
+      "sourcePlacementMm": [
+        33.9,
+        8.83
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "P$1",
+          "net": null
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "IC1",
+      "featureId": "model-ic1",
+      "nodeName": null,
+      "value": "MPM3610-MPM3610",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        15.65,
+        5.38
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$5"
+        },
+        {
+          "number": "2",
+          "net": null
+        },
+        {
+          "number": "3",
+          "net": "GND"
+        },
+        {
+          "number": "4",
+          "net": null
+        },
+        {
+          "number": "5",
+          "net": null
+        },
+        {
+          "number": "6",
+          "net": null
+        },
+        {
+          "number": "7",
+          "net": "+5V"
+        },
+        {
+          "number": "8",
+          "net": "+5V"
+        },
+        {
+          "number": "9",
+          "net": "+5V"
+        },
+        {
+          "number": "10",
+          "net": null
+        },
+        {
+          "number": "11",
+          "net": null
+        },
+        {
+          "number": "12",
+          "net": "GND"
+        },
+        {
+          "number": "13",
+          "net": "GND"
+        },
+        {
+          "number": "14",
+          "net": "GND"
+        },
+        {
+          "number": "15",
+          "net": null
+        },
+        {
+          "number": "16",
+          "net": "VIN"
+        },
+        {
+          "number": "17",
+          "net": "N$7"
+        },
+        {
+          "number": "18",
+          "net": "N$6"
+        },
+        {
+          "number": "19",
+          "net": null
+        },
+        {
+          "number": "20",
+          "net": "+5V"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "J1",
+      "featureId": "model-j1",
+      "nodeName": "J1",
+      "value": "--ZX62-AB-5PA",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        2.97,
+        8.89
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "VUSB"
+        },
+        {
+          "number": "2",
+          "net": "USB_N"
+        },
+        {
+          "number": "3",
+          "net": "USB_P"
+        },
+        {
+          "number": "4",
+          "net": null
+        },
+        {
+          "number": "5",
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "net": "N$1"
+        },
+        {
+          "number": "7",
+          "net": "N$1"
+        },
+        {
+          "number": "8",
+          "net": "N$1"
+        },
+        {
+          "number": "9",
+          "net": "N$1"
+        },
+        {
+          "number": "10",
+          "net": "N$1"
+        },
+        {
+          "number": "11",
+          "net": "N$1"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "PB1",
+      "featureId": "model-pb1",
+      "nodeName": null,
+      "value": "PTS820-C&K_PTS820_NO_HOLES",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        11.09,
+        8.89
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        },
+        {
+          "number": "3",
+          "net": "GND"
+        },
+        {
+          "number": "4",
+          "net": "GND"
+        },
+        {
+          "number": "5",
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "net": "RESETN"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "Q1",
+      "featureId": "model-q1",
+      "nodeName": null,
+      "value": "BSS138PS-SOT363",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        38.4,
+        5.78
+      ],
+      "sourceRotationDeg": 45,
+      "pads": [
+        {
+          "number": "1",
+          "net": "TX_D11"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        },
+        {
+          "number": "3",
+          "net": "TX0"
+        },
+        {
+          "number": "4",
+          "net": "RX_D11"
+        },
+        {
+          "number": "5",
+          "net": "+3V3"
+        },
+        {
+          "number": "6",
+          "net": "RX0"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "Q2",
+      "featureId": "model-q2",
+      "nodeName": null,
+      "value": "BSS138PS-SOT363",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        38.4,
+        12
+      ],
+      "sourceRotationDeg": 135,
+      "pads": [
+        {
+          "number": "1",
+          "net": "TX_UPDI"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        },
+        {
+          "number": "3",
+          "net": null
+        },
+        {
+          "number": "4",
+          "net": null
+        },
+        {
+          "number": "5",
+          "net": null
+        },
+        {
+          "number": "6",
+          "net": "UPDI"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "R1",
+      "featureId": "model-r1",
+      "nodeName": "R1",
+      "value": "1M-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        6.77,
+        4.98
+      ],
+      "sourceRotationDeg": 180,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "N$1"
+        }
+      ],
+      "materials": [
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "reference": "R2",
+      "featureId": "model-r2",
+      "nodeName": "R2",
+      "value": "330R-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        5.4,
+        14.7
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$2"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        208,
+        209,
+        210
+      ]
+    },
+    {
+      "reference": "R3",
+      "featureId": "model-r3",
+      "nodeName": "R3",
+      "value": "330R-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        4.8,
+        3.09
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$3"
+        },
+        {
+          "number": "2",
+          "net": "SCK"
+        }
+      ],
+      "materials": [
+        211,
+        212,
+        213
+      ]
+    },
+    {
+      "reference": "R4",
+      "featureId": "model-r4",
+      "nodeName": "R4",
+      "value": "100k-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        16.55,
+        14.76
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "RESETN"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        214,
+        215,
+        216
+      ]
+    },
+    {
+      "reference": "R5",
+      "featureId": "model-r5",
+      "nodeName": "R5",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        19.6,
+        13.1
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "D11_RESET"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        217,
+        218,
+        219
+      ]
+    },
+    {
+      "reference": "R6",
+      "featureId": "model-r6",
+      "nodeName": "R6",
+      "value": "100k-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        11.14,
+        4.23
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$5"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        220,
+        221,
+        222
+      ]
+    },
+    {
+      "reference": "R7",
+      "featureId": "model-r7",
+      "nodeName": "R7",
+      "value": "0R-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        36.51,
+        12.79
+      ],
+      "sourceRotationDeg": 225,
+      "pads": [
+        {
+          "number": "1",
+          "net": "TX_UPDI"
+        },
+        {
+          "number": "2",
+          "net": "RX_UPDI"
+        }
+      ],
+      "materials": [
+        223,
+        224,
+        225
+      ]
+    },
+    {
+      "reference": "R8",
+      "featureId": "model-r8",
+      "nodeName": "R8",
+      "value": "19k1-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        12.28,
+        4.23
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "N$5"
+        }
+      ],
+      "materials": [
+        226,
+        227,
+        228
+      ]
+    },
+    {
+      "reference": "R9",
+      "featureId": "model-r9",
+      "nodeName": "R9",
+      "value": "53k6-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        13.85,
+        10.9
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "net": "N$6"
+        }
+      ],
+      "materials": [
+        229,
+        230,
+        231
+      ]
+    },
+    {
+      "reference": "R10",
+      "featureId": "model-r10",
+      "nodeName": "R10",
+      "value": "100k-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        15.6,
+        10.15
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$7"
+        },
+        {
+          "number": "2",
+          "net": "VIN"
+        }
+      ],
+      "materials": [
+        232,
+        233,
+        234
+      ]
+    },
+    {
+      "reference": "R11",
+      "featureId": "model-r11",
+      "nodeName": "R11",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        41.75,
+        3.85
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "+3V3"
+        },
+        {
+          "number": "2",
+          "net": "D11_SWCLK"
+        }
+      ],
+      "materials": [
+        235,
+        236,
+        237
+      ]
+    },
+    {
+      "reference": "R12",
+      "featureId": "model-r12",
+      "nodeName": "R12",
+      "value": "330R-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        24.3,
+        5.15
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$11"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        238,
+        239,
+        240
+      ]
+    },
+    {
+      "reference": "R13",
+      "featureId": "model-r13",
+      "nodeName": "R13",
+      "value": "330R-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        23.3,
+        5.15
+      ],
+      "sourceRotationDeg": 270,
+      "pads": [
+        {
+          "number": "1",
+          "net": "N$12"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        241,
+        242,
+        243
+      ]
+    },
+    {
+      "reference": "R14",
+      "featureId": "model-r14",
+      "nodeName": "R14",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        39.46,
+        7.64
+      ],
+      "sourceRotationDeg": 135,
+      "pads": [
+        {
+          "number": "1",
+          "net": "RX_D11"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        244,
+        245,
+        246
+      ]
+    },
+    {
+      "reference": "R15",
+      "featureId": "model-r15",
+      "nodeName": "R15",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        40.91,
+        6.25
+      ],
+      "sourceRotationDeg": 315,
+      "pads": [
+        {
+          "number": "1",
+          "net": "TX0"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        247,
+        248,
+        249
+      ]
+    },
+    {
+      "reference": "R16",
+      "featureId": "model-r16",
+      "nodeName": "R16",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        37.84,
+        3.81
+      ],
+      "sourceRotationDeg": 315,
+      "pads": [
+        {
+          "number": "1",
+          "net": "TX_D11"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        250,
+        251,
+        252
+      ]
+    },
+    {
+      "reference": "R17",
+      "featureId": "model-r17",
+      "nodeName": "R17",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        36.4,
+        5.25
+      ],
+      "sourceRotationDeg": 135,
+      "pads": [
+        {
+          "number": "1",
+          "net": "RX0"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        253,
+        254,
+        255
+      ]
+    },
+    {
+      "reference": "R18",
+      "featureId": "model-r18",
+      "nodeName": "R18",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        38.02,
+        14.25
+      ],
+      "sourceRotationDeg": 45,
+      "pads": [
+        {
+          "number": "1",
+          "net": "TX_UPDI"
+        },
+        {
+          "number": "2",
+          "net": "+3V3"
+        }
+      ],
+      "materials": [
+        256,
+        257,
+        258
+      ]
+    },
+    {
+      "reference": "R19",
+      "featureId": "model-r19",
+      "nodeName": "R19",
+      "value": "4k7-0402-1005X55N",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        39.46,
+        10.16
+      ],
+      "sourceRotationDeg": 225,
+      "pads": [
+        {
+          "number": "1",
+          "net": "UPDI"
+        },
+        {
+          "number": "2",
+          "net": "+5V"
+        }
+      ],
+      "materials": [
+        259,
+        260,
+        261
+      ]
+    },
+    {
+      "reference": "R20",
+      "featureId": "model-r20",
+      "nodeName": "R20",
+      "value": "DNP-0402-1005X55N",
+      "population": "explicit-source-DNP",
+      "sourcePlacementMm": [
+        38.89,
+        11.39
+      ],
+      "sourceRotationDeg": 225,
+      "pads": [
+        {
+          "number": "1",
+          "net": "TX_UPDI"
+        },
+        {
+          "number": "2",
+          "net": "UPDI"
+        }
+      ],
+      "materials": [
+        262,
+        263,
+        264
+      ]
+    },
+    {
+      "reference": "U1",
+      "featureId": "model-u1",
+      "nodeName": "U1",
+      "value": "ATMEGA4809-TQFP48",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        31.72,
+        8.89
+      ],
+      "sourceRotationDeg": 135,
+      "pads": [
+        {
+          "number": "1",
+          "net": null
+        },
+        {
+          "number": "2",
+          "net": null
+        },
+        {
+          "number": "3",
+          "net": null
+        },
+        {
+          "number": "4",
+          "net": "D9~"
+        },
+        {
+          "number": "5",
+          "net": "D10~"
+        },
+        {
+          "number": "6",
+          "net": "D5~"
+        },
+        {
+          "number": "7",
+          "net": null
+        },
+        {
+          "number": "8",
+          "net": "TX0"
+        },
+        {
+          "number": "9",
+          "net": "RX0"
+        },
+        {
+          "number": "10",
+          "net": null
+        },
+        {
+          "number": "11",
+          "net": null
+        },
+        {
+          "number": "12",
+          "net": null
+        },
+        {
+          "number": "13",
+          "net": null
+        },
+        {
+          "number": "14",
+          "net": "+5V"
+        },
+        {
+          "number": "15",
+          "net": "GND"
+        },
+        {
+          "number": "16",
+          "net": "TX1"
+        },
+        {
+          "number": "17",
+          "net": "RX1"
+        },
+        {
+          "number": "18",
+          "net": "D4"
+        },
+        {
+          "number": "19",
+          "net": null
+        },
+        {
+          "number": "20",
+          "net": "A3"
+        },
+        {
+          "number": "21",
+          "net": "A2"
+        },
+        {
+          "number": "22",
+          "net": "A1"
+        },
+        {
+          "number": "23",
+          "net": "A0"
+        },
+        {
+          "number": "24",
+          "net": "A6"
+        },
+        {
+          "number": "25",
+          "net": "A7"
+        },
+        {
+          "number": "26",
+          "net": null
+        },
+        {
+          "number": "27",
+          "net": "AREF"
+        },
+        {
+          "number": "28",
+          "net": "+5V"
+        },
+        {
+          "number": "29",
+          "net": "GND"
+        },
+        {
+          "number": "30",
+          "net": "MOSI"
+        },
+        {
+          "number": "31",
+          "net": "MISO"
+        },
+        {
+          "number": "32",
+          "net": "SCK"
+        },
+        {
+          "number": "33",
+          "net": "D8"
+        },
+        {
+          "number": "34",
+          "net": null
+        },
+        {
+          "number": "35",
+          "net": null
+        },
+        {
+          "number": "36",
+          "net": "A4/SDA"
+        },
+        {
+          "number": "37",
+          "net": "A5/SCL"
+        },
+        {
+          "number": "38",
+          "net": "D6~"
+        },
+        {
+          "number": "39",
+          "net": "D3~"
+        },
+        {
+          "number": "40",
+          "net": "RESETN"
+        },
+        {
+          "number": "41",
+          "net": "UPDI"
+        },
+        {
+          "number": "42",
+          "net": "+5V"
+        },
+        {
+          "number": "43",
+          "net": "GND"
+        },
+        {
+          "number": "44",
+          "net": "D2"
+        },
+        {
+          "number": "45",
+          "net": "D7"
+        },
+        {
+          "number": "46",
+          "net": "A4/SDA"
+        },
+        {
+          "number": "47",
+          "net": "A5/SCL"
+        },
+        {
+          "number": "48",
+          "net": null
+        },
+        {
+          "number": "EP",
+          "net": null
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "U2",
+      "featureId": "model-u2",
+      "nodeName": "U2",
+      "value": "AP2112K-3.3-SOT25",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        19.76,
+        4.85
+      ],
+      "sourceRotationDeg": 90,
+      "pads": [
+        {
+          "number": "1",
+          "net": "+5V"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        },
+        {
+          "number": "3",
+          "net": "+5V"
+        },
+        {
+          "number": "4",
+          "net": null
+        },
+        {
+          "number": "5",
+          "net": "+3V3"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "reference": "U3",
+      "featureId": "model-u3",
+      "nodeName": "U3",
+      "value": "ATSAMD11D14A-HVQFN24",
+      "population": "source-value-present-actual-fitting-not-verified",
+      "sourcePlacementMm": [
+        20.55,
+        9.2
+      ],
+      "sourceRotationDeg": 0,
+      "pads": [
+        {
+          "number": "1",
+          "net": null
+        },
+        {
+          "number": "2",
+          "net": null
+        },
+        {
+          "number": "3",
+          "net": null
+        },
+        {
+          "number": "4",
+          "net": null
+        },
+        {
+          "number": "5",
+          "net": null
+        },
+        {
+          "number": "6",
+          "net": null
+        },
+        {
+          "number": "7",
+          "net": null
+        },
+        {
+          "number": "8",
+          "net": null
+        },
+        {
+          "number": "9",
+          "net": null
+        },
+        {
+          "number": "10",
+          "net": null
+        },
+        {
+          "number": "11",
+          "net": "TX_UPDI"
+        },
+        {
+          "number": "12",
+          "net": "RX_UPDI"
+        },
+        {
+          "number": "13",
+          "net": null
+        },
+        {
+          "number": "14",
+          "net": null
+        },
+        {
+          "number": "15",
+          "net": "TX_D11"
+        },
+        {
+          "number": "16",
+          "net": "RX_D11"
+        },
+        {
+          "number": "17",
+          "net": null
+        },
+        {
+          "number": "18",
+          "net": "D11_RESET"
+        },
+        {
+          "number": "19",
+          "net": "D11_SWCLK"
+        },
+        {
+          "number": "20",
+          "net": "D11_SWDIO"
+        },
+        {
+          "number": "21",
+          "net": "USB_N"
+        },
+        {
+          "number": "22",
+          "net": "USB_P"
+        },
+        {
+          "number": "23",
+          "net": "GND"
+        },
+        {
+          "number": "24",
+          "net": "+3V3"
+        },
+        {
+          "number": "EXP",
+          "net": "GND"
+        }
+      ],
+      "materials": []
+    }
+  ]
+}

@@ -73,7 +73,7 @@ function FoundationCircuit({ controls }: { controls: BeginnerControls }) {
     </svg>
     <figcaption>Sơ đồ kết nối khái niệm. Không biểu diễn điện áp hay dòng điện đo được.</figcaption>
     <details>
-      <summary>Định danh mạch đang kiểm tra</summary>
+      <summary>Xem chi tiết mạch đang thử</summary>
       <ul>{doc.parts.map(part => <li key={part.id}>{part.id}: {part.type}</li>)}</ul>
       <ul>{doc.wires.map(wire => <li key={wire.id}>
         {wire.id}: {[wire.from, wire.to].map(endpoint => endpoint.kind === 'pin'
@@ -395,7 +395,7 @@ export function BeginnerLearningPage() {
         <h3 aria-live="polite">{assessment.status === 'met' ? 'Đã đạt tiêu chí hoạt động' : 'Tiêu chí hoạt động'}</h3>
         <p>{assessment.observed}/{assessment.required} trường hợp có dự đoán đúng khớp quan sát. {assessment.explanationCorrect ? 'Giải thích đúng.' : 'Cần chọn giải thích đúng.'}</p>
         {assessment.missing.length > 0 && <ul>{assessment.missing.map(item => <li key={item}>{item}</li>)}</ul>}
-        <p>Kết quả tính lại theo bằng chứng đã lưu và nhóm board/code hiện tại; không phải tự đánh dấu hoàn thành hay xác nhận kỹ năng phần cứng.</p>
+        <p>Mở kiểm tra những gì bạn vừa thử và giải thích. Hoàn thành ở đây là hoàn thành thử nghiệm trên mô hình, chưa phải xác nhận lắp mạch thật.</p>
         {assessment.status === 'met' && (nextActivity
           ? <button type="button" className="beginner-next-action" onClick={() => navigate(nextActivity.id)}>Làm tiếp: {nextActivity.title}</button>
           : <Link className="button-primary" to={route(PRODUCT_ROUTES.publicCapstone)}>Thử áp dụng vào mini-project</Link>)}

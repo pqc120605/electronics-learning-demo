@@ -12,7 +12,7 @@ const pcbBytes = readFileSync(inventory.sourceFile)
 const pcbHash = createHash('sha256').update(pcbBytes).digest('hex')
 if (pcbHash !== inventory.sourcePcbSha256) throw new Error('PCB KiCad thay đổi so với hash trong inventory; cần kiểm kê lại trước khi sinh pin anchors.')
 
-const server = await createServer({ configFile: 'vite.config.ts', logLevel: 'silent', server: { middlewareMode: true } })
+const server = await createServer({ configFile: false, envDir: false, cacheDir: '.tmp/xiao-c3-r5-export-vite-cache', logLevel: 'silent', server: { middlewareMode: true, hmr: false } })
 let parsed
 try {
   const { parseBoardGlb } = await server.ssrLoadModule('/src/components/board/glbParser.ts')
@@ -60,8 +60,11 @@ const headers = sideDefinitions.map((definition) => {
     if (!outer || !inner) throw new Error(`${definition.headerReference} thiếu pad ${outerNumber}/${innerNumber} thuộc net ${netName}`)
     const outerXY = transformPadToBoard(footprint, outer)
     const innerXY = transformPadToBoard(footprint, inner)
-    const boardXmm = round((outerXY[0] + innerXY[0]) / 2 + offsetX)
-    const boardZmm = round((outerXY[1] + innerXY[1]) / 2 + offsetZ)
+    // Pads 1..7 are the actual 0.85 mm header holes. Their same-net
+    // companions 13..19 are separate 0.7 mm castellations at the board edge.
+    // The midpoint of those two holes is not a physical insertion contact.
+    const boardXmm = round(outerXY[0] + offsetX)
+    const boardZmm = round(outerXY[1] + offsetZ)
     if (boardXmm < 138 || boardXmm > 159 || boardZmm < 96 || boardZmm > 114) throw new Error(`Anchor ${definition.headerReference}.${outerNumber}/${innerNumber} nằm ngoài outline board: ${boardXmm}, ${boardZmm}`)
     return {
       id: `${definition.headerReference.toLowerCase()}-${index + 1}`,
@@ -73,6 +76,7 @@ const headers = sideDefinitions.map((definition) => {
       netName,
       xMm: boardXmm,
       zMm: boardZmm,
+      companionCastellation: { padNumber: innerNumber, xMm: round(innerXY[0] + offsetX), zMm: round(innerXY[1] + offsetZ) },
     }
   })
   return { headerReference: definition.headerReference, side: definition.side, pins }
@@ -87,7 +91,7 @@ const output = {
   sourcePcbSha256: pcbHash,
   sourceGlb: 'public/models/seeed-xiao-esp32-c3.glb',
   sourceGlbSha256: inventory.modelSha256,
-  coordinateDerivation: 'KiCad footprint placement + rotated local pad coordinates; average center of same-net outer/inner half-hole pads; GLB axes x/z aligned to PCB x/y; anchors in metres on top copper surface.',
+  coordinateDerivation: 'Approved MM-XIAO-C3-PIN-SEAT-CORRECTION-R5: negative KiCad placement rotation; main PTH pad 1..7 centers, with same-net companion castellations 13..19 retained as provenance. GLB X/Z align to PCB X/Y; anchors in metres on the existing top copper plane. No average between two physical holes.',
   glbCadOffsetMm: { x: round(offsetX), z: round(offsetZ) },
   boardTopMm: round(boardTopMm),
   headers,

@@ -1,4 +1,9 @@
 import { compileSketch, type SketchPeripheral, type SketchSnapshot } from '../sketchInterpreter'
+import type {CircuitDocV2} from '../circuitDocV2'
+import {boardContactRuntimeIssue} from '../nanoEveryUsbTestpointsR26'
+import {j5R21WorkspaceIssue} from './j5R21Upgrade'
+import {j5WireContactFacesIssue} from './j5WireContactFaces'
+import type {FreestyleWorkspace} from './freestyleCircuit'
 import type { LivePinState } from '../avrLiveMachine'
 import type { LiveWorkerRequest, LiveWorkerResponse, RuntimeInput } from '../../simulation/liveRuntimeProtocol'
 import { getFreestyleBoard, sketchBoardFor, type FreestyleEngine, type FreestyleLanguage } from './freestyleCircuit'
@@ -114,7 +119,9 @@ function attachWorker(worker: Worker, runId: string, callbacks: RuntimeCallbacks
   }
 }
 
-export async function startFreestyleRun(options: { boardId: string; language: FreestyleLanguage; code: string; tools: LocalTools | null; inputs: readonly RuntimeInput[]; bootrom?: ArrayBuffer; peripherals?: readonly SketchPeripheral[]; signal?: AbortSignal; wired?: { hex: string; graph: CoupledCircuit; stimuli: CircuitStimuli } } & RuntimeCallbacks): Promise<RuntimeController | null> {
+export async function startFreestyleRun(options: { boardId: string; language: FreestyleLanguage; code: string; tools: LocalTools | null; inputs: readonly RuntimeInput[]; circuit?:CircuitDocV2;workspace?:FreestyleWorkspace; bootrom?: ArrayBuffer; peripherals?: readonly SketchPeripheral[]; signal?: AbortSignal; wired?: { hex: string; graph: CoupledCircuit; stimuli: CircuitStimuli } } & RuntimeCallbacks): Promise<RuntimeController | null> {
+  const j5Issue=(options.workspace&&(j5R21WorkspaceIssue(options.workspace)??j5WireContactFacesIssue(options.workspace)??boardContactRuntimeIssue(options.workspace.doc)))||(options.circuit&&boardContactRuntimeIssue(options.circuit))
+  if(j5Issue){options.onError(j5Issue);return null}
   const choice = chooseEngine(options.boardId, options.language, options.tools, Boolean(options.bootrom))
   const runId = newRunId()
 

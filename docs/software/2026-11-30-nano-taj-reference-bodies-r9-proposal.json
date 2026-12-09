@@ -1,0 +1,244 @@
+{
+  "id": "MM-NANO-TAJ-REFERENCE-BODIES-R9",
+  "revision": "R9",
+  "date": "2026-11-30",
+  "status": "proposal-awaiting-user-approval",
+  "purpose": "Add two currently missing source-dimensioned reference bodies C2/C5 on Arduino Nano classic; same stable feature hover/select in2D3D. Local only, not a scan or exact manufacturer STEP.",
+  "sources": [
+    {
+      "path": "docs/research/2026-11-30-nano-taj-case-a-placement-evidence.json",
+      "sha256": "91b70456c71a65a8f2842dd92b53a3a42cff84902cf4afd60aad21f225aa33e0",
+      "role": "Independent source-pad/Fab centre cross-check and raw Eagle identity, not physical observation"
+    },
+    {
+      "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+      "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216"
+    },
+    {
+      "path": "src/data/board-components/arduino-nano-classic.json",
+      "sha256": "e7df807660db7be99603d960356c4c4d9b23a44f7143192600032a1092084fbc"
+    },
+    {
+      "path": "public/models/arduino-nano-classic.glb",
+      "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55"
+    },
+    {
+      "path": "assets/boards/arduino-reference/upstream-cad/nano-classic/A00005-cad-files/NanoV3.3.brd",
+      "sha256": "9b52fd449778eadb29f79560ac661f6713aea51027e5bc2493e088908c27c3d4"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/kyocera-avx-taj.pdf",
+      "sha256": "dd60ace79c228051cac79d64cd8b377fded1f0d84cc241a5d9c2299ceb603c6a"
+    }
+  ],
+  "manufacturer": {
+    "name": "KYOCERA AVX",
+    "family": "TAJ case A, J-lead tantalum",
+    "datasheet": {
+      "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/kyocera-avx-taj.pdf",
+      "sha256": "dd60ace79c228051cac79d64cd8b377fded1f0d84cc241a5d9c2299ceb603c6a",
+      "url": "https://datasheets.kyocera-avx.com/TAJ.pdf",
+      "revision": "TDS-PTNO-0024 Rev3",
+      "dimensionPdfPage": 1,
+      "caseAndRatingPdfPage": 7
+    },
+    "literalBoardPartNumber": "TAJA475MO16RNJ",
+    "identityLimit": "The board source uses letter O in MO16; retain it literally. The proposal selects a TAJ case-A nominal reference envelope, not an unverified corrected exact ordering code. Board value4,7uF_16V and existing nets remain unchanged."
+  },
+  "geometry": {
+    "units": "mm",
+    "localAxes": "L long axis joins the two source lands; W transverse; H outward from the PCB bottom. LocalL+ points toward source pad1/anode.",
+    "nominalOverallLwhMm": [
+      3.2,
+      1.6,
+      1.6
+    ],
+    "datasheetOverallLimitsLwhMm": {
+      "min": [
+        3,
+        1.5,
+        1.5
+      ],
+      "max": [
+        3.4,
+        1.8,
+        1.8
+      ]
+    },
+    "nominalTerminationBottomLengthMm": 0.8,
+    "terminationLengthLimitsMm": [
+      0.6,
+      1.1
+    ],
+    "nominalTerminationWidthMm": 1.2,
+    "terminationWidthLimitsMm": [
+      1,
+      1.4
+    ],
+    "conventions": {
+      "shape": "Four non-overlapping rectangular solids: polymer central section plus differently colored anode-band section, and two bottom termination rectangles. No bevel, J-lead curvature, solder fillet or printed numeric markings are claimed.",
+      "terminationThicknessMm": 0.1,
+      "polymerHeightMm": 1.5,
+      "anodeColorSectionLengthMm": 0.25,
+      "bandAddsHeight": false,
+      "metallicColors": "Illustrative colors, not measured AVX finish.",
+      "polymerRgb": [
+        0.77,
+        0.53,
+        0.16
+      ],
+      "anodeBandRgb": [
+        0.45,
+        0.23,
+        0.06
+      ],
+      "terminationRgb": [
+        0.65,
+        0.67,
+        0.7
+      ],
+      "explicitLimits": "Datasheet gives nominal overall, termination width and bottom length. Thickness0.10, rectangular decomposition, band length0.25, colors and standoff are explicitly chosen reference-display conventions, not manufacturer dimensions."
+    },
+    "originalBottomCopperYmm": -0.03999999898951501,
+    "selectedCopperToNearestBodyGapMm": 0.045,
+    "nearestBodyYmm": -0.084999998989515,
+    "farthestBodyYmm": -1.684999998989515,
+    "bodyCenterYmm": -0.8849999989895151,
+    "direction": "Body extends away from source B.Cu along model-Y. Preserve original source copper/PCB/neighbor geometry. Selectedgap is not a physical solder standoff measurement."
+  },
+  "targets": [
+    {
+      "boardId": "arduino-nano-classic",
+      "reference": "C2",
+      "stableFeatureId": "component-C2",
+      "overlayNode": "REFERENCE_R9_C2",
+      "sourcePartNumberLiteral": "TAJA475MO16RNJ",
+      "sourceValue": "4,7uF_16V",
+      "sourceSide": "back",
+      "sourceFootprint": "TAN-A",
+      "sourceRotationDeg": 90,
+      "sourceOriginXzMm": [
+        129.4511,
+        106.2736
+      ],
+      "bodyDatumXzMm": [
+        129.4511,
+        104.8766
+      ],
+      "bodyCenterXyzMm": [
+        129.4511,
+        -0.8849999989895151,
+        104.8766
+      ],
+      "anodePadNumber": "1",
+      "anodePadNet": "VUSB",
+      "anodeDirectionXz": [
+        0,
+        1.397
+      ],
+      "sourcePads": [
+        {
+          "number": "1",
+          "net": "VUSB",
+          "sourceXzMm": [
+            129.4511,
+            106.2736
+          ]
+        },
+        {
+          "number": "2",
+          "net": "COM",
+          "sourceXzMm": [
+            129.4511,
+            103.4796
+          ]
+        }
+      ],
+      "orientation": "L+ is globalZ+, W+globalX+, H+globalY-",
+      "rule": "Use midpoint of source pad1/pad2 and independently matched Fab centre, not footprint origin or double-applied modelOffset."
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "reference": "C5",
+      "stableFeatureId": "component-C5",
+      "overlayNode": "REFERENCE_R9_C5",
+      "sourcePartNumberLiteral": "TAJA475MO16RNJ",
+      "sourceValue": "4,7uF_16V",
+      "sourceSide": "back",
+      "sourceFootprint": "TAN-A",
+      "sourceRotationDeg": 0,
+      "sourceOriginXzMm": [
+        158.4325,
+        102.743
+      ],
+      "bodyDatumXzMm": [
+        159.8295,
+        102.743
+      ],
+      "bodyCenterXyzMm": [
+        159.8295,
+        -0.8849999989895151,
+        102.743
+      ],
+      "anodePadNumber": "1",
+      "anodePadNet": "+5V",
+      "anodeDirectionXz": [
+        -1.397,
+        0
+      ],
+      "sourcePads": [
+        {
+          "number": "1",
+          "net": "+5V",
+          "sourceXzMm": [
+            158.4325,
+            102.743
+          ]
+        },
+        {
+          "number": "2",
+          "net": "COM",
+          "sourceXzMm": [
+            161.2265,
+            102.743
+          ]
+        }
+      ],
+      "orientation": "L+ is globalX-, W+globalZ+, H+globalY-",
+      "rule": "Use midpoint of source pad1/pad2 and independently matched Fab centre, not footprint origin or double-applied modelOffset."
+    }
+  ],
+  "preservation": {
+    "originalGlbSha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55",
+    "originalGlbPath": "public/models/arduino-nano-classic.glb",
+    "separateOverlayAsset": "public/models/arduino-nano-classic-taj-reference-r9.glb",
+    "rule": "Append separately hash-verified overlay after original batches; preserve original position/normal/index buffers, materials, transforms, bounds entries and source inventories. Existing footprint, stablefeatureID, pads/nets, R8 endpoints, drafts, header and mounting remain unchanged."
+  },
+  "scope": {
+    "newContactIds": 0,
+    "newPinAssignments": 0,
+    "newFootprints": 0,
+    "newFirmware": 0,
+    "newElectricalModels": 0,
+    "physicalBoardValidation": false,
+    "publicDeploy": false,
+    "description": "Reference-envelope visualization only. Do not infer capacitor electrical behavior/ESR/leakage, polarity correctness of a physical kit, sourcing or thermal/mechanical fit from appearance."
+  },
+  "acceptance": [
+    "Rehash exact approvedproposal and all sources, verify sourcepadpairs/Fabcentres/polarity/source literal. Reject wrong/mirrored/doubled offset, opposite anode direction and wrongside.",
+    "Deterministic separateGLB with two stable four-solid bodies; numericdims/gap/bounds/side and sourcebufferidentity; wronghash/partial/duplicate/outsidegeometry fails closed.",
+    "2Dfront must not display underside bodies through the source photo. Source-backed mirroredbackprojection and3Dbottom use same featureIDs and actualsourceorientation; actualChrome375/1440hover/select and source-limits/dimensions visible.",
+    "Original pads/endpoints/R8markers, nets, drafts/recovery and source GLBs/inventories unchanged; affected native/ChromeR1–R8 and typecheck/localbuild/ngspice gate.",
+    "Independent implementation review required; user configuration approval does not replace QA or physical evidence."
+  ],
+  "unresolvedExcluded": [
+    "NanoD1asymmetricSMP datum still needs exact alignment; not included.",
+    "XIAOC3missingbutton/USB/crystal/Q1 bodies remain separate; no borrowed package.",
+    "No manufacturerSTEP exact geometry or physical measurement for C2/C5."
+  ],
+  "blockingUnknowns": [],
+  "reviewStatus": {
+    "independentProposalReview": "not-yet-run:reviewer workspace credits unavailable",
+    "independentImplementationReview": "required after implementation; no pass claimed"
+  }
+}

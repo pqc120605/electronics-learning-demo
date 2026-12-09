@@ -1,5 +1,16 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from 'react'
+import {j5VerifiedWireEditIssue} from '../../lib/freestyle/j5VerifiedWireEditR21'
+import {useJ5GeometryR21} from './useJ5GeometryR21'
+import {hasJ5R21, isJ5R21Endpoint} from '../../lib/j5MeasurementContactsR21'
+import {hasR6Auxiliary} from '../../lib/xiaoC3AuxRevision'
+import {ArduinoR8Review} from './ArduinoR8Review'
+import {ArduinoR11Review} from './ArduinoR11Review'
+import {previewArduinoR11Upgrade,persistArduinoR11Adoption,arduinoR11WorkspaceIssue,preserveArduinoR11ReviewOriginal} from '../../lib/freestyle/arduinoR11Upgrade'
+import {r8Target} from '../../lib/arduinoFlatContactsR8'
+import {previewArduinoR8Upgrade,persistArduinoR8Adoption,arduinoR8WorkspaceIssue,preserveArduinoR8ReviewOriginal} from '../../lib/freestyle/arduinoR8Upgrade'
+import {previewXiaoC3AuxUpgrade,persistXiaoC3AuxAdoption,xiaoC3AuxWorkspaceIssue,xiaoC3AuxContactReview,preserveXiaoC3AuxReviewOriginal} from '../../lib/freestyle/xiaoC3AuxUpgrade'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useProductRoute } from '../../lib/useProductRoute'
 import { BreadboardEditor } from '../builder/BreadboardEditor'
 import { getFreestyleBoardId, getFreestylePartId } from '../../lib/catalogPracticeLinks'
 import type { WireSignalLabel } from '../builder/BreadboardDiagram'
@@ -8,22 +19,25 @@ import { componentRegistry } from '../../data/componentRegistry'
 import { parseHole } from '../../lib/breadboardGrid'
 import { createNetIndexV2 } from '../../lib/circuitNetsV2'
 import { addWire, setWireRole, editWireEndpoint, removeWire, setPartValue } from '../../lib/circuitDocEdits'
-import type { CircuitDocV2, CircuitEndpointV2 } from '../../lib/circuitDocV2'
+import { circuitEndpointId, type CircuitDocV2, type CircuitEndpointV2 } from '../../lib/circuitDocV2'
+import type { BoardFeatureSelection } from '../board/boardSceneTypes'
 import type { FlowLegendEntry, SerialEntry } from '../../lib/signalFlow'
 import type { LivePinState } from '../../lib/avrLiveMachine'
-import { getBrowserStorage } from '../../lib/workspaceStorage'
+import { getBrowserStorage, isVolatileStorage } from '../../lib/workspaceStorage'
 import {
-  FREESTYLE_STORAGE_KEY, SIGNAL_PINS, SIGNAL_PIN_LABELS, addFreestyleWire, availablePins, buildSampleCircuit, controlsFor, peripheralTypes, peripheralControls, peripheralValue, createEmptyFreestyleDoc, blankFreestyleWorkspace, isBreadboardPart, canChangeFreestyleBreadboard, withFreestyleBreadboard,
-  workspaceWithFreestyleBoard, evaluateFreestyleCircuit, freestyleBoards, freestyleSamples, getFreestyleBoard, getMotorProtection, movePart, changeC49BoardSeat, updateC49PinMap,
+  FREESTYLE_STORAGE_KEY, SIGNAL_PINS, SIGNAL_PIN_LABELS, addFreestyleWire, availablePins, defaultFreestyleWorkspace, controlsFor, peripheralTypes, peripheralControls, peripheralValue, createEmptyFreestyleDoc, blankFreestyleWorkspace, isBreadboardPart, canChangeFreestyleBreadboard, withFreestyleBreadboard,
+  workspaceWithLatestFreestyleBoard, applyFreestyleWorkspaceUpdate, evaluateFreestyleCircuit, freestyleBoards, freestyleSamples, getFreestyleBoard, getMotorProtection, movePart, changeC49BoardSeat, updateC49PinMap,
   parseFreestyleWorkspace, pinDisplayName, placePart, placeableParts, removePartAndWires, rotatePart, sampleCode,
   type ControlState, type FreestyleLanguage, type FreestyleSampleId, type FreestyleWorkspace, type SignalPin,
 } from '../../lib/freestyle/freestyleCircuit'
 import { BreadboardContinuity } from '../CatalogBreadboardExplorer'
 import { getR2cBreadboard, isBreadboardSpec, LEGACY_BREADBOARD, r2cBreadboards, type BreadboardSpec } from '../../data/catalogR2cBoards'
-import { C49_R2, C49_SPEC, boardC49SeatOf, c49Contacts, c49DemoJumperHoles, c49HoleCovered, c49Position, c49R2Profiles, getC49Fit, getC49R2Profile } from '../../lib/c49BoardMount'
-import { CatalogPartExplorer } from '../CatalogPartExplorer'
+import { isC49VersionedSeat, C49_SPEC, boardC49SeatOf, c49Contacts, c49DemoJumperHoles, c49HoleCovered, c49Position, c49R2Profiles, getC49Fit, getC49R2Profile } from '../../lib/c49BoardMount'
+import { XIAO_C3, xiaoC3DocIssue } from '../../lib/xiaoC3PinRevision'
+import {XIAO_S3,xiaoS3DocIssue} from '../../lib/xiaoS3PinRevision'
+import {previewXiaoS3Upgrade,persistXiaoS3Adoption,xiaoS3WorkspaceIssue,xiaoS3ContactReview,preserveXiaoS3ReviewOriginal} from '../../lib/freestyle/xiaoS3MappingUpgrade'
+import { previewXiaoC3Upgrade, persistXiaoC3Adoption, xiaoC3WorkspaceIssue, xiaoC3ContactReview, preserveXiaoC3ReviewOriginal } from '../../lib/freestyle/xiaoC3MappingUpgrade'
 import { R2bBusTrace, R2bCircuitControls } from './R2bCircuitControls'
-import { FreestyleSpiceControls } from './FreestyleSpiceControls'
 import { CoupledFirmwareControls, type CoupledHexRun } from './CoupledFirmwareControls'
 import { a1BoardId, buildA1UnoFixture, getA1UnoFixture } from '../../lib/freestyle/a1UnoFixtures'
 import { a2BoardId, a2ButtonId, a2FixtureId, a2LedId, buildA2C3Fixture } from '../../lib/freestyle/a2C3Fixture'
@@ -53,8 +67,6 @@ import { getR3PartByType } from '../../data/catalogR3Parts'
 import { getR3CircuitFixture } from '../../simulation/catalogR3Fixtures'
 import { getR4CircuitFixture } from '../../simulation/catalogR4Fixtures'
 import { getR4PartByType } from '../../data/catalogR4Parts'
-import { R4CircuitControls } from '../learning/CatalogR4Lab'
-import { R5CircuitControls } from '../learning/CatalogR5Lab'
 import { getR5PartByType } from '../../data/catalogR5Parts'
 import { getR5CircuitFixture } from '../../simulation/catalogR5Fixtures'
 import { chooseEngine, detectHostedArduinoTools, detectLocalTools, startFreestyleRun, type LocalTools, type RuntimeController } from '../../lib/freestyle/freestyleRuntime'
@@ -67,6 +79,7 @@ import './FreestyleBench.css'
 import { GuideContextBridge, requestGuideOpen } from '../guide/GuideContext'
 import { CURRENT_CIRCUIT_QUESTION } from '../../lib/guideKnowledge'
 import { freestylePresentation } from '../../lib/freestyle/freestylePresentation'
+import { benchBoardProfiles, getBenchBoardProfile, withBoardPinProfile, boardPinConnectionIssue, boardPartPins } from '../../lib/boardCircuitPins'
 import { appendTrace, type TraceSample } from '../../lib/freestyle/freestyleTrace'
 import { FreestyleWaveform } from './FreestyleWaveform'
 import { SerialPlotter } from './SerialPlotter'
@@ -74,6 +87,16 @@ import { appendSerialPlot, createSerialPlot } from '../../lib/freestyle/serialPl
 import { appendSerialEvents, createSerialEvents } from '../../lib/freestyle/serialEvents'
 import { CircuitSchematicV2 } from '../builder/CircuitSchematicV2'
 import { pushWireHistory, readWireLayout, type WireBend, type WireHistoryEntry } from '../../lib/freestyle/freestyleWireLayout'
+import {j5FacesForWireEdit,reconcileJ5WireContactFaces,type J5ContactChoiceR21,type J5WireContactFaces,j5WireContactFacesIssue} from '../../lib/freestyle/j5WireContactFaces'
+import {getJ5R21Target} from '../../lib/j5MeasurementContactsR21'
+import {boardContactRuntimeIssue,hasNanoEveryR26,nanoEveryR26Contact,nanoEveryR26WireEditIssue} from '../../lib/nanoEveryUsbTestpointsR26'
+import {useNanoEveryR26Geometry} from '../board/NanoEveryContactProjectionR26'
+import {nanoEveryR26WorkspaceIssue,persistNanoEveryR26Adoption,previewNanoEveryR26Upgrade} from '../../lib/freestyle/nanoEveryR26Upgrade'
+import { arduinoTestPads, arduinoTestPadTarget } from '../../lib/arduinoTestPadSurfacesR38'
+import { previewArduinoTestPads, saveArduinoTestPadCopy } from '../../lib/freestyle/arduinoTestPadsR38Upgrade'
+import {NanoEveryR26Review} from './NanoEveryR26Review'
+import {j5R21WorkspaceIssue,previewJ5R21Upgrade,persistJ5R21Adoption} from '../../lib/freestyle/j5R21Upgrade'
+import {J5R21Review} from './J5R21Review'
 import { encodeFreestyleShare } from '../../lib/freestyle/freestyleShare'
 import { parseFreestyleProject, projectFileLimit } from '../../lib/freestyle/freestyleTransfer'
 import { KitPartExample } from './KitPartExample'
@@ -85,7 +108,17 @@ import { useAuth } from '../../lib/auth'
 import { selfHostedOAuthEnabled } from '../../lib/selfHostedAuth'
 import { loginPath } from '../../lib/communityStore'
 const FreestyleAssemblyView = lazy(() => import('./FreestyleAssemblyView').then(m=>({default:m.FreestyleAssemblyView})))
+function BenchControlsUnavailable() {
+  return <p role="status">Chưa tải được bảng mô phỏng này. Kiểm tra kết nối rồi tải lại Bàn lắp.</p>
+}
+
+const unavailableBenchControls = () => ({ default: BenchControlsUnavailable })
+
+const FreestyleSpiceControls = lazy(() => import('./FreestyleSpiceControls').then(module => ({ default: module.FreestyleSpiceControls }), unavailableBenchControls))
+const R4CircuitControls = lazy(() => import('../learning/CatalogR4Lab').then(module => ({ default: module.R4CircuitControls }), unavailableBenchControls))
+const R5CircuitControls = lazy(() => import('../learning/CatalogR5Lab').then(module => ({ default: module.R5CircuitControls }), unavailableBenchControls))
 const Esp32UsbDialog = lazy(() => import('./Esp32UsbDialog').then(m => ({default:m.Esp32UsbDialog})))
+type PartExplorer = typeof import('../CatalogPartExplorer')['CatalogPartExplorer']
 
 /**
  * Bàn lắp mạch tự do (2026-11-14): Chọn board → Thêm linh kiện → Viết code & Chạy.
@@ -93,6 +126,11 @@ const Esp32UsbDialog = lazy(() => import('./Esp32UsbDialog').then(m => ({default
  */
 type Step = 'board' | 'parts' | 'code' | 'observe'
 type View = 'breadboard' | 'schematic' | '3d' | 'wave'
+type PendingWire = {
+  endpoint: CircuitEndpointV2
+  proof?: { kind: 'j5'; token: object | undefined; choice?: J5ContactChoiceR21 }
+    | { kind: 'nano'; identity: string | undefined; view: View }
+}
 const steps: Array<{ id: Step; label: string }> = [
   { id: 'board', label: 'Chọn board' },
   { id: 'parts', label: 'Thêm linh kiện' },
@@ -101,9 +139,10 @@ const steps: Array<{ id: Step; label: string }> = [
 ]
 const MAX_SERIAL = 8_000
 const rows = 'abcdefghij'
-const selectableBoards = [...freestyleBoards, ...c49R2Profiles
+const selectableBoards = [...freestyleBoards.map(board=>board.id==='stm32-nucleo-f401re'?getFreestyleBoard('stm32-nucleo'):board), ...c49R2Profiles
   .filter(profile => !freestyleBoards.some(board => board.id === profile.workspaceBoardId))
   .map(profile => getFreestyleBoard(profile.workspaceBoardId))]
+for (const profile of benchBoardProfiles) if (!selectableBoards.some(board => getBenchBoardProfile(board.id)?.id === profile.id)) selectableBoards.push(getFreestyleBoard(profile.id))
 
 function loadDraft(storageKey: string): {raw:string; workspace:FreestyleWorkspace|null}|null {
   try { const raw=getBrowserStorage('localStorage').getItem(storageKey);return raw?{raw,workspace:parseFreestyleWorkspace(raw)}:null } catch { return null }
@@ -122,6 +161,8 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const [usbOpen, setUsbOpen] = useState(false)
   const [editorHistory, setEditorHistory] = useState(emptyCircuitHistory)
   const [selection, setSelection] = useState<string[]>([])
+  const [inspectedPartId, setInspectedPartId] = useState<string | null>(null)
+  const [boardFeatureSelection, setBoardFeatureSelection] = useState<BoardFeatureSelection | null>(null)
   const [shortcutHelp, setShortcutHelp] = useState(false)
   const [extraActionsOpen, setExtraActionsOpen] = useState(false)
   const [draft] = useState(() => readOnly ? null : loadDraft(storageKey))
@@ -129,6 +170,9 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const dedicatedDraft = storageKey !== FREESTYLE_STORAGE_KEY && Boolean(draft?.workspace)
   const saveAllowed=useRef(dedicatedDraft && !readOnly), saveAttempted=useRef(dedicatedDraft)
   const lastSavedRaw = useRef(draft?.raw ?? null)
+  const firstSaveEffect = useRef(true)
+  const [mappingReviewed,setMappingReviewed] = useState(false)
+  const reviewSaveState = useRef<{allowed:boolean;attempted:boolean}|null>(null)
   const [started,setStarted]=useState(()=>Boolean(initialWorkspace) || (variant==='full' && typeof window!=='undefined' && new URLSearchParams(window.location.search).get('resume')==='1' && Boolean(draft?.workspace)))
   const rootRef=useRef<HTMLElement>(null),expandButton=useRef<HTMLButtonElement>(null)
   const workbarRef = useRef<HTMLDivElement>(null)
@@ -137,6 +181,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const boardPointer = useRef(false)
   const [view,setView]=useState<View>('breadboard')
   const [panelOpen,setPanelOpen]=useState(readOnly || !started)
+  const [diagramRevision,setDiagramRevision]=useState(0)
   const [expanded,setExpanded]=useState(false)
   useEffect(()=>{if(expanded)rootRef.current?.focus()},[expanded])
   const [preparing,setPreparing]=useState(false)
@@ -146,13 +191,53 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const traceRef=useRef<TraceSample[]>([])
   const [trace,setTrace]=useState<TraceSample[]>([])
   const [tracePopout, setTracePopout] = useState(false)
-  const { boardId, doc, pinMap, language, code } = workspace
+  const { boardId, doc: storedDoc, pinMap, language, code } = workspace
+  const legacyC3 = boardId === XIAO_C3 && Boolean(xiaoC3DocIssue(storedDoc,boardId))
+  const legacyS3=boardId===XIAO_S3&&Boolean(xiaoS3DocIssue(storedDoc,boardId))
+  const s3Review=workspace.xiaoS3Upgrade?.state==='review'
+  const auxiliaryReview=workspace.xiaoC3AuxUpgrade?.state==='review'
+  const auxiliaryPresent=hasR6Auxiliary(storedDoc.parts.find(part=>part.type==='board')?.boardProfile)
+  const arduinoReview=workspace.arduinoR8Upgrade?.state==='review'
+  const annularReview=workspace.arduinoR11Upgrade?.state==='review'
+  const j5Review=workspace.j5R21Upgrade?.state==='review'
+  const [r38Preview, setR38Preview] = useState<ReturnType<typeof previewArduinoTestPads>>()
+  const nanoReview=workspace.nanoEveryR26Upgrade?.state==='review'
+  const mappingReview = nanoReview || j5Review || s3Review || workspace.xiaoC3Upgrade?.state === 'review' || auxiliaryReview || arduinoReview || annularReview
+  const j5PresentationIssue=j5WireContactFacesIssue(workspace)
+  const mappingBlocked = nanoEveryR26WorkspaceIssue(workspace) ?? j5R21WorkspaceIssue(workspace) ?? j5PresentationIssue ?? xiaoS3WorkspaceIssue(workspace) ?? xiaoC3WorkspaceIssue(workspace) ?? xiaoC3AuxWorkspaceIssue(workspace) ?? arduinoR8WorkspaceIssue(workspace) ?? arduinoR11WorkspaceIssue(workspace)
+  const mappingRows = boardId === XIAO_C3 && workspace.xiaoC3Upgrade ? xiaoC3ContactReview(workspace) : []
+  // View-only upgrade until an explicit edit. The saved legacy draft is not rewritten on open.
+  const doc = useMemo(() => boardId ? withBoardPinProfile(storedDoc, boardId, freestylePresentation(boardId, pinMap, storedDoc).pinAnchors) : storedDoc, [storedDoc, boardId, pinMap])
+  const netIndex = useMemo(() => createNetIndexV2(doc), [doc])
+  // Selection and hover do not change the board or circuit projection.
+  const benchPresentation = useMemo(() => boardId ? freestylePresentation(boardId, pinMap, doc) : undefined, [boardId, pinMap, doc])
+  const j5BoardPart=doc.parts.find(part=>part.type==='board')
+  const j5Live=useJ5GeometryR21(!mappingBlocked&&j5BoardPart?.boardProfile&&hasJ5R21(boardId,j5BoardPart.boardProfile)&&(view==='breadboard'||view==='3d')?{
+    partId:j5BoardPart.id,boardId,assetUrl:freestylePresentation(boardId,pinMap,doc).model.assetUrl,view,
+    identity:JSON.stringify([workspace.identity,j5BoardPart.boardProfile,j5BoardPart.mount,j5BoardPart.boardSeat])
+  }:undefined)
+
   const board = getFreestyleBoard(boardId)
   const fit = getC49Fit(boardId)
   const r2Profile = getC49R2Profile(boardId)
   const seatSupported = Boolean(fit) && doc.breadboards[0]?.spec === C49_SPEC
   const boardSeat = boardC49SeatOf(doc.parts.find(part => part.type === 'board'), doc.breadboards[0]?.spec)
-  const seatR2 = boardSeat?.profile === C49_R2
+  const nanoActive=hasNanoEveryR26(boardId,j5BoardPart?.boardProfile)
+  const nanoIdentity=nanoActive?JSON.stringify([workspace.identity?.id,j5BoardPart?.id,j5BoardPart?.boardSeat,j5BoardPart?.mount,benchPresentation?.model.assetUrl]):undefined
+  const nanoGeometry=useNanoEveryR26Geometry(nanoActive&&view==='breadboard'?benchPresentation?.model.assetUrl:undefined,nanoIdentity)
+  const nanoScene=useRef<{identity:string;canReach:(partId:string,pinId:string)=>boolean}|undefined>(undefined)
+  const registerNanoScene=useCallback((canReach:(partId:string,pinId:string)=>boolean)=>{
+    if(!nanoIdentity)return
+    const registration={identity:nanoIdentity,canReach}
+    nanoScene.current=registration
+    return ()=>{if(nanoScene.current===registration)nanoScene.current=undefined}
+  },[nanoIdentity])
+  function canReachNanoPad(partId:string,pinId:string){
+    if(!nanoActive||nanoReview||boardSeat||j5BoardPart?.id!==partId)return false
+    if(view==='breadboard')return Boolean(nanoGeometry.geometry&&benchPresentation?.topView)
+    return view==='3d'&&nanoScene.current?.identity===nanoIdentity&&Boolean(nanoScene.current?.canReach(partId,pinId))
+  }
+  const seatR2 = isC49VersionedSeat(boardSeat)
   const seatName = boardId === 'esp32-devkit' ? 'ESP32' : board.name
   const firstSeatColumn = fit?.allowedFirstColumnsInclusive[0] ?? 0
   const lastSeatColumn = fit?.allowedFirstColumnsInclusive[1] ?? 0
@@ -194,8 +279,27 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const [selectedWireId, setSelectedWireId] = useState<string | null>(null)
   const [wireHistory, setWireHistory] = useState<WireHistoryEntry[]>([])
   const draftImportRequest = useRef(0)
-  const [pendingEndpoint, setPendingEndpoint] = useState<CircuitEndpointV2 | null>(null)
+  const [pendingWire, setPendingWire] = useState<PendingWire | null>(null)
+  const wireProof = pendingWire?.proof
+  const staleWireProof = wireProof?.kind === 'j5' ? wireProof.token !== j5Live.token
+    : wireProof?.kind === 'nano' && (wireProof.identity !== nanoIdentity || wireProof.view !== view)
+  const pendingEndpoint = staleWireProof ? null : pendingWire?.endpoint ?? null
+  const pendingJ5Choice = wireProof?.kind === 'j5' ? wireProof.choice : undefined
+  useEffect(() => {
+    if (staleWireProof) setPendingWire(null)
+  }, [staleWireProof])
   const [inspectedEndpointKey, setInspectedEndpointKey] = useState('')
+  const inspectedNet = inspectedEndpointKey ? netIndex.netOf(inspectedEndpointKey) : undefined
+  const highlightedNet = inspectedNet && (inspectedNet.wireIds.size || inspectedNet.endpoints.size > 1 || inspectedNet.holes.size > 1)
+    ? inspectedNet : undefined
+  const inspectEndpoint = useCallback((key: string) => {
+    setInspectedEndpointKey(key)
+    if (key) setBoardFeatureSelection(null)
+  }, [])
+  const inspectBoardFeature = useCallback((selection: BoardFeatureSelection | null) => {
+    setBoardFeatureSelection(selection)
+    if (selection) setInspectedEndpointKey('')
+  }, [])
   const [movingPartId, setMovingPartId] = useState<string | null>(null)
   const [sampleId, setSampleId] = useState<FreestyleSampleId>(workspace.sampleId ?? 'blink')
   const [samplesOpen, setSamplesOpen] = useState(false)
@@ -223,7 +327,8 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   useEffect(() => () => {generation.current++;compilerRequest.current?.abort();controllerRef.current?.stop()}, [])
   // Lưu ngay mỗi lần đổi để nút "Mở toàn màn hình" luôn mang theo mạch mới nhất.
   useEffect(() => {
-    if(!saveAllowed.current)return
+    if(firstSaveEffect.current){firstSaveEffect.current=false;return}
+    if(!saveAllowed.current || mappingBlocked)return
     try {
       const storage = getBrowserStorage('localStorage')
       if (storage.getItem(storageKey) !== lastSavedRaw.current) {
@@ -233,9 +338,12 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
         return
       }
       const raw = JSON.stringify(workspace)
+      if(!parseFreestyleWorkspace(raw)){saveAllowed.current=false;setSessionOnly(true);setNotice('Bản hiện tại chưa hợp lệ để lưu. Bản lưu trước được giữ nguyên; hãy tải bản nháp để khôi phục.');return}
       storage.setItem(storageKey, raw)
       lastSavedRaw.current = raw
-      setSessionOnly(false)
+      const volatile=isVolatileStorage(storage)
+      setSessionOnly(volatile)
+      if(volatile)setNotice('Trình duyệt chặn lưu dữ liệu. Công việc chỉ được giữ trong phiên; hãy tải bản nháp trước khi đóng.')
     } catch { setSessionOnly(true);setNotice('Chưa lưu được vào trình duyệt. Mạch vẫn còn trong phiên; bản lưu trước được giữ nếu thao tác ghi thất bại.') }
   }, [workspace])
   // Gộp khung trạng thái từ engine (tới ~60 lần/s) thành ~12 lần/s cho giao diện.
@@ -262,7 +370,8 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     if (available?.boards.includes(boardId)) setHostedTools(available)
     else setHostedMessage('Máy chủ chưa biên dịch được board này. Bạn vẫn có thể chạy mô phỏng trong trình duyệt.')
   }
-  const evaluation = useMemo(() => evaluateFreestyleCircuit(doc, pinMap, running ? pins : undefined, controls, boardId), [doc, pinMap, pins, controls, running, boardId])
+  const evaluation = useMemo(() => evaluateFreestyleCircuit(doc, pinMap, running ? pins : undefined, controls, boardId, netIndex),
+    [doc, pinMap, pins, controls, running, boardId, netIndex])
   const controlSpecs = useMemo(() => controlsFor(doc), [doc])
   const releaseMomentary = () => setControls(current=>{const pressed=controlSpecs.filter(spec=>spec.kind==='press' && current[spec.partId]);return pressed.length?{...current,...Object.fromEntries(pressed.map(spec=>[spec.partId,false]))}:current})
   useEffect(()=>{window.addEventListener('blur',releaseMomentary);return()=>window.removeEventListener('blur',releaseMomentary)},[controlSpecs])
@@ -289,26 +398,54 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     }
   }, [evaluation.inputs, evaluation.peripherals, pins, running, controls])
 
-  function update(patch: Partial<FreestyleWorkspace>, options: { wireAction?: boolean; renderOnly?: boolean; historyReplay?: boolean } = {}) {
-    if (readOnly) return
+  function update(patch: Partial<FreestyleWorkspace>, options: { wireAction?: boolean; renderOnly?: boolean; historyReplay?: boolean; generatedSampleRefresh?: boolean } = {}) {
+    if (readOnly) return false
+    if((nanoReview||j5Review)&&patch.version!==1){setNotice(mappingBlocked!);return false}
+    if(j5PresentationIssue&&patch.version!==1){setNotice(j5PresentationIssue);return false}
+    // Source proof is queried live at commit, never copied from a previous view.
+    if(patch.version!==1&&(patch.doc||Object.hasOwn(patch,'wireContactFaces'))){
+      try{
+        const nextDoc=patch.doc??doc,nextFaces=Object.hasOwn(patch,'wireContactFaces')?patch.wireContactFaces:reconcileJ5WireContactFaces(workspace.wireContactFaces,doc,nextDoc)
+        const issue=nanoEveryR26WireEditIssue(doc,nextDoc,canReachNanoPad)??j5VerifiedWireEditIssue({...workspace,doc},nextDoc,nextFaces,j5Live.get)
+        if(issue){setNotice(issue);return false}
+      }catch{setNotice('J5: không thể đổi dây với metadata mặt tiếp xúc hiện tại. Dữ liệu gốc được giữ.');return false}
+    }
+    if ((legacyC3||legacyS3) && !patch.version) {setNotice(mappingBlocked!);return false}
+    if (mappingReview) {
+      setMappingReviewed(false)
+      if(patch.version===1){
+        if(!archiveBeforeReplace())return
+        reviewSaveState.current=null
+        try{
+          const storage=getBrowserStorage('localStorage')
+          saveAllowed.current=!isVolatileStorage(storage) && storage.getItem(storageKey)===lastSavedRaw.current
+          saveAttempted.current=true
+          if(!saveAllowed.current)setSessionOnly(true)
+        }catch{saveAllowed.current=false;saveAttempted.current=true;setSessionOnly(true)}
+      }
+    }
     draftImportRequest.current++
     if (!options.historyReplay) {
-      if (patch.boardId!==undefined || patch.code!==undefined || patch.language!==undefined) {
+      if (patch.boardId!==undefined || patch.code!==undefined && !options.generatedSampleRefresh || patch.language!==undefined) {
         setEditorHistory(emptyCircuitHistory())
         setSelection([])
       }
-      else if ((patch.doc && patch.doc!==doc) || Object.hasOwn(patch,'wireLayout')) setEditorHistory(previous => recordCircuitEdit(previous,workspace))
+      else if ((patch.doc && patch.doc!==doc) || (patch.pinMap && patch.pinMap!==pinMap) || Object.hasOwn(patch,'wireLayout') || Object.hasOwn(patch,'wireContactFaces')) setEditorHistory(previous => recordCircuitEdit(previous,workspace))
     }
     if (!options.wireAction && (patch.doc || patch.boardId !== undefined)) setWireHistory([])
-    if (patch.boardId !== undefined) setInspectedEndpointKey('')
+    if (patch.boardId !== undefined) {
+      setInspectedEndpointKey('')
+      setInspectedPartId(null)
+      setBoardFeatureSelection(null)
+    }
     if (!options.renderOnly) {
       traceCapture.current++
       setTracePopout(false)
-      stop();setCoupledMode(false);setCoupledFrame(undefined);setPins(undefined);setSerial('');setSimMs(0);setError(undefined);setStatus('');traceRef.current=[];setTrace([]);latestFrame.current=null;setPendingEndpoint(null);setMovingPartId(null)
+      stop();setCoupledMode(false);setCoupledFrame(undefined);setPins(undefined);setSerial('');setSimMs(0);setError(undefined);setStatus('');traceRef.current=[];setTrace([]);latestFrame.current=null;setPendingWire(null);setMovingPartId(null)
       serialPlotRef.current = createSerialPlot();setSerialPlot(serialPlotRef.current)
       serialEventsRef.current = createSerialEvents();setSerialEntries([])
     }
-    if(!saveAttempted.current){
+    if(!mappingReview && !saveAttempted.current){
       saveAttempted.current=true
       try {
         const storage=getBrowserStorage('localStorage'), old=storage.getItem(storageKey)
@@ -317,16 +454,26 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
         saveAllowed.current=true
       }catch{setSessionOnly(true);setNotice('Chưa sao lưu được nháp cũ. Bàn mới chỉ dùng trong phiên; nháp cũ chưa bị ghi đè.')}
     }
-    setStarted(true);setWorkspace(current=>({...current,...patch,
-      ...(patch.doc ? { wireLayout: readWireLayout(Object.hasOwn(patch, 'wireLayout') || patch.version ? patch.wireLayout : current.wireLayout, patch.doc.wires) } : {}),
-      updatedAt:new Date().toISOString()}))
+    setStarted(true);setWorkspace(current=>applyFreestyleWorkspaceUpdate(current,patch))
+    return true
   }
   const updateDoc = (next: CircuitDocV2) => update({ doc: next })
+
+  function changePartValue(id: string, value: CircuitDocV2['parts'][number]['value']) {
+    const result = setPartValue(doc, id, value)
+    if (result.doc === doc) {
+      setNotice((result.issues.find(issue => issue.severity === 'error') ?? result.issues[0])?.message ?? 'Không thể đổi trị số.')
+      return false
+    }
+    return updateDoc(result.doc) === true
+  }
 
   function selectParts(ids: string[]) {
     setSelection(ids)
     setSelectedPartId(ids.at(-1) ?? null)
     setSelectedWireId(null)
+    setInspectedPartId(null)
+    setInspectedEndpointKey('')
   }
 
   function choosePart(id: string, extend = false) {
@@ -335,16 +482,39 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     selectParts(current.includes(id) ? current.filter(item=>item!==id) : [...current,id])
   }
 
+  function selectAssemblyWire(id: string) {
+    selectParts([])
+    selectBenchWire(id)
+  }
+
+  function selectBenchWire(id: string) {
+    inspectEndpoint('')
+    inspectBoardFeature(null)
+    setSelectedWireId(id)
+  }
+
+  function removeBenchWire(id: string) {
+    if (updateWireDoc(removeWire(doc, id).doc)) setSelectedWireId(null)
+  }
+
+  function changeBenchWireRole(id: string, role: NonNullable<CircuitDocV2['wires'][number]['role']>) {
+    updateWireDoc(setWireRole(doc, id, role).doc)
+  }
+
   function replayCircuit(direction: 'undo' | 'redo') {
     const result = takeCircuitHistory(editorHistory,workspace,direction)
     if (!result) return
+    const restoredSeat = result.entry.doc.parts.find(part => part.boardSeat)?.boardSeat
+    const mapped = result.entry.pinMap ?? (isC49VersionedSeat(restoredSeat) && restoredSeat ? { ...pinMap, ledOut: restoredSeat.pinMap.ledOut } : pinMap)
+    const pristineSample = workspace.sampleId && code === sampleCode(workspace.sampleId, boardId, language, pinMap)
+    const restoredCode = pristineSample && result.entry.sampleId ? sampleCode(result.entry.sampleId, boardId, language, mapped) : undefined
+    const sameMapping = SIGNAL_PINS.every(signal => mapped[signal] === pinMap[signal])
+    if(!update({ ...result.entry, doc: updateC49PinMap(result.entry.doc, mapped), pinMap: mapped, ...(restoredCode !== undefined ? { code: restoredCode } : {}) }, {historyReplay:true,renderOnly:result.entry.doc===storedDoc && sameMapping}))return
     setEditorHistory(result.history)
     selectParts([])
-    setSelectedWireId(null);setPendingEndpoint(null);setWireHistory([])
+    setSelectedWireId(null);setPendingWire(null);setWireHistory([])
     setSeatColumn(null)
-    const restoredSeat = result.entry.doc.parts.find(part => part.boardSeat)?.boardSeat
-    const mapped = restoredSeat?.profile === C49_R2 ? { ...pinMap, ledOut: restoredSeat.pinMap.ledOut } : pinMap
-    update({ ...result.entry, doc: updateC49PinMap(result.entry.doc, mapped), pinMap: mapped }, {historyReplay:true,renderOnly:result.entry.doc===doc})
+    setMovingPartId(null)
     setNotice(direction==='undo'?'Đã hoàn tác thay đổi mạch.':'Đã làm lại thay đổi mạch.')
   }
 
@@ -353,18 +523,32 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     const result = editParts(doc,ids,action)
     if (result.error) { setNotice(result.error); return }
     if (result.doc===doc) return
-    updateDoc(result.doc)
-    selectParts(result.ids)
+    if (updateDoc(result.doc)) {
+      setMovingPartId(null)
+      selectParts(result.ids)
+    }
   }
 
   function benchKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || (event.target instanceof Element && event.target.closest('dialog[open]'))) return
     if (expanded && event.key==='Escape') { event.preventDefault();setExpanded(false);expandButton.current?.focus();return }
     if (expanded && event.key==='Tab') {
-      const items=[...event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),a,input,select,textarea,[tabindex="0"]')].filter(el=>el.getClientRects().length>0)
-      const first=items[0],last=items.at(-1)
-      if(event.shiftKey&&(document.activeElement===first||document.activeElement===event.currentTarget)){event.preventDefault();last?.focus()}
-      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+      const controls = [...event.currentTarget.querySelectorAll<HTMLElement | SVGElement>(
+        'button, a[href], input, select, textarea, summary:first-of-type, [tabindex]',
+      )]
+      const isTabStop = (control: HTMLElement | SVGElement) => control.tabIndex >= 0 && !control.matches(':disabled') &&
+        !control.closest('[inert], details:not([open]) > :not(summary:first-of-type)') &&
+        control.getClientRects().length > 0 && getComputedStyle(control).visibility === 'visible'
+      const ordered = event.shiftKey ? controls : controls.reverse()
+      const boundary = ordered.find(isTabStop)
+      if (document.activeElement === boundary || (event.shiftKey && document.activeElement === event.currentTarget)) {
+        const oppositeBoundary = ordered.reverse().find(isTabStop)
+        if (oppositeBoundary) {
+          event.preventDefault()
+          oppositeBoundary.focus()
+          return
+        }
+      }
     }
     if (readOnly || event.altKey || (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable="true"]'))) return
     const key=event.key.toLowerCase(), mod=event.ctrlKey||event.metaKey
@@ -372,7 +556,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     if (mod && key==='d' && selectedPartId) { event.preventDefault();changeSelected('duplicate');return }
     if (mod) return
     if (key==='?') { event.preventDefault();setShortcutHelp(previous=>!previous);return }
-    if (key==='delete' && selectedWireId) { event.preventDefault();updateWireDoc(removeWire(doc,selectedWireId).doc);setSelectedWireId(null);return }
+    if (key==='delete' && selectedWireId) { event.preventDefault();removeBenchWire(selectedWireId);return }
     if (!selectedPartId) return
     if (key==='delete'||key==='r') { event.preventDefault();changeSelected(key==='delete'?'remove':'rotate');return }
     const directions: Record<string,{column:number;row:number}> = {arrowleft:{column:-1,row:0},arrowright:{column:1,row:0},arrowup:{column:0,row:-1},arrowdown:{column:0,row:1}}
@@ -406,10 +590,36 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     } finally { setShareBusy(false) }
   }
 
-  function updateWireDoc(next: CircuitDocV2) {
-    if (next === doc || JSON.stringify(next.wires) === JSON.stringify(doc.wires)) return
-    setWireHistory(current => pushWireHistory(current, doc, workspace.wireLayout))
-    update({ doc: next }, { wireAction: true })
+  function updateWireDoc(next: CircuitDocV2,nextFaces?:J5WireContactFaces) {
+    const faces=arguments.length>1?nextFaces:reconcileJ5WireContactFaces(workspace.wireContactFaces,doc,next)
+    if ((next === doc || JSON.stringify(next.wires) === JSON.stringify(doc.wires))&&JSON.stringify(faces)===JSON.stringify(workspace.wireContactFaces)) return false
+    const issue=j5R21WorkspaceIssue(workspace)??j5PresentationIssue??j5VerifiedWireEditIssue({...workspace,doc},next,faces,j5Live.get)
+    if(issue){setNotice(issue);return false}
+    if(!update({doc:next,wireContactFaces:faces},{wireAction:true}))return false
+    setWireHistory(current => pushWireHistory(current, doc, workspace.wireLayout,workspace.wireContactFaces))
+    return true
+  }
+
+  function facesForEdit(next:CircuitDocV2,id:string,choices:Partial<Record<'from'|'to',J5ContactChoiceR21>>){
+    return j5FacesForWireEdit(workspace.wireContactFaces,doc,next,id,choices)
+  }
+
+  function editBenchWireEndpoint(id: string, end: 'from' | 'to', endpoint: CircuitEndpointV2, choice?: J5ContactChoiceR21) {
+    const wire = doc.wires.find(item => item.id === id)
+    const fixedEnd = wire?.[end === 'from' ? 'to' : 'from']
+    if (fixedEnd && wireContactId(fixedEnd) === wireContactId(endpoint)) {
+      setNotice('Hai đầu dây cần cắm vào hai điểm khác nhau. Chọn điểm mới để đổi đầu dây.')
+      return false
+    }
+    const result = editWireEndpoint(doc, id, end, endpoint)
+    if (result.doc === doc && !choice) {
+      setNotice((result.issues.find(issue => issue.severity === 'error') ?? result.issues[0])?.message ?? 'Không thể chuyển đầu dây.')
+      return false
+    }
+    if (!updateWireDoc(result.doc, facesForEdit(result.doc, id, choice ? { [end]: choice } : {}))) return false
+    setPendingWire(null)
+    setNotice(`Đã chuyển đầu dây ${id}.`)
+    return true
   }
 
   function changeWireBend(id: string, bend: WireBend | null) {
@@ -418,17 +628,17 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     const wireLayout = { ...workspace.wireLayout }
     if (bend) wireLayout[id] = bend
     else delete wireLayout[id]
-    setWireHistory(current => pushWireHistory(current, doc, workspace.wireLayout))
-    update({ wireLayout: readWireLayout(wireLayout, doc.wires) }, { wireAction: true, renderOnly: true })
+    if(!update({ wireLayout: readWireLayout(wireLayout, doc.wires) }, { wireAction: true, renderOnly: true }))return
+    setWireHistory(current => pushWireHistory(current, doc, workspace.wireLayout,workspace.wireContactFaces))
   }
 
   function undoWire() {
     const previous = wireHistory.at(-1)
     if (!previous) return
     const renderOnly = previous.doc === doc
+    if(!update({ ...(renderOnly ? {} : { doc: previous.doc }), wireLayout: previous.wireLayout,wireContactFaces:previous.wireContactFaces }, { wireAction: true, renderOnly }))return
     setWireHistory(current => current.slice(0, -1))
-    update({ ...(renderOnly ? {} : { doc: previous.doc }), wireLayout: previous.wireLayout }, { wireAction: true, renderOnly })
-    setSelectedWireId(null);setPendingEndpoint(null)
+    setSelectedWireId(null);setPendingWire(null)
     setNotice('Đã hoàn tác thao tác dây gần nhất. Code giữ nguyên. Lịch sử tối đa 30 thao tác trong phiên này.')
   }
 
@@ -461,7 +671,18 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   function archiveBeforeReplace(previous = workspace, originalRaw?: string): boolean {
     if (!previous.doc.parts.length && !previous.doc.breadboards.length && !previous.code) return true
     try {
-      const archived = archiveFreestyleReplacement(getBrowserStorage('localStorage'), originalRaw ?? JSON.stringify(previous))
+      const storage=getBrowserStorage('localStorage')
+      if(previous.nanoEveryR26Upgrade?.state==='review'&&(isVolatileStorage(storage)||!archiveFreestyleReplacement(storage,previous.nanoEveryR26Upgrade.originalRaw).ok)){
+        setSessionOnly(true);setNotice('Chưa sao lưu được bản gốc Nano Every. Tải bản gốc trước khi đổi bàn.');return false
+      }
+      if(previous.xiaoS3Upgrade?.state==='review'&&(isVolatileStorage(storage)||!preserveXiaoS3ReviewOriginal(storage,previous))){setSessionOnly(true);setNotice('Chưa sao lưu được bản gốc R13. Tải dữ liệu trước khi đổi bàn.');return false}
+      if(previous.xiaoC3AuxUpgrade?.state==='review' && (isVolatileStorage(storage)||!preserveXiaoC3AuxReviewOriginal(storage,previous))){setSessionOnly(true);setNotice('Chưa sao lưu được bản gốc R6. Tải dữ liệu trước khi đổi bàn.');return false}
+      if(previous.arduinoR8Upgrade?.state==='review'&&(isVolatileStorage(storage)||!preserveArduinoR8ReviewOriginal(storage,previous))){setSessionOnly(true);setNotice('Chưa sao lưu được bản gốc R8. Tải dữ liệu trước khi đổi bàn.');return false}
+      if(previous.arduinoR11Upgrade?.state==='review'&&(isVolatileStorage(storage)||!preserveArduinoR11ReviewOriginal(storage,previous))){setSessionOnly(true);setNotice('Chưa sao lưu được bản gốc R11. Tải dữ liệu trước khi đổi bàn.');return false}
+      if(previous.xiaoC3Upgrade?.state==='review' && (isVolatileStorage(storage) || !preserveXiaoC3ReviewOriginal(storage,previous))){
+        setSessionOnly(true);setNotice('Chưa sao lưu được dữ liệu gốc của phiên rà soát R5. Tải dữ liệu gốc và bản sao trước khi đổi bàn.');return false
+      }
+      const archived = archiveFreestyleReplacement(storage, originalRaw ?? JSON.stringify(previous))
       if (archived.ok) return true
       if ('reason' in archived && archived.reason === 'archive-limit') {
         setDraftsOpen(true)
@@ -472,6 +693,143 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     setSessionOnly(true);setNotice('Chưa sao lưu được công việc hiện tại nên chưa thay mạch. Mở Bản nháp để tải file trước.')
     return false
   }
+  function currentDraftForReview(): string {
+    const currentRaw = JSON.stringify(workspace)
+    const savedRaw = lastSavedRaw.current
+    const saved = savedRaw && parseFreestyleWorkspace(savedRaw)
+    const current = saved && parseFreestyleWorkspace(currentRaw)
+    // Preserve the original file bytes only if the entire open draft still matches.
+    return saved && current && JSON.stringify(saved) === JSON.stringify(current) ? savedRaw : currentRaw
+  }
+  function beginMappingReview() {
+    stop()
+    const result=previewXiaoC3Upgrade(workspace,currentDraftForReview())
+    if(!result.workspace){setNotice(result.error!);return}
+    reviewSaveState.current={allowed:saveAllowed.current,attempted:saveAttempted.current}
+    saveAllowed.current=false
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([])
+    setView('breadboard');setNotice('Đang sửa bản sao R5 trong phiên. Bản gốc chưa đổi; chưa chạy hoặc tự lưu cho tới khi chấp nhận.')
+  }
+  function beginS3Review(){
+    stop()
+    const result=previewXiaoS3Upgrade(workspace,currentDraftForReview())
+    if(!result.workspace){setNotice(result.error!);return}
+    reviewSaveState.current={allowed:saveAllowed.current,attempted:saveAttempted.current};saveAllowed.current=false
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([]);setView('breadboard')
+    setNotice('Bản sao R13 đang rà soát; bản gốc chưa đổi, chưa tự lưu hoặc chạy.')
+  }
+  function beginAuxiliaryReview(){
+    stop()
+    const result=previewXiaoC3AuxUpgrade(workspace,currentDraftForReview())
+    if(!result.workspace){setNotice(result.error!);return}
+    reviewSaveState.current={allowed:saveAllowed.current,attempted:saveAttempted.current};saveAllowed.current=false
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([]);setView('breadboard')
+    setNotice('Bản sao R6 đang rà soát; bản R5 gốc và dây vẫn giữ nguyên, chưa tự lưu hoặc chạy.')
+  }
+  function cancelMappingReview() {
+    const recovery=nanoReview?workspace.nanoEveryR26Upgrade:j5Review?workspace.j5R21Upgrade:s3Review?workspace.xiaoS3Upgrade:annularReview?workspace.arduinoR11Upgrade:arduinoReview?workspace.arduinoR8Upgrade:auxiliaryReview?workspace.xiaoC3AuxUpgrade:workspace.xiaoC3Upgrade
+    const original=recovery && parseFreestyleWorkspace(recovery.originalRaw)
+    if(!original){setNotice('Chưa đọc được bản gốc; hãy tải dữ liệu gốc trước khi đóng.');return}
+    stop()
+    if(nanoReview||j5Review){
+      // Cancel is a session transition, even after importing another review.
+      // A later deliberate edit may archive/re-enable saving through update().
+      saveAllowed.current=false;saveAttempted.current=false;reviewSaveState.current=null
+      setSessionOnly(true)
+    }else{saveAllowed.current=reviewSaveState.current?.allowed??false;saveAttempted.current=reviewSaveState.current?.attempted??false}
+    setWorkspace(original);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([])
+    setNotice(nanoReview?'Đã mở lại bản gốc Nano Every trong phiên.':j5Review?'Đã mở bản gốc J5 trong phiên; bản đang lưu không bị ghi đè.':s3Review?'Đã hủy bản sao R13; dữ liệu gốc được giữ nguyên.':annularReview?'Đã hủy bản sao R11; dữ liệu gốc được giữ nguyên.':arduinoReview?'Đã hủy bản sao R8; dữ liệu gốc được giữ nguyên.':auxiliaryReview?'Đã hủy bản sao R6; bản R5 gốc được giữ nguyên.':'Đã hủy bản sao R5; bản gốc được giữ nguyên.')
+  }
+  function adoptMappingReview() {
+    let result:ReturnType<typeof persistXiaoC3Adoption>
+    try{
+      const storage=getBrowserStorage('localStorage')
+      if(isVolatileStorage(storage)){setSessionOnly(true);setNotice('Trình duyệt chặn lưu dữ liệu: bản sao chỉ còn trong phiên rà soát. Tải bản nháp trước khi đóng; chưa chấp nhận hoặc ghi đè bản gốc.');return}
+      result=nanoReview?persistNanoEveryR26Adoption(storage,storageKey,lastSavedRaw.current,workspace,mappingReviewed):j5Review?persistJ5R21Adoption(storage,storageKey,lastSavedRaw.current,workspace,mappingReviewed):s3Review?persistXiaoS3Adoption(storage,storageKey,lastSavedRaw.current,workspace,mappingReviewed):annularReview?persistArduinoR11Adoption(storage,storageKey,lastSavedRaw.current,workspace,mappingReviewed):arduinoReview?persistArduinoR8Adoption(storage,storageKey,lastSavedRaw.current,workspace,mappingReviewed):auxiliaryReview?persistXiaoC3AuxAdoption(storage,storageKey,lastSavedRaw.current,workspace,mappingReviewed):persistXiaoC3Adoption(storage,storageKey,lastSavedRaw.current,workspace,mappingReviewed)
+    }catch{setNotice('Bộ nhớ trình duyệt không khả dụng. Bản gốc và phiên rà soát vẫn được giữ; hãy tải tệp.');return}
+    if(!result.workspace || !result.raw){setNotice(result.error!);return}
+    lastSavedRaw.current=result.raw;saveAllowed.current=true;saveAttempted.current=true
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([]);setSessionOnly(false)
+    setNotice('Đã chấp nhận bản sao có định danh mới. Dữ liệu gốc còn trong bản sao và kho Bản nháp; lưu trên trình duyệt này, có thể bị xóa bởi trình duyệt.')
+  }
+  function downloadMappingOriginal() {
+    downloadRawOriginal(workspace.xiaoC3Upgrade?.originalRaw ?? lastSavedRaw.current ?? JSON.stringify(workspace))
+  }
+  function downloadAuxiliaryOriginal(){downloadRawOriginal(workspace.xiaoC3AuxUpgrade?.originalRaw ?? JSON.stringify(workspace))}
+  const testPadUpgradeTarget = arduinoTestPadTarget(workspace.boardId)
+  const testPadRevision = testPadUpgradeTarget?.revision
+  function beginR38Copy() {
+    const candidate = previewArduinoTestPads(workspace, lastSavedRaw.current)
+    if (candidate.error) {
+      setNotice(candidate.error)
+      return
+    }
+    setR38Preview(candidate)
+  }
+
+  function confirmR38Copy() {
+    if (!r38Preview) return
+    const storage = getBrowserStorage('localStorage')
+    if (isVolatileStorage(storage)) {
+      setNotice('Trình duyệt chưa cho lưu dữ liệu. Bản nháp gốc vẫn được giữ nguyên.')
+      return
+    }
+    const result = saveArduinoTestPadCopy(storage, storageKey, r38Preview, workspace)
+    if (!result.workspace || !result.raw) {
+      setNotice(result.error ?? ('Chưa lưu được bản sao ' + testPadRevision + '.'))
+      return
+    }
+    stop()
+    lastSavedRaw.current = result.raw
+    saveAllowed.current = true
+    saveAttempted.current = true
+    setWorkspace(result.workspace)
+    setR38Preview(undefined)
+    setEditorHistory(emptyCircuitHistory())
+    setWireHistory([])
+    setSessionOnly(false)
+    setPendingWire(null)
+    setInspectedEndpointKey('')
+    setBoardFeatureSelection(null)
+    setView('breadboard')
+    setNotice('Đã lưu bản sao ' + testPadRevision + ' với định danh mới. Bản gốc còn trong Bản nháp của trình duyệt này.')
+  }
+  function beginArduinoR8Review(){
+    stop()
+    const result=previewArduinoR8Upgrade(workspace,currentDraftForReview())
+    if(!result.workspace){setNotice(result.error!);return}
+    reviewSaveState.current={allowed:saveAllowed.current,attempted:saveAttempted.current};saveAllowed.current=false
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([]);setView('breadboard')
+    setNotice('Bản sao R8 đang rà soát; chưa tự lưu hay chạy. Bộ chân và dữ liệu gốc được giữ riêng.')
+  }
+  function beginArduinoR11Review(){
+    stop()
+    const result=previewArduinoR11Upgrade(workspace,currentDraftForReview())
+    if(!result.workspace){setNotice(result.error!);return}
+    reviewSaveState.current={allowed:saveAllowed.current,attempted:saveAttempted.current};saveAllowed.current=false
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([]);setView('breadboard')
+    setNotice('Bản sao R11 đang rà soát; dữ liệu gốc, bộ chân R8 và dây được giữ nguyên, chưa tự lưu hay chạy.')
+  }
+  function beginNanoEveryReview(){
+    stop()
+    const result=previewNanoEveryR26Upgrade(workspace,currentDraftForReview())
+    if(!result.workspace){setNotice(result.error!);return}
+    reviewSaveState.current={allowed:saveAllowed.current,attempted:saveAttempted.current}
+    saveAllowed.current=false
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([]);setView('breadboard')
+  }
+  function beginJ5R21Review(){
+    stop()
+    const result=previewJ5R21Upgrade(workspace,currentDraftForReview())
+    if(!result.workspace){setNotice(result.error!);return}
+    reviewSaveState.current={allowed:saveAllowed.current,attempted:saveAttempted.current};saveAllowed.current=false
+    setWorkspace(result.workspace);setMappingReviewed(false);setEditorHistory(emptyCircuitHistory());setWireHistory([]);setView('breadboard')
+    setNotice('Bản sao J5 R21 đang rà soát; chưa tự lưu, nối dây mới hoặc chạy. Bản gốc giữ nguyên.')
+  }
+  function downloadRawOriginal(raw:string,fileName='mach-mo-xiao-c3-original.json') {
+    const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+    const anchor=document.createElement('a');anchor.href=url;anchor.download=fileName;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
   function setBreadboard(spec: BreadboardSpec) {
     setSeatColumn(null)
     if (doc.breadboards[0]?.spec === spec) return
@@ -479,7 +837,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     if (!reuse && !archiveBeforeReplace()) return
     stop()
     setCoupledFrame(undefined)
-    setSelectedWireId(null); setSelectedPartId(null); setInspectedEndpointKey(''); setPendingEndpoint(null); setMovingPartId(null)
+    setSelectedWireId(null); setSelectedPartId(null); setInspectedEndpointKey(''); setPendingWire(null); setMovingPartId(null)
     if (reuse) updateDoc(withFreestyleBreadboard(doc,spec))
     else {
       const next = blankFreestyleWorkspace()
@@ -500,6 +858,10 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
 
   async function run(wired?: CoupledHexRun) {
     stop()
+    const j5Issue=boardContactRuntimeIssue(doc)
+    if(j5Issue){setNotice(j5Issue);return}
+    if(mappingBlocked){setNotice(mappingBlocked);return}
+    if (board.inspectionOnly) { setNotice(board.limitation); return }
     if (!boardId || (!wired && !code.trim())) return
     if (!seatR2 && (getA6Board(boardId) || getA7Board(boardId) || getA8Board(boardId)
       || boardId === 'stm32-nucleo-l476rg' || boardId === 'esp32-devkitm-1'
@@ -507,7 +869,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     setCoupledMode(Boolean(wired))
     setCoupledFrame(undefined)
     const runId=generation.current
-    setTracePopout(view !== 'wave')
+    setTracePopout(false)
     traceCapture.current++
     setPreparing(true);traceRef.current=[];setTrace([])
     setError(undefined)
@@ -525,9 +887,9 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     let active = true
     const request = new AbortController()
     compilerRequest.current = request
-    const startingCircuit = evaluateFreestyleCircuit(doc, pinMap, undefined, controls, boardId)
+    const startingCircuit = evaluateFreestyleCircuit(doc, pinMap, undefined, controls, boardId, netIndex)
     const controller = await startFreestyleRun({
-      boardId, language, code, tools: checked, signal: request.signal,
+      boardId, language, code, tools: checked, signal: request.signal,circuit:doc,workspace,
       inputs: startingCircuit.inputs.filter(input => input.source !== 'hở mạch'),
       peripherals: startingCircuit.peripherals,
       bootrom: importedBootrom,
@@ -550,6 +912,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     if (!controller) { setRunning(false); return }
     controllerRef.current = controller
     setRunning(true)
+    setStep('observe')
   }
 
   // Apply catalog links once. A sample link selects the preset without changing the circuit.
@@ -589,7 +952,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
         setSelectedWireId(null)
         setControls(chosenA1?.controls ?? {})
         const firmwareFixture = fixedFirmware ?? chosenA1
-        update({ doc: chosen.doc, boardId: fixedFirmware?.boardId ?? (chosenA1 ? a1BoardId : ''), code: '', wireLayout: undefined, sampleId: undefined,
+        update({ ...blankFreestyleWorkspace(), doc: chosen.doc, boardId: fixedFirmware?.boardId ?? (chosenA1 ? a1BoardId : ''), code: '', wireLayout: undefined, sampleId: undefined,
           ...(firmwareFixture ? { pinMap: firmwareFixture.pinMap, language: 'cpp' as const } : {}) })
         revealMobileCircuit()
         setView('schematic')
@@ -620,8 +983,9 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     }
     let intended=workspace,changed=false
     if(boardParam){
-      const canonicalBoard = getFreestyleBoardId(boardParam)
-      if(canonicalBoard){intended=workspaceWithFreestyleBoard(intended,canonicalBoard);changed=true;setStep('board')}
+      const requestedBoard = getFreestyleBoardId(boardParam) ?? (getBenchBoardProfile(boardParam) ? boardParam : undefined)
+      const canonicalBoard = requestedBoard === 'stm32-nucleo-f401re' ? 'stm32-nucleo' : requestedBoard
+      if(canonicalBoard){const selected=workspaceWithLatestFreestyleBoard(intended,canonicalBoard);if(selected!==intended){intended=selected;changed=true}setStep('board')}
       else setNotice(`Board ${boardParam.slice(0,100)} chưa có trên bàn tự do; không đổi mạch hiện tại.`)
     }
     const canonicalPart = partParam && (placeableParts.some(item=>item.id===partParam) ? partParam : getFreestylePartId(partParam))
@@ -642,7 +1006,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   }, [searchParams])
 
   function revealMobileCircuit() {
-    if (!panelOpen || !window.matchMedia('(max-width: 767px)').matches) return
+    if (!panelOpen || !window.matchMedia('(max-width: 767px)').matches) return false
     setView('breadboard')
     setTracePopout(false)
     setPanelOpen(false)
@@ -650,13 +1014,17 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       stageRef.current?.focus({ preventScroll: true })
       workbarRef.current?.scrollIntoView({ block: 'start' })
     })
+    return true
   }
 
   function chooseBoard(nextId: string, reveal: boolean) {
     setSeatColumn(null)
+    if (boardId && boardId !== nextId && (getFreestyleBoard(nextId).inspectionOnly && doc.wires.length || doc.parts.some(part => part.boardProfile && doc.wires.some(wire => [wire.from, wire.to].some(end => end.kind === 'pin' && end.partId === part.id && !Object.hasOwn(part.boardProfile!.aliases,end.pinId)))))) {
+      setNotice('Mạch đang có dây theo chân vật lý của board này. Lưu bản nháp rồi mở bàn trống để đổi board; dây hiện tại được giữ nguyên.'); return
+    }
     if(boardId && boardId!==nextId && !archiveBeforeReplace())return
-    const next=workspaceWithFreestyleBoard(workspace,nextId)
-    update(next)
+    const next=workspaceWithLatestFreestyleBoard(workspace,nextId)
+    if(next!==workspace)update(next)
     if (reveal) {
       if (window.matchMedia('(max-width: 767px)').matches) setStep('parts')
       revealMobileCircuit()
@@ -665,16 +1033,18 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   }
 
   function loadSample(id: FreestyleSampleId) {
+    if(board.inspectionOnly){setNotice(board.limitation);return}
     if(!boardId){setNotice('Chọn board trước khi dựng mạch mẫu.');setStep('board');return}
     if(!archiveBeforeReplace())return
     stop()
-    const { doc: sampleDoc, pinMap: samplePins } = buildSampleCircuit(id, boardId)
+    const { doc: sampleDoc, pinMap: samplePins } = defaultFreestyleWorkspace(boardId,id)
     setControls({})
-    setSelectedPartId(null)
-    setSelectedWireId(null)
+    selectParts([])
     const nextLanguage=sampleLanguage(id,language)
     update({ doc: sampleDoc, wireLayout: undefined, pinMap: samplePins, sampleId: id, language:nextLanguage, code: sampleCode(id, boardId, nextLanguage, samplePins) })
     const sample=findFreestyleSample(id)
+    setDiagramRevision(value => value + 1)
+    revealMobileCircuit()
     setNotice(`Đã dựng mạch mẫu “${sample?.title}”. Bấm ▶ Chạy để xem.`)
   }
 
@@ -695,7 +1065,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   }
 
   function startBoardSeat() {
-    setPendingEndpoint(null)
+    setPendingWire(null)
     setMovingPartId(null)
     setInspectedEndpointKey('')
     setSeatColumn(String(boardSeat?.column ?? fit?.defaultColumn ?? ''))
@@ -703,15 +1073,23 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   }
 
   function applyBoardSeat(column: number | null) {
+    if(column!==null&&nanoActive&&doc.wires.some(wire=>[wire.from,wire.to].some(end=>
+      end.kind==='pin'&&end.partId===j5BoardPart?.id&&nanoEveryR26Contact(boardId,end.pinId,j5BoardPart.boardProfile)))){
+      setNotice('Tháo dây ở pad mặt dưới Nano Every trước khi cắm board lên breadboard.')
+      return
+    }
     const result = changeC49BoardSeat(workspace, column)
     if (result.error) { setNotice(result.error); return }
     setSeatColumn(null)
     setInspectedEndpointKey('')
-    if (result.doc !== doc) update({ doc: result.doc, ...(result.pinMap ? { pinMap: result.pinMap } : {}) })
+    if (result.doc !== doc) update({ doc: result.doc, ...(result.pinMap ? { pinMap: result.pinMap } : {}), ...(result.code !== undefined ? { code: result.code } : {}) }, {generatedSampleRefresh:result.code !== undefined})
     revealMobileCircuit()
     if (column === null) { setNotice('Đã tháo board. Dây và linh kiện trên breadboard được giữ lại.'); return }
     const jumpers = c49DemoJumperHoles({ boardId, column })
-    setNotice(`Đã cắm ${seatName}. Nối ${jumpers.label} tại ${jumpers.output} và GND tại ${jumpers.ground}.`)
+    const codeNotice = result.pinMap ? result.code !== undefined
+      ? ' Code mẫu đã cập nhật theo chân LED đang cắm.'
+      : ` Chân LED đã đổi từ ${pinMap.ledOut} sang ${result.pinMap.ledOut}; code của bạn được giữ nguyên. Kiểm tra chân xuất trong code trước khi chạy.` : ''
+    setNotice(`Đã cắm ${seatName}. Nối ${jumpers.label} tại ${jumpers.output} và GND tại ${jumpers.ground}.${codeNotice}`)
   }
 
   function addPart(type: string, at?: { col: number; row: number }) {
@@ -736,11 +1114,49 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     addPart(type, hole?.kind === 'grid' ? { col: hole.column, row: rows.indexOf(hole.row) } : undefined)
   }
 
-  function beginMovePart(id: string) {
+  function beginMovePart(id: string, targetView: 'breadboard' | '3d' = 'breadboard') {
     selectParts([id])
-    setPendingEndpoint(null)
+    setPendingWire(null)
+    setInspectedEndpointKey('')
+    setSeatColumn(null)
     setMovingPartId(id)
+    if (targetView === '3d') {
+      setTracePopout(false)
+      setPanelOpen(false)
+    } else if (!revealMobileCircuit()) {
+      setView('breadboard')
+      setTracePopout(false)
+      requestAnimationFrame(() => stageRef.current?.focus({ preventScroll: true }))
+    }
     setNotice(`Chọn một lỗ breadboard để chuyển ${id} tới đó.`)
+  }
+
+  function cancelMove() {
+    setSeatColumn(null)
+    setMovingPartId(null)
+    setNotice('Đã hủy di chuyển.')
+  }
+
+  function placeMovingPart(holeId: string) {
+    if (!movingPartId) return
+    const hole = parseHole(holeId, doc.breadboards[0]?.spec)
+    if (hole?.kind !== 'grid') {
+      setNotice('Chọn lỗ trong vùng a–j của breadboard để chuyển linh kiện.')
+      return
+    }
+    if (boardSeat && c49HoleCovered(boardSeat, hole)) {
+      setNotice('Lỗ này nằm dưới board. Chọn lỗ trống bên ngoài thân board.')
+      return
+    }
+    const result = movePart(doc, movingPartId, { col: hole.column, row: rows.indexOf(hole.row) })
+    if (result.error) {
+      setNotice(result.error)
+      return
+    }
+    if (updateDoc(result.doc)) {
+      setMovingPartId(null)
+      setNotice(`Đã chuyển ${movingPartId} tới ${hole.column}${hole.row}.`)
+    }
   }
 
   function removeSelectedPart(id: string) {
@@ -750,7 +1166,25 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     setNotice(`Đã xóa ${id} và các dây nối trực tiếp vào linh kiện.`)
   }
 
-  function selectEndpoint(endpoint: CircuitEndpointV2) {
+  function cancelPendingWire() {
+    if (pendingEndpoint) setNotice('Đã hủy nối dây.')
+    setPendingWire(null)
+  }
+
+  function wireContactId(endpoint: CircuitEndpointV2): string {
+    if (endpoint.kind === 'pin' && endpoint.partId === j5BoardPart?.id) {
+      const pinId = j5BoardPart.boardProfile?.aliases[endpoint.pinId]
+      if (pinId) return circuitEndpointId({ ...endpoint, pinId })
+    }
+    return circuitEndpointId(endpoint)
+  }
+
+  function selectEndpoint(endpoint: CircuitEndpointV2, choice?: J5ContactChoiceR21, use: 'start-wire' | 'inspect' = 'start-wire') {
+    if(nanoReview){
+      inspectEndpoint(endpoint.kind==='pin'?`${endpoint.partId}:${endpoint.pinId}`:endpoint.holeId)
+      return true
+    }
+    if(legacyC3||legacyS3){inspectEndpoint(endpoint.kind==='pin'?`${endpoint.partId}:${endpoint.pinId}`:endpoint.holeId);return}
     if (pickingSeat) {
       const hole = endpoint.kind === 'hole' ? parseHole(endpoint.holeId, C49_SPEC) : null
       if (hole?.kind === 'grid' && hole.row === fit?.terminalRows[0]
@@ -758,17 +1192,29 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       else setNotice(`Chọn lỗ hàng ${fit?.terminalRows[0]} trong cột ${firstSeatColumn}–${lastSeatColumn}, hoặc nhập cột đầu trong bảng Linh kiện.`)
       return true
     }
+    const nanoPad=endpoint.kind==='pin'&&endpoint.partId===j5BoardPart?.id&&nanoEveryR26Contact(boardId,endpoint.pinId,j5BoardPart.boardProfile)
+    const connectionIssue = endpoint.kind === 'pin'
+      ? boardPinConnectionIssue(doc.parts.find(part => part.id === endpoint.partId), endpoint.pinId)
+        ?? (nanoPad&&!canReachNanoPad(endpoint.partId,endpoint.pinId)?'Pad mặt dưới chưa tiếp cận được. Kiểm tra model đã tải và breadboard không che pad.':undefined)
+      : undefined
+    if (connectionIssue) {
+      setPendingWire(null)
+      inspectEndpoint(endpoint.kind === 'pin' ? endpoint.partId + ':' + endpoint.pinId : endpoint.holeId)
+      if (endpoint.kind === 'pin') { setSelectedPartId(endpoint.partId); setSelection([endpoint.partId]) }
+      setNotice(connectionIssue)
+      return true
+    }
     if (boardSeat && endpoint.kind === 'pin' && endpoint.partId === 'board') {
       const contact = c49Contacts(c49Position(boardSeat)).find(({ id }) => id === endpoint.pinId)
-      setPendingEndpoint(null)
       if (contact) {
+        setPendingWire(null)
         const pinLabel = freestylePresentation(boardId, pinMap, doc).model.pins.find(pin => pin.id === contact.id)?.label ?? contact.fallbackLabel ?? contact.id
-        setInspectedEndpointKey(`board:${contact.id}`)
+        inspectEndpoint(`board:${contact.id}`)
         setNotice(contact.exposedHoleId
           ? `${pinLabel} đã cắm tại ${contact.holeId.slice(4)}. Nối jumper vào lỗ ${contact.exposedHoleId.slice(4)}.`
           : `${pinLabel} đã cắm tại ${contact.holeId.slice(4)}. Hàng này nằm sát mép breadboard.`)
+        return true
       }
-      return true
     }
     if (boardSeat && endpoint.kind === 'hole') {
       const hole = parseHole(endpoint.holeId, C49_SPEC)
@@ -778,35 +1224,102 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       }
     }
     if (movingPartId) {
-      const hole = endpoint.kind === 'hole' ? parseHole(endpoint.holeId,doc.breadboards[0]?.spec) : null
-      if (hole?.kind === 'grid') {
-        const result = movePart(doc, movingPartId, { col: hole.column, row: rows.indexOf(hole.row) })
-        if (result.error) setNotice(result.error)
-        else { updateDoc(result.doc); setNotice(`Đã chuyển ${movingPartId} tới ${hole.column}${hole.row}.`) }
-      } else setNotice('Chọn lỗ trong vùng a–j của breadboard để chuyển linh kiện.')
+      placeMovingPart(endpoint.kind === 'hole' ? endpoint.holeId : '')
       return true
     }
-    setPendingEndpoint(endpoint)
-    setInspectedEndpointKey(endpoint.kind === 'pin' ? `${endpoint.partId}:${endpoint.pinId}` : endpoint.holeId)
+    if (use === 'start-wire') {
+      const proof: PendingWire['proof'] = isJ5R21Endpoint(doc, endpoint) ? { kind: 'j5', token: j5Live.token, choice }
+        : nanoPad ? { kind: 'nano', identity: nanoIdentity, view } : undefined
+      setPendingWire({ endpoint, proof })
+    }
+    inspectEndpoint(endpoint.kind === 'pin' ? `${endpoint.partId}:${endpoint.pinId}` : endpoint.holeId)
     if (endpoint.kind === 'pin') {
       setSelectedPartId(endpoint.partId)
       setSelection([endpoint.partId])
     }
   }
 
+  function resolve3DWireEndpoint(key: string, choice?: J5ContactChoiceR21, editing = false): CircuitEndpointV2 | undefined {
+    const separator = key.lastIndexOf(':')
+    const endpoint: CircuitEndpointV2 = key.startsWith('bb1:') ? { kind: 'hole', holeId: key } : { kind: 'pin', partId: key.slice(0, separator), pinId: key.slice(separator + 1) }
+    if (endpoint.kind === 'pin') {
+      const part = doc.parts.find(part => part.id === endpoint.partId)
+      const connectionIssue = boardPinConnectionIssue(part, endpoint.pinId)
+      if (connectionIssue) {
+        if (editing) setNotice(connectionIssue)
+        else selectEndpoint(endpoint, choice)
+        return
+      }
+      if (editing && nanoEveryR26Contact(boardId, endpoint.pinId, part?.boardProfile) && !canReachNanoPad(endpoint.partId, endpoint.pinId)) {
+        setNotice('Pad mặt dưới chưa tiếp cận được. Kiểm tra model đã tải và breadboard không che pad.')
+        return
+      }
+      if (boardSeat && endpoint.partId === 'board') {
+        const contact = c49Contacts(c49Position(boardSeat)).find(pin => pin.id === endpoint.pinId)
+        if (contact?.exposedHoleId) return { kind: 'hole', holeId: contact.exposedHoleId }
+        if (contact) {
+          setNotice('Chân đã cắm và chưa có lỗ jumper trống ở hàng này.')
+          return
+        }
+      }
+    } else if (editing && boardSeat) {
+      const hole = parseHole(endpoint.holeId, C49_SPEC)
+      if (hole?.kind === 'grid' && c49HoleCovered(boardSeat, hole)) {
+        setNotice('Lỗ này nằm dưới board. Chọn lỗ trống bên ngoài thân board.')
+        return
+      }
+    }
+    return endpoint
+  }
+
+  function edit3DWireEndpoint(id: string, end: 'from' | 'to', key: string, choice?: J5ContactChoiceR21) {
+    const endpoint = resolve3DWireEndpoint(key, choice, true)
+    return endpoint ? editBenchWireEndpoint(id, end, endpoint, choice) : false
+  }
+
+  function connect3D(key: string,choice?:J5ContactChoiceR21) {
+    if(staleWireProof){setNotice('Góc xem tiếp điểm đã đổi. Chọn lại đầu dây trong chế độ xem hiện tại.');setPendingWire(null);return}
+    if(legacyC3||legacyS3){setNotice(mappingBlocked!);return}
+    const endpoint = resolve3DWireEndpoint(key, choice)
+    if (!endpoint) return
+    if (!pendingEndpoint) { selectEndpoint(endpoint,choice); setNotice('Đã chọn đầu dây. Chọn chân hoặc lỗ đích, rồi bấm Nối dây tại điểm đó.'); return }
+    if (wireContactId(pendingEndpoint) === wireContactId(endpoint)) {
+      cancelPendingWire()
+      return
+    }
+    const candidate = addFreestyleWire(doc,pendingEndpoint,endpoint,'signal')
+    const wire = candidate === doc ? undefined : candidate.wires.at(-1)
+    if (!wire) { setNotice('Không thể nối hai điểm này.'); return }
+    const result = addWire(doc,wire)
+    if (result.doc === doc) { setNotice(result.issues.find(issue=>issue.severity==='error')?.message ?? 'Không thể nối dây.'); return }
+    if(!updateWireDoc(result.doc,facesForEdit(result.doc,wire.id,{from:pendingJ5Choice,to:choice})))return
+    setPendingWire(null); setSelectedWireId(wire.id); setNotice(`Đã nối ${wire.id} trong3D.`)
+  }
+
   const selectedPart = doc.parts.find(part => part.id === selectedPartId)
   const selectedDefinition = componentRegistry.find(item => item.id === selectedPart?.type)
-  const wiredSignals = useMemo(() => {
-    const index = createNetIndexV2(doc)
-    return SIGNAL_PINS.filter(signal => signal === 'ledOut' || signal === 'input' || (index.netOf(`board:${signal}`)?.wireIds.size ?? 0) > 0)
-  }, [doc])
+  const catalogPart = selectedPart && getCatalogPart(selectedPart.type)
+  const productRoute = useProductRoute()
+  const showPartDetails = Boolean(catalogPart && step === 'parts' && panelOpen)
+  const [PartDetails, setPartDetails] = useState<PartExplorer | null>()
+  useEffect(() => {
+    if (!showPartDetails || PartDetails !== undefined) return
+    let current = true
+    void import('../CatalogPartExplorer').then(
+      ({ CatalogPartExplorer }) => { if (current) setPartDetails(() => CatalogPartExplorer) },
+      () => { if (current) setPartDetails(null) },
+    )
+    return () => { current = false }
+  }, [showPartDetails, PartDetails])
+  const wiredSignals = useMemo(() => SIGNAL_PINS.filter(signal => signal === 'ledOut' || signal === 'input' ||
+    (netIndex.netOf(`board:${signal}`)?.wireIds.size ?? 0) > 0), [netIndex])
 
   const wireSignals = useMemo(() => {
     const map = new Map<string, WireSignalLabel>()
     if (!running) return map
-    const index = createNetIndexV2(doc)
     for (const wire of doc.wires) {
-      const key = wire.from.kind === 'pin' ? index.netOf(`${wire.from.partId}:${wire.from.pinId}`)?.key : index.netOf(wire.from.holeId)?.key
+      const from = wire.from.kind === 'pin' ? `${wire.from.partId}:${wire.from.pinId}` : wire.from.holeId
+      const key = netIndex.netOf(from)?.key
       if (coupledMode) {
         if (!key || !coupledFrame) continue
         const value = coupledFrame.levels[key] ?? 'Z'
@@ -820,7 +1333,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       else map.set(wire.id, { text: level.pwm !== undefined ? `PWM ${Math.round(level.pwm * 100)}%` : level.level === 'high' ? 'HIGH' : 'LOW', tone: level.level === 'high' ? 'high' : 'low', flowing: level.level === 'high' })
     }
     return map
-  }, [doc, evaluation.netLevels, running, coupledMode, coupledFrame])
+  }, [doc, netIndex, evaluation.netLevels, running, coupledMode, coupledFrame])
 
   const [r4Leds, setR4Leds] = useState<{ doc: typeof doc; lit: string[] }>()
   const activeR4 = r4Leds?.doc===doc ? r4Leds.lit : undefined
@@ -845,7 +1358,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const legend: FlowLegendEntry[] = useMemo(() => [...wireSignals.entries()].filter(([, label]) => label.tone === 'high' || label.tone === 'low').slice(0, 8).map(([wireId, label]) => ({ wireId, label: `${wireId} · ${label.text}`, signal: label.tone === 'high' ? 'high' : 'low', direction: 'none' })), [wireSignals])
   const outputPins = pins ? Object.entries(pins).filter(([, state]) => state.mode === 'output').map(([pin, state]) => ({ pin: Number(pin), ...state })).sort((a, b) => a.pin - b.pin) : []
   const lineCount = code.split('\n').length
-  const motorProtection = useMemo(() => getMotorProtection(doc), [doc])
+  const motorProtection = useMemo(() => getMotorProtection(doc, netIndex), [doc, netIndex])
   const visibleParts = placeableParts.filter(part => !partFilter || `${part.label} ${part.category}`.toLowerCase().includes(partFilter.toLowerCase()))
   const preferredTracePins = wiredSignals.map(role => pinMap[role])
   if (pendingEndpoint?.kind === 'pin' && doc.parts.some(part => part.id === pendingEndpoint.partId && part.type === 'board')) {
@@ -857,16 +1370,33 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const hasR4 = doc.parts.some(part => getR4PartByType(part.type))
   const hasR5 = doc.parts.some(part => getR5PartByType(part.type))
   const activeSample = findFreestyleSample(workspace.sampleId)
-  const guideEndpoint = (endpoint: CircuitEndpointV2) => endpoint.kind === 'hole' ? endpoint.holeId : `${endpoint.partId}:${endpoint.pinId}`
-  const guideCircuit = {
-    parts: doc.parts.filter(part => part.type !== 'board').length,
-    wires: doc.wires.length,
-    connections: doc.wires.slice(0, 6).map(wire => `${guideEndpoint(wire.from)} ↔ ${guideEndpoint(wire.to)}`),
-  }
+  const guideCircuit = useMemo(() => {
+    const describeEndpoint = (endpoint: CircuitEndpointV2) => {
+      if (endpoint.kind === 'hole') {
+        const hole = parseHole(endpoint.holeId, doc.breadboards[0]?.spec)
+        if (!hole) return 'Lỗ breadboard chưa xác định'
+        if (hole.kind === 'grid') return `Breadboard lỗ ${hole.column}${hole.row}`
+        return `Breadboard ray ${hole.rail.startsWith('T') ? 'trên' : 'dưới'} ${hole.rail.endsWith('+') ? '+' : '−'}, lỗ ${hole.hole}`
+      }
+      const part = doc.parts.find(item => item.id === endpoint.partId)
+      if (!part) return 'Đầu nối chưa xác định'
+      const pin = boardPartPins(part).find(item => item.id === endpoint.pinId)?.label
+      if (part.type === 'board') return `Board ${benchPresentation?.pinLabels[endpoint.pinId] ?? pin ?? 'chân chưa xác định'}`
+      const definition = componentRegistry.find(item => item.id === part.type)
+      const label = part.type === 'resistor' ? 'Điện trở' : definition?.label ?? 'Linh kiện'
+      return `${label} ${pin ?? 'chân chưa xác định'}`
+    }
+    return {
+      parts: doc.parts.filter(part => part.type !== 'board').length,
+      wires: doc.wires.length,
+      connections: doc.wires.slice(0, 6).map(wire => `${describeEndpoint(wire.from)} ↔ ${describeEndpoint(wire.to)}`),
+    }
+  }, [doc, benchPresentation])
   const oldEsp32Sample = boardId === 'esp32-devkit' && pinMap.input >= 34
     && (workspace.sampleId === 'button-led' || workspace.sampleId === 'keypad-five' || workspace.sampleId === 'dht-demo')
   const pythonAvailable = Boolean(importedBootrom || useLocalRuntime && tools?.rp2040Bootrom)
-  const runBlockedReason = !boardId ? 'Chọn board trước khi chạy hoặc dựng mạch mẫu.'
+  const runBlockedReason = mappingBlocked ?? boardContactRuntimeIssue(doc) ?? (!boardId ? 'Chọn board trước khi chạy hoặc dựng mạch mẫu.'
+    : board.inspectionOnly ? board.limitation
     : seatR2 && !isFixedFirmwareFixture ? (code.trim() ? '' : 'Viết code Arduino C++ để chạy mạch LED.')
     : getA8Board(boardId) && !canOpenFirmwareFixture() ? 'Mạch UNO R4 A8 chạy trên bản local.'
     : getA7Board(boardId) && !canOpenFirmwareFixture() ? 'Mạch STM32 A7 chạy trên bản local.'
@@ -880,14 +1410,15 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     : a6OnlyBoard ? 'Mở mạch mẫu A6 từ thư viện Board để chạy firmware RP2350.'
     : !code.trim() ? 'Viết code hoặc dựng mạch mẫu để chạy.'
     : checkingHosted && canRequestHostedCompiler ? 'Đang kiểm tra máy chủ biên dịch.'
-    : language === 'micropython' && !pythonAvailable ? engine.note : ''
+    : language === 'micropython' && !pythonAvailable ? engine.note : '')
   const readyToRun = running || preparing || !runBlockedReason
 
-  const runtimeLabel = a12Board ? 'ngspice · A12' : a11Board ? 'ESP-EMU · Xtensa LX6 A11' : coupledMode || a10Board ? 'AVR8js · HEX và mạch số' : a9Board ? 'Renode · ELF STM32 A9' : boardId ? engine.label : 'Chưa chọn runtime'
+  const runtimeLabel = board.inspectionOnly ? 'Chưa có runtime cho revision này' : a12Board ? 'ngspice · A12' : a11Board ? 'ESP-EMU · Xtensa LX6 A11' : coupledMode || a10Board ? 'AVR8js · HEX và mạch số' : a9Board ? 'Renode · ELF STM32 A9' : boardId ? engine.label : 'Chưa chọn runtime'
   const serialPlotVisible = panelOpen && step === 'observe' && serialPlotOpen
+  const connectionWarnings = coupledMode ? evaluation.topologyWarnings : evaluation.warnings
   const showTracePopout = tracePopout && view !== 'wave' && trace.length > 0 && !serialPlotVisible
 
-  return <section className={`freestyle-bench freestyle-${variant}${expanded?' is-expanded':''}${panelOpen?'':' panel-closed'}${draft&&!started?' has-draft':''}`} ref={rootRef} tabIndex={-1} role={expanded?'dialog':undefined} aria-modal={expanded?true:undefined} onKeyDown={benchKeyDown} data-view={view} data-step={step} aria-labelledby="freestyle-title">
+  return <section className={`freestyle-bench freestyle-${variant}${expanded?' is-expanded':''}${panelOpen?'':' panel-closed'}${draft&&!started?' has-draft':''}${boardId===XIAO_C3||boardId===XIAO_S3||r8Target(boardId)||boardId==='arduino-nano-every'||Boolean(getJ5R21Target(boardId))||j5Review||Boolean(j5PresentationIssue)?' has-mapping-review':''}`} ref={rootRef} tabIndex={-1} role={expanded?'dialog':undefined} aria-modal={expanded?true:undefined} onKeyDown={benchKeyDown} data-view={view} data-step={step} aria-labelledby="freestyle-title">
     <GuideContextBridge snapshot={{owner:"freestyle",priority:70,lesson:activeSample?.title??"Mạch tự do",board:boardId?{id:boardId,name:board.name}:undefined,part:selectedPart&&selectedDefinition?{id:selectedPart.id,type:selectedPart.type,name:selectedPart.type==="resistor"?"Điện trở":selectedDefinition.label,summary:selectedDefinition.explanation,pins:selectedDefinition.pins.map(pin=>pin.label),note:selectedDefinition.safetyNotes}:undefined,circuit:guideCircuit,status:running?"Runtime đang chạy":status||"Chưa chạy",issues:[...(error?[error.message]:[]),...evaluation.warnings].slice(0,3)}} />
     <header className="freestyle-head">
       <div className="freestyle-title">
@@ -937,7 +1468,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       {shareStatus && <p role="status">{shareStatus}</p>}
     </div>}
 
-    <div className="freestyle-steps" role="tablist" aria-label="Các bước dùng bàn lắp mạch">
+    <div className="freestyle-steps" role="tablist" aria-label="Bảng thao tác mạch">
       {activeSteps.map((item, index) => <button key={item.id} id={`freestyle-step-${item.id}`} type="button" role="tab" aria-selected={step === item.id} aria-controls={item.id==='observe'?'freestyle-observe-panel':'freestyle-step-panel'} tabIndex={step === item.id ? 0 : -1} onClick={() => {setStep(item.id);setPanelOpen(true)}} onKeyDown={event => {
         const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
         if (!delta) return
@@ -948,10 +1479,66 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       }}><span className="freestyle-step-index">{index + 1}</span>{readOnly && item.id === 'code' ? 'Xem code' : item.label}</button>)}
     </div>
 
+    {j5PresentationIssue&&<div className="freestyle-draft" role="alert"><p>{j5PresentationIssue} Mạch và dây được giữ nguyên; phiên này chỉ xem để khôi phục.</p><button type="button" className="freestyle-button" onClick={()=>downloadRawOriginal(lastSavedRaw.current??JSON.stringify(workspace),'mach-mo-j5-presentation-recovery.json')}>Tải dữ liệu gốc J5</button></div>}
+    {j5Review&&<div className="freestyle-draft" role="status"><p>{j5R21WorkspaceIssue(workspace)}</p><button type="button" className="freestyle-button" onClick={()=>downloadRawOriginal(workspace.j5R21Upgrade!.originalRaw,'mach-mo-j5-original.json')}>Tải bản gốc trước nâng cấp J5</button></div>}
+    {nanoGeometry.state!=='inactive'&&<p className="freestyle-note" role="status" data-nanoevery-r26-geometry={nanoGeometry.state}>{nanoGeometry.state==='ready'?'Đã tải tám pad mặt dưới Nano Every.':nanoGeometry.state==='loading'?'Đang tải pad Nano Every…':'Chưa tải được pad Nano Every.'}{nanoGeometry.state==='unavailable'&&<button type="button" className="freestyle-button" onClick={nanoGeometry.retry}>Thử tải lại pad Nano Every</button>}</p>}
+    {!readOnly && !mappingBlocked && testPadUpgradeTarget
+      && !arduinoTestPads(workspace.boardId, workspace.doc.parts.find(part => part.type === 'board')?.boardProfile).length &&
+      <aside className="freestyle-warning" aria-label={'Tiếp điểm ' + (testPadRevision === 'R38' ? 'Arduino R38' : 'Adafruit R39')}>
+        {r38Preview?.workspace?.boardId === workspace.boardId ? <>
+          <p>Bản sao sẽ có {testPadUpgradeTarget.pins.length} pad {testPadRevision}. {workspace.doc.wires.length} dây hiện có được giữ nguyên.</p>
+          <details><summary>Xem các pad sẽ thêm</summary>
+            <ul>{testPadUpgradeTarget.pins.map(pad =>
+              <li key={pad.id}>{pad.reference} · {pad.side === 'front' ? 'Mặt trên' : 'Mặt dưới'} · {pad.net ?? 'Chỉ tra cứu'}</li>)}</ul>
+          </details>
+          <button type="button" className="freestyle-button" onClick={confirmR38Copy}>Lưu bản sao {testPadRevision}</button>
+          <button type="button" className="freestyle-button" onClick={() => setR38Preview(undefined)}>Hủy xem trước</button>
+        </> : <button type="button" className="freestyle-button" onClick={beginR38Copy}>Xem trước bản sao với pad {testPadRevision}</button>}
+      </aside>}
+    <NanoEveryR26Review workspace={workspace} readOnly={readOnly} reviewed={mappingReviewed} onReviewed={setMappingReviewed} onBegin={beginNanoEveryReview} onCancel={cancelMappingReview} onAdopt={adoptMappingReview} onDownload={()=>downloadRawOriginal(workspace.nanoEveryR26Upgrade!.originalRaw,'mach-mo-nano-every-original.json')}/>
+    {j5Live.state!=='inactive'&&<p className="freestyle-note" role="status" data-j5-live-geometry={j5Live.state}>J5: {j5Live.state==='ready'?'đã xác minh hình học đúng view hiện tại':j5Live.state==='loading'?'đang xác minh hình học':'chưa có hình học sẵn sàng; giữ nguyên mạch'}{j5Live.state==='unavailable'&&view==='breadboard'&&<button type="button" className="freestyle-button" onClick={j5Live.retry}>Thử tải lại tiếp điểm J5</button>}</p>}
+    <J5R21Review workspace={workspace} readOnly={readOnly} reviewed={mappingReviewed} onReviewed={setMappingReviewed} onBegin={beginJ5R21Review} onCancel={cancelMappingReview} onAdopt={adoptMappingReview} onDownload={()=>downloadRawOriginal(workspace.j5R21Upgrade?.originalRaw??JSON.stringify(workspace),'mach-mo-j5-original.json')}/>
+    <ArduinoR8Review workspace={workspace} readOnly={readOnly} reviewed={mappingReviewed} onReviewed={setMappingReviewed} onBegin={beginArduinoR8Review} onCancel={cancelMappingReview} onAdopt={adoptMappingReview} onDownload={()=>downloadRawOriginal(workspace.arduinoR8Upgrade?.originalRaw??JSON.stringify(workspace),'mach-mo-arduino-r8-original.json')}/>
+    <ArduinoR11Review workspace={workspace} readOnly={readOnly} reviewed={mappingReviewed} onReviewed={setMappingReviewed} onBegin={beginArduinoR11Review} onCancel={cancelMappingReview} onAdopt={adoptMappingReview} onDownload={()=>downloadRawOriginal(workspace.arduinoR11Upgrade?.originalRaw??JSON.stringify(workspace),'mach-mo-arduino-r11-original.json')}/>
+    {boardId===XIAO_S3&&<section className="freestyle-mapping-review" aria-label="Rà soát ánh xạ XIAO S3 R13">
+      <h3>{legacyS3?'Bản nháp dùng ánh xạ XIAO S3 cũ':s3Review?'Rà soát bản sao XIAO S3 R13':workspace.xiaoS3Upgrade?'Bản sao XIAO S3 R13 đã chấp nhận':'XIAO S3 · mapping tham chiếu R13'}</h3>
+      <p>{mappingBlocked??'14 tâm chân theo R13; đây là hình học tham chiếu, chưa kiểm chứng kit thật.'}</p>
+      <p>Sửa lệch hàng 0,635 mm và căn dọc 0,0905 mm. Vị trí lỗ breadboard và ID/net chân giữ nguyên. PCB/STEP khác độ dày và đường kính lỗ; chưa xác minh cùng revision sản xuất.</p>
+      <button className="freestyle-button" onClick={()=>downloadRawOriginal(workspace.xiaoS3Upgrade?.originalRaw??lastSavedRaw.current??JSON.stringify(workspace),'mach-mo-xiao-s3-original.json')}>Tải dữ liệu gốc R13</button>
+      {legacyS3&&!readOnly&&<button className="freestyle-button" onClick={beginS3Review}>Tạo bản sao R13 để rà soát</button>}
+      {workspace.xiaoS3Upgrade&&<details open={s3Review}><summary>14 chân: vị trí và net trước / sau</summary><div className="freestyle-mapping-table"><table><thead><tr><th>Pin</th><th>Trước (mm)</th><th>R13 (mm)</th><th>Lỗ trước / sau</th><th>Net trước / sau</th></tr></thead><tbody>{xiaoS3ContactReview(workspace).map(row=><tr key={row.id}><th>{row.label} · {row.id}</th><td>{row.oldAnchor.join(', ')}</td><td>{row.newAnchor.join(', ')}</td><td>{row.oldHole??'Board rời'} / {row.newHole??'Board rời'}</td><td>{row.beforeNet} / {row.afterNet}</td></tr>)}</tbody></table></div></details>}
+      {s3Review&&!readOnly&&<><p>Bản sao chỉ trong phiên cho tới khi chấp nhận; tải tệp để giữ công việc trước khi tải lại trang.</p><label><input type="checkbox" checked={mappingReviewed} onChange={event=>setMappingReviewed(event.target.checked)}/> Tôi đã rà soát 14 chân, net và vị trí cắm R13.</label><button className="freestyle-button" onClick={cancelMappingReview}>Hủy bản sao R13</button><button className="freestyle-button" disabled={!mappingReviewed} onClick={adoptMappingReview}>Chấp nhận và lưu bản sao R13</button></>}
+    </section>}
+    {boardId===XIAO_C3&&!legacyC3&&workspace.xiaoC3Upgrade?.state!=='review'&&<section className="freestyle-mapping-review" aria-label="Tiếp điểm mặt dưới XIAO C3 R6">
+      <h3>{auxiliaryReview?'Rà soát bản sao R6':auxiliaryPresent?'R6 · 22 tiếp điểm trong phạm vi nguồn':'R5 · 14 chân chính'}</h3>
+      <p>R6 thêm 8 tiếp điểm đồng mặt dưới; không thêm chân cắm breadboard, GPIO hoặc mô hình sạc/reset. VBAT và EN chưa có thực thi nguồn/reset. Sơ đồ Value=DNP không xóa phần đồng có trong CAD.</p>
+      {!auxiliaryPresent&&!readOnly&&<button className="freestyle-button" onClick={beginAuxiliaryReview}>Tạo bản sao R6 để rà soát 8 tiếp điểm</button>}
+      {workspace.xiaoC3AuxUpgrade&&<><button className="freestyle-button" onClick={downloadAuxiliaryOriginal}>Tải dữ liệu gốc R6</button><details open={auxiliaryReview}><summary>8 tiếp điểm: nguồn và net trước / sau</summary><div className="freestyle-mapping-table"><table><thead><tr><th>Tiếp điểm</th><th>Net / mặt / tọa độ mm</th><th>Net trước</th><th>Net bản sao</th></tr></thead><tbody>{xiaoC3AuxContactReview(workspace).map(row=><tr key={row.id}><th>{row.label}</th><td>{row.net} · mặt dưới · {row.anchorMm.join(', ')}</td><td>{row.beforeNet}</td><td>{row.afterNet}</td></tr>)}</tbody></table></div></details></>}
+      {auxiliaryReview&&!readOnly&&<><p>Chỉ sửa bản sao trong phiên; tải bản nháp để giữ trước khi tải lại trang. Bản gốc R5 và dữ liệu khôi phục trước đó được giữ riêng.</p><label><input type="checkbox" checked={mappingReviewed} onChange={event=>setMappingReviewed(event.target.checked)}/> Tôi đã rà soát 8 tiếp điểm, các net và giới hạn VBAT/EN.</label><button className="freestyle-button" onClick={cancelMappingReview}>Hủy bản sao R6</button><button className="freestyle-button" disabled={!mappingReviewed} onClick={adoptMappingReview}>Chấp nhận và lưu bản sao R6</button></>}
+    </section>}
+    {boardId === XIAO_C3 && (legacyC3 || workspace.xiaoC3Upgrade) && <section className="freestyle-mapping-review" aria-label="Rà soát ánh xạ XIAO C3 R5">
+      <h3>{legacyC3?'Bản nháp dùng ánh xạ XIAO C3 cũ':mappingReview?'Rà soát bản sao XIAO C3 R5':'Bản sao XIAO C3 R5 đã chấp nhận'}</h3>
+      <p>{mappingBlocked ?? 'Chân đã theo R5 từ CAD v1.3; chưa kiểm chứng trên kit vật lý.'}</p>
+      <p>GND đúng ở 13b khi cột đầu là 8; 9b là D8. Dây theo pin ID giữ nguyên nghĩa; dây theo lỗ giữ nguyên vị trí và cần nối lại nếu net đã đổi.</p>
+      <button className="freestyle-button" onClick={downloadMappingOriginal}>Tải dữ liệu gốc</button>
+      {legacyC3 && !readOnly && <button className="freestyle-button" onClick={beginMappingReview}>Tạo bản sao R5 để rà soát</button>}
+      {workspace.identity && <p>Bản sao {workspace.identity.id} · revision {workspace.identity.revision}</p>}
+      {mappingRows.length>0 && <details open={mappingReview}><summary>14 chân: trước / sau và các net bị ảnh hưởng</summary><div className="freestyle-mapping-table"><table><thead><tr><th>Pin</th><th>Trước</th><th>R5</th><th>Net trước</th><th>Net hiện tại</th></tr></thead><tbody>{mappingRows.map(row=><tr key={row.id}><th>{row.label} · {row.id}</th><td>{row.oldHole??row.oldAnchor.join(', ')}</td><td>{row.newHole??row.newAnchor.join(', ')}</td><td>{row.beforeNet}</td><td>{row.afterNet}</td></tr>)}</tbody></table></div></details>}
+      {mappingReview && !auxiliaryReview && !readOnly && <><p>Sửa/nối lại dây trên bàn bên dưới. Bản sao chưa tự lưu; tải bản nháp để giữ phiên rà soát. Tải lại trang sẽ mở bản đã lưu trước đó.</p><label><input type="checkbox" checked={mappingReviewed} onChange={event=>setMappingReviewed(event.target.checked)}/> Tôi đã rà soát 14 chân, các net trước/sau và nối lại dây cần thiết.</label><button className="freestyle-button" onClick={cancelMappingReview}>Hủy bản sao R5</button><button className="freestyle-button" disabled={!mappingReviewed} onClick={adoptMappingReview}>Chấp nhận và lưu bản sao R5</button></>}
+    </section>}
     {draft && !started && <div className="freestyle-draft" role="status"><span>{draft.workspace?'Có một bản nháp đã lưu trên máy này. Bàn hiện tại bắt đầu trống.':'Bản lưu cũ chưa đọc được; dữ liệu gốc được giữ nguyên.'}</span>{draft.workspace&&<button className="freestyle-button" onClick={()=>{stop();setWorkspace(draft.workspace!);setStarted(true);setNotice('Đã mở bản nháp, giữ nguyên mạch và code.');setStep('parts');setView('breadboard');setPanelOpen(false)}}>Mở bản nháp đã lưu</button>}</div>}
     <div className="freestyle-workbar" ref={workbarRef}>
-      <div className="freestyle-view-tabs" role="group" aria-label="Chế độ xem mạch">{([['breadboard','Lắp mạch 2D'],['schematic','Schematic'],['3d','Lắp mạch 3D'],['wave','Dạng sóng']] as const).map(([id,label])=><button key={id} aria-pressed={view===id} onClick={()=>{setTracePopout(false);setView(id);setPanelOpen(false)}}>{label}</button>)}</div>
+      <div className="freestyle-view-tabs" role="group" aria-label="Chế độ xem mạch">
+        {([['breadboard','Lắp mạch 2D'],['schematic','Schematic'],['3d','Lắp mạch 3D'],['wave','Dạng sóng']] as const).map(([id,label]) =>
+          <button key={id} aria-pressed={view === id} onClick={() => {
+            if (id !== view && movingPartId) cancelMove()
+            setTracePopout(false)
+            setView(id)
+            setPanelOpen(false)
+          }}>{label}</button>)}
+      </div>
       <div className="freestyle-work-actions"><button className="freestyle-button" aria-expanded={panelOpen} onClick={()=>setPanelOpen(!panelOpen)}>{panelOpen?'Ẩn bảng thao tác':'Mở bảng thao tác'}</button><button ref={expandButton} className="freestyle-button" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Thu gọn bàn':'Mở rộng bàn'}</button><button type="button" disabled={!readyToRun} aria-describedby={runBlockedReason ? "freestyle-run-help" : undefined} className={`freestyle-run-button ${running?'is-running':''}`} onClick={running||preparing?stop:() => void run()}>{running||preparing?'■ Dừng':'▶ Chạy'}</button></div>
+      {connectionWarnings.length > 0 && <section className="freestyle-diagnostics" aria-label="Cảnh báo đường nối"><strong>Kiểm tra đường nối trước khi lắp thật</strong>{connectionWarnings.map(warning => <p key={warning} className="freestyle-warning">{warning}</p>)}</section>}
         {usesPeripheralModel && <p className="freestyle-note">Ngoại vi chạy với Arduino C++ trong trình thông dịch. Kết quả lấy từ mô hình giáo dục.</p>}
         {doc.parts.filter(part => ['dht11', 'dht22-bare', 'ultrasonic'].includes(part.type)).map(part => {
           const fields = part.type === 'ultrasonic' ? ['distance'] as const : ['temperature', 'humidity'] as const
@@ -1003,9 +1590,10 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
             {a5Board && <p className="freestyle-note">{a5Board.name} · 3,3 V · Mạch A5</p>}
             {a4Board && <p className="freestyle-note">{a4Board.name} · 3,3 V · Mạch A4</p>}
             {a3Board && <p className="freestyle-note">{a3Board.name} · 3,3 V · Mạch A3</p>}
+            <p className="freestyle-hint">Danh sách này chỉ gồm board dùng được với bàn tự do. <Link to="/boards">Mở đầy đủ thư viện board</Link> để xem các mạch firmware riêng và giới hạn từng mẫu.</p>
             {selectableBoards.map(item => <label key={item.id} className={item.id === boardId ? 'is-selected' : ''}
               onPointerDown={() => { boardPointer.current = true }} onPointerCancel={() => { boardPointer.current = false }} onKeyDown={() => { boardPointer.current = false }}>
-              <input type="radio" name="freestyle-board" value={item.id} checked={item.id === boardId} onChange={() => {
+              <input type="radio" name="freestyle-board" value={item.id} checked={item.id === boardId} onClick={() => { if(item.id===boardId&&boardPointer.current){boardPointer.current=false;revealMobileCircuit()} }} onChange={() => {
                 const reveal = boardPointer.current
                 boardPointer.current = false
                 chooseBoard(item.id, reveal)
@@ -1070,16 +1658,20 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
           {selectedPart && selectedPart.type !== 'board' && <div className="freestyle-selected" ref={selectedPartRef} tabIndex={-1} aria-label={`Linh kiện đang chọn ${selectedPart.id}`}>
             <h3>{selectedDefinition?.label ?? selectedPart.type} <code>{selectedPart.id}</code></h3>
             <p>{selectedDefinition?.safetyNotes}</p>
-            {getCatalogPart(selectedPart.type) && <CatalogPartExplorer key={selectedPart.id} id={selectedPart.type}
+            {catalogPart && (PartDetails ? <PartDetails key={selectedPart.id} id={selectedPart.type}
               pinId={inspectedEndpointKey.startsWith(selectedPart.id + ':') ? inspectedEndpointKey.slice(selectedPart.id.length + 1) : undefined}
-              onPinSelect={id => setInspectedEndpointKey(selectedPart.id + ':' + id)}
+              onPinSelect={id => inspectEndpoint(selectedPart.id + ':' + id)}
               describeNet={id => {
-                const net = createNetIndexV2(doc).netOf(selectedPart.id + ':' + id)
+                const net = netIndex.netOf(selectedPart.id + ':' + id)
                 if (!net || (!net.wireIds.size && net.endpoints.size < 2)) return 'Chưa nối dây'
                 const value = coupledMode && coupledFrame ? coupledFrame.levels[net.key] ?? 'Z' : undefined
                 const signal = typeof value === 'number' ? value.toFixed(2) + ' V (ảo)' : value
                 return 'Net ' + net.key + (signal === undefined ? '' : ' · ' + signal)
-              }} />}
+              }} /> : showPartDetails && (PartDetails === null ? <div>
+                <p role="status">Không tải được chi tiết linh kiện.</p>
+                <Link className="freestyle-button" target="_blank" rel="noopener"
+                  to={productRoute('/components?' + new URLSearchParams({ q: catalogPart.mpn }))}>Tra cứu trong tab mới</Link>
+              </div> : <p role="status">Đang tải chi tiết linh kiện…</p>))}
             <KitPartExample key={selectedPart.id} type={selectedPart.type}
               keypadIndex={typeof controls[selectedPart.id] === 'number' ? Number(controls[selectedPart.id]) : undefined}
               onKeypad={index => setControls(current => {
@@ -1090,7 +1682,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
               })} />
             <div className="freestyle-selected-actions">
               {selectedPart.mount.kind === 'breadboard' && <button type="button" aria-pressed={movingPartId === selectedPart.id} onClick={() => {
-                if (movingPartId === selectedPart.id) { setMovingPartId(null); setNotice('Đã hủy di chuyển.') }
+                if (movingPartId === selectedPart.id) cancelMove()
                 else beginMovePart(selectedPart.id)
               }}>Di chuyển</button>}
               {selectedPart.mount.kind === 'breadboard' && <button type="button" onClick={() => { const result = rotatePart(doc, selectedPart.id); if (result.error) setNotice(result.error); else updateDoc(result.doc) }}>Xoay 180°</button>}
@@ -1140,10 +1732,12 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
           </p>}
           {!readOnly && boardId === 'arduino-uno-r3' && <CoupledFirmwareControls doc={doc} pinMap={pinMap} boardId={boardId} busy={running || preparing} onRun={wired => void run(wired)} />}
           {!readOnly && boardId === 'arduino-uno-r3' && doc.parts.some(part => ['pcf8574-r2b','mcp23017-r2b','24lc256-r2b','ads1115-r2b','tca9548a-r2b','mcp4921-r2b'].includes(part.type)) && <R2bCircuitControls doc={doc} pinMap={pinMap} busy={running || preparing} />}
-          {!readOnly && !hasR3Analog && doc.parts.some(part => ['1n4148-r1','2n3904-r1','tmp36-r1','lm358-r2b','lm393-r2b'].includes(part.type)) && <FreestyleSpiceControls doc={doc} logicLevel={board.logic} enabled={!running && !preparing && !sessionOnly} />}
+          {!readOnly && !mappingBlocked && !hasR3Analog && doc.parts.some(part => ['1n4148-r1','2n3904-r1','tmp36-r1','lm358-r2b','lm393-r2b'].includes(part.type)) && <Suspense fallback={<p role="status">Đang mở phép đo SPICE…</p>}>
+            <FreestyleSpiceControls doc={doc} logicLevel={board.logic} enabled={!running && !preparing && !sessionOnly} />
+          </Suspense>}
           <div className="freestyle-editor">
             <pre className="freestyle-gutter" aria-hidden="true">{Array.from({ length: lineCount }, (_, index) => <span key={index} className={error?.line === index + 1 ? 'is-error' : undefined}>{index + 1}</span>)}</pre>
-            <textarea readOnly={readOnly} value={code} spellCheck={false} wrap="off" rows={lineCount + 1} aria-label={language === 'micropython' ? 'Mã nguồn MicroPython' : 'Mã nguồn Arduino C++'} aria-invalid={error ? true : undefined} aria-describedby={error ? 'freestyle-error' : undefined} onChange={event => { update({ code: event.target.value, sampleId:undefined }); setError(undefined) }} />
+            <textarea readOnly={readOnly || legacyC3 || j5Review || nanoReview || Boolean(j5PresentationIssue)} value={code} spellCheck={false} wrap="off" rows={lineCount + 1} aria-label={language === 'micropython' ? 'Mã nguồn MicroPython' : 'Mã nguồn Arduino C++'} aria-invalid={error ? true : undefined} aria-describedby={error ? 'freestyle-error' : undefined} onChange={event => { update({ code: event.target.value, sampleId:undefined }); setError(undefined) }} />
           </div>
         </div>}
       </div>
@@ -1151,7 +1745,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       <div className="freestyle-stage" ref={stageRef} tabIndex={-1} aria-label="Mạch đang lắp" onDragOver={event => { if (!readOnly && event.dataTransfer.types.includes('application/x-machmo-part')) event.preventDefault() }} onDrop={readOnly ? undefined : dropPart}>
         {notice && doc.parts.length > 0 && view !== 'breadboard' && <p className="freestyle-notice" role="status">{notice}</p>}
         {!readOnly && a12Board && canOpenFirmwareFixture() && <A12CircuitControls key={boardId} doc={doc} pinMap={pinMap} board={a12Board} />}
-        {!readOnly && !a12Board && isFixedFirmwareFixture && (!localFixture || canOpenFirmwareFixture()) && <A2C3Controls key={boardId}
+        {!readOnly && !mappingBlocked && !a12Board && isFixedFirmwareFixture && (!localFixture || canOpenFirmwareFixture()) && <A2C3Controls key={boardId}
           doc={doc} boardId={boardId} pinMap={pinMap} a3={a3Board} a4={a4Board} a5={a5Board} a6={a6Board} a7={a7Board} a8={a8Board} a9={a9Board} a10={a10Board} a11={a11Board}
           pressed={controls[fixtureButton] === true} onSample={setA2Sample} />}
         {oldEsp32Sample && <p className="freestyle-note" role="note">Mẫu lưu cũ dùng chân từ GPIO34 trở lên. Các chân này không có kéo lên nội và chỉ nhận tín hiệu. Chọn lại đúng mạch mẫu rồi bấm “Dựng mạch mẫu” để dùng GPIO19.</p>}
@@ -1160,9 +1754,15 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
           AVR8js cùng mạch số · {coupledFrame.events} lượt giải net · {coupledFrame.litParts.length} LED sáng.
           {' '}{coupledFrame.unstable ? 'Phản hồi tổ hợp chưa ổn định.' : ''}
         </p>}
-        {!readOnly && hasR5 && <R5CircuitControls doc={doc} selectedId={selectedPartId} />}
-        {!readOnly && hasR4 && <R4CircuitControls doc={doc} selectedId={selectedPartId} onLeds={(doc,lit)=>setR4Leds({doc,lit})} />}
-        {!readOnly && hasR3Analog && <FreestyleSpiceControls doc={doc} logicLevel={board.logic} enabled={!running && !preparing && !sessionOnly} />}
+        {!readOnly && !mappingBlocked && hasR5 && <Suspense fallback={<p role="status">Đang mở điều khiển linh kiện…</p>}>
+          <R5CircuitControls doc={doc} selectedId={selectedPartId} />
+        </Suspense>}
+        {!readOnly && !mappingBlocked && hasR4 && <Suspense fallback={<p role="status">Đang mở điều khiển linh kiện…</p>}>
+          <R4CircuitControls doc={doc} selectedId={selectedPartId} onLeds={(doc,lit)=>setR4Leds({doc,lit})} />
+        </Suspense>}
+        {!readOnly && !mappingBlocked && hasR3Analog && <Suspense fallback={<p role="status">Đang mở phép đo SPICE…</p>}>
+          <FreestyleSpiceControls doc={doc} logicLevel={board.logic} enabled={!running && !preparing && !sessionOnly} />
+        </Suspense>}
         {runBlockedReason && !coupledMode && <p id="freestyle-run-help" className="freestyle-note">{runBlockedReason}</p>}
         {activeSample && <details className="freestyle-note">
           <summary>{activeSample.title} · Cách kiểm tra</summary>
@@ -1185,54 +1785,56 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
           setPanelOpen(true)
           requestAnimationFrame(() => selectedPartRef.current?.focus())
         }}>Xem linh kiện {selectedDefinition?.label ?? selectedPart.type}</button>}
-        {!doc.parts.length&&!doc.breadboards.length&&view!=='wave' ? <div className="freestyle-blank"><span aria-hidden="true">＋</span><h3>Bàn của bạn, bắt đầu từ trống</h3><p>Chọn board, thêm breadboard và linh kiện; tự nối dây và viết code. Không có mạch nào được dựng sẵn.</p><button className="freestyle-run-button" onClick={()=>{setStep('board');setPanelOpen(true)}}>Chọn board</button><button className="freestyle-button" onClick={()=>{const bb=createEmptyFreestyleDoc();updateDoc({...doc,breadboards:bb.breadboards});setStep('parts');setPanelOpen(true)}}>Thêm breadboard</button></div> : view==='3d' ? <Suspense fallback={<p>Đang mở cảnh 3D…</p>}><FreestyleAssemblyView key={boardId} doc={doc} boardId={boardId} pinMap={pinMap} selectedPartId={selectedPartId} selectedEndpointKey={inspectedEndpointKey} onInspectEndpoint={setInspectedEndpointKey} wireSignals={wireSignals} litPartIds={litOnStage} onSelectPart={setSelectedPartId}/></Suspense> : view==='wave' ? <FreestyleWaveform captureKey={traceCapture.current} preferredPins={preferredTracePins} samples={trace} boardId={boardId} source={runtimeLabel} running={running}/> : view==='schematic' ? <><p className="freestyle-note">{boardId?board.name:'Chưa chọn board'} · {wiredSignals.map(role=>`${SIGNAL_PIN_LABELS[role]} = ${a7Board || a8Board || a9Board || a12Board ? freestylePresentation(boardId,pinMap,doc).pinLabels[role] : a6Board || a5Board ? 'GP' + pinMap[role] : a4Board ? (role === 'ledOut' ? a4Board.led.label : a4Board.button.label) + ' / GPIO' + pinMap[role] : pinDisplayName(boardId,pinMap[role])}`).join(' · ')}</p><CircuitSchematicV2 doc={doc} activeKeys={r4ActiveKeys} boardLabel={boardId?board.short:undefined} boardPinLabels={boardId?freestylePresentation(boardId,pinMap,doc).pinLabels:undefined} selectedKey={selectedPartId} selectedWireId={selectedWireId} selectedEndpointKey={inspectedEndpointKey} onSelectEndpoint={setInspectedEndpointKey} onSelectPart={setSelectedPartId} onSelectWire={setSelectedWireId}/></> : <BreadboardEditor
+        {!doc.parts.length&&!doc.breadboards.length&&view!=='wave' ? <div className="freestyle-blank"><span aria-hidden="true">＋</span><h3>Bàn của bạn, bắt đầu từ trống</h3><p>Chọn board, thêm breadboard và linh kiện; tự nối dây và viết code. Không có mạch nào được dựng sẵn.</p><button className="freestyle-run-button" onClick={()=>{setStep('board');setPanelOpen(true)}}>Chọn board</button><button className="freestyle-button" onClick={()=>{const bb=createEmptyFreestyleDoc();updateDoc({...doc,breadboards:bb.breadboards});setStep('parts');setPanelOpen(true)}}>Thêm breadboard</button></div> : view==='3d' ? <Suspense fallback={<p>Đang mở cảnh 3D…</p>}><FreestyleAssemblyView key={boardId} highlightedNet={highlightedNet} boardFeatureSelection={boardFeatureSelection} onSelectBoardFeature={inspectBoardFeature} inspectedPartId={inspectedPartId} onInspectPart={setInspectedPartId} onChangePartValue={readOnly ? undefined : changePartValue} movePartControls={readOnly || legacyC3 || legacyS3 || nanoReview ? undefined : { partId: movingPartId, begin: id => beginMovePart(id, '3d'), place: placeMovingPart, cancel: cancelMove }} wireContactFaces={workspace.wireContactFaces} registerJ5Geometry={j5Live.register3D} registerNanoScene={registerNanoScene} onJ5GeometryChange={j5Live.changed3D} doc={doc} boardId={boardId} pinMap={pinMap} selectedPartId={selectedPartId} selectedEndpointKey={inspectedEndpointKey} pendingEndpoint={pendingEndpoint} onCancelPending={cancelPendingWire} onInspectEndpoint={inspectEndpoint} onConnectEndpoint={readOnly || legacyC3 || nanoReview ? undefined : connect3D} wireSignals={wireSignals} selectedWireId={selectedWireId} onSelectWire={selectAssemblyWire} onRemoveWire={readOnly ? undefined : removeBenchWire} onSetWireRole={readOnly ? undefined : changeBenchWireRole} onEditWireEndpoint={readOnly || legacyC3 || legacyS3 || nanoReview ? undefined : edit3DWireEndpoint} litPartIds={litOnStage} onSelectPart={choosePart}/></Suspense> : view==='wave' ? <FreestyleWaveform captureKey={traceCapture.current} preferredPins={preferredTracePins} samples={trace} boardId={boardId} source={runtimeLabel} running={running}/> : view==='schematic' ? <><p className="freestyle-note">{boardId?board.name:'Chưa chọn board'} · {wiredSignals.map(role=>`${SIGNAL_PIN_LABELS[role]} = ${a7Board || a8Board || a9Board || a12Board ? freestylePresentation(boardId,pinMap,doc).pinLabels[role] : a6Board || a5Board ? 'GP' + pinMap[role] : a4Board ? (role === 'ledOut' ? a4Board.led.label : a4Board.button.label) + ' / GPIO' + pinMap[role] : pinDisplayName(boardId,pinMap[role])}`).join(' · ')}</p><CircuitSchematicV2 doc={doc} activeKeys={r4ActiveKeys} boardLabel={boardId?board.short:undefined} boardPinLabels={boardId?freestylePresentation(boardId,pinMap,doc).pinLabels:undefined} selectedKey={selectedPartId} selectedWireId={selectedWireId} selectedEndpointKey={inspectedEndpointKey} highlightedNetKey={highlightedNet?.key} onSelectEndpoint={inspectEndpoint} onSelectPart={choosePart} onSelectWire={selectAssemblyWire} onSelectNet={inspectEndpoint}/></> : <BreadboardEditor
+          key={diagramRevision}
           compact
-          readOnly={readOnly}
-          presentation={boardId?freestylePresentation(boardId,pinMap,doc):undefined}
+          inspectPartBodies
+          readOnly={readOnly || legacyC3 || j5Review || nanoReview || Boolean(j5PresentationIssue)}
+          presentation={benchPresentation}
           doc={doc}
+          netIndex={netIndex}
           wireLayout={workspace.wireLayout}
+          j5Geometry={j5Live.binding}
+          nanoGeometryReady={Boolean(nanoGeometry.geometry)}
+          j5Context={j5Live.token}
+          wireContactFaces={workspace.wireContactFaces}
           onWireBendChange={changeWireBend}
           selectedWireId={selectedWireId}
           selectedPartId={selectedPartId}
           selectedPartIds={new Set(selection)}
+          partInspection={{ partId: inspectedPartId, onChange: setInspectedPartId }}
+          boardFeatureSelection={boardFeatureSelection}
+          onSelectBoardFeature={inspectBoardFeature}
           onSelectParts={readOnly ? undefined : selectParts}
           pendingEndpoint={pendingEndpoint}
+          pendingWireControls={{ j5Choice: pendingJ5Choice, cancel: cancelPendingWire }}
           selectedEndpointKey={inspectedEndpointKey}
-          onInspectEndpoint={setInspectedEndpointKey}
+          highlightedNetKey={highlightedNet?.key}
+          onInspectEndpoint={inspectEndpoint}
           onSelectEndpoint={selectEndpoint}
           onSelectPart={(id,extend) => choosePart(id,!readOnly&&extend)}
           movingPart={pickingSeat || Boolean(movingPartId)}
           seatPreview={validSeatColumn ? candidateColumn : undefined}
           onMovePart={beginMovePart}
-          onCancelMove={() => { setSeatColumn(null); setMovingPartId(null); setNotice('Đã hủy di chuyển.') }}
+          onCancelMove={cancelMove}
           onRemovePart={removeSelectedPart}
-          onSelectWire={setSelectedWireId}
-          onCommitWire={(from, to, role) => {
+          onSelectWire={selectBenchWire}
+          onCommitWire={(from, to, role,choices={}) => {
             const draft = addFreestyleWire(doc, from, to, role)
             const wire = draft === doc ? undefined : draft.wires.at(-1)
             if (!wire) { setNotice('Lỗ không có trên mẫu breadboard.'); return false }
             const result = addWire(doc, wire)
-            if (result.doc === doc) { setNotice(result.issues[0]?.message ?? 'Không thể nối hai điểm này.'); return false }
-            updateWireDoc(result.doc)
+            if (result.doc === doc) { setNotice((result.issues.find(issue=>issue.severity==='error')??result.issues[0])?.message ?? 'Không thể nối hai điểm này.'); return false }
+            if(!updateWireDoc(result.doc,facesForEdit(result.doc,wire.id,choices)))return false
+            setPendingWire(null)
             setSelectedWireId(wire.id)
             setNotice(`Đã nối ${wire.id}.`)
             return true
           }}
-          onEditWireEndpoint={(id, end, endpoint) => {
-            const result = editWireEndpoint(doc, id, end, endpoint)
-            if (result.doc === doc) { setNotice(result.issues[0]?.message ?? 'Không thể chuyển đầu dây.'); return false }
-            updateWireDoc(result.doc)
-            setNotice(`Đã chuyển đầu dây ${id}.`)
-            return true
-          }}
-          onChangePartValue={(id, value) => {
-            const result = setPartValue(doc, id, value)
-            if (result.doc === doc) { setNotice(result.issues[0]?.message ?? 'Không thể đổi trị số.'); return false }
-            updateDoc(result.doc)
-            return true
-          }}
-          onSetWireRole={(id, role) => updateWireDoc(setWireRole(doc, id, role).doc)}
-          onRemoveWire={id => { updateWireDoc(removeWire(doc, id).doc); setSelectedWireId(null) }}
+          onEditWireEndpoint={editBenchWireEndpoint}
+          onChangePartValue={changePartValue}
+          onSetWireRole={changeBenchWireRole}
+          onRemoveWire={removeBenchWire}
           notice={notice}
           activeWireIds={running ? evaluation.activeWireIds : new Set()}
           litPartIds={litOnStage}
@@ -1252,7 +1854,6 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
         <p className="freestyle-engine-note">{coupledMode ? 'Tín hiệu từ HEX được giải theo net đã nối dây.' : boardId ? engine.note : 'Chọn board và viết code trước khi chạy.'}</p>
         {running && status && <p className="freestyle-status" role="status">{status}</p>}
         {error && <p id="freestyle-error" className="freestyle-error" role="alert">{error.line ? `Dòng ${error.line}: ` : ''}{error.message}</p>}
-        {!coupledMode && evaluation.warnings.map(warning => <p key={warning} className="freestyle-warning">{warning}</p>)}
 
 
 
@@ -1304,7 +1905,15 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
       <FreestyleWaveform captureKey={traceCapture.current} preferredPins={preferredTracePins} samples={trace} boardId={boardId} source={runtimeLabel} running={running} />
     </aside>}
     {usbOpen && !a4Board && isEsp32Target(boardId) && <Suspense fallback={<p role="status">Đang mở bảng USB…</p>}><Esp32UsbDialog board={boardId} code={code} lesson={workspace.sampleId} onClose={() => setUsbOpen(false)} /></Suspense>}
-    <FreestyleDraftsDialog current={workspace} open={draftsOpen} onClose={()=>setDraftsOpen(false)} onRestore={restored=>{if(!archiveBeforeReplace())return;update(restored);setDraftsOpen(false);setView('breadboard');setStep('parts');setPanelOpen(false);setNotice('Đã khôi phục bản nháp; công việc trước đó được sao lưu.')}}
+    <FreestyleDraftsDialog current={workspace} open={draftsOpen} onClose={()=>setDraftsOpen(false)} onRestore={restored=>{
+      if (!archiveBeforeReplace() || !update(restored)) return
+      selectParts([])
+      setDraftsOpen(false)
+      setView('breadboard')
+      setStep('parts')
+      setPanelOpen(false)
+      setNotice('Đã khôi phục bản nháp; công việc trước đó được sao lưu.')
+    }}
       drawing={view === 'breadboard' || view === 'schematic' ? {kind:view, get:()=>stageRef.current?.querySelector<SVGSVGElement>(view === 'breadboard' ? '.breadboard-diagram-svg' : '.circuit-schematic-svg') ?? null} : undefined} />
     {samplesOpen && <FreestyleSampleExplorer onSelect={setSampleId} onClose={() => setSamplesOpen(false)} />}
     <FreestyleToolsDrawer open={toolsOpen} onClose={() => setToolsOpen(false)} />

@@ -410,6 +410,11 @@ body { font-size: 14px; }
 .pin-flow-heading,.pinout-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .pin-flow-heading { margin-bottom: 18px; }.pin-flow-heading .eyebrow { margin: 0 0 6px; color:var(--green); font: 700 var(--mm-text-sm) 'Consolas',monospace; letter-spacing: .1em; }.pin-flow-heading h3 { margin: 0; color:var(--ink); font-size: 20px; }.pin-flow-heading>p { max-width: 300px; margin: 0; color:var(--ink-faint); font-size: var(--mm-text-sm); line-height: 1.6; }
 .pin-explorer-grid { display: grid; grid-template-columns: minmax(280px,.9fr) minmax(0,1.1fr); gap: 12px; }
+.pin-flow-explorer .pinout-columns { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.pin-flow-explorer .pinout-column { min-width: 0; align-content: start; }
+.pin-flow-explorer .pinout-column h4 { overflow-wrap: anywhere; margin: 4px 0; }
+.pin-flow-explorer .pinout-item { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+.pin-flow-explorer .pinout-item > span,.pin-flow-explorer .pinout-item > small { min-width: 0; max-width: 100%; }
 .pinout-card,.signal-flow-card { min-width: 0; padding: 15px; border: 1px solid var(--line-dark); border-radius: 9px; background:var(--mm-surface); }
 .pinout-title { margin: 0 0 12px; color:var(--ink); font-size: var(--mm-text-sm); }.pinout-title span { color:#a4b4b7; font-size: var(--mm-text-sm); font-weight: 400; }
 .pinout-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }.pinout-column { display: grid; gap: 4px; }.pinout-item { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-height: 30px; padding: 4px 7px; border: 1px solid #233840; border-radius: 4px; color:var(--mm-muted); background:var(--mm-surface); cursor: pointer; text-align: left; }.pinout-item span { font: 700 var(--mm-text-sm) 'Consolas',monospace; }.pinout-item small { color:#a3b6ba; font-size: var(--mm-text-sm); }.pinout-item:hover,.pinout-item-active { color:var(--green); border-color: rgb(var(--mm-signal-rgb) / 53%); background:var(--mm-surface); }.pinout-item-flow-related { box-shadow: inset 2px 0 #e3b76a; }.pinout-caveat,.flow-note { margin: 11px 0 0; padding-top: 9px; border-top: 1px solid var(--line-dark); color:var(--mm-muted); font-size: var(--mm-text-sm); line-height: 1.55; }
@@ -1160,3 +1165,10 @@ body { font-size: 14px; }
 .simulation-firmware-guide ol,.simulation-firmware-guide small { color:var(--ink-soft); }
 .simulation-firmware-guide button,.simulation-firmware-unavailable button { border-color: var(--mm-signal); color:#126b79; background:#edf6f3; }
 .simulation-firmware-guide a,.simulation-firmware-unavailable a { color:#126b79; }
+
+/* Board viewer tools outside the picking canvas: every source pin stays exposed. */
+.board-viewer-tools { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--line);background:var(--mm-page-paper); }
+.board-viewer-tools .board-viewer-hint { position:static;flex:1 1 240px;min-width:0;max-width:none; }
+.board-viewer-tools .board-viewer-controls { position:static;max-width:100%;flex-wrap:wrap;box-shadow:none; }
+.board-viewer-tools .board-selected-pin { position:static;flex:1 1 100%;margin:0; }
+.board-viewer-axis { pointer-events:none; }

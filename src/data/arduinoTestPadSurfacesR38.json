@@ -1,0 +1,1627 @@
+{
+  "revision": "MM-ARDUINO-R28-TEST-PAD-SURFACES-R38",
+  "approvalSha256": "3e2b985f8f92ea7326801b1c57c0fe035c3afb366b9537a8729d8278bc75f5b4",
+  "targets": [
+    {
+      "boardId": "arduino-uno-r4-minima",
+      "sku": "ABX00080",
+      "baselineAssetSha256": "e95cc50ab51524c6a699d5590065b6cd8772a7fd85ae73850fbb01cb1cecd15e",
+      "assetPath": "/models/arduino-inspection-r23/arduino-uno-r4-minima.glb",
+      "assetSha256": "65d39aa9096ecc0f61df9ef6d1a2f657ea09fdfa97b011b5e396ec9e474372c8",
+      "pins": [
+        {
+          "id": "aux-r38-vin-5f-top1",
+          "featureId": "cad-source-pcb-vin-5f-top1",
+          "reference": "VIN_TOP1",
+          "pad": "X",
+          "side": "front",
+          "net": "VIN",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-8"
+          ],
+          "anchorMm": [
+            -27.6872,
+            0,
+            0.7231
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-buck-5f-in-5f-top1",
+          "featureId": "cad-source-pcb-buck-5f-in-5f-top1",
+          "reference": "BUCK_IN_TOP1",
+          "pad": "X",
+          "side": "front",
+          "net": "NetBUCK_IN_TOP1_X",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -27.2522,
+            0,
+            2.9881
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-1",
+          "featureId": "cad-source-pcb-1",
+          "reference": "1",
+          "pad": "X",
+          "side": "front",
+          "net": "+5V",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-2",
+            "janalog-5"
+          ],
+          "anchorMm": [
+            -19.4172,
+            0,
+            5.9882
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-swclk1",
+          "featureId": "cad-source-pcb-swclk1",
+          "reference": "SWCLK1",
+          "pad": "X",
+          "side": "back",
+          "net": "P300_SWCLK_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -15.915,
+            -1.686,
+            -20.82
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-gnd2",
+          "featureId": "cad-source-pcb-gnd2",
+          "reference": "GND2",
+          "pad": "X",
+          "side": "back",
+          "net": "GND",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jdigital-15",
+            "janalog-6",
+            "janalog-7"
+          ],
+          "anchorMm": [
+            -27.675,
+            -1.686,
+            -10.205
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-d-2d-",
+          "featureId": "cad-source-pcb-d-2d-",
+          "reference": "D-",
+          "pad": "X",
+          "side": "back",
+          "net": "USB_D_1_N",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -25.675,
+            -1.686,
+            -12.73
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-vcc1",
+          "featureId": "cad-source-pcb-vcc1",
+          "reference": "VCC1",
+          "pad": "X",
+          "side": "back",
+          "net": "+5V",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-2",
+            "janalog-5"
+          ],
+          "anchorMm": [
+            -13.375,
+            -1.686,
+            -18.28
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-love",
+          "featureId": "cad-source-pcb-love",
+          "reference": "LOVE",
+          "pad": "X",
+          "side": "back",
+          "net": "P204_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            3.7549,
+            -1.686,
+            3.3438
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-gnd1",
+          "featureId": "cad-source-pcb-gnd1",
+          "reference": "GND1",
+          "pad": "X",
+          "side": "back",
+          "net": "GND",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jdigital-15",
+            "janalog-6",
+            "janalog-7"
+          ],
+          "anchorMm": [
+            -18.455,
+            -1.686,
+            -18.28
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-md",
+          "featureId": "cad-source-pcb-md",
+          "reference": "MD",
+          "pad": "X",
+          "side": "back",
+          "net": "MD_1",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-1"
+          ],
+          "anchorMm": [
+            -18.455,
+            -1.686,
+            -20.82
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-d-2b-",
+          "featureId": "cad-source-pcb-d-2b-",
+          "reference": "D+",
+          "pad": "X",
+          "side": "back",
+          "net": "USB_D_1_P",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -27.675,
+            -1.686,
+            -12.73
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-swdio1",
+          "featureId": "cad-source-pcb-swdio1",
+          "reference": "SWDIO1",
+          "pad": "X",
+          "side": "back",
+          "net": "P108_SWDIO_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -15.915,
+            -1.686,
+            -18.28
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-vbus-5f-conn",
+          "featureId": "cad-source-pcb-vbus-5f-conn",
+          "reference": "VBUS_CONN",
+          "pad": "X",
+          "side": "back",
+          "net": "VUSB",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -25.675,
+            -1.686,
+            -10.19
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r4-wifi",
+      "sku": "ABX00087",
+      "baselineAssetSha256": "ec2299601bf417a4ac1d981e6a087785f54117819de6caded64cfe580e95a576",
+      "assetPath": "/models/arduino-inspection-r23/arduino-uno-r4-wifi.glb",
+      "assetSha256": "389bef9c418462b47cefa1718d1d09358672711b904dc0fd685bae268aefba8b",
+      "pins": [
+        {
+          "id": "aux-r38-esp-5f-mtck",
+          "featureId": "cad-source-pcb-esp-5f-mtck",
+          "reference": "ESP_MTCK",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_MTCK_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -17.625,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-3v3-5f-ic",
+          "featureId": "cad-source-pcb-3v3-5f-ic",
+          "reference": "3V3_IC",
+          "pad": "X",
+          "side": "front",
+          "net": "+3V3_I2C",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            29.21,
+            0,
+            16.17
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-mtdi",
+          "featureId": "cad-source-pcb-esp-5f-mtdi",
+          "reference": "ESP_MTDI",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO41_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -20.165,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-uc-5f-vbus",
+          "featureId": "cad-source-pcb-uc-5f-vbus",
+          "reference": "uC_VBUS",
+          "pad": "X",
+          "side": "front",
+          "net": "NetR13_2",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            10.356,
+            0,
+            -7.906
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 0,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-io4",
+          "featureId": "cad-source-pcb-esp-5f-io4",
+          "reference": "ESP_IO4",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO4_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -16.355,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-res",
+          "featureId": "cad-source-pcb-res",
+          "reference": "RES",
+          "pad": "X",
+          "side": "front",
+          "net": "~{RESET}_1",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-3"
+          ],
+          "anchorMm": [
+            -18.034,
+            0,
+            -19.304
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-swclk",
+          "featureId": "cad-source-pcb-swclk",
+          "reference": "SWCLK",
+          "pad": "X",
+          "side": "front",
+          "net": "P300_SWCLK_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            27.86,
+            0,
+            -6.7461
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 315,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-d-2d--5f-top",
+          "featureId": "cad-source-pcb-d-2d--5f-top",
+          "reference": "D-_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_1_N",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -20.165,
+            0,
+            -4.6
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-5v-5f-top",
+          "featureId": "cad-source-pcb-5v-5f-top",
+          "reference": "5V_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "+5V",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-2",
+            "janalog-5"
+          ],
+          "anchorMm": [
+            -8.365,
+            0,
+            -0.565
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-cc1",
+          "featureId": "cad-source-pcb-cc1",
+          "reference": "CC1",
+          "pad": "X",
+          "side": "front",
+          "net": "CC1_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -26.94,
+            0,
+            -13.796
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-cc2",
+          "featureId": "cad-source-pcb-cc2",
+          "reference": "CC2",
+          "pad": "X",
+          "side": "front",
+          "net": "CC2_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -26.94,
+            0,
+            -15.066
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-mtdo",
+          "featureId": "cad-source-pcb-esp-5f-mtdo",
+          "reference": "ESP_MTDO",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_MTDO_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -18.895,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-md",
+          "featureId": "cad-source-pcb-md",
+          "reference": "MD",
+          "pad": "X",
+          "side": "front",
+          "net": "MD_1",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-1"
+          ],
+          "anchorMm": [
+            26.356,
+            0,
+            -3.506
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-3v3-5f-top",
+          "featureId": "cad-source-pcb-3v3-5f-top",
+          "reference": "3V3_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "+3V3",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-4"
+          ],
+          "anchorMm": [
+            -20.165,
+            0,
+            13.895
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-ext-5f-sda",
+          "featureId": "cad-source-pcb-ext-5f-sda",
+          "reference": "EXT_SDA",
+          "pad": "X",
+          "side": "front",
+          "net": "EXT_SDA_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            27.9795,
+            0,
+            9.844
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-p400-5f-scl",
+          "featureId": "cad-source-pcb-p400-5f-scl",
+          "reference": "P400_SCL",
+          "pad": "X",
+          "side": "front",
+          "net": "P400_IIC0_SCL_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            30.6798,
+            0,
+            3.8355
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-io5",
+          "featureId": "cad-source-pcb-esp-5f-io5",
+          "reference": "ESP_IO5",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO5_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -18.895,
+            0,
+            13.895
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-io9",
+          "featureId": "cad-source-pcb-esp-5f-io9",
+          "reference": "ESP_IO9",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO9_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -13.465,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-vin-5f-top",
+          "featureId": "cad-source-pcb-vin-5f-top",
+          "reference": "VIN_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "VIN",
+          "inspectionOnly": false,
+          "headerIds": [
+            "janalog-8"
+          ],
+          "anchorMm": [
+            -20.3508,
+            0,
+            19.999
+          ],
+          "shape": "rect",
+          "sizeMm": [
+            0.6,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-vconn-5f-top",
+          "featureId": "cad-source-pcb-vconn-5f-top",
+          "reference": "VCONN_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "VUSB",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -25.165,
+            0,
+            -9.3
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-buck-5f-in-5f-top",
+          "featureId": "cad-source-pcb-buck-5f-in-5f-top",
+          "reference": "BUCK_IN_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "NetBUCK_IN_TOP_X",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -11.365,
+            0,
+            7.27
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-download-5f-top",
+          "featureId": "cad-source-pcb-esp-5f-download-5f-top",
+          "reference": "ESP_DOWNLOAD_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_DOWNLOAD_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -18.034,
+            0,
+            -20.574
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-io6",
+          "featureId": "cad-source-pcb-esp-5f-io6",
+          "reference": "ESP_IO6",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO6_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -15.085,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-io1",
+          "featureId": "cad-source-pcb-esp-5f-io1",
+          "reference": "ESP_IO1",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO1_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -22.705,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-en-5f-top",
+          "featureId": "cad-source-pcb-esp-5f-en-5f-top",
+          "reference": "ESP_EN_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP32_ENABLE_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -30.665,
+            0,
+            -3.996
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-swdio",
+          "featureId": "cad-source-pcb-swdio",
+          "reference": "SWDIO",
+          "pad": "X",
+          "side": "front",
+          "net": "P108_SWDIO_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            26.36,
+            0,
+            -6.746
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 315,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-io8",
+          "featureId": "cad-source-pcb-esp-5f-io8",
+          "reference": "ESP_IO8",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO8_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -16.355,
+            0,
+            13.895
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-d-2b--5f-top",
+          "featureId": "cad-source-pcb-d-2b--5f-top",
+          "reference": "D+_TOP",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_1_P",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -18.895,
+            0,
+            -4.6
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-io7",
+          "featureId": "cad-source-pcb-esp-5f-io7",
+          "reference": "ESP_IO7",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO7_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -17.625,
+            0,
+            13.895
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-p401-5f-sda",
+          "featureId": "cad-source-pcb-p401-5f-sda",
+          "reference": "P401_SDA",
+          "pad": "X",
+          "side": "front",
+          "net": "P401_IIC0_SDA_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            30.6798,
+            0,
+            8.5745
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-ext-5f-scl",
+          "featureId": "cad-source-pcb-ext-5f-scl",
+          "reference": "EXT_SCL",
+          "pad": "X",
+          "side": "front",
+          "net": "EXT_SCL_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            27.9795,
+            0,
+            8.574
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-mtms",
+          "featureId": "cad-source-pcb-esp-5f-mtms",
+          "reference": "ESP_MTMS",
+          "pad": "X",
+          "side": "front",
+          "net": "ESP_IO42_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -21.435,
+            0,
+            -3.33
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            0.8001,
+            0.8001
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-love",
+          "featureId": "cad-source-pcb-love",
+          "reference": "LOVE",
+          "pad": "X",
+          "side": "back",
+          "net": "NetLOVE_X",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            5.5481,
+            -1.60632,
+            3.3302
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-gnd",
+          "featureId": "cad-source-pcb-gnd",
+          "reference": "GND",
+          "pad": "X",
+          "side": "back",
+          "net": "GND",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jdigital-15",
+            "janalog-6",
+            "janalog-7"
+          ],
+          "anchorMm": [
+            -27.675,
+            -1.60632,
+            -10.205
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-vbus-5f-conn",
+          "featureId": "cad-source-pcb-vbus-5f-conn",
+          "reference": "VBUS_CONN",
+          "pad": "X",
+          "side": "back",
+          "net": "VUSB",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -25.675,
+            -1.60632,
+            -10.19
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-en-5f-bottom",
+          "featureId": "cad-source-pcb-esp-5f-en-5f-bottom",
+          "reference": "ESP_EN_BOTTOM",
+          "pad": "X",
+          "side": "back",
+          "net": "ESP32_ENABLE_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -18.455,
+            -1.60632,
+            -20.82
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-d-2d-",
+          "featureId": "cad-source-pcb-d-2d-",
+          "reference": "D-",
+          "pad": "X",
+          "side": "back",
+          "net": "USB_D_1_N",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -25.675,
+            -1.60632,
+            -12.73
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-gnd2",
+          "featureId": "cad-source-pcb-gnd2",
+          "reference": "GND2",
+          "pad": "X",
+          "side": "back",
+          "net": "GND",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jdigital-15",
+            "janalog-6",
+            "janalog-7"
+          ],
+          "anchorMm": [
+            -18.455,
+            -1.60632,
+            -18.28
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-d-2b-",
+          "featureId": "cad-source-pcb-d-2b-",
+          "reference": "D+",
+          "pad": "X",
+          "side": "back",
+          "net": "USB_D_1_P",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -27.675,
+            -1.60632,
+            -12.73
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        },
+        {
+          "id": "aux-r38-esp-5f-download-5f-bottom1",
+          "featureId": "cad-source-pcb-esp-5f-download-5f-bottom1",
+          "reference": "ESP_DOWNLOAD_BOTTOM1",
+          "pad": "X",
+          "side": "back",
+          "net": "ESP_DOWNLOAD_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -15.915,
+            -1.60632,
+            -20.82
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "maskMarginMm": 0.05,
+          "artworkVerified": true
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "sku": "ABX00083",
+      "baselineAssetSha256": "aa402b945cb978ed1760d8fcc27367f61395f4c459cecf771e63fdaeadc92167",
+      "assetPath": "/models/arduino-inspection-r23/arduino-nano-esp32.glb",
+      "assetSha256": "a9ef53018bc5a262a8eb75ed4a646476d1722a3e3725bb2e395b7a6e1bbc4c5d",
+      "pins": [
+        {
+          "id": "aux-r38-d-2b-1",
+          "featureId": "cad-source-pcb-d-2b-1",
+          "reference": "D+1",
+          "pad": "X",
+          "side": "back",
+          "net": "USB_D_1_P",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -19.812,
+            -1.606,
+            -2.921
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-mtck",
+          "featureId": "cad-source-pcb-mtck",
+          "reference": "MTCK",
+          "pad": "X",
+          "side": "back",
+          "net": "GPIO39_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            17.673,
+            -1.606,
+            4.149
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-tp-5f-vusb",
+          "featureId": "cad-source-pcb-tp-5f-vusb",
+          "reference": "TP_VUSB",
+          "pad": "X",
+          "side": "back",
+          "net": "VUSB",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jp1-12"
+          ],
+          "anchorMm": [
+            -19.812,
+            -1.606,
+            -0.381
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-gpio46",
+          "featureId": "cad-source-pcb-gpio46",
+          "reference": "GPIO46",
+          "pad": "X",
+          "side": "back",
+          "net": "GPIO46_1",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jp1-3"
+          ],
+          "anchorMm": [
+            17.673,
+            -1.606,
+            0.009
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-mtdi",
+          "featureId": "cad-source-pcb-mtdi",
+          "reference": "MTDI",
+          "pad": "X",
+          "side": "back",
+          "net": "GPIO41_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            16.073,
+            -1.606,
+            4.149
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-d-2d-1",
+          "featureId": "cad-source-pcb-d-2d-1",
+          "reference": "D-1",
+          "pad": "X",
+          "side": "back",
+          "net": "USB_D_1_N",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            -19.812,
+            -1.606,
+            -5.461
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 180,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-gnd1",
+          "featureId": "cad-source-pcb-gnd1",
+          "reference": "GND1",
+          "pad": "X",
+          "side": "back",
+          "net": "GND",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jp1-14",
+            "jp2-4"
+          ],
+          "anchorMm": [
+            -19.812,
+            -1.606,
+            2.159
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-mtdo",
+          "featureId": "cad-source-pcb-mtdo",
+          "reference": "MTDO",
+          "pad": "X",
+          "side": "back",
+          "net": "GPIO40_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            14.473,
+            -1.606,
+            4.149
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-3v3",
+          "featureId": "cad-source-pcb-3v3",
+          "reference": "3V3",
+          "pad": "X",
+          "side": "back",
+          "net": "+3V3",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jp1-2"
+          ],
+          "anchorMm": [
+            17.673,
+            -1.606,
+            2.549
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 270,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-mtms",
+          "featureId": "cad-source-pcb-mtms",
+          "reference": "MTMS",
+          "pad": "X",
+          "side": "back",
+          "net": "GPIO42_1",
+          "inspectionOnly": false,
+          "headerIds": [],
+          "anchorMm": [
+            16.073,
+            -1.606,
+            2.549
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-vusb",
+          "featureId": "cad-source-pcb-vusb",
+          "reference": "VUSB",
+          "pad": "X",
+          "side": "back",
+          "net": "VUSB",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jp1-12"
+          ],
+          "anchorMm": [
+            10.2048,
+            -1.606,
+            3.849
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 90,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-gnd2",
+          "featureId": "cad-source-pcb-gnd2",
+          "reference": "GND2",
+          "pad": "X",
+          "side": "back",
+          "net": "GND",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jp1-14",
+            "jp2-4"
+          ],
+          "anchorMm": [
+            17.673,
+            -1.606,
+            -2.531
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 270,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-nc1",
+          "featureId": "cad-source-pcb-nc1",
+          "reference": "NC1",
+          "pad": "X",
+          "side": "back",
+          "net": null,
+          "inspectionOnly": true,
+          "headerIds": [],
+          "anchorMm": [
+            20.213,
+            -1.606,
+            2.549
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 270,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        },
+        {
+          "id": "aux-r38-nc2",
+          "featureId": "cad-source-pcb-nc2",
+          "reference": "NC2",
+          "pad": "X",
+          "side": "back",
+          "net": "~{RESET}_1",
+          "inspectionOnly": false,
+          "headerIds": [
+            "jp2-3"
+          ],
+          "anchorMm": [
+            20.213,
+            -1.606,
+            -2.531
+          ],
+          "shape": "disk",
+          "sizeMm": [
+            1,
+            1
+          ],
+          "rotationDeg": 270,
+          "maskMarginMm": 0.05,
+          "artworkVerified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1799 @@
+{
+  "at": "2026-11-30T08:57:51.742Z",
+  "sourceSnapshot": {
+    "path": ".tmp/agent-checks/bench-focus-root-verified.json",
+    "sha256": "2a15f3b46b6552345e5361e96997cae9f10668229b117e6b388c586ef9d507ca"
+  },
+  "method": "Current model manifests + actual compose loader reading local model assets only; hash-verified approved overlays included. Optional optimized decoder may fall back to documented original in Node. No geometry or pin assignment created.",
+  "limits": [
+    "Information rows include PCB/pad/graphics/DNP/coarse groups, not a count of physical components.",
+    "Mapped node proves inspectable software geometry, not exact BOM/part/revision/electrical role.",
+    "List-only is a software gap or intentionally nonpopulated footprint; classify before adding bodies.",
+    "Self-audit, not independent QA/browser/physical validation."
+  ],
+  "summary": {
+    "boards": 28,
+    "informationFeatures": 841,
+    "listOnlyFeatureRows": 148,
+    "mappedNodeNames": 706,
+    "modelNodeNames": 746,
+    "roleEvidence": {
+      "unspecified": 18,
+      "unverified": 481,
+      "source-backed": 342
+    }
+  },
+  "boards": [
+    {
+      "boardId": "esp32-devkit",
+      "sourceAsset": "/models/esp32-devkit-v1-30pin.glb?v=b3d0a6b0be09",
+      "assetsRead": [
+        {
+          "path": "public/models/esp32-devkit-v1-30pin.glb",
+          "sha256": "b3d0a6b0be0900f4ec6dc2e23ec2bd3a180ab78c359ade9a52b9604723c82f21"
+        }
+      ],
+      "informationFeatureCount": 15,
+      "roleEvidence": {
+        "unspecified": 15
+      },
+      "listOnlyFeatures": [
+        {
+          "id": "breadboard",
+          "reference": null,
+          "name": "Breadboard · bảng cắm thử",
+          "value": null,
+          "safety": "Rút USB trước khi đổi dây. Lỗ và thanh nguồn có thể được nối khác nhau tùy loại breadboard."
+        },
+        {
+          "id": "external-led",
+          "reference": null,
+          "name": "LED đỏ ngoài board",
+          "value": null,
+          "safety": "Không nối LED trực tiếp vào GPIO; luôn mắc điện trở nối tiếp và kiểm tra cực tính."
+        },
+        {
+          "id": "external-resistor",
+          "reference": null,
+          "name": "Điện trở 220 Ω",
+          "value": null,
+          "safety": "Đối chiếu trị số thật trước khi cấp nguồn; mô hình không tính dòng hay xác nhận an toàn điện."
+        },
+        {
+          "id": "jumper-wires",
+          "reference": null,
+          "name": "Dây jumper",
+          "value": null,
+          "safety": "Không dựa vào màu dây để xác định cực; kiểm tra từng đầu nối trước khi cấp nguồn."
+        }
+      ],
+      "coarseGroups": [
+        {
+          "id": "board-passives",
+          "name": "Điện trở và tụ điện SMD",
+          "nodes": [
+            "R6",
+            "C6",
+            "R5",
+            "R1",
+            "C4",
+            "C2",
+            "C1",
+            "C5",
+            "R3",
+            "R2",
+            "C3",
+            "R4"
+          ]
+        }
+      ],
+      "mappedNodeNames": 24,
+      "modelNodeNames": 26,
+      "unmappedNodes": [
+        "=>[0:1:1:13]",
+        "=>[0:1:1:14]"
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "revision": "Arduino Uno Rev3 · source CAD import",
+      "sourceAsset": "/models/arduino-uno-r3.glb?v=53330cd2b0d2",
+      "assetsRead": [
+        {
+          "path": "public/models/arduino-uno-r3.glb",
+          "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6"
+        },
+        {
+          "path": "public/models/arduino-uno-r3-usb-protection-r7.glb",
+          "sha256": "35c59aa381580f034e83a80ae965da856e5eb66e86e14634ea9dddfaecd99118"
+        }
+      ],
+      "informationFeatureCount": 120,
+      "roleEvidence": {
+        "unverified": 118,
+        "source-backed": 2
+      },
+      "listOnlyFeatures": [
+        {
+          "id": "component-FD1",
+          "reference": "FD1",
+          "name": "FIDUCIALMOUNT (FD1) · footprint",
+          "value": "FIDUCIALMOUNT",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD2",
+          "reference": "FD2",
+          "name": "FIDUCIALMOUNT (FD2) · footprint",
+          "value": "FIDUCIALMOUNT",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD3",
+          "reference": "FD3",
+          "name": "FIDUCIALMOUNT (FD3) · footprint",
+          "value": "FIDUCIALMOUNT",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FRAME1",
+          "reference": "FRAME1",
+          "name": "FRAME1 · FRAME · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GND_TP0",
+          "reference": "GND_TP0",
+          "name": "TP_SP (GND_TP0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GND_TP1",
+          "reference": "GND_TP1",
+          "name": "TP_SP (GND_TP1) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GROUND0",
+          "reference": "GROUND0",
+          "name": "GROUND0 · SJ · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-JP2",
+          "reference": "JP2",
+          "name": "2x2 M - NM (JP2) · footprint",
+          "value": "2x2 M - NM",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-ORIGIN0",
+          "reference": "ORIGIN0",
+          "name": "TP_SP (ORIGIN0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-RESET-EN0",
+          "reference": "RESET-EN0",
+          "name": "RESET-EN0 · SJ · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_0",
+          "reference": "TP_0",
+          "name": "TP_SP (TP_0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_1",
+          "reference": "TP_1",
+          "name": "TP_SP (TP_1) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_10",
+          "reference": "TP_10",
+          "name": "TP_SP (TP_10) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_11",
+          "reference": "TP_11",
+          "name": "TP_SP (TP_11) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_12",
+          "reference": "TP_12",
+          "name": "TP_SP (TP_12) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_13",
+          "reference": "TP_13",
+          "name": "TP_SP (TP_13) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_2",
+          "reference": "TP_2",
+          "name": "TP_SP (TP_2) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_3",
+          "reference": "TP_3",
+          "name": "TP_SP (TP_3) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_3V3",
+          "reference": "TP_3V3",
+          "name": "TP_SP (TP_3V3) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_4",
+          "reference": "TP_4",
+          "name": "TP_SP (TP_4) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_5",
+          "reference": "TP_5",
+          "name": "TP_SP (TP_5) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_5V0",
+          "reference": "TP_5V0",
+          "name": "TP_SP (TP_5V0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_5V1",
+          "reference": "TP_5V1",
+          "name": "TP_SP (TP_5V1) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_6",
+          "reference": "TP_6",
+          "name": "TP_SP (TP_6) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_7",
+          "reference": "TP_7",
+          "name": "TP_SP (TP_7) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_8",
+          "reference": "TP_8",
+          "name": "TP_SP (TP_8) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_9",
+          "reference": "TP_9",
+          "name": "TP_SP (TP_9) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A0",
+          "reference": "TP_A0",
+          "name": "TP_SP (TP_A0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A1",
+          "reference": "TP_A1",
+          "name": "TP_SP (TP_A1) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A2",
+          "reference": "TP_A2",
+          "name": "TP_SP (TP_A2) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A3",
+          "reference": "TP_A3",
+          "name": "TP_SP (TP_A3) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A4",
+          "reference": "TP_A4",
+          "name": "TP_SP (TP_A4) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_A5",
+          "reference": "TP_A5",
+          "name": "TP_SP (TP_A5) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_AREF0",
+          "reference": "TP_AREF0",
+          "name": "TP_SP (TP_AREF0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_CMP0",
+          "reference": "TP_CMP0",
+          "name": "TP_SP (TP_CMP0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_D+0",
+          "reference": "TP_D+0",
+          "name": "TP_SP (TP_D+0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_D-0",
+          "reference": "TP_D-0",
+          "name": "TP_SP (TP_D-0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_DTR0",
+          "reference": "TP_DTR0",
+          "name": "TP_SP (TP_DTR0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_GATE0",
+          "reference": "TP_GATE0",
+          "name": "TP_SP (TP_GATE0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_LCMD0",
+          "reference": "TP_LCMD0",
+          "name": "TP_SP (TP_LCMD0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_LL0",
+          "reference": "TP_LL0",
+          "name": "TP_SP (TP_LL0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_MISO2",
+          "reference": "TP_MISO2",
+          "name": "TP_SP (TP_MISO2) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_MOSI2",
+          "reference": "TP_MOSI2",
+          "name": "TP_SP (TP_MOSI2) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_ONL0",
+          "reference": "TP_ONL0",
+          "name": "TP_SP (TP_ONL0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB4",
+          "reference": "TP_PB4",
+          "name": "TP_SP (TP_PB4) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB5",
+          "reference": "TP_PB5",
+          "name": "TP_SP (TP_PB5) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB6",
+          "reference": "TP_PB6",
+          "name": "TP_SP (TP_PB6) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PB7",
+          "reference": "TP_PB7",
+          "name": "TP_SP (TP_PB7) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_PWRIN0",
+          "reference": "TP_PWRIN0",
+          "name": "TP_SP (TP_PWRIN0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RESET0",
+          "reference": "TP_RESET0",
+          "name": "TP_SP (TP_RESET0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RESET2",
+          "reference": "TP_RESET2",
+          "name": "TP_SP (TP_RESET2) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RX0",
+          "reference": "TP_RX0",
+          "name": "TP_SP (TP_RX0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_RXL0",
+          "reference": "TP_RXL0",
+          "name": "TP_SP (TP_RXL0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_SCK2",
+          "reference": "TP_SCK2",
+          "name": "TP_SP (TP_SCK2) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_SCL0",
+          "reference": "TP_SCL0",
+          "name": "TP_SP (TP_SCL0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_SDA0",
+          "reference": "TP_SDA0",
+          "name": "TP_SP (TP_SDA0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_TX0",
+          "reference": "TP_TX0",
+          "name": "TP_SP (TP_TX0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_TXL0",
+          "reference": "TP_TXL0",
+          "name": "TP_SP (TP_TXL0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_UGND0",
+          "reference": "TP_UGND0",
+          "name": "TP_SP (TP_UGND0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_USBVCC0",
+          "reference": "TP_USBVCC0",
+          "name": "TP_SP (TP_USBVCC0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_USH0",
+          "reference": "TP_USH0",
+          "name": "TP_SP (TP_USH0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_VIN0",
+          "reference": "TP_VIN0",
+          "name": "TP_SP (TP_VIN0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_VUCAP0",
+          "reference": "TP_VUCAP0",
+          "name": "TP_SP (TP_VUCAP0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT1",
+          "reference": "TP_XT1",
+          "name": "TP_SP (TP_XT1) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT2",
+          "reference": "TP_XT2",
+          "name": "TP_SP (TP_XT2) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT3",
+          "reference": "TP_XT3",
+          "name": "TP_SP (TP_XT3) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XT4",
+          "reference": "TP_XT4",
+          "name": "TP_SP (TP_XT4) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-TP_XUSB0",
+          "reference": "TP_XUSB0",
+          "name": "TP_SP (TP_XUSB0) · footprint",
+          "value": "TP_SP",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_0",
+          "reference": "UNK_HOLE_0",
+          "name": "UNK_HOLE_0 · dummyfp0 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_1",
+          "reference": "UNK_HOLE_1",
+          "name": "UNK_HOLE_1 · dummyfp1 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_2",
+          "reference": "UNK_HOLE_2",
+          "name": "UNK_HOLE_2 · dummyfp2 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_3",
+          "reference": "UNK_HOLE_3",
+          "name": "UNK_HOLE_3 · dummyfp3 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Uno R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        }
+      ],
+      "coarseGroups": [],
+      "mappedNodeNames": 48,
+      "modelNodeNames": 54,
+      "unmappedNodes": [
+        "=>[0:1:1:15]",
+        "=>[0:1:1:16]",
+        "=>[0:1:1:17]",
+        "=>[0:1:1:18]",
+        "=>[0:1:1:19]",
+        "=>[0:1:1:20]"
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "revision": "Arduino Nano classic · source CAD import (V3.3)",
+      "sourceAsset": "/models/arduino-nano-classic.glb?v=43c1f8047b7f",
+      "assetsRead": [
+        {
+          "path": "public/models/arduino-nano-classic.glb",
+          "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55"
+        },
+        {
+          "path": "public/models/arduino-nano-classic-taj-reference-r9.glb",
+          "sha256": "6057818cb8bca89fa34b2688be6381e4d1da9885cfb774f7cea538b0f8eafc4f"
+        },
+        {
+          "path": "public/models/arduino-nano-classic-smp-reference-r10.glb",
+          "sha256": "4bacb6d4aee5910988f7ce66f04170d90b937b78e5cc5cff98c5d8e76365f9ef"
+        }
+      ],
+      "informationFeatureCount": 37,
+      "roleEvidence": {
+        "unverified": 34,
+        "source-backed": 3
+      },
+      "listOnlyFeatures": [
+        {
+          "id": "component-D+0",
+          "reference": "D+0",
+          "name": "D+0 · TP-1.00MM · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-D-0",
+          "reference": "D-0",
+          "name": "D-0 · TP-1.00MM · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FRAME1",
+          "reference": "FRAME1",
+          "name": "FRAME1 · FRAME · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-J4",
+          "reference": "J4",
+          "name": "Pad ICSP 2×3 (J4; chưa lắp header)",
+          "value": "",
+          "safety": "Board mẫu tham chiếu Arduino Nano classic; clone/revision khác có thể đổi linh kiện. Mức logic tham chiếu 5 V."
+        },
+        {
+          "id": "component-U$4",
+          "reference": "U$4",
+          "name": "U$4 · FD-1-1.5 · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$5",
+          "reference": "U$5",
+          "name": "U$5 · FD-1-1.5 · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$53",
+          "reference": "U$53",
+          "name": "U$53 · FD-1-1.5 · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$54",
+          "reference": "U$54",
+          "name": "U$54 · FD-1-1.5 · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_0",
+          "reference": "UNK_HOLE_0",
+          "name": "UNK_HOLE_0 · dummyfp0 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_1",
+          "reference": "UNK_HOLE_1",
+          "name": "UNK_HOLE_1 · dummyfp1 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_2",
+          "reference": "UNK_HOLE_2",
+          "name": "UNK_HOLE_2 · dummyfp2 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_3",
+          "reference": "UNK_HOLE_3",
+          "name": "UNK_HOLE_3 · dummyfp3 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Nano classic, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        }
+      ],
+      "coarseGroups": [],
+      "mappedNodeNames": 25,
+      "modelNodeNames": 31,
+      "unmappedNodes": [
+        "=>[0:1:1:10]",
+        "=>[0:1:1:11]",
+        "=>[0:1:1:12]",
+        "=>[0:1:1:13]",
+        "=>[0:1:1:14]",
+        "=>[0:1:1:15]"
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "revision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "sourceAsset": "/models/arduino-mega-2560-r3.glb?v=adf1fcf07b4a",
+      "assetsRead": [
+        {
+          "path": "public/models/arduino-mega-2560-r3.glb",
+          "sha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3-usb-protection-r7.glb",
+          "sha256": "bb42246965ea225b67b69575289923b7dfe61022111df2cb7eb6641a0268b794"
+        }
+      ],
+      "informationFeatureCount": 72,
+      "roleEvidence": {
+        "unverified": 70,
+        "source-backed": 2
+      },
+      "listOnlyFeatures": [
+        {
+          "id": "component-FD1",
+          "reference": "FD1",
+          "name": "FIDUCIALMOUNT (FD1) · footprint",
+          "value": "FIDUCIALMOUNT",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD2",
+          "reference": "FD2",
+          "name": "FIDUCIALMOUNT (FD2) · footprint",
+          "value": "FIDUCIALMOUNT",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD3",
+          "reference": "FD3",
+          "name": "FIDUCIALMOUNT (FD3) · footprint",
+          "value": "FIDUCIALMOUNT",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-FD4",
+          "reference": "FD4",
+          "name": "FIDUCIALMOUNT (FD4) · footprint",
+          "value": "FIDUCIALMOUNT",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-GROUND0",
+          "reference": "GROUND0",
+          "name": "GROUND0 · SJ · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-JP5",
+          "reference": "JP5",
+          "name": "2x2M - NM (JP5) · footprint",
+          "value": "2x2M - NM",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-RESET-EN0",
+          "reference": "RESET-EN0",
+          "name": "RESET-EN0 · SJ · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$1",
+          "reference": "U$1",
+          "name": "U$1 · FRAME · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-U$2",
+          "reference": "U$2",
+          "name": "U$2 · FRAME · footprint",
+          "value": "DNP",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_0",
+          "reference": "UNK_HOLE_0",
+          "name": "UNK_HOLE_0 · dummyfp0 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_1",
+          "reference": "UNK_HOLE_1",
+          "name": "UNK_HOLE_1 · dummyfp1 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_2",
+          "reference": "UNK_HOLE_2",
+          "name": "UNK_HOLE_2 · dummyfp2 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_3",
+          "reference": "UNK_HOLE_3",
+          "name": "UNK_HOLE_3 · dummyfp3 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_4",
+          "reference": "UNK_HOLE_4",
+          "name": "UNK_HOLE_4 · dummyfp4 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        },
+        {
+          "id": "component-UNK_HOLE_5",
+          "reference": "UNK_HOLE_5",
+          "name": "UNK_HOLE_5 · dummyfp5 · footprint",
+          "value": "",
+          "safety": "Đây là CAD tham chiếu Arduino Mega 2560 R3, không đảm bảo mọi clone/revision có cùng BOM. Không có mesh 3D được đặt tên tương ứng trong GLB; danh sách chỉ cho xem dấu chân CAD."
+        }
+      ],
+      "coarseGroups": [],
+      "mappedNodeNames": 57,
+      "modelNodeNames": 63,
+      "unmappedNodes": [
+        "=>[0:1:1:15]",
+        "=>[0:1:1:16]",
+        "=>[0:1:1:17]",
+        "=>[0:1:1:18]",
+        "=>[0:1:1:19]",
+        "=>[0:1:1:20]"
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r4-minima",
+      "revision": "ABX00080 · STEP và PCB Arduino chính hãng",
+      "sourceAsset": "/models/arduino-catalog-1/arduino-uno-r4-minima.glb?v=e95cc50ab515",
+      "assetsRead": [
+        {
+          "path": "public/models/arduino-catalog-1/arduino-uno-r4-minima.glb",
+          "sha256": "e95cc50ab51524c6a699d5590065b6cd8772a7fd85ae73850fbb01cb1cecd15e"
+        }
+      ],
+      "informationFeatureCount": 8,
+      "roleEvidence": {
+        "unspecified": 1,
+        "source-backed": 6,
+        "unverified": 1
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [
+        {
+          "id": "source-group:CAD_GEOMETRY_UNIDENTIFIED",
+          "name": "CAD_GEOMETRY_UNIDENTIFIED · Nhóm CAD chưa phân tách",
+          "nodes": [
+            "CAD_GEOMETRY_UNIDENTIFIED"
+          ]
+        }
+      ],
+      "mappedNodeNames": 8,
+      "modelNodeNames": 8,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "arduino-uno-r4-wifi",
+      "revision": "ABX00087 · STEP và PCB Arduino chính hãng",
+      "sourceAsset": "/models/arduino-catalog-1/arduino-uno-r4-wifi.glb?v=ec2299601bf4",
+      "assetsRead": [
+        {
+          "path": "public/models/arduino-catalog-1/arduino-uno-r4-wifi.glb",
+          "sha256": "ec2299601bf417a4ac1d981e6a087785f54117819de6caded64cfe580e95a576"
+        }
+      ],
+      "informationFeatureCount": 10,
+      "roleEvidence": {
+        "unspecified": 1,
+        "source-backed": 8,
+        "unverified": 1
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [
+        {
+          "id": "source-group:CAD_GEOMETRY_UNIDENTIFIED",
+          "name": "CAD_GEOMETRY_UNIDENTIFIED · Nhóm CAD chưa phân tách",
+          "nodes": [
+            "CAD_GEOMETRY_UNIDENTIFIED"
+          ]
+        }
+      ],
+      "mappedNodeNames": 10,
+      "modelNodeNames": 10,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "revision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "sourceAsset": "/models/arduino-catalog-1/arduino-nano-esp32.glb?v=aa402b945cb9",
+      "assetsRead": [
+        {
+          "path": "public/models/arduino-catalog-1/arduino-nano-esp32.glb",
+          "sha256": "aa402b945cb978ed1760d8fcc27367f61395f4c459cecf771e63fdaeadc92167"
+        }
+      ],
+      "informationFeatureCount": 7,
+      "roleEvidence": {
+        "unspecified": 1,
+        "source-backed": 5,
+        "unverified": 1
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [
+        {
+          "id": "source-group:CAD_GEOMETRY_UNIDENTIFIED",
+          "name": "CAD_GEOMETRY_UNIDENTIFIED · Nhóm CAD chưa phân tách",
+          "nodes": [
+            "CAD_GEOMETRY_UNIDENTIFIED"
+          ]
+        }
+      ],
+      "mappedNodeNames": 7,
+      "modelNodeNames": 7,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "raspberry-pi-pico",
+      "revision": "Pico R3 · CAD tham chiếu chính hãng",
+      "sourceAsset": "/models/raspberry-pi-pico.glb?v=aa1b6f4bb7b9",
+      "assetsRead": [
+        {
+          "path": "public/models/raspberry-pi-pico.glb",
+          "sha256": "aa1b6f4bb7b95187569451feb6f5d1f0ff4eb2b5ab42791d68a25c9e320f2671"
+        }
+      ],
+      "informationFeatureCount": 16,
+      "roleEvidence": {
+        "source-backed": 4,
+        "unverified": 12
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 16,
+      "modelNodeNames": 16,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "revision": "Pico W · CAD tham chiếu chính hãng",
+      "sourceAsset": "/models/raspberry-pi-pico-w.glb?v=28757a63380a",
+      "assetsRead": [
+        {
+          "path": "public/models/raspberry-pi-pico-w.glb",
+          "sha256": "28757a63380a94c2a9492f8c12fb9a2663d2d0db3b8d441403c2aafc477f7acb"
+        }
+      ],
+      "informationFeatureCount": 24,
+      "roleEvidence": {
+        "source-backed": 5,
+        "unverified": 19
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 24,
+      "modelNodeNames": 24,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "revision": "Pico 2 · CAD tham chiếu chính hãng",
+      "sourceAsset": "/models/raspberry-pi-pico-2.glb?v=38ba3e6ddefb",
+      "assetsRead": [
+        {
+          "path": "public/models/optimized/raspberry-pi-pico-2.meshopt.glb",
+          "sha256": "1071d53694bdcccb10ac73f047d2abb90ce80f92d161773f0d850eb120b55145"
+        }
+      ],
+      "informationFeatureCount": 53,
+      "roleEvidence": {
+        "unverified": 48,
+        "source-backed": 5
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 53,
+      "modelNodeNames": 53,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "revision": "Pico 2 H · SC1632 · with headers",
+      "sourceAsset": "/models/raspberry-pi-pico-2-h.glb?v=b3ce57f26b52",
+      "assetsRead": [
+        {
+          "path": "public/models/optimized/raspberry-pi-pico-2-h.meshopt.glb",
+          "sha256": "da0a0739a4ea17a2f650395a12fff05c1b4fe051d07a50f7e0ed69d6adbf73b7"
+        }
+      ],
+      "informationFeatureCount": 55,
+      "roleEvidence": {
+        "unverified": 50,
+        "source-backed": 5
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 55,
+      "modelNodeNames": 55,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "adafruit-qtpy-esp32-c3-5405",
+      "revision": "Adafruit QT Py ESP32-C3 Rev B · #5405",
+      "sourceAsset": "/models/adafruit-qtpy-esp32-c3-5405.glb?v=75030f7cdca3",
+      "assetsRead": [
+        {
+          "path": "public/models/adafruit-qtpy-esp32-c3-5405.glb",
+          "sha256": "75030f7cdca39c06a58baed253b8b23e146a20f6797f224e45d2ab0107ced974"
+        }
+      ],
+      "informationFeatureCount": 37,
+      "roleEvidence": {
+        "source-backed": 8,
+        "unverified": 29
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [
+        {
+          "id": "cad-cad-geometry-unidentified",
+          "name": "Hình học CAD chưa định danh",
+          "nodes": [
+            "CAD_GEOMETRY_UNIDENTIFIED"
+          ]
+        }
+      ],
+      "mappedNodeNames": 37,
+      "modelNodeNames": 37,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-5323",
+      "revision": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · no PSRAM",
+      "sourceAsset": "/models/adafruit-feather-esp32-s3-5323.glb?v=b655f774699e",
+      "assetsRead": [
+        {
+          "path": "public/models/adafruit-feather-esp32-s3-5323.glb",
+          "sha256": "b655f774699e598c7f9102ecb8832b73eb503a0ea5ed0b6e118ac1f9102dda36"
+        }
+      ],
+      "informationFeatureCount": 49,
+      "roleEvidence": {
+        "source-backed": 10,
+        "unverified": 39
+      },
+      "listOnlyFeatures": [
+        {
+          "id": "cad-u-34",
+          "reference": "U$34",
+          "name": "U$34 · FIDUCIAL_1MM · footprint không có mesh",
+          "value": "FIDUCIAL_1MM",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-35",
+          "reference": "U$35",
+          "name": "U$35 · FIDUCIAL_1MM · footprint không có mesh",
+          "value": "FIDUCIAL_1MM",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-31",
+          "reference": "U$31",
+          "name": "U$31 · MOUNTINGHOLE2.5 · footprint không có mesh",
+          "value": "MOUNTINGHOLE2.5",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-32",
+          "reference": "U$32",
+          "name": "U$32 · MOUNTINGHOLE2.5 · footprint không có mesh",
+          "value": "MOUNTINGHOLE2.5",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-jp1",
+          "reference": "JP1",
+          "name": "JP1 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-jp3",
+          "reference": "JP3",
+          "name": "JP3 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-tp1",
+          "reference": "TP1",
+          "name": "TP1 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u4",
+          "reference": "U4",
+          "name": "Footprint BME280 · U4",
+          "value": "BME280",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-15",
+          "reference": "U$15",
+          "name": "U$15 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-53",
+          "reference": "U$53",
+          "name": "Dấu STEMMA QT · U$53 · silkscreen",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        },
+        {
+          "id": "cad-u-14",
+          "reference": "U$14",
+          "name": "U$14 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · không PSRAM. Mục này chỉ có footprint CAD, chưa có model 3D tương ứng."
+        }
+      ],
+      "coarseGroups": [
+        {
+          "id": "cad-cad-geometry-unidentified",
+          "name": "Hình học CAD chưa định danh",
+          "nodes": [
+            "CAD_GEOMETRY_UNIDENTIFIED"
+          ]
+        }
+      ],
+      "mappedNodeNames": 38,
+      "modelNodeNames": 38,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-tft-5483",
+      "revision": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM",
+      "sourceAsset": "/models/adafruit-feather-esp32-s3-tft-5483.glb?v=f4136a50fb56",
+      "assetsRead": [
+        {
+          "path": "public/models/adafruit-feather-esp32-s3-tft-5483.glb",
+          "sha256": "f4136a50fb5621bbc5546fbc1c32adaf65f6de24acb23dea68db6b461200184b"
+        }
+      ],
+      "informationFeatureCount": 56,
+      "roleEvidence": {
+        "source-backed": 15,
+        "unverified": 41
+      },
+      "listOnlyFeatures": [
+        {
+          "id": "cad-u-34",
+          "reference": "U$34",
+          "name": "U$34 · FIDUCIAL_1MM · footprint không có mesh",
+          "value": "FIDUCIAL_1MM",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-35",
+          "reference": "U$35",
+          "name": "U$35 · FIDUCIAL_1MM · footprint không có mesh",
+          "value": "FIDUCIAL_1MM",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-31",
+          "reference": "U$31",
+          "name": "U$31 · MOUNTINGHOLE2.5 · footprint không có mesh",
+          "value": "MOUNTINGHOLE2.5",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-32",
+          "reference": "U$32",
+          "name": "U$32 · MOUNTINGHOLE2.5 · footprint không có mesh",
+          "value": "MOUNTINGHOLE2.5",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-jp1",
+          "reference": "JP1",
+          "name": "JP1 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-jp3",
+          "reference": "JP3",
+          "name": "JP3 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-tp1",
+          "reference": "TP1",
+          "name": "TP1 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u4",
+          "reference": "U4",
+          "name": "BME280 · U4",
+          "value": "BME280",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-54",
+          "reference": "U$54",
+          "name": "U$54 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-55",
+          "reference": "U$55",
+          "name": "U$55 · FIDUCIAL_1MM · footprint không có mesh",
+          "value": "FIDUCIAL_1MM",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-56",
+          "reference": "U$56",
+          "name": "U$56 · FIDUCIAL_1MM · footprint không có mesh",
+          "value": "FIDUCIAL_1MM",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-7",
+          "reference": "U$7",
+          "name": "U$7 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-u-9",
+          "reference": "U$9",
+          "name": "U$9 · chưa ghi trị số · footprint không có mesh",
+          "value": "",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        },
+        {
+          "id": "cad-ic2",
+          "reference": "IC2",
+          "name": "BME680 · IC2",
+          "value": "BME680",
+          "safety": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM. Chỉ hiển thị footprint CAD, không có khối 3D tương ứng."
+        }
+      ],
+      "coarseGroups": [
+        {
+          "id": "cad-cad-geometry-unidentified",
+          "name": "Hình học CAD chưa định danh",
+          "nodes": [
+            "CAD_GEOMETRY_UNIDENTIFIED"
+          ]
+        }
+      ],
+      "mappedNodeNames": 42,
+      "modelNodeNames": 42,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "seeed-xiao-esp32c3",
+      "revision": "Seeed Studio XIAO ESP32-C3 · KiCad v1.3",
+      "sourceAsset": "/models/seeed-xiao-esp32-c3.glb?v=1c9ddcc5d43a",
+      "assetsRead": [
+        {
+          "path": "public/models/seeed-xiao-esp32-c3.glb",
+          "sha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab"
+        },
+        {
+          "path": "public/models/seeed-xiao-esp32-c3-q1-reference-r12.glb",
+          "sha256": "f17f389f0a4aad21a26ca3c2c9091a86e8bb50cd2ca38da055f6be0d3fc1aa3e"
+        }
+      ],
+      "informationFeatureCount": 68,
+      "roleEvidence": {
+        "source-backed": 68
+      },
+      "listOnlyFeatures": [
+        {
+          "id": "cad-bat0",
+          "reference": "BAT0",
+          "name": "BAT0 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-boot0",
+          "reference": "BOOT0",
+          "name": "Nút BOOT · BOOT0",
+          "value": "TD-1183SN-A3N-D1R",
+          "safety": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-c11",
+          "reference": "C11",
+          "name": "C11 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-c12",
+          "reference": "C12",
+          "name": "C12 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-c13",
+          "reference": "C13",
+          "name": "C13 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-gnd0",
+          "reference": "GND0",
+          "name": "GND0 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-j1",
+          "reference": "J1",
+          "name": "J1 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-j2",
+          "reference": "J2",
+          "name": "J2 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-r3",
+          "reference": "R3",
+          "name": "R3 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-r21",
+          "reference": "R21",
+          "name": "R21 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-rst0",
+          "reference": "RST0",
+          "name": "Nút RESET · RST0",
+          "value": "TD-1183SN-A3N-D1R",
+          "safety": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-tp1",
+          "reference": "TP1",
+          "name": "TP1 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp2",
+          "reference": "TP2",
+          "name": "TP2 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp3",
+          "reference": "TP3",
+          "name": "TP3 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp4",
+          "reference": "TP4",
+          "name": "TP4 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp5",
+          "reference": "TP5",
+          "name": "TP5 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-tp6",
+          "reference": "TP6",
+          "name": "TP6 · vị trí DNP/chưa lắp",
+          "value": "DNP",
+          "safety": "CAD có footprint nhưng BOM đánh dấu DNP/chưa lắp; viewer không dựng thân linh kiện."
+        },
+        {
+          "id": "cad-u$2",
+          "reference": "U$2",
+          "name": "Logo Seeed · mặt sau",
+          "value": "",
+          "safety": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-usb0",
+          "reference": "USB0",
+          "name": "UBF31-0171 · USB0",
+          "value": "UBF31-0171",
+          "safety": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        },
+        {
+          "id": "cad-x4",
+          "reference": "X4",
+          "name": "Thạch anh/dao động 40MHz/306011483 · X4",
+          "value": "40MHz/306011483",
+          "safety": "CAD có footprint nhưng chưa có mesh package được xác minh; chọn mục này để xem thông tin CAD, không giả lập hình dáng hoặc kết nối."
+        }
+      ],
+      "coarseGroups": [],
+      "mappedNodeNames": 48,
+      "modelNodeNames": 54,
+      "unmappedNodes": [
+        "=>[0:1:1:12]",
+        "=>[0:1:1:13]",
+        "=>[0:1:1:14]",
+        "=>[0:1:1:15]",
+        "=>[0:1:1:16]",
+        "=>[0:1:1:17]"
+      ]
+    },
+    {
+      "boardId": "seeed-xiao-esp32-s3",
+      "revision": "Seeed Studio XIAO ESP32-S3 · STEP chính hãng v2 · bản thường (không phải Sense/Plus)",
+      "sourceAsset": "/models/seeed-xiao-esp32-s3.glb?v=866adb2f4068",
+      "assetsRead": [
+        {
+          "path": "public/models/seeed-xiao-esp32-s3.glb",
+          "sha256": "866adb2f4068574976bd1b5f7763a07e1d800bbc2e489a3efdfe473dbf5424d2"
+        }
+      ],
+      "informationFeatureCount": 4,
+      "roleEvidence": {
+        "source-backed": 3,
+        "unverified": 1
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [
+        {
+          "id": "cad-cad-geometry-unidentified",
+          "name": "Hình học CAD chưa định danh",
+          "nodes": [
+            "CAD_GEOMETRY_UNIDENTIFIED"
+          ]
+        }
+      ],
+      "mappedNodeNames": 4,
+      "modelNodeNames": 4,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "esp32-s3-devkitc-1",
+      "revision": "Espressif ESP32-S3-DevKitC-1 · PCB V1.1 · PADS reference import",
+      "sourceAsset": "/models/esp32-s3-devkitc-1-v1.1.glb?v=1ffe23480ffa",
+      "assetsRead": [
+        {
+          "path": "public/models/optimized/esp32-s3-devkitc-1-v1.1.meshopt.glb",
+          "sha256": "21a03f47db653a93df57d46ab575be3e2f87ae08eed8bca25a34f304783da6c2"
+        }
+      ],
+      "informationFeatureCount": 48,
+      "roleEvidence": {
+        "source-backed": 44,
+        "unverified": 4
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 48,
+      "modelNodeNames": 56,
+      "unmappedNodes": [
+        "=>[0:1:1:32]",
+        "=>[0:1:1:33]",
+        "=>[0:1:1:34]",
+        "=>[0:1:1:35]",
+        "=>[0:1:1:36]",
+        "=>[0:1:1:37]",
+        "=>[0:1:1:38]",
+        "=>[0:1:1:39]"
+      ]
+    },
+    {
+      "boardId": "stm32-blue-pill-f103",
+      "revision": "Tái dựng giáo dục · bản Blue Pill phổ biến 53,34 × 22,86 mm",
+      "sourceAsset": "/models/stm32-blue-pill-f103.glb?v=a520c6f436e2",
+      "assetsRead": [
+        {
+          "path": "public/models/optimized/stm32-blue-pill-f103.meshopt.glb",
+          "sha256": "1fa6d4866562e5e66407d0da8f3b8a43dbad458fbb34fd37062d86357ff284e6"
+        }
+      ],
+      "informationFeatureCount": 12,
+      "roleEvidence": {
+        "unverified": 12
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 12,
+      "modelNodeNames": 18,
+      "unmappedNodes": [
+        "=>[0:1:1:22]",
+        "=>[0:1:1:23]",
+        "=>[0:1:1:24]",
+        "=>[0:1:1:25]",
+        "=>[0:1:1:26]",
+        "=>[0:1:1:27]"
+      ]
+    },
+    {
+      "boardId": "esp32-c3-devkitm-1",
+      "revision": "ESP32-C3-DevKitM-1-N4X · PCB V1.0",
+      "sourceAsset": "/models/board-catalog-remaining-1/esp32-c3-devkitm-1.glb?v=bffc24622fc3",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/esp32-c3-devkitm-1.glb",
+          "sha256": "bffc24622fc3f69cae78b76553fcd8e05d6645b02eb93e4f40adf060de29c406"
+        }
+      ],
+      "informationFeatureCount": 11,
+      "roleEvidence": {
+        "source-backed": 11
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 11,
+      "modelNodeNames": 11,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "esp32-devkitm-1",
+      "revision": "ESP32-DevKitM-1 · PCB V1.0",
+      "sourceAsset": "/models/board-catalog-remaining-1/esp32-devkitm-1.glb?v=b905a7deee63",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/esp32-devkitm-1.glb",
+          "sha256": "b905a7deee63efa73780782784e77cfc64d7f39fa6ba5b45f2f6e029c9d3b0f3"
+        }
+      ],
+      "informationFeatureCount": 10,
+      "roleEvidence": {
+        "source-backed": 10
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 10,
+      "modelNodeNames": 10,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "esp32-c6-devkitc-1",
+      "revision": "ESP32-C6-DevKitC-1-N8 · PCB v1.2, schematic v1.4",
+      "sourceAsset": "/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb?v=ea5bd7c66086",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb",
+          "sha256": "ea5bd7c660861e1ffb91ca7d6cee5733f65bde0e48dbcb796ce5ac6717ee2d68"
+        }
+      ],
+      "informationFeatureCount": 12,
+      "roleEvidence": {
+        "source-backed": 12
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 12,
+      "modelNodeNames": 12,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "esp32-s2-devkitc-1",
+      "revision": "ESP32-S2-DevKitC-1-N8R2 · PCB V1, schematic 2022-08-17",
+      "sourceAsset": "/models/board-catalog-remaining-1/esp32-s2-devkitc-1.glb?v=66f531d8a643",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/esp32-s2-devkitc-1.glb",
+          "sha256": "66f531d8a643169865f29e98d70087f1a3bd0986139a40f01ac51c66cc03091f"
+        }
+      ],
+      "informationFeatureCount": 12,
+      "roleEvidence": {
+        "source-backed": 12
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 12,
+      "modelNodeNames": 12,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "esp32-h2-devkitm-1",
+      "revision": "ESP32-H2-DevKitM-1-N4 · PCB v1.2, schematic v1.3",
+      "sourceAsset": "/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb?v=4915ce24eeab",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb",
+          "sha256": "4915ce24eeab5c8e9ede9a1752b92581544f2ceda264b233018d33049f3b1707"
+        }
+      ],
+      "informationFeatureCount": 13,
+      "roleEvidence": {
+        "source-backed": 13
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 13,
+      "modelNodeNames": 13,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "stm32-nucleo",
+      "revision": "NUCLEO-F401RE · MB1136-F401RE-C04",
+      "sourceAsset": "/models/board-catalog-a1/stm32-nucleo.glb?v=d6b48bdaa9a3",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-a1/stm32-nucleo.glb",
+          "sha256": "d6b48bdaa9a396921ff68e7e640ab1ae90e1c90f5e3d247638ca93cb57b5e8c6"
+        }
+      ],
+      "informationFeatureCount": 21,
+      "roleEvidence": {
+        "source-backed": 21
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 21,
+      "modelNodeNames": 21,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "stm32-nucleo-f411re",
+      "revision": "NUCLEO-F411RE · MB1136-F411RE-C04",
+      "sourceAsset": "/models/board-catalog-remaining-1/stm32-nucleo-f411re.glb?v=de63773bd9b5",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/stm32-nucleo-f411re.glb",
+          "sha256": "de63773bd9b55f65c78b88902f3ed55c961f3f17c8add58afc23781278bff454"
+        }
+      ],
+      "informationFeatureCount": 21,
+      "roleEvidence": {
+        "source-backed": 21
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 21,
+      "modelNodeNames": 21,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "stm32-nucleo-l476rg",
+      "revision": "NUCLEO-L476RG · MB1136-L476RG-C04",
+      "sourceAsset": "/models/board-catalog-remaining-1/stm32-nucleo-l476rg.glb?v=9ac6fe7f6256",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/stm32-nucleo-l476rg.glb",
+          "sha256": "9ac6fe7f6256c610bd93e5de6278f9ad9a3a7ea02554d70ab670d3b768a0701d"
+        }
+      ],
+      "informationFeatureCount": 21,
+      "roleEvidence": {
+        "source-backed": 21
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 21,
+      "modelNodeNames": 21,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "stm32-nucleo-f446re",
+      "revision": "NUCLEO-F446RE · MB1136-F446RE-C04",
+      "sourceAsset": "/models/board-catalog-remaining-1/stm32-nucleo-f446re.glb?v=b803c7ad4c20",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/stm32-nucleo-f446re.glb",
+          "sha256": "b803c7ad4c20f31d0bc4b38278af31ed2ad2023eebdc1235392b9000b5f05db2"
+        }
+      ],
+      "informationFeatureCount": 21,
+      "roleEvidence": {
+        "source-backed": 21
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [],
+      "mappedNodeNames": 21,
+      "modelNodeNames": 21,
+      "unmappedNodes": []
+    },
+    {
+      "boardId": "arduino-nano-every",
+      "revision": "ABX00028 · NANOEveryV4.0",
+      "sourceAsset": "/models/board-catalog-remaining-1/arduino-nano-every.glb?v=b92ac3ce9546",
+      "assetsRead": [
+        {
+          "path": "public/models/board-catalog-remaining-1/arduino-nano-every.glb",
+          "sha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a"
+        }
+      ],
+      "informationFeatureCount": 8,
+      "roleEvidence": {
+        "source-backed": 7,
+        "unverified": 1
+      },
+      "listOnlyFeatures": [],
+      "coarseGroups": [
+        {
+          "id": "source-group:SMT",
+          "name": "SMT · Nhóm CAD chưa phân tách",
+          "nodes": [
+            "SMT"
+          ]
+        }
+      ],
+      "mappedNodeNames": 8,
+      "modelNodeNames": 8,
+      "unmappedNodes": []
+    }
+  ]
+}

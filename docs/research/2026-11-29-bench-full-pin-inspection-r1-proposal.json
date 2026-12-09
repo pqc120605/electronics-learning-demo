@@ -1,0 +1,258 @@
+{
+  "revision": "MM-BENCH-FULL-PIN-INSPECT-R1",
+  "date": "2026-11-29",
+  "status": "proposal-for-user-approval",
+  "target": "local only",
+  "purpose": "Expose all already-defined board header pads in the assembly editor, share stable2D/3D selection/wiring identities, and add source-bounded component hover/focus inspection.",
+  "scope": {
+    "boards": [
+      {
+        "id": "seeed-xiao-esp32c3",
+        "revision": "XIAO ESP32-C3 · schematic v1.3 · 2026-01-15",
+        "headerPins": 14,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "seeed-xiao-esp32-s3",
+        "revision": "XIAO ESP32-S3 · STEP chính hãng v2 · bản thường (không phải Sense/Plus)",
+        "headerPins": 14,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "adafruit-qtpy-esp32-c3-5405",
+        "revision": "Adafruit QT Py ESP32-C3 Rev B · #5405",
+        "headerPins": 14,
+        "anchoredAuxPins": 4
+      },
+      {
+        "id": "adafruit-feather-esp32-s3-tft-5483",
+        "revision": "Adafruit Feather ESP32-S3 TFT · PID #5483 · 4 MB flash · 2 MB PSRAM",
+        "headerPins": 28,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "adafruit-feather-esp32-s3-5323",
+        "revision": "Adafruit Feather ESP32-S3 · PID #5323 · 8 MB flash · no PSRAM",
+        "headerPins": 28,
+        "anchoredAuxPins": 4
+      },
+      {
+        "id": "esp32-devkit",
+        "revision": "ESP32 Dev Kit Clone · thiết kế 30 chân",
+        "headerPins": 30,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "arduino-uno-r3",
+        "revision": "Uno Rev3",
+        "headerPins": 44,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "arduino-nano-classic",
+        "revision": "Nano classic",
+        "headerPins": 36,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "arduino-mega-2560-r3",
+        "revision": "Mega 2560 Rev3",
+        "headerPins": 98,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "stm32-nucleo",
+        "revision": "MB1136-F401RE-C04 · project package v1.1",
+        "headerPins": 108,
+        "anchoredAuxPins": 6
+      },
+      {
+        "id": "esp32-c3-devkitm-1",
+        "revision": "ESP32-C3-DevKitM-1-N4X · PCB V1.0",
+        "headerPins": 30,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "esp32-devkitm-1",
+        "revision": "ESP32-DevKitM-1 · PCB V1.0",
+        "headerPins": 34,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "esp32-s3-devkitc-1",
+        "revision": "ESP32-S3-DevKitC-1 · PCB V1.1",
+        "headerPins": 44,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "stm32-blue-pill-f103",
+        "revision": "Họ board clone · revision/vendor chưa xác định",
+        "headerPins": 40,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "raspberry-pi-pico",
+        "revision": "Pico R3 · thiết kế tham chiếu chính hãng",
+        "headerPins": 40,
+        "anchoredAuxPins": 3
+      },
+      {
+        "id": "raspberry-pi-pico-w",
+        "revision": "Pico W · thiết kế tham chiếu chính hãng",
+        "headerPins": 40,
+        "anchoredAuxPins": 3
+      },
+      {
+        "id": "raspberry-pi-pico-2",
+        "revision": "Pico 2 · thiết kế tham chiếu chính hãng · không header",
+        "headerPins": 40,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "raspberry-pi-pico-2-h",
+        "revision": "Pico 2 H · SC1632 · with headers",
+        "headerPins": 40,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "esp32-c6-devkitc-1",
+        "revision": "ESP32-C6-DevKitC-1-N8 · PCB v1.2, schematic v1.4",
+        "headerPins": 32,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "stm32-nucleo-f411re",
+        "revision": "NUCLEO-F411RE · MB1136-F411RE-C04",
+        "headerPins": 108,
+        "anchoredAuxPins": 6
+      },
+      {
+        "id": "arduino-uno-r4-minima",
+        "revision": "UNO R4 Minima · ABX00080",
+        "headerPins": 32,
+        "anchoredAuxPins": 16
+      },
+      {
+        "id": "arduino-uno-r4-wifi",
+        "revision": "UNO R4 WiFi · ABX00087",
+        "headerPins": 32,
+        "anchoredAuxPins": 19
+      },
+      {
+        "id": "arduino-nano-esp32",
+        "revision": "Nano ESP32 · ABX00083",
+        "headerPins": 30,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "arduino-nano-every",
+        "revision": "ABX00028 · NANOEveryV4.0",
+        "headerPins": 30,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "esp32-s2-devkitc-1",
+        "revision": "ESP32-S2-DevKitC-1-N8R2 · PCB V1, schematic 2022-08-17",
+        "headerPins": 44,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "esp32-h2-devkitm-1",
+        "revision": "ESP32-H2-DevKitM-1-N4 · PCB v1.2, schematic v1.3",
+        "headerPins": 30,
+        "anchoredAuxPins": 0
+      },
+      {
+        "id": "stm32-nucleo-l476rg",
+        "revision": "NUCLEO-L476RG · MB1136-L476RG-C04",
+        "headerPins": 108,
+        "anchoredAuxPins": 6
+      },
+      {
+        "id": "stm32-nucleo-f446re",
+        "revision": "NUCLEO-F446RE · MB1136-F446RE-C04",
+        "headerPins": 108,
+        "anchoredAuxPins": 6
+      }
+    ],
+    "headerPins": 1276,
+    "anchoredAuxPins": 73,
+    "currentFeatureRecords": 837
+  },
+  "sourceSnapshot": {
+    "file": "docs/research/2026-11-29-bench-full-pin-inspection-r1-snapshot.json",
+    "sha256": "4cc518c6f0be40d2831050dad3b9b13e4aaa884cb38af11e6628d5702c3d2246",
+    "coordinateUnits": "existing catalog anchors in metres; convert to millimetres by multiplication by1000 exactly",
+    "modelIdentity": "exact asset/revision hashes included per board"
+  },
+  "configuration": {
+    "pinIdentity": "Reuse exact board catalog pin.id with partId; no renumbering, no GPIO-number guessing. Existing role endpoints ledOut/input/trig/echo/seg*/vcc/gnd remain backward compatible aliases only where the same source proves mapping.",
+    "boardContext": "Optional versioned board-profile context on CircuitDocV2 for a selected board/revision. Reject unknown/future mismatches; preserve original draft/import on recovery failures. Existing V2 drafts retain endpoints and user code; metadata upgrade is non-destructive.",
+    "twoD": "Render every existing anchored main/aux pad from the exact top-view projection. Pin hover/focus and click expose label, header/pad, function, restrictions and source. Keyboard list exposes all pins including overlapping locations.",
+    "threeD": "Use the same catalog anchors and assembly transforms for pin picking/selection; stable ID shared with2D. Surface all connector pins through an accessible list when a pad is occluded; never place an unanchored marker by approximation.",
+    "wiring": "All declared usable pads can be graph endpoints. NC/reserved/absent positions remain inspectable with explicit connection restrictions. No automatic same-name GPIO connection across different MCUs/revisions. Alias net joins only when exact selected profile proves identity.",
+    "componentInspection": "Hover/focus/click on existing source feature/hotspot or footprint shows known designator/value/type/role/net/source. Unknown role or missing mesh stays explicitly unknown; broad mesh groups must not masquerade as every individual passive component. Add2D overlay from existing CAD positions and3D mesh bounds only with traceable reference geometry.",
+    "simulation": "Keep electrical topology diagnostics and declared interpreter/firmware capabilities separate. Exposing a pin does not add unsupported peripheral emulation, current/thermal modeling or arbitrary firmware. UI explains unsupported runtime paths.",
+    "optimization": "Lazy load inspection data for selected board, throttle raycasts to animation frame, avoid state updates for unchanged hover IDs, clear hover on pointer leave and mirror via keyboard/touch selection. Preserve zoom/pan, snapshots, storage and undo."
+  },
+  "physicalChanges": "No changed physical pin assignment, schematic, footprint, PCB,3D mesh, BOM or firmware image. This revision reuses the named existing source data; new physical coordinates/configurations require another proposal.",
+  "remainingEvidenceWork": [
+    {
+      "boardId": "adafruit-feather-esp32-s3-tft-5483",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "stm32-nucleo",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "stm32-blue-pill-f103",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "stm32-nucleo-f411re",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "arduino-nano-every",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "esp32-s2-devkitc-1",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "stm32-nucleo-l476rg",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    },
+    {
+      "boardId": "stm32-nucleo-f446re",
+      "note": "Aux connector list contains positions without source-backed3D coordinates; show textual identity now, research exact source before adding geometry."
+    }
+  ],
+  "blockingUnknownsForReuseScope": [],
+  "acceptance": [
+    "Every declared header pad in the locked snapshot is discoverable/selectable in2D and3D via marker or accessible list; physical marker counts and list-only positions reported separately.",
+    "A wire endpoint selected in either view keeps partId/pinId across switching views, save/reload, undo/redo and import/export; role-alias migration preserves old drafts and refuses unresolved data safely.",
+    "All28 boards have working inspector entries. Per-board component coverage reports exact feature counts/source status; no fabricated values, roles or meshes.",
+    "Targeted unit cases per board plus local Chrome desktop/mobile pointer, keyboard, wiring and recovery checks. Regression of persona fixes and approvedC49R1/R2, then typecheck/fullunit/build gates.",
+    "Do not declare the full user goal complete while connector coordinates/component roles still need evidence; continue source research as separate reviewed additions."
+  ],
+  "authorizationNeeded": "Explicit user approval of this revision SHA-256 before expanding pin-map/inspection implementation, per project hardware/pin-configuration rule. No production deployment is requested."
+}

@@ -33,7 +33,7 @@ export function ExplorePage() {
         <h1>Từ linh kiện nhỏ<br />đến thế giới <span>thông minh.</span></h1>
         <p className="hero-description">Lắp mạch, viết code và bấm Chạy ngay trên trình duyệt. Mạch Mở giúp bạn hiểu board, cảm biến và code qua những mạch thử trực quan.</p>
         <div className="hero-actions"><Link className="button-primary" to={beginnerResumeUrl('/learn/basics', foundation.session?.repairs)}>{foundation.session?.repairs?.active ? 'Tiếp tục sửa mạch' : foundation.session ? 'Tiếp tục thử nghiệm' : 'Thử mạch đầu tiên'} <span aria-hidden="true">↗</span></Link><a className="text-link" href="#ban-lap-mach" onClick={() => setBenchReady(true)}>Mở bàn lắp mạch <span aria-hidden="true">↓</span></a></div>
-        <RecentProjectResume />
+        <p><Link to="/app/classroom-kits">Dành cho giáo viên · Lớp học và chuẩn bị kit ↗</Link></p><RecentProjectResume />
         <div className="hero-note"><span className="note-icon">✳</span><span>Miễn phí để khám phá<br /><strong>Không cần tài khoản hay kinh nghiệm</strong></span></div>
       </div>
     </section>

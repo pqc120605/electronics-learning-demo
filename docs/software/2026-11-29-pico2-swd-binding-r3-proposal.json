@@ -1,0 +1,129 @@
+{
+  "revision": "MM-PICO2-SWD-BINDING-R3",
+  "date": "2026-11-29",
+  "status": "proposal-for-user-approval",
+  "target": "local only",
+  "purpose": "Resolve exactly three existing Pico 2 debug pad identities from the official front-view pinout and physical numbering; preserve every endpoint and coordinate from approved R2.",
+  "parent": {
+    "revision": "MM-BENCH-AUX-PIN-INSPECT-R2",
+    "path": "docs/software/2026-11-29-bench-aux-pin-inspection-r2-proposal.json",
+    "sha256": "076405582D8053C68D643FB71E557A8A261D08E069C1B128EF40F099D302FA39"
+  },
+  "board": {
+    "id": "raspberry-pi-pico-2",
+    "revision": "Pico 2 · thiết kế tham chiếu chính hãng · không header",
+    "assetSha256": "38ba3e6ddefb82bc71a5cf7d610f799876bfc866022ee02e8a0ee44788992846"
+  },
+  "evidence": [
+    {
+      "url": "https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf",
+      "localReviewCopy": ".tmp/pico2-datasheet-release5.pdf",
+      "sha256": "CBCFAF881018C686495A2E53C7BD281E7E0A8217D79447D73EDA7C8F74B7F675",
+      "revision": "Release 5 / build 03 July 2026 / d4e0f1799616",
+      "pagesOneBased": [
+        4,
+        8
+      ],
+      "figures": [
+        "Figure 2 front pinout: USB top, GP0 left, SWCLK/GND/SWDIO left-to-right at bottom",
+        "Figure 4 physical numbering: D1/D2/D3 in the same front view"
+      ]
+    }
+  ],
+  "orientationProof": {
+    "sourceView": "front/component side, USB above, GP0 at top left",
+    "mainAnchorsMm": {
+      "GP0": [
+        -8.89,
+        0.96,
+        -24.13
+      ],
+      "GP15": [
+        -8.89,
+        0.96,
+        24.13
+      ],
+      "GP16": [
+        8.89,
+        0.96,
+        24.13
+      ],
+      "VBUS": [
+        8.89,
+        0.96,
+        -24.13
+      ]
+    },
+    "inference": "Existing source frame has negative X on the left and positive Z towards the bottom. Figure2+Figure4 identify those same three bottom pads. No coordinate or camera-derived estimate is added."
+  },
+  "bindings": [
+    {
+      "id": "aux-swd-x-negative",
+      "connector": "SWD",
+      "padNumber": "D1",
+      "anchorMm": [
+        -2.54,
+        0.95,
+        23.9
+      ],
+      "coordinateUnit": "mm",
+      "cadNet": "SWCLK",
+      "functionalSignal": "SWCLK",
+      "connection": "source-backed electrical endpoint; no SWD execution or programming",
+      "role": "control",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-swd-x-centre",
+      "connector": "SWD",
+      "padNumber": "D2",
+      "anchorMm": [
+        0,
+        0.95,
+        23.9
+      ],
+      "coordinateUnit": "mm",
+      "cadNet": "GND",
+      "functionalSignal": "GND",
+      "connection": "source-backed electrical endpoint; no SWD execution or programming",
+      "role": "ground",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-swd-x-positive",
+      "connector": "SWD",
+      "padNumber": "D3",
+      "anchorMm": [
+        2.54,
+        0.95,
+        23.9
+      ],
+      "coordinateUnit": "mm",
+      "cadNet": "SWDIO",
+      "functionalSignal": "SWDIO",
+      "connection": "source-backed electrical endpoint; no SWD execution or programming",
+      "role": "control",
+      "inspectionOnly": false
+    }
+  ],
+  "migration": {
+    "stableIds": true,
+    "stableCoordinates": true,
+    "legacyWires": "Existing valid R1/R2 wires and drafts retain partId/pinId. Unresolved R2 debug pads could not be wired; this revision permits new wires only after explicit user edits. Existing draft bytes are not rewritten on open.",
+    "identity": "Keep aux-swd-x-negative / aux-swd-x-centre / aux-swd-x-positive as persisted IDs; add D1/D2/D3 as labels, never rename endpoints."
+  },
+  "constraints": [
+    "No physical pin reassignment, geometry, footprint, PCB, BOM, firmware or engine change.",
+    "SWCLK/SWDIO remain debug terminals, not GPIO or Arduino digitalWrite pins. No programmer, flash, readback, SWD protocol or hardware action.",
+    "D2 joins only the same-board declared GND net. Do not short SWCLK and SWDIO or change any jumper.",
+    "Do not apply to Pico 2 H: its keyed debug connector orientation still needs independently matched evidence.",
+    "Blue Pill J4/J5 and Pico2H3debug positions remain unresolved inspection-only; mounting pads remain non-electrical.",
+    "No GitHub, Vercel, Mini PC or production action."
+  ],
+  "acceptance": [
+    "Exact approved configuration SHA and source/model hashes checked before generation.",
+    "All three stable IDs select and show D1/SWCLK,D2/GND,D3/SWDIO in both2D/3D with the same anchors.",
+    "Wire/save/reopen/share use stable existing IDs; no runtime GPIO binding inferred.",
+    "R1/R2 parser, reserved/unknown restrictions, existing board seating, topology and component inspection regressions remain green."
+  ]
+}

@@ -69,7 +69,16 @@ for (const board of proposal.boards) {
       assert.equal(pin.headerReference + ':' + pin.padNumber, expected.pad)
       if (role !== 'serialTx') assert.deepEqual(view.pinAnchors[role], pin.anchor.map(value => value * 1000))
     }
-    assert.match(JSON.stringify(getBoardAuxConnectors(boardId)), /SWCLK.*GND.*SWDIO/)
+    // R3 uses bare-board D labels; R4 uses numbered connector solder pads.
+    const debug = getBoardAuxConnectors(boardId).find(group => group.id === 'SWD')
+    assert.deepEqual(debug.pins.map(pin => pin.id), ['aux-swd-x-negative', 'aux-swd-x-centre', 'aux-swd-x-positive'])
+    if (boardId === 'raspberry-pi-pico-2') {
+      assert.deepEqual(debug.pins.map(pin=>[pin.number,pin.label,pin.role,pin.inspectionOnly]),[['D1','SWCLK','control',false],['D2','GND','ground',false],['D3','SWDIO','control',false]])
+      assert.ok(debug.pins.every(pin=>pin.anchor))
+    } else {
+      assert.deepEqual(debug.pins.map(pin=>[pin.number,pin.label,pin.role,pin.inspectionOnly]),[['1','SWCLK','control',false],['2','GND','ground',false],['3','SWDIO','control',false]])
+      assert.ok(debug.pins.every(pin=>pin.anchor))
+    }
     const assembly = freestyleAssembly(doc, boardId, pinMap)
     assert.equal(Object.keys(assembly.wireEnds).length, doc.wires.length)
     assert.deepEqual(assembly.diagnostics, [])

@@ -1,0 +1,81 @@
+{
+  "boardId": "seeed-xiao-esp32-s3",
+  "revision": "STEP XIAO-ESP32S3 v2 · lắp ráp XIAO ESP32-S3 (Sense)",
+  "approval": "8eb20b0ccbef079359ae1047472e99d096b2da755ccbd80f3fc39a0cffe5f3ba",
+  "assetPath": "/models/seeed-xiao-esp32-s3.glb",
+  "sha256": "866adb2f4068574976bd1b5f7763a07e1d800bbc2e489a3efdfe473dbf5424d2",
+  "sourceNode": "CAD_GEOMETRY_UNIDENTIFIED",
+  "groupId": "cad-cad-geometry-unidentified",
+  "items": [
+    {
+      "featureId": "source-usb-type-c-step",
+      "nodeName": "source-usb-type-c-step",
+      "label": "Cụm đầu cắm USB-C",
+      "role": "Cụm đầu cắm cơ khí USB Type-C trong STEP. Hình học nguồn không chứng minh thứ tự chân, net hoặc giao thức USB hiện có.",
+      "occurrences": [
+        147,
+        144
+      ],
+      "materials": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "featureId": "source-switch-step-149",
+      "nodeName": "source-switch-step-149",
+      "label": "Nút nhấn SKTAAAE010 · vị trí STEP 1",
+      "role": "Thân nút nhấn và bốn phần chân kim loại trong STEP nguồn. Chức năng BOOT/RESET và net từng chân chưa được xác minh theo đúng mẫu STEP.",
+      "sourceInstance": "SKTAAAE010 v1:2",
+      "occurrences": [
+        149
+      ],
+      "materials": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "featureId": "source-switch-step-150",
+      "nodeName": "source-switch-step-150",
+      "label": "Nút nhấn SKTAAAE010 · vị trí STEP 2",
+      "role": "Thân nút nhấn và bốn phần chân kim loại trong STEP nguồn. Chức năng BOOT/RESET và net từng chân chưa được xác minh theo đúng mẫu STEP.",
+      "sourceInstance": "SKTAAAE010 v1:1",
+      "occurrences": [
+        150
+      ],
+      "materials": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
+    }
+  ]
+}

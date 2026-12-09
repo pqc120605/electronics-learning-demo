@@ -1,0 +1,136 @@
+import {hasR6Auxiliary,auxiliaryIssue,validR6Parent,r6Auxiliary,xiaoC3Bottom} from './xiaoC3AuxRevision'
+import {r8Target,hasR8Contacts,r8ScopeIssue,type ArduinoR8Scope} from './arduinoFlatContactsR8'
+import {unoR11,hasR11Contacts,r11ScopeIssue,type ArduinoR11Scope} from './unoAnnularContactsR11'
+import data from '../data/benchBoardPins.json'
+import auxR2 from '../data/benchBoardAuxPinsR2.json'
+import approvedMounts from '../../docs/research/2026-11-29-c49-direct-board-mount-r2-proposal.json'
+import { componentRegistry, type ComponentPin } from '../data/componentRegistry'
+import type { CircuitDocV2, CircuitPartV2 } from './circuitDocV2'
+import { XIAO_C3, isR5Mapping, mappingIssue, r5Mapping, xiaoC3Correction, type XiaoC3Mapping } from './xiaoC3PinRevision'
+import {XIAO_S3,isR13Mapping,s3MappingIssue,r13Mapping,xiaoS3Correction} from './xiaoS3PinRevision'
+
+export type BenchBoardPin = {
+  id: string; label: string; header?: string; pad?: string; net?: string; gpio?: number
+  anchorMm: number[]; status: string; role: string; auxiliary: boolean; inspectionOnly?: boolean; side?:string; normal?:number[]; sameNetMainPin?:string|null
+}
+export type BenchBoardProfile = { id: string; name: string; revision: string; assetPath: string; assetSha256: string; geometrySource: 'parametric' | 'cad'; pins: BenchBoardPin[] }
+export type BoardContactScope=XiaoC3Mapping & ArduinoR8Scope & ArduinoR11Scope
+export type BoardCircuitProfile = { version: 1; boardId: string; revision: string; aliases: Record<string, string> } & BoardContactScope
+export const benchBoardProfiles: BenchBoardProfile[] = (data.boards as unknown as BenchBoardProfile[]).map(board=>({ ...board,
+  pins:[...board.pins,...(auxR2.boards.find(extra=>extra.id===board.id)?.pins??[]).map(pin=>({
+    id:pin.id,label:pin.functionalSignal??`${pin.connector}${pin.padNumber?'.'+pin.padNumber:' · '+pin.id.split('-').slice(2).join('-')} · Chưa gán tín hiệu`,
+    header:pin.connector,pad:pin.padNumber??undefined,net:pin.cadNet??undefined,anchorMm:pin.anchorMm,
+    status:pin.status,role:pin.role,inspectionOnly:pin.inspectionOnly,auxiliary:true,
+  }))],
+}))
+const canonical: Record<string, string> = { 'arduino-nano': 'arduino-nano-classic', 'arduino-mega-2560': 'arduino-mega-2560-r3', 'stm32-nucleo-f401re': 'stm32-nucleo' }
+export function getBenchBoardProfile(id: string, mapping?: BoardContactScope): BenchBoardProfile | undefined {
+  const board = benchBoardProfiles.find(board => board.id === (canonical[id] ?? id))
+  if(board?.id===XIAO_S3&&isR13Mapping(mapping))return {...board,pins:board.pins.map(pin=>{const row=xiaoS3Correction.assignments.find(p=>p.pinId===pin.id);return row?{...pin,anchorMm:row.newAnchorMm}:pin})}
+  const r8=board&&hasR8Contacts(mapping)&&r8Target(board.id)
+  if(r8)return {...board,pins:[...board.pins,...r8.contacts.map(c=>({id:c.id,label:c.sourceNet,header:c.reference,pad:c.pad,net:c.sourceNet,anchorMm:c.anchorMm,status:'named',role:'passive',auxiliary:true,side:c.side,normal:c.normal,inspectionOnly:false})),...(board.id===unoR11.boardId&&hasR11Contacts(mapping)?unoR11.contacts.map(c=>({id:c.id,label:c.sourceNet,header:c.canonicalReference,pad:c.canonicalPad,net:c.sourceNet,anchorMm:c.anchorMm,status:'named',role:'passive',auxiliary:true,side:c.side,normal:c.normal,inspectionOnly:false})):[])]}
+  if (!board || board.id !== XIAO_C3 || !isR5Mapping(mapping)) return board
+  return { ...board, pins: [...board.pins.map(pin => {
+    const correction = xiaoC3Correction.assignments.find(point => point.pinId === pin.id)
+    return correction ? { ...pin, anchorMm: correction.newMainPthAnchorMm } : pin
+  }),...(hasR6Auxiliary(mapping)?xiaoC3Bottom.contacts.map(contact=>({id:contact.id,label:contact.reference+'.'+contact.pad+' · '+contact.sourceNet,
+    header:contact.reference,pad:contact.pad,net:contact.sourceNet,anchorMm:contact.anchorMm,status:contact.status,role:contact.role,auxiliary:true,
+    inspectionOnly:false,side:contact.side,normal:contact.normal,sameNetMainPin:contact.sameNetMainPin})):[])] }
+}
+const legacyPins = componentRegistry.find(part => part.id === 'board')!.pins
+export const canWireBoardPin = (pin: BenchBoardPin) => pin.status === 'named' && !pin.inspectionOnly
+
+export function boardProfileIssue(value: unknown): string | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Cấu hình chân board không hợp lệ.'
+  const profile = value as BoardCircuitProfile
+  if(r8ScopeIssue(profile.boardId,profile))return 'Phiên bản tiếp điểm R8 chưa được hỗ trợ; giữ nguyên bản nháp gốc để khôi phục.'
+  if(r11ScopeIssue(profile.boardId,profile))return 'Phiên bản tiếp điểm R11 hoặc bộ chân R8 cha chưa hợp lệ; giữ bản nháp gốc để khôi phục.'
+  const board = getBenchBoardProfile(profile.boardId, profile)
+  if (auxiliaryIssue(profile) || !validR6Parent(profile) || (profile.boardId!==XIAO_C3 && (profile.auxiliaryRevision!==undefined||profile.auxiliarySha256!==undefined)) || (profile.boardId===XIAO_S3?s3MappingIssue(profile):mappingIssue(profile)) || (![XIAO_C3,XIAO_S3].includes(profile.boardId) && (profile.mappingRevision !== undefined || profile.mappingSha256 !== undefined))) return 'Phiên bản ánh xạ chân chưa được hỗ trợ; giữ bản nháp gốc để khôi phục.'
+  if (profile.version !== 1 || !board || profile.revision !== board.revision) return 'Phiên bản cấu hình chân board chưa được hỗ trợ; giữ bản nháp gốc để khôi phục.'
+  if (!profile.aliases || typeof profile.aliases !== 'object' || Array.isArray(profile.aliases)) return 'Thiếu ánh xạ chân của board.'
+  for (const [alias, id] of Object.entries(profile.aliases)) {
+    const logical = legacyPins.find(pin => pin.id === alias)
+    const pin = board.pins.find(pin => pin.id === id)
+    if (!logical || !pin || !canWireBoardPin(pin)) return 'Alias chân không thuộc đúng cấu hình board.'
+    if (logical.electricalType === 'ground' ? pin.role !== 'ground' : logical.electricalType === 'power' ? pin.role !== 'power' : pin.role !== 'signal' && pin.role !== 'control') return 'Alias nguồn/tín hiệu không khớp vai trò chân vật lý.'
+  }
+}
+
+export function boardPartPins(part: CircuitPartV2): ComponentPin[] {
+  if (part.type !== 'board') return componentRegistry.find(def => def.id === part.type)?.pins ?? []
+  if (!part.boardProfile) return legacyPins
+  if (boardProfileIssue(part.boardProfile)) return []
+  const board = getBenchBoardProfile(part.boardProfile.boardId, part.boardProfile)!
+  return [...board.pins.map(pin => ({ id: pin.id, label: `${pin.header ? pin.header + '.' + pin.pad + ' · ' : ''}${pin.label}`, electricalType: (pin.role === 'ground' ? 'ground' : pin.role === 'power' ? 'power' : 'bidirectional') as ComponentPin['electricalType'] })),
+    ...legacyPins.filter(pin => part.boardProfile!.aliases[pin.id])]
+}
+
+export function boardProfilePinsMm(profile: BoardCircuitProfile): Record<string, number[]> {
+  if (boardProfileIssue(profile)) return {}
+  const pins = getBenchBoardProfile(profile.boardId, profile)!.pins
+  const points = Object.fromEntries(pins.map(pin => [pin.id, pin.anchorMm]))
+  for (const [alias, id] of Object.entries(profile.aliases)) points[alias] = points[id]
+  return points
+}
+
+/** Only source-identical coordinates create aliases; unmatched roles remain unresolved. */
+export function withBoardPinProfile(doc: CircuitDocV2, boardId: string, anchors: Record<string, readonly number[]>, explicitMapping?: BoardContactScope): CircuitDocV2 {
+  // This historical workspace ID uses a different educational-reconstruction asset.
+  if (boardId === 'stm32-nucleo-f401re') return doc
+  const existing = doc.parts.find(part => part.type === 'board')?.boardProfile
+  if ([XIAO_C3,XIAO_S3].includes(boardId) && !existing && !explicitMapping) return doc
+  const mapping = explicitMapping ?? existing
+  const board = getBenchBoardProfile(boardId, mapping)
+  if (!board) return doc
+  const aliases = Object.fromEntries(legacyPins.flatMap(role => {
+    const anchor = anchors[role.id]
+    const pin = anchor && board.pins.find(pin => canWireBoardPin(pin) && pin.anchorMm.every((x, i) => Math.abs(x - anchor[i]) < 1e-6))
+    return pin ? [[role.id, pin.id]] : []
+  }))
+  const profile: BoardCircuitProfile = { version: 1, boardId: board.id, revision: board.revision, aliases,
+    ...(mapping?.sourceContactsRevision!==undefined||mapping?.sourceContactsSha256!==undefined?{sourceContactsRevision:mapping.sourceContactsRevision,sourceContactsSha256:mapping.sourceContactsSha256}:{}),
+    ...(mapping?.annularContactsRevision!==undefined||mapping?.annularContactsSha256!==undefined?{annularContactsRevision:mapping.annularContactsRevision,annularContactsSha256:mapping.annularContactsSha256}:{}),
+    ...(boardId===XIAO_S3&&isR13Mapping(mapping)?r13Mapping:{}),...(boardId === XIAO_C3 && isR5Mapping(mapping) ? r5Mapping : {}),...(boardId===XIAO_C3&&hasR6Auxiliary(mapping)?r6Auxiliary:{}) }
+  if (boardProfileIssue(profile)) return doc
+  const unresolved = doc.wires.some(wire => [wire.from,wire.to].some(end => end.kind === 'pin'
+    && doc.parts.some(part => part.id === end.partId && part.type === 'board')
+    && legacyPins.some(pin=>pin.id===end.pinId) && !Object.hasOwn(aliases,end.pinId)))
+  const unresolvedOpen = doc.openPins?.some(end => doc.parts.some(part=>part.id===end.partId&&part.type==='board') && legacyPins.some(pin=>pin.id===end.pinId) && !Object.hasOwn(aliases,end.pinId))
+  if (unresolved || unresolvedOpen) return doc
+  return { ...doc, parts: doc.parts.map(part => part.type === 'board' ? { ...part, boardProfile: profile } : part) }
+}
+
+/** Join aliases and exact source net names only, never equal labels or estimated functions. */
+export function boardPinNetJoins(part: CircuitPartV2): Array<[string, string]> {
+  const profile = part.boardProfile
+  if (!profile || boardProfileIssue(profile)) return []
+  const pairs = Object.entries(profile.aliases) as Array<[string, string]>
+  const pins = getBenchBoardProfile(profile.boardId, profile)!.pins
+  // Reuse the common-plane declarations already approved for these exact boards.
+  // Debug/auxiliary labels alone never establish a jumper or ground-plane connection.
+  const common = profile.boardId === 'esp32-devkit' ? ['left-2','right-2']
+    : approvedMounts.profiles.find(board=>board.boardId===profile.boardId)?.acceptanceCircuit.physicalCommonGroundPads ?? []
+  const grounds = common.filter(id=>pins.some(pin=>pin.id===id&&pin.role==='ground'&&!pin.auxiliary&&canWireBoardPin(pin)))
+  for(const id of grounds.slice(1))pairs.push([grounds[0],id])
+  const first = new Map<string, string>()
+  for (const pin of pins) {
+    if (!canWireBoardPin(pin) || !pin.net || /^(?:NC|N\/C|unconnected|reserved)(?:$|[ _(-])/i.test(pin.net)) continue
+    const prior = first.get(pin.net)
+    if (prior) pairs.push([prior, pin.id])
+    else first.set(pin.net, pin.id)
+  }
+  return pairs
+}
+
+/** Fresh creation only. Resolve roles by stable GPIO/net identity, never by the newest screen geometry. */
+export function installFreshXiaoC3Profile(doc:CircuitDocV2,pinMap:Record<string,number>):CircuitDocV2 {
+  const board=getBenchBoardProfile(XIAO_C3,r5Mapping)!
+  const aliases=Object.fromEntries(legacyPins.flatMap(role=>{
+    if(role.id==='v5')return [] // A3's supported logical projection exposes 3V3; 5V remains its stable physical pin.
+    const net=role.id==='gnd'?'GND':role.id==='vcc'?'VCC_3V3':undefined
+    const pin=board.pins.find(pin=>!pin.auxiliary && (net?pin.net===net:Number.isInteger(pinMap[role.id])&&pin.gpio===pinMap[role.id]))
+    return pin?[[role.id,pin.id]]:[]
+  }))
+  return {...doc,parts:doc.parts.map(part=>part.type==='board'?{...part,boardProfile:{version:1,boardId:XIAO_C3,revision:board.revision,aliases,...r5Mapping,...r6Auxiliary}}:part)}
+}

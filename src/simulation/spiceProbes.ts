@@ -92,12 +92,4 @@ export function probeValue(series: readonly SpiceSeriesLike[], name: string, ind
   return typeof value === 'number' && Number.isFinite(value) ? value : undefined
 }
 
-export function formatEngineering(value: number | undefined, unit: string): string {
-  if (value === undefined || !Number.isFinite(value)) return '—'
-  const abs = Math.abs(value)
-  const scales: Array<[number, string]> = [[1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']]
-  if (abs === 0) return `0 ${unit}`
-  const [scale, prefix] = scales.find(([candidate]) => abs >= candidate) ?? scales[scales.length - 1]
-  const scaled = value / scale
-  return `${scaled.toLocaleString('vi-VN', { maximumFractionDigits: Math.abs(scaled) >= 100 ? 1 : Math.abs(scaled) >= 10 ? 2 : 3 })} ${prefix}${unit}`
-}
+export { formatEngineering } from '../lib/engineeringFormat'

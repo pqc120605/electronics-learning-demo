@@ -12,7 +12,7 @@ before(async () => {
 
 after(async () => { await server?.close() })
 
-test('computes reusable kit inventory by the largest per-lesson need at each station', () => {
+test('legacy v1/v2 fixture computes reusable kit inventory by largest per-lesson need', () => {
   const inventory = api.getKitInventory(['blink', 'seven-segment-counter'], 4)
   const byType = Object.fromEntries(inventory.map(item => [item.componentId, item.quantity]))
   assert.equal(byType.board, 4)
@@ -57,7 +57,7 @@ test('caps station counts, file size, and lesson count before processing imports
   assert.throws(() => api.parseClassroomKitBundle(JSON.stringify({ ...base, stationCount: 1, lessonIds: Array(30).fill('blink') })), /số bài/i)
 })
 
-test('exports an Excel-safe CSV with the selected board revision and total quantities', () => {
+test('legacy v1 fixture exports an Excel-safe CSV with unknown resistors and board revision', () => {
   const plan = { schemaVersion: 1, title: '=cmd|test', boardId: 'esp32-devkit', lessonIds: ['blink'], stationCount: 2, quantityOverrides: {}, configurationLicense: 'private' }
   const inventory = api.getKitInventory(plan.lessonIds, plan.stationCount, plan.quantityOverrides, plan.boardId)
   const csv = api.serializeClassroomKitCsv(plan, inventory)
@@ -83,6 +83,8 @@ test('exports a manual-share classroom pack with revision, capability labels, sa
   assert.ok(pack.safetyNotes.some(note => note.includes('3,3 V')))
   assert.match(pack.attribution.name, /Mạch Mở/)
   assert.equal(pack.license, 'CC-BY-SA-4.0')
+  assert.doesNotMatch(pack.limitations.join(' '), /chưa có bảng tin cộng đồng/i)
+  assert.match(pack.limitations.join(' '), /không tự đăng.*cộng đồng.*máy chủ/i)
   assert.doesNotMatch(source, /studentNames|email|studentId|\bgrade\b/i)
   assert.deepEqual(api.parseClassroomKitImport(source), plan)
 })

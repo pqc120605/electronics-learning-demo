@@ -3,6 +3,104 @@ import { readFile } from 'node:fs/promises'
 
 const store = 'machmo-freestyle-v1'
 
+test('undo cancels the unfinished 2D wire without reconnecting its old endpoint', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
+  await page.goto('/build/freestyle?board=esp32-c6-devkitc-1')
+  const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true })
+  const pending = editor.getByText(/^Đang nối từ/)
+  const pin = id => editor.locator(`[data-breadboard-control-endpoint="board:${id}"]`)
+  await editor.getByText('Danh sách chân để nối bằng bàn phím', { exact: true }).click()
+  await pin('j1-3').press('Enter')
+  await pin('j1-4').press('Enter')
+  await expect(editor.locator('[data-diagram-wire]')).toHaveCount(1)
+  await pin('j1-5').press('Enter')
+  await expect(pending).toBeVisible()
+  await page.getByRole('button', { name: 'Hoàn tác dây', exact: true }).click()
+  await expect(editor.locator('[data-diagram-wire]')).toHaveCount(0)
+  await expect(pending).toHaveCount(0)
+  await pin('j1-6').press('Enter')
+  await expect(pin('j1-6')).toHaveClass(/is-pending/)
+  await expect(editor.locator('[data-diagram-wire]')).toHaveCount(0)
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), store)
+  expect(saved.doc.wires).toEqual([])
+})
+
+for (const [board, pins, geometry] of [
+  ['esp32-c6-devkitc-1', ['j1-3', 'j1-4', 'j1-5', 'j1-6'], 'J5'],
+  ['esp32-h2-devkitm-1', ['j1-3', 'j1-4', 'j1-5', 'j1-6'], 'J5'],
+  ['arduino-nano-every', ['jp2-1', 'jp2-4', 'jp2-5', 'jp2-6'], 'Nano'],
+]) for (const width of [375, 1440]) test(`ordinary wires cross views on ${board} at ${width}`, async ({ page }) => {
+  test.setTimeout(90000)
+  await page.setViewportSize({ width, height: 900 })
+  await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
+  await page.goto(`/build/freestyle?board=${board}`)
+  const view = mode => page.getByRole('button', { name: `Lắp mạch ${mode}`, exact: true }).click()
+  const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true })
+  const pinList2D = editor.getByText('Danh sách chân để nối bằng bàn phím', { exact: true })
+  const pin2D = id => editor.locator(`[data-breadboard-control-endpoint="board:${id}"]`)
+  const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
+  const pinList3D = scene.locator('.freestyle-pin-list summary')
+  const pin3D = id => scene.locator(`button[data-pin-key="board:${id}"]`)
+  const wireAt3D = () => scene.getByRole('button', { name: /^Nối dây tại/ }).click()
+  const snapshot = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), store)
+  const assertWires = async (count) => {
+    const ends = index => ({ kind: 'pin', partId: 'board', pinId: pins[index] })
+    await expect.poll(async () => (await snapshot()).doc.wires.map(({ from, to }) => ({ from, to }))).toEqual(
+      Array.from({ length: count }, (_, i) => ({ from: ends(i * 2), to: ends(i * 2 + 1) })),
+    )
+    expect((await snapshot()).wireContactFaces?.byWireId ?? {}).toEqual({})
+  }
+
+  if (geometry === 'J5') await expect(page.locator('[data-j5-live-geometry]')).toHaveAttribute('data-j5-live-geometry', 'ready', { timeout: 25000 })
+  await expect.poll(async () => {
+    const profile = (await snapshot())?.doc.parts.find(part => part.id === 'board')?.boardProfile
+    return geometry === 'J5' ? profile?.measurementContactsRevision : profile?.nanoEveryUsbRevision
+  }).toBeTruthy()
+  await pinList2D.click()
+  await pin2D(pins[0]).press('Enter')
+  await expect(editor.getByText(/^Đang nối từ/)).toBeVisible()
+  await view('3D')
+  await expect(scene.getByText(/^Đang nối từ/)).toBeVisible()
+  await pinList3D.click()
+  await pin3D(pins[1]).click()
+  await wireAt3D()
+  await assertWires(1)
+
+  await pin3D(pins[2]).click()
+  await wireAt3D()
+  await view('2D')
+  await expect(editor.getByText(/^Đang nối từ/)).toBeVisible()
+  await pinList2D.click()
+  await pin2D(pins[3]).press('Enter')
+  await assertWires(2)
+  const saved = await snapshot()
+  await page.goto('/build/freestyle?resume=1')
+  await expect(editor.locator('[data-diagram-wire]')).toHaveCount(2, { timeout: 25000 })
+  expect(await snapshot()).toEqual(saved)
+})
+
+for (const [board, geometryAttribute, pad] of [
+  ['esp32-c6-devkitc-1', 'data-j5-live-geometry', '[data-j5-copper="aux-j5-1"]'],
+  ['arduino-nano-every', 'data-nanoevery-r26-geometry', '[data-nanoevery-r26-pad="aux-usb-d-plus"]'],
+]) test(`an unfinished source-dependent pad wire clears on view change for ${board}`, async ({ page }) => {
+  test.setTimeout(90000)
+  await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
+  await page.goto(`/build/freestyle?board=${board}`)
+  await expect(page.locator(`[${geometryAttribute}]`)).toHaveAttribute(geometryAttribute, 'ready', { timeout: 25000 })
+  if (board === 'arduino-nano-every') await page.getByRole('button', { name: 'Mặt dưới Nano Every', exact: true }).click()
+  const read = () => page.evaluate(key => localStorage.getItem(key), store)
+  const original = await read()
+  await page.locator(pad).press('Enter')
+  const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true })
+  await expect(editor.getByText(/^Đang nối từ/)).toBeVisible()
+  await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
+  await expect(page.getByRole('region', { name: 'Lắp mạch 3D', exact: true }).locator('canvas')).toBeVisible()
+  await expect(page.getByText(/^Đang nối từ/)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Lắp mạch 2D', exact: true }).click()
+  await expect(editor.getByText(/^Đang nối từ/)).toHaveCount(0)
+  expect(await read()).toBe(original)
+})
+
 test('wire bends survive view switches, reload and draft export/import with bounded undo', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
   await page.goto('/build/freestyle')

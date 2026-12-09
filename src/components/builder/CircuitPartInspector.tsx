@@ -1,10 +1,78 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { componentRegistry } from '../../data/componentRegistry'
+import { getComponentDefinition, type ComponentDefinition, type ComponentPin } from '../../data/componentRegistry'
+import { getApprovedRemainingPart } from '../../data/approvedRemainingParts'
+import { getCatalogPart } from '../../data/catalogParts'
+import { getKitPartProfile } from '../../data/kitPartProfiles'
 import type { CircuitPartV2 } from '../../lib/circuitDocV2'
+import { circuitPartLabel, circuitPartValueText } from '../../lib/breadboardDiagram'
 import { calculateLedResistor } from '../../lib/electronicsCalculators'
 import { boardPinMatchesAnchor, type BoardDiagramPresentation } from '../../lib/boardTopView'
+import { boardPartPins } from '../../lib/boardCircuitPins'
+import { mandatoryOpenPinReason } from '../../lib/mandatoryOpenContactsR29'
 
 const BoardTopInspector = lazy(() => import('../board/BoardTopInspector'))
+
+const pinRoles: Record<ComponentPin['electricalType'], string> = {
+  input: 'Tín hiệu vào', output: 'Tín hiệu ra', bidirectional: 'Tín hiệu hai chiều',
+  passive: 'Tiếp điểm thụ động', power: 'Nguồn', ground: 'Mass (GND)',
+}
+
+type SourcePartPad = { number: string | number; label: string; id?: string; sourceRole?: string }
+
+function sourcePartPadRole(label: string) {
+  if (/^NC\d*$/i.test(label)) return 'NC · xem hướng dẫn hãng'
+  if (label === 'DNC') return 'Để hở theo tài liệu'
+  if (label === '* · để hở') return 'Để hở trong mô hình'
+  return undefined
+}
+
+function loosePartPinout(type: string): { source: string; revision: string; model: string; pads: SourcePartPad[] } | undefined {
+  const kit = getKitPartProfile(type)
+  if (kit) {
+    const approved = getApprovedRemainingPart(type)
+    const pads = approved?.pins.map(pin => ({ number: pin.pad, label: pin.label, id: pin.label === 'NC' ? undefined : pin.id }))
+      ?? kit.pins.map(pin => ({ number: pin.physicalPin, label: pin.name, id: pin.id })).sort((a, b) => a.number - b.number)
+    return { source: kit.url, revision: kit.revision, model: kit.model, pads }
+  }
+  const part = getCatalogPart(type)
+  if (part?.id === type) return { source: part.source, revision: part.revision, model: `${part.mpn} · ${part.packageName}`,
+    pads: part.pins.map(pin => ({ number: pin.pad, label: pin.label, id: pin.id, sourceRole: sourcePartPadRole(pin.label) })) }
+  return undefined
+}
+
+function isVirtualPart(definition: ComponentDefinition | undefined) {
+  return Boolean(definition?.virtualDc || definition?.virtualSignal)
+}
+
+export function loosePartPin(parts: readonly CircuitPartV2[], endpointKey: string | null) {
+  if (!endpointKey) return undefined
+  const separator = endpointKey.lastIndexOf(':')
+  if (separator < 0) return undefined
+  const part = parts.find(item => item.id === endpointKey.slice(0, separator))
+  if (!part || part.type === 'board' || part.type === 'breadboard') return undefined
+  const pin = boardPartPins(part).find(item => item.id === endpointKey.slice(separator + 1))
+  if (!pin) return undefined
+  const pad = loosePartPinout(part.type)?.pads.find(item => item.id === pin.id)
+  return { part, pin, label: `${circuitPartLabel(part.type)} · ${part.id} · ${pin.label}`, physicalNumber: pad?.number, sourceRole: mandatoryOpenPinReason(part, pin.id) ?? pad?.sourceRole }
+}
+
+export function CircuitPartPinPreview({ terminal }: { terminal: NonNullable<ReturnType<typeof loosePartPin>> }) {
+  return <aside className="freestyle-inspection-info" role="status" aria-label="Thông tin chân linh kiện rời">
+    <strong>{terminal.label}</strong>
+    <p>{terminal.physicalNumber !== undefined && `Chân ${terminal.physicalNumber} · `}{terminal.sourceRole ?? pinRoles[terminal.pin.electricalType]}</p>
+  </aside>
+}
+
+export function CircuitPartPreview({ part, selected, overlay }: { part: CircuitPartV2; selected?: boolean; overlay?: boolean }) {
+  const definition = getComponentDefinition(part.type)
+  const value = circuitPartValueText(part)
+  return <aside className={overlay ? 'freestyle-part-preview-overlay' : 'freestyle-inspection-info'}
+    role="status" aria-label="Thông tin linh kiện rời" data-loose-part-info={part.id} data-inspection={selected ? 'selected' : 'preview'}>
+    <strong>{circuitPartLabel(part.type, definition?.label)} · {part.id}{value && ` · ${value}`}</strong>
+    <p>{definition?.explanation || 'Chưa có mô tả chức năng cho linh kiện này.'}</p>
+    {isVirtualPart(definition) && <p>Phần tử ảo · hình học đại diện.</p>}
+  </aside>
+}
 
 type Props = {
   part: CircuitPartV2
@@ -22,8 +90,9 @@ export function CircuitPartInspector({ part, presentation, onSave, ledSeries, on
   const id = useId()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
-  const definition = componentRegistry.find(item => item.id === part.type)
+  const definition = getComponentDefinition(part.type)
   const isCapacitor = part.type === 'capacitor'
+  const savedValueText = part.value && circuitPartValueText(part)
   const canEdit = part.type === 'resistor' || isCapacitor
   const existing = isCapacitor ? part.value?.farad : part.value?.ohm ?? (part.type === 'resistor' ? 220 : undefined)
   const [text, setText] = useState(existing === undefined ? '' : String(existing))
@@ -38,11 +107,28 @@ export function CircuitPartInspector({ part, presentation, onSave, ledSeries, on
   const multipliers: Record<string, number> = isCapacitor
     ? { 'pF': 1e-12, 'nF': 1e-9, 'µF': 1e-6, 'F': 1 }
     : { 'Ω': 1, 'kΩ': 1e3, 'MΩ': 1e6 }
-  const title = part.type === 'board' ? presentation?.name
-    : part.type === 'resistor' ? 'Điện trở' : isCapacitor ? 'Tụ điện' : definition?.label
+  const title = part.type === 'board' ? presentation?.name : circuitPartLabel(part.type, definition?.label)
   const boardFeatures = part.type === 'board' ? presentation?.model?.features : undefined
-  const cadModel = part.type === 'board' && presentation?.model?.pinPicking ? presentation.model : undefined
-  const mappedPin = selectedBoardPin && cadModel?.pins.find(pin => boardPinMatchesAnchor(pin, presentation?.pinAnchors[selectedBoardPin]))
+  const partPinout = part.type === 'board' || part.type === 'breadboard' ? undefined : loosePartPinout(part.type)
+  const model = part.type === 'board' ? presentation?.model : undefined
+  const cadModel = model?.pinPicking === false ? undefined : model
+  const mappedId = selectedBoardPin && (part.boardProfile?.aliases[selectedBoardPin] ?? selectedBoardPin)
+  const mappedPin = mappedId && (cadModel?.pins.find(pin => pin.id === mappedId)
+    ?? cadModel?.pins.find(pin => boardPinMatchesAnchor(pin, presentation?.pinAnchors[mappedId])))
+
+  function inspectCadPin(pinId: string) {
+    setCadPin(pinId)
+    const profile = part.boardProfile
+    const pin = cadModel?.pins.find(item => item.id === pinId)
+    if (profile && pin && boardPartPins(part).some(item => item.id === pinId)) {
+      const aliases = Object.keys(profile.aliases).filter(alias => profile.aliases[alias] === pinId)
+      onInspectBoardPin?.(selectedBoardPin === pinId || aliases.length !== 1 ? pinId : aliases[0])
+      return
+    }
+    const matches = pin ? Object.entries(presentation?.pinAnchors ?? {}).filter(([, anchor]) => boardPinMatchesAnchor(pin, anchor)) : []
+    const logical = matches.filter(([key]) => key !== pinId)
+    onInspectBoardPin?.(logical.length === 1 ? logical[0][0] : matches.some(([key]) => key === pinId) ? pinId : '')
+  }
 
   function save(event: FormEvent) {
     event.preventDefault()
@@ -74,8 +160,23 @@ export function CircuitPartInspector({ part, presentation, onSave, ledSeries, on
     <header><h3 id={id} ref={heading} tabIndex={-1}>{title ?? part.type} <small>{part.id}</small></h3><button type="button" onClick={onClose} aria-label="Đóng thông tin linh kiện">×</button></header>
     {actions}
     <p>{part.type === 'board' && presentation ? presentation.revision : definition?.explanation}</p>
+    {isVirtualPart(definition) && <p>Phần tử ảo · hình học đại diện.</p>}
     {part.type === 'board' && presentation ? <details><summary>Chân trên board</summary>
       <ul>{Object.entries(presentation.pinLabels).map(([pin, label]) => <li key={pin}>{label} <small>({pin})</small></li>)}</ul>
+    </details> : partPinout ? <details>
+      <summary>Sơ đồ chân nguồn</summary>
+      <div className="board-pad-net-scroll" tabIndex={0} role="region" aria-label="Bảng sơ đồ chân linh kiện">
+        <table>
+          <caption>{partPinout.model}</caption>
+          <thead><tr><th scope="col">Chân</th><th scope="col">Ký hiệu</th><th scope="col">Vai trò</th></tr></thead>
+          <tbody>{partPinout.pads.map(({ number, label, id, sourceRole }, index) => {
+            const pin = definition?.pins.find(candidate => candidate.id === id)
+            return <tr key={`${number}:${index}`}><th scope="row">{number}</th><td>{label}</td>
+              <td>{sourceRole ?? (pin ? pinRoles[pin.electricalType] : 'Chỉ tra cứu')}</td></tr>
+          })}</tbody>
+        </table>
+      </div>
+      <p><a href={partPinout.source} target="_blank" rel="noreferrer">Tài liệu chân nguồn · {partPinout.revision}</a></p>
     </details> : definition && <p>Chân: {definition.pins.map(pin => pin.label).join(' · ')}</p>}
     {boardFeatures && boardFeatures.length > 0 && <details>
       <summary>Linh kiện và cổng trên board</summary>
@@ -88,17 +189,12 @@ export function CircuitPartInspector({ part, presentation, onSave, ledSeries, on
     {cadModel && presentation?.topView && <details onToggle={event => setCadOpen(event.currentTarget.open)}>
       <summary>Tra chân và linh kiện theo CAD</summary>
       {cadOpen && <Suspense fallback={<p role="status">Đang tải thuộc tính CAD…</p>}>
-        <BoardTopInspector top={presentation.topView} pins={cadModel.pins} selectedPinId={cadPin ?? (mappedPin ? mappedPin.id : '')} featureRef={cadRef}
+        <BoardTopInspector top={presentation.topView} assetUrl={cadModel.assetUrl} pins={cadModel.pins} selectedPinId={cadPin ?? (mappedPin ? mappedPin.id : '')} featureRef={cadRef}
           onSelectComponent={ref => { setCadRef(ref); setCadPin(''); onInspectBoardPin?.('') }}
-          onSelectPin={id => {
-            setCadPin(id)
-            const pin = cadModel.pins.find(item => item.id === id)
-            const matches = pin ? Object.entries(presentation.pinAnchors).filter(([, anchor]) => boardPinMatchesAnchor(pin, anchor)) : []
-            onInspectBoardPin?.(matches.length === 1 ? matches[0][0] : '')
-          }} />
+          onSelectPin={inspectCadPin} />
       </Suspense>}
     </details>}
-    {part.value && <p>Trị số: {part.value.label ?? (isCapacitor ? `${part.value.farad} F` : `${part.value.ohm} Ω`)}</p>}
+    {savedValueText && <p>Trị số: {savedValueText}</p>}
     {canEdit && onSave && <form onSubmit={save} className="circuit-part-value">
       <label htmlFor={`${id}-value`}>Trị số {isCapacitor ? 'tụ điện' : 'điện trở'}</label>
       <div>

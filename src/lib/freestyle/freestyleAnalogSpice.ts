@@ -1,4 +1,5 @@
 import type { CircuitDocV2 } from '../circuitDocV2'
+import {boardContactRuntimeIssue} from '../nanoEveryUsbTestpointsR26'
 import { createNetIndexV2 } from '../circuitNetsV2'
 import { getComponentDefinition } from '../../data/componentRegistry'
 import { diodeModel, bjtModel } from '../../simulation/catalogR1Spice'
@@ -16,6 +17,8 @@ const analogParts: Readonly<Record<string, readonly string[]>> = {
 type AnalogResult = WorkspaceSpiceResult & { pinSignals?: Record<string, string>; sourceSignals?: Record<string, string> }
 
 export function compileFreestyleAnalog(doc: CircuitDocV2, logicLevel: string, temperature: number): AnalogResult {
+  const j5Issue=boardContactRuntimeIssue(doc)
+  if(j5Issue)return {ok:false,issues:[j5Issue]}
   if (doc.parts.length > 40 || doc.wires.length > 120) return { ok: false, issues: ['Giới hạn SPICE của bàn tự do là 40 linh kiện và 120 dây.'] }
   const index = createNetIndexV2(doc)
   const net = (part: string, pin: string) => index.netOf(part + ':' + pin)?.key ?? part + ':' + pin

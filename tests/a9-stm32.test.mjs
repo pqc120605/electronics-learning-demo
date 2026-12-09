@@ -88,7 +88,11 @@ for (const board of proposal.boards) {
     for (const lookup of boardEvidence.auxiliaryLookup) {
       const connector = getBoardAuxConnectors(boardId).find(group => group.id === lookup.id)
       assert.equal(connector.pins.length, lookup.padCount ?? lookup.signals.length)
-      if (lookup.signals) assert.deepEqual(connector.pins.map(pin => pin.label), lookup.signals)
+      if (boardId === 'stm32-blue-pill-f103' && ['J4', 'J5'].includes(lookup.id)) {
+        // AUX R2 replaces clone-specific signal guesses with source geometry-only contacts.
+        assert.ok(connector.pins.every(pin => pin.role === 'unresolved' && pin.inspectionOnly && pin.anchor))
+        assert.deepEqual(connector.pins.map(pin => pin.id), connector.pins.map(pin => `aux-${lookup.id.toLowerCase()}-${pin.number}`))
+      } else if (lookup.signals) assert.deepEqual(connector.pins.map(pin => pin.label), lookup.signals)
     }
     const assembly = freestyleAssembly(doc, boardId, pinMap)
     assert.deepEqual(assembly.diagnostics, [])

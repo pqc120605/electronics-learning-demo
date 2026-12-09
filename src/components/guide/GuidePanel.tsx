@@ -142,7 +142,7 @@ export default function GuidePanel({ pathname, initialQuestion = '', questionRev
         </div>}
         <div ref={answer} className="guide-results" aria-live="polite" aria-atomic="false">
           {result && answerContext !== snapshotKey && <p className="guide-retrieval-note">Kết quả tra cứu trước khi ngữ cảnh thay đổi. Tìm lại để dùng mạch hiện tại.</p>}
-          {result?.kind === 'unknown' && <p className="guide-unknown">{result.message}</p>}
+          {result?.kind === 'unknown' && <><p className="guide-unknown">{result.message}</p><nav className="guide-sources" aria-label="Tiếp tục tìm hiểu">{result.sources?.map(item => sourceLink(item.href, item.label))}</nav></>}
           {result?.kind === 'matches' && <>
             <p className="guide-retrieval-note">Tra cứu từ nội dung và hướng dẫn của Mạch Mở.</p>
             {result.articles.map(article => <article key={article.id}>

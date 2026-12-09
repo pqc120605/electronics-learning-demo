@@ -1,0 +1,8474 @@
+{
+  "date": "2026-11-30T06:53:27.651Z",
+  "scope": "Research only; no new contact IDs, pin assignment or geometry. Source-GLB plane samples establish surface existence, not electrical net attribution or physical access. No sample is an approved hit region. USB testpoint annotations differ from the actual imported connector-pad centres; do not create independent physical terminals for overlapping aliases.",
+  "sources": [
+    {
+      "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+      "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e"
+    },
+    {
+      "path": "public/models/arduino-uno-r3.glb",
+      "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6"
+    }
+  ],
+  "rows": [
+    {
+      "displacedSameNetPads": [
+        {
+          "reference": "X2",
+          "number": "2",
+          "net": "D-",
+          "positionXzMm": [
+            122.7311,
+            92.3236
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": -90,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "PN61729",
+          "deltaFromTestpointXzMm": [
+            0.01099999999999568,
+            0.01999999999999602
+          ]
+        }
+      ],
+      "sourceXzMm": [
+        122.7201,
+        92.3036
+      ],
+      "aliases": [
+        {
+          "reference": "TP_D-0.X",
+          "net": "D-"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_D-0",
+          "number": "X",
+          "net": "D-",
+          "positionXzMm": [
+            122.7201,
+            92.3036
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            123.2201,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            123.18203976625564,
+            92.49494171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            123.07365339059328,
+            92.65715339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            122.91144171618255,
+            92.76553976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            122.7201,
+            92.8036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            122.52875828381745,
+            92.76553976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            122.36654660940673,
+            92.65715339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            122.25816023374436,
+            92.49494171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            122.2201,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            122.25816023374436,
+            92.11225828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            122.36654660940673,
+            91.95004660940673
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            122.52875828381745,
+            91.84166023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            122.7201,
+            91.8036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            122.91144171618255,
+            91.84166023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            123.07365339059328,
+            91.95004660940673
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            123.18203976625564,
+            92.11225828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            123.37010000000001,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            123.32062169613233,
+            92.55234423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            123.17971940777126,
+            92.76321940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            122.96884423103731,
+            92.90412169613234
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            122.7201,
+            92.95360000000001
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            122.4713557689627,
+            92.90412169613234
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            122.26048059222875,
+            92.76321940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            122.11957830386767,
+            92.55234423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            122.0701,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            122.11957830386767,
+            92.0548557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            122.26048059222875,
+            91.84398059222875
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            122.4713557689627,
+            91.70307830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            122.7201,
+            91.6536
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            122.96884423103731,
+            91.70307830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            123.17971940777126,
+            91.84398059222875
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            123.32062169613233,
+            92.0548557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            123.5201,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            123.45920362600903,
+            92.60974674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            123.28578542494924,
+            92.86928542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            123.02624674589208,
+            93.04270362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            122.7201,
+            93.1036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            122.41395325410792,
+            93.04270362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            122.15441457505077,
+            92.86928542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            121.98099637399098,
+            92.60974674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            121.9201,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            121.98099637399098,
+            91.99745325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            122.15441457505077,
+            91.73791457505077
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            122.41395325410792,
+            91.56449637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            122.7201,
+            91.5036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            123.02624674589208,
+            91.56449637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            123.28578542494924,
+            91.73791457505077
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            123.45920362600903,
+            91.99745325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [
+        {
+          "reference": "X2",
+          "number": "3",
+          "net": "D+",
+          "positionXzMm": [
+            120.7311,
+            92.3236
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": -90,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "PN61729",
+          "deltaFromTestpointXzMm": [
+            0.5510000000000019,
+            0.01999999999999602
+          ]
+        }
+      ],
+      "sourceXzMm": [
+        120.1801,
+        92.3036
+      ],
+      "aliases": [
+        {
+          "reference": "TP_D+0.X",
+          "net": "D+"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_D+0",
+          "number": "X",
+          "net": "D+",
+          "positionXzMm": [
+            120.1801,
+            92.3036
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17
+        },
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17
+        }
+      ],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.31403920132777,
+            92.62695783637895
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 90,
+          "atXzMm": [
+            120.1801,
+            92.6536
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            120.04616079867222,
+            92.62695783637895
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 135,
+          "atXzMm": [
+            119.9326126265847,
+            92.5510873734153
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            119.85674216362105,
+            92.43753920132778
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 180,
+          "atXzMm": [
+            119.8301,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            119.85674216362105,
+            92.16966079867223
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 225,
+          "atXzMm": [
+            119.9326126265847,
+            92.0561126265847
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            120.04616079867222,
+            91.98024216362106
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 270,
+          "atXzMm": [
+            120.1801,
+            91.95360000000001
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.31403920132777,
+            91.98024216362106
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.37144171618255,
+            92.76553976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            120.1801,
+            92.8036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            119.98875828381745,
+            92.76553976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            120.1801,
+            91.8036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.37144171618255,
+            91.84166023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            120.63971940777125,
+            92.76321940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.4288442310373,
+            92.90412169613234
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            120.1801,
+            92.95360000000001
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.4288442310373,
+            91.70307830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            120.63971940777125,
+            91.84398059222875
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            120.74578542494923,
+            92.86928542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.48624674589207,
+            93.04270362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.48624674589207,
+            91.56449637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            120.74578542494923,
+            91.73791457505077
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 0,
+          "atXzMm": [
+            121.1801,
+            92.3036
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            121.10397953251129,
+            92.68628343236509
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 45,
+          "atXzMm": [
+            120.88720678118655,
+            93.01070678118656
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 315,
+          "atXzMm": [
+            120.88720678118655,
+            91.59649321881345
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            121.10397953251129,
+            91.92091656763492
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        135.6741,
+        105.5116
+      ],
+      "aliases": [
+        {
+          "reference": "TP_XT4.X",
+          "net": "XT2"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_XT4",
+          "number": "X",
+          "net": "XT2",
+          "positionXzMm": [
+            135.6741,
+            105.5116
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        },
+        {
+          "reference": "Y1",
+          "number": "1",
+          "net": "XT2",
+          "positionXzMm": [
+            135.6741,
+            105.5116
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.85,
+            0.85
+          ],
+          "rawFootprintRotationDeg": 180,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "QS"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            136.1741,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            136.13603976625566,
+            105.70294171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            136.0276533905933,
+            105.86515339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.86544171618254,
+            105.97353976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.6741,
+            106.0116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            135.48275828381747,
+            105.97353976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            135.32054660940673,
+            105.86515339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            135.21216023374436,
+            105.70294171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            135.1741,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            135.21216023374436,
+            105.32025828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            135.32054660940673,
+            105.15804660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            135.48275828381747,
+            105.04966023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.6741,
+            105.0116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.86544171618254,
+            105.04966023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            136.0276533905933,
+            105.15804660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            136.13603976625566,
+            105.32025828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            136.32410000000002,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            136.27462169613236,
+            105.76034423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            136.13371940777125,
+            105.97121940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.92284423103732,
+            106.11212169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.6741,
+            106.1616
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            135.4253557689627,
+            106.11212169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            135.21448059222877,
+            105.97121940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            135.07357830386766,
+            105.76034423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            135.0241,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            135.07357830386766,
+            105.2628557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            135.21448059222877,
+            105.05198059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            135.4253557689627,
+            104.91107830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.6741,
+            104.8616
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.92284423103732,
+            104.91107830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            136.13371940777125,
+            105.05198059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            136.27462169613236,
+            105.2628557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            136.47410000000002,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            136.41320362600905,
+            105.81774674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            136.23978542494925,
+            106.07728542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.9802467458921,
+            106.25070362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.6741,
+            106.3116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            135.36795325410793,
+            106.25070362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            135.10841457505077,
+            106.07728542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            134.93499637399097,
+            105.81774674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            134.8741,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            134.93499637399097,
+            105.20545325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            135.10841457505077,
+            104.94591457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            135.36795325410793,
+            104.77249637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.6741,
+            104.7116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.9802467458921,
+            104.77249637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            136.23978542494925,
+            104.94591457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            136.41320362600905,
+            105.20545325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        156.7561,
+        111.4806
+      ],
+      "aliases": [
+        {
+          "reference": "TP_XT1.X",
+          "net": "XTAL1"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "ZU4",
+          "number": "9",
+          "net": "XTAL1",
+          "positionXzMm": [
+            156.7561,
+            111.4806
+          ],
+          "type": "thru_hole",
+          "shape": "oval",
+          "sizeMm": [
+            2.1336,
+            1.4224
+          ],
+          "drillMm": [
+            0.85,
+            0.85
+          ],
+          "rawFootprintRotationDeg": 180,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "DIL28-3"
+        },
+        {
+          "reference": "TP_XT1",
+          "number": "X",
+          "net": "XTAL1",
+          "positionXzMm": [
+            156.7561,
+            111.4806
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            157.2561,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            157.21803976625566,
+            111.67194171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            157.10965339059328,
+            111.83415339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            156.94744171618254,
+            111.94253976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            156.7561,
+            111.9806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            156.56475828381747,
+            111.94253976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            156.40254660940673,
+            111.83415339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            156.29416023374435,
+            111.67194171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            156.2561,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            156.29416023374435,
+            111.28925828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            156.40254660940673,
+            111.12704660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            156.56475828381747,
+            111.01866023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            156.7561,
+            110.9806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            156.94744171618254,
+            111.01866023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            157.10965339059328,
+            111.12704660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            157.21803976625566,
+            111.28925828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            157.4061,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            157.35662169613235,
+            111.7293442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            157.21571940777125,
+            111.94021940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            157.0048442310373,
+            112.08112169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            156.7561,
+            112.1306
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            156.5073557689627,
+            112.08112169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            156.29648059222876,
+            111.94021940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            156.15557830386766,
+            111.7293442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            156.1061,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            156.15557830386766,
+            111.23185576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            156.29648059222876,
+            111.02098059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            156.5073557689627,
+            110.88007830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            156.7561,
+            110.83059999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            157.0048442310373,
+            110.88007830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            157.21571940777125,
+            111.02098059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            157.35662169613235,
+            111.23185576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            157.32178542494924,
+            112.04628542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            157.06224674589208,
+            112.21970362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            156.7561,
+            112.28059999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            156.44995325410792,
+            112.21970362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            156.19041457505077,
+            112.04628542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            156.19041457505077,
+            110.91491457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            156.44995325410792,
+            110.74149637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            156.7561,
+            110.6806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            157.06224674589208,
+            110.74149637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            157.32178542494924,
+            110.91491457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            157.1387834323651,
+            112.40447953251129
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 90,
+          "atXzMm": [
+            156.7561,
+            112.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            156.3734165676349,
+            112.40447953251129
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            156.3734165676349,
+            110.5567204674887
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 270,
+          "atXzMm": [
+            156.7561,
+            110.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            157.1387834323651,
+            110.5567204674887
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        154.2161,
+        111.4806
+      ],
+      "aliases": [
+        {
+          "reference": "TP_XT2.X",
+          "net": "XTAL2"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "ZU4",
+          "number": "10",
+          "net": "XTAL2",
+          "positionXzMm": [
+            154.2161,
+            111.4806
+          ],
+          "type": "thru_hole",
+          "shape": "oval",
+          "sizeMm": [
+            2.1336,
+            1.4224
+          ],
+          "drillMm": [
+            0.85,
+            0.85
+          ],
+          "rawFootprintRotationDeg": 180,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "DIL28-3"
+        },
+        {
+          "reference": "TP_XT2",
+          "number": "X",
+          "net": "XTAL2",
+          "positionXzMm": [
+            154.2161,
+            111.4806
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            154.7161,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            154.67803976625567,
+            111.67194171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            154.5696533905933,
+            111.83415339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            154.40744171618255,
+            111.94253976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            154.2161,
+            111.9806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            154.02475828381748,
+            111.94253976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            153.86254660940673,
+            111.83415339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            153.75416023374436,
+            111.67194171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            153.7161,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            153.75416023374436,
+            111.28925828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            153.86254660940673,
+            111.12704660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            154.02475828381748,
+            111.01866023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            154.2161,
+            110.9806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            154.40744171618255,
+            111.01866023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            154.5696533905933,
+            111.12704660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            154.67803976625567,
+            111.28925828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            154.86610000000002,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            154.81662169613236,
+            111.7293442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            154.67571940777125,
+            111.94021940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            154.46484423103732,
+            112.08112169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            154.2161,
+            112.1306
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            153.9673557689627,
+            112.08112169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            153.75648059222877,
+            111.94021940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            153.61557830386766,
+            111.7293442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            153.5661,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            153.61557830386766,
+            111.23185576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            153.75648059222877,
+            111.02098059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            153.9673557689627,
+            110.88007830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            154.2161,
+            110.83059999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            154.46484423103732,
+            110.88007830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            154.67571940777125,
+            111.02098059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            154.81662169613236,
+            111.23185576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            154.78178542494925,
+            112.04628542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            154.5222467458921,
+            112.21970362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            154.2161,
+            112.28059999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            153.90995325410793,
+            112.21970362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            153.65041457505077,
+            112.04628542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            153.65041457505077,
+            110.91491457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            153.90995325410793,
+            110.74149637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            154.2161,
+            110.6806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            154.5222467458921,
+            110.74149637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            154.78178542494925,
+            110.91491457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            154.5987834323651,
+            112.40447953251129
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 90,
+          "atXzMm": [
+            154.2161,
+            112.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            153.8334165676349,
+            112.40447953251129
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            153.8334165676349,
+            110.5567204674887
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 270,
+          "atXzMm": [
+            154.2161,
+            110.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            154.5987834323651,
+            110.5567204674887
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        135.0391,
+        89.2556
+      ],
+      "aliases": [
+        {
+          "reference": "JP2.3",
+          "net": "PB5"
+        },
+        {
+          "reference": "TP_PB5.X",
+          "net": "PB5"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_PB5",
+          "number": "X",
+          "net": "PB5",
+          "positionXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        },
+        {
+          "reference": "JP2",
+          "number": "3",
+          "net": "PB5",
+          "positionXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": 90,
+          "rawPadRotationDeg": 90,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "2X02"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            135.5391,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            135.50103976625564,
+            89.44694171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            135.39265339059327,
+            89.60915339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.23044171618253,
+            89.71753976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.0391,
+            89.7556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            134.84775828381746,
+            89.71753976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            134.6855466094067,
+            89.60915339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            134.57716023374434,
+            89.44694171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            134.5391,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            134.57716023374434,
+            89.06425828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            134.6855466094067,
+            88.90204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            134.84775828381746,
+            88.79366023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.0391,
+            88.7556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.23044171618253,
+            88.79366023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            135.39265339059327,
+            88.90204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            135.50103976625564,
+            89.06425828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            135.6891,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            135.63962169613234,
+            89.50434423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            135.49871940777123,
+            89.71521940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.2878442310373,
+            89.85612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.0391,
+            89.9056
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            134.79035576896268,
+            89.85612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            134.57948059222875,
+            89.71521940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            134.43857830386764,
+            89.50434423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            134.38909999999998,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            134.43857830386764,
+            89.0068557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            134.57948059222875,
+            88.79598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            134.79035576896268,
+            88.65507830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.0391,
+            88.6056
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.2878442310373,
+            88.65507830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            135.49871940777123,
+            88.79598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            135.63962169613234,
+            89.0068557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            135.8391,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            135.77820362600903,
+            89.56174674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            135.60478542494923,
+            89.82128542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.34524674589207,
+            89.99470362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.0391,
+            90.0556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            134.7329532541079,
+            89.99470362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            134.47341457505075,
+            89.82128542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            134.29999637399095,
+            89.56174674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            134.23909999999998,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            134.29999637399095,
+            88.94945325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            134.47341457505075,
+            88.68991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            134.7329532541079,
+            88.51649637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.0391,
+            88.4556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.34524674589207,
+            88.51649637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            135.60478542494923,
+            88.68991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            135.77820362600903,
+            88.94945325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        132.4991,
+        89.2556
+      ],
+      "aliases": [
+        {
+          "reference": "JP2.4",
+          "net": "PB7"
+        },
+        {
+          "reference": "TP_PB7.X",
+          "net": "PB7"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_PB7",
+          "number": "X",
+          "net": "PB7",
+          "positionXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        },
+        {
+          "reference": "JP2",
+          "number": "4",
+          "net": "PB7",
+          "positionXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": 90,
+          "rawPadRotationDeg": 90,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "2X02"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            132.9991,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            132.96103976625565,
+            89.44694171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            132.85265339059328,
+            89.60915339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            132.69044171618253,
+            89.71753976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            132.4991,
+            89.7556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            132.30775828381746,
+            89.71753976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            132.14554660940672,
+            89.60915339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            132.03716023374434,
+            89.44694171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            131.9991,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            132.03716023374434,
+            89.06425828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            132.14554660940672,
+            88.90204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            132.30775828381746,
+            88.79366023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            132.4991,
+            88.7556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            132.69044171618253,
+            88.79366023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            132.85265339059328,
+            88.90204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            132.96103976625565,
+            89.06425828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            133.1491,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            133.09962169613235,
+            89.50434423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            132.95871940777124,
+            89.71521940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            132.7478442310373,
+            89.85612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            132.4991,
+            89.9056
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            132.2503557689627,
+            89.85612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            132.03948059222876,
+            89.71521940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            131.89857830386765,
+            89.50434423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            131.8491,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            131.89857830386765,
+            89.0068557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            132.03948059222876,
+            88.79598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            132.2503557689627,
+            88.65507830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            132.4991,
+            88.6056
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            132.7478442310373,
+            88.65507830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            132.95871940777124,
+            88.79598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            133.09962169613235,
+            89.0068557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            133.2991,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            133.23820362600904,
+            89.56174674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            133.06478542494924,
+            89.82128542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            132.80524674589208,
+            89.99470362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            132.4991,
+            90.0556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            132.19295325410792,
+            89.99470362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            131.93341457505076,
+            89.82128542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            131.75999637399096,
+            89.56174674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            131.6991,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            131.75999637399096,
+            88.94945325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            131.93341457505076,
+            88.68991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            132.19295325410792,
+            88.51649637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            132.4991,
+            88.4556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            132.80524674589208,
+            88.51649637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            133.06478542494924,
+            88.68991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            133.23820362600904,
+            88.94945325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [
+        {
+          "reference": "X2",
+          "number": "1",
+          "net": "XUSB",
+          "positionXzMm": [
+            122.7311,
+            94.8236
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": -90,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "PN61729",
+          "deltaFromTestpointXzMm": [
+            0.01099999999999568,
+            -0.01999999999999602
+          ]
+        }
+      ],
+      "sourceXzMm": [
+        122.7201,
+        94.8436
+      ],
+      "aliases": [
+        {
+          "reference": "TP_XUSB0.X",
+          "net": "XUSB"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_XUSB0",
+          "number": "X",
+          "net": "XUSB",
+          "positionXzMm": [
+            122.7201,
+            94.8436
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            123.2201,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            123.18203976625564,
+            95.03494171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            123.07365339059328,
+            95.19715339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            122.91144171618255,
+            95.30553976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            122.7201,
+            95.3436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            122.52875828381745,
+            95.30553976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            122.36654660940673,
+            95.19715339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            122.25816023374436,
+            95.03494171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            122.2201,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            122.25816023374436,
+            94.65225828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            122.36654660940673,
+            94.49004660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            122.52875828381745,
+            94.38166023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            122.7201,
+            94.3436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            122.91144171618255,
+            94.38166023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            123.07365339059328,
+            94.49004660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            123.18203976625564,
+            94.65225828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            123.37010000000001,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            123.32062169613233,
+            95.0923442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            123.17971940777126,
+            95.30321940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            122.96884423103731,
+            95.44412169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            122.7201,
+            95.4936
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            122.4713557689627,
+            95.44412169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            122.26048059222875,
+            95.30321940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            122.11957830386767,
+            95.0923442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            122.0701,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            122.11957830386767,
+            94.59485576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            122.26048059222875,
+            94.38398059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            122.4713557689627,
+            94.24307830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            122.7201,
+            94.19359999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            122.96884423103731,
+            94.24307830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            123.17971940777126,
+            94.38398059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            123.32062169613233,
+            94.59485576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            123.5201,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            123.45920362600903,
+            95.14974674589207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            123.28578542494924,
+            95.40928542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            123.02624674589208,
+            95.58270362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            122.7201,
+            95.64359999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            122.41395325410792,
+            95.58270362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            122.15441457505077,
+            95.40928542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            121.98099637399098,
+            95.14974674589207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            121.9201,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            121.98099637399098,
+            94.53745325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            122.15441457505077,
+            94.27791457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            122.41395325410792,
+            94.10449637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            122.7201,
+            94.0436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            123.02624674589208,
+            94.10449637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            123.28578542494924,
+            94.27791457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            123.45920362600903,
+            94.53745325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        135.0391,
+        91.7956
+      ],
+      "aliases": [
+        {
+          "reference": "JP2.1",
+          "net": "PB4"
+        },
+        {
+          "reference": "TP_PB4.X",
+          "net": "PB4"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_PB4",
+          "number": "X",
+          "net": "PB4",
+          "positionXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        },
+        {
+          "reference": "JP2",
+          "number": "1",
+          "net": "PB4",
+          "positionXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": 90,
+          "rawPadRotationDeg": 90,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "2X02"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            135.5391,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            135.50103976625564,
+            91.98694171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            135.39265339059327,
+            92.14915339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.23044171618253,
+            92.25753976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.0391,
+            92.2956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            134.84775828381746,
+            92.25753976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            134.6855466094067,
+            92.14915339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            134.57716023374434,
+            91.98694171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            134.5391,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            134.57716023374434,
+            91.60425828381744
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            134.6855466094067,
+            91.44204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            134.84775828381746,
+            91.33366023374435
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.0391,
+            91.2956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.23044171618253,
+            91.33366023374435
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            135.39265339059327,
+            91.44204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            135.50103976625564,
+            91.60425828381744
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            135.6891,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            135.63962169613234,
+            92.0443442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            135.49871940777123,
+            92.25521940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.2878442310373,
+            92.39612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.0391,
+            92.4456
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            134.79035576896268,
+            92.39612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            134.57948059222875,
+            92.25521940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            134.43857830386764,
+            92.0443442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            134.38909999999998,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            134.43857830386764,
+            91.54685576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            134.57948059222875,
+            91.33598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            134.79035576896268,
+            91.19507830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.0391,
+            91.14559999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.2878442310373,
+            91.19507830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            135.49871940777123,
+            91.33598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            135.63962169613234,
+            91.54685576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            135.8391,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            135.77820362600903,
+            92.10174674589207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            135.60478542494923,
+            92.36128542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            135.34524674589207,
+            92.53470362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            135.0391,
+            92.59559999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            134.7329532541079,
+            92.53470362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            134.47341457505075,
+            92.36128542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            134.29999637399095,
+            92.10174674589207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            134.23909999999998,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            134.29999637399095,
+            91.48945325410791
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            134.47341457505075,
+            91.22991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            134.7329532541079,
+            91.05649637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            135.0391,
+            90.9956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            135.34524674589207,
+            91.05649637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            135.60478542494923,
+            91.22991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            135.77820362600903,
+            91.48945325410791
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [
+        {
+          "reference": "X2",
+          "number": "4",
+          "net": "UGND",
+          "positionXzMm": [
+            120.7311,
+            94.8236
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": -90,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "PN61729",
+          "deltaFromTestpointXzMm": [
+            0.5510000000000019,
+            -0.01999999999999602
+          ]
+        }
+      ],
+      "sourceXzMm": [
+        120.1801,
+        94.8436
+      ],
+      "aliases": [
+        {
+          "reference": "TP_UGND0.X",
+          "net": "UGND"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "TP_UGND0",
+          "number": "X",
+          "net": "UGND",
+          "positionXzMm": [
+            120.1801,
+            94.8436
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17
+        },
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17
+        }
+      ],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.31403920132777,
+            95.16695783637894
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 90,
+          "atXzMm": [
+            120.1801,
+            95.19359999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            120.04616079867222,
+            95.16695783637894
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 135,
+          "atXzMm": [
+            119.9326126265847,
+            95.09108737341529
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            119.85674216362105,
+            94.97753920132777
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 180,
+          "atXzMm": [
+            119.8301,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            119.85674216362105,
+            94.70966079867222
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 225,
+          "atXzMm": [
+            119.9326126265847,
+            94.5961126265847
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            120.04616079867222,
+            94.52024216362105
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 270,
+          "atXzMm": [
+            120.1801,
+            94.4936
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.35,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.31403920132777,
+            94.52024216362105
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.37144171618255,
+            95.30553976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            120.1801,
+            95.3436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            119.98875828381745,
+            94.38166023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            120.1801,
+            94.3436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.37144171618255,
+            94.38166023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            120.63971940777125,
+            95.30321940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.4288442310373,
+            95.44412169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            120.1801,
+            94.19359999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.4288442310373,
+            94.24307830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            120.63971940777125,
+            94.38398059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            120.74578542494923,
+            95.40928542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            120.48624674589207,
+            95.58270362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            120.48624674589207,
+            94.10449637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            120.74578542494923,
+            94.27791457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 0,
+          "atXzMm": [
+            121.1801,
+            94.8436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            121.10397953251129,
+            95.22628343236508
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 45,
+          "atXzMm": [
+            120.88720678118655,
+            95.55070678118655
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 315,
+          "atXzMm": [
+            120.88720678118655,
+            94.13649321881344
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 1,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            121.10397953251129,
+            94.46091656763491
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        132.4991,
+        91.7956
+      ],
+      "aliases": [
+        {
+          "reference": "JP2.2",
+          "net": "PB6"
+        },
+        {
+          "reference": "TP_PB6.X",
+          "net": "PB6"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "JP2",
+          "number": "2",
+          "net": "PB6",
+          "positionXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.95,
+            0.95
+          ],
+          "rawFootprintRotationDeg": 90,
+          "rawPadRotationDeg": 90,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "2X02"
+        },
+        {
+          "reference": "TP_PB6",
+          "number": "X",
+          "net": "PB6",
+          "positionXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            132.9991,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            132.96103976625565,
+            91.98694171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            132.85265339059328,
+            92.14915339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            132.69044171618253,
+            92.25753976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            132.4991,
+            92.2956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            132.30775828381746,
+            92.25753976625563
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            132.14554660940672,
+            92.14915339059327
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            132.03716023374434,
+            91.98694171618254
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            131.9991,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            132.03716023374434,
+            91.60425828381744
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            132.14554660940672,
+            91.44204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            132.30775828381746,
+            91.33366023374435
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            132.4991,
+            91.2956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            132.69044171618253,
+            91.33366023374435
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            132.85265339059328,
+            91.44204660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            132.96103976625565,
+            91.60425828381744
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            133.1491,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            133.09962169613235,
+            92.0443442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            132.95871940777124,
+            92.25521940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            132.7478442310373,
+            92.39612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            132.4991,
+            92.4456
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            132.2503557689627,
+            92.39612169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            132.03948059222876,
+            92.25521940777125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            131.89857830386765,
+            92.0443442310373
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            131.8491,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            131.89857830386765,
+            91.54685576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            132.03948059222876,
+            91.33598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            132.2503557689627,
+            91.19507830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            132.4991,
+            91.14559999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            132.7478442310373,
+            91.19507830386766
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            132.95871940777124,
+            91.33598059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            133.09962169613235,
+            91.54685576896269
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            133.2991,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            133.23820362600904,
+            92.10174674589207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            133.06478542494924,
+            92.36128542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            132.80524674589208,
+            92.53470362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            132.4991,
+            92.59559999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            132.19295325410792,
+            92.53470362600902
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            131.93341457505076,
+            92.36128542494923
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            131.75999637399096,
+            92.10174674589207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            131.6991,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            131.75999637399096,
+            91.48945325410791
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            131.93341457505076,
+            91.22991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            132.19295325410792,
+            91.05649637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            132.4991,
+            90.9956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            132.80524674589208,
+            91.05649637399097
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            133.06478542494924,
+            91.22991457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            133.23820362600904,
+            91.48945325410791
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "displacedSameNetPads": [],
+      "sourceXzMm": [
+        130.5941,
+        105.5116
+      ],
+      "aliases": [
+        {
+          "reference": "TP_XT3.X",
+          "net": "XT1"
+        }
+      ],
+      "owners": [
+        {
+          "reference": "Y1",
+          "number": "2",
+          "net": "XT1",
+          "positionXzMm": [
+            130.5941,
+            105.5116
+          ],
+          "type": "thru_hole",
+          "shape": "roundrect",
+          "sizeMm": [
+            1.6764,
+            1.6764
+          ],
+          "drillMm": [
+            0.85,
+            0.85
+          ],
+          "rawFootprintRotationDeg": 180,
+          "rawPadRotationDeg": 270,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"*.Cu\" \"*.Mask\"",
+          "footprint": "QS"
+        },
+        {
+          "reference": "TP_XT3",
+          "number": "X",
+          "net": "XT1",
+          "positionXzMm": [
+            130.5941,
+            105.5116
+          ],
+          "type": "smd",
+          "shape": "roundrect",
+          "sizeMm": [
+            0.8,
+            0.8
+          ],
+          "drillMm": null,
+          "rawFootprintRotationDeg": 0,
+          "rawPadRotationDeg": 0,
+          "orientationStatus": "raw values retained; combined pad orientation not yet certified",
+          "layers": "\"B.Cu\" \"B.Mask\"",
+          "footprint": "TP-SP"
+        }
+      ],
+      "existingPins": [],
+      "backPlaneYmm": -0.03999999898951501,
+      "sourceCentreSurfaceHits": [],
+      "sourceSurfaceSamples": [
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 0,
+          "atXzMm": [
+            131.0941,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            131.05603976625565,
+            105.70294171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 45,
+          "atXzMm": [
+            130.94765339059327,
+            105.86515339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            130.78544171618253,
+            105.97353976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 90,
+          "atXzMm": [
+            130.5941,
+            106.0116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            130.40275828381746,
+            105.97353976625564
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 135,
+          "atXzMm": [
+            130.24054660940672,
+            105.86515339059328
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            130.13216023374434,
+            105.70294171618255
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 180,
+          "atXzMm": [
+            130.0941,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            130.13216023374434,
+            105.32025828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 225,
+          "atXzMm": [
+            130.24054660940672,
+            105.15804660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            130.40275828381746,
+            105.04966023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 270,
+          "atXzMm": [
+            130.5941,
+            105.0116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            130.78544171618253,
+            105.04966023374436
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 315,
+          "atXzMm": [
+            130.94765339059327,
+            105.15804660940672
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.5,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            131.05603976625565,
+            105.32025828381745
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 0,
+          "atXzMm": [
+            131.2441,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            131.19462169613234,
+            105.76034423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 45,
+          "atXzMm": [
+            131.05371940777124,
+            105.97121940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            130.8428442310373,
+            106.11212169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 90,
+          "atXzMm": [
+            130.5941,
+            106.1616
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            130.3453557689627,
+            106.11212169613233
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 135,
+          "atXzMm": [
+            130.13448059222875,
+            105.97121940777126
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            129.99357830386765,
+            105.76034423103731
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 180,
+          "atXzMm": [
+            129.9441,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            129.99357830386765,
+            105.2628557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 225,
+          "atXzMm": [
+            130.13448059222875,
+            105.05198059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            130.3453557689627,
+            104.91107830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 270,
+          "atXzMm": [
+            130.5941,
+            104.8616
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            130.8428442310373,
+            104.91107830386767
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 315,
+          "atXzMm": [
+            131.05371940777124,
+            105.05198059222874
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.65,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            131.19462169613234,
+            105.2628557689627
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 0,
+          "atXzMm": [
+            131.3941,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 22.5,
+          "atXzMm": [
+            131.33320362600904,
+            105.81774674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 45,
+          "atXzMm": [
+            131.15978542494923,
+            106.07728542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 67.5,
+          "atXzMm": [
+            130.90024674589208,
+            106.25070362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 90,
+          "atXzMm": [
+            130.5941,
+            106.3116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 112.5,
+          "atXzMm": [
+            130.28795325410792,
+            106.25070362600903
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 135,
+          "atXzMm": [
+            130.02841457505076,
+            106.07728542494924
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 157.5,
+          "atXzMm": [
+            129.85499637399096,
+            105.81774674589208
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 180,
+          "atXzMm": [
+            129.7941,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 202.5,
+          "atXzMm": [
+            129.85499637399096,
+            105.20545325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 225,
+          "atXzMm": [
+            130.02841457505076,
+            104.94591457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 247.5,
+          "atXzMm": [
+            130.28795325410792,
+            104.77249637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 270,
+          "atXzMm": [
+            130.5941,
+            104.7116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 292.5,
+          "atXzMm": [
+            130.90024674589208,
+            104.77249637399098
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 315,
+          "atXzMm": [
+            131.15978542494923,
+            104.94591457505076
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        },
+        {
+          "radiusMm": 0.8,
+          "angleDeg": 337.5,
+          "atXzMm": [
+            131.33320362600904,
+            105.20545325410792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

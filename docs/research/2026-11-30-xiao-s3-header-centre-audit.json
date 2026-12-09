@@ -1,0 +1,785 @@
+{
+  "at": "2026-11-30T09:01:41.434Z",
+  "scope": "Read-only source measurements, not configuration approval; no new pins/CAD/firmware generated",
+  "sources": [
+    {
+      "path": "assets/boards/vendor/seeed/opl-xiao-esp32s3/ESP32S3.kicad_pcb",
+      "sha256": "9db3fe4b213f048cfe973cc2a2f3c95231b2997586f9081c5b75a1dad73aa604"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32-s3.pin-anchors.json",
+      "sha256": "34134ac4332ac440b238e5ea6422c40e990715e7b052b34d36d62fe8d39189bc"
+    },
+    {
+      "path": "public/models/seeed-xiao-esp32-s3.glb",
+      "sha256": "866adb2f4068574976bd1b5f7763a07e1d800bbc2e489a3efdfe473dbf5424d2"
+    },
+    {
+      "path": "docs/research/2026-11-29-c49-direct-board-mount-r2-proposal.json",
+      "sha256": "845120e99d0a922625b9c2ad0dcbdf4b8fe4ab3181906ef2073c90a2c7191234"
+    }
+  ],
+  "rows": [
+    {
+      "id": "xiao-s3-d0",
+      "header": "J2",
+      "sourcePad": "1",
+      "edgePad": "13",
+      "net": "D0/A0",
+      "edgeNet": "D0/A0",
+      "sourcePthXzMm": [
+        140.8811,
+        97.3571
+      ],
+      "sourceEdgeXzMm": [
+        139.6111,
+        97.3571
+      ],
+      "oldAnchorMm": [
+        7.647,
+        0.625,
+        -8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        7.646999999999991,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -8.881784197001252e-15,
+        0,
+        0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        7.647,
+        0.625,
+        -7.62
+      ],
+      "c49DifferenceMm": [
+        8.881784197001252e-15,
+        0,
+        4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          7.558476917278718,
+          -7.620000094220513
+        ],
+        "radius": 0.3803515087720628,
+        "uniqueXZ": 51,
+        "maxResidualMm": 0.02739937731097547
+      },
+      "fitToPthXzDeltaMm": [
+        -0.08852308272127374,
+        -9.422050872842647e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d1",
+      "header": "J2",
+      "sourcePad": "2",
+      "edgePad": "14",
+      "net": "D1/A1",
+      "edgeNet": "D1/A1",
+      "sourcePthXzMm": [
+        140.8811,
+        99.8971
+      ],
+      "sourceEdgeXzMm": [
+        139.6111,
+        99.8971
+      ],
+      "oldAnchorMm": [
+        5.107,
+        0.625,
+        -8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        5.106999999999999,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -8.881784197001252e-16,
+        0,
+        0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        5.107,
+        0.625,
+        -7.62
+      ],
+      "c49DifferenceMm": [
+        8.881784197001252e-16,
+        0,
+        4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          5.016499932843504,
+          -7.6200000147230185
+        ],
+        "radius": 0.3750000066843123,
+        "uniqueXZ": 21,
+        "maxResidualMm": 2.256674842548989e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09050006715649506,
+        -1.4723013919137884e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d2",
+      "header": "J2",
+      "sourcePad": "3",
+      "edgePad": "15",
+      "net": "D2/A2",
+      "edgeNet": "D2/A2",
+      "sourcePthXzMm": [
+        140.8811,
+        102.4371
+      ],
+      "sourceEdgeXzMm": [
+        139.6111,
+        102.4371
+      ],
+      "oldAnchorMm": [
+        2.5669999999999997,
+        0.625,
+        -8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        2.566999999999993,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -6.661338147750939e-15,
+        0,
+        0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        2.567,
+        0.625,
+        -7.62
+      ],
+      "c49DifferenceMm": [
+        7.105427357601002e-15,
+        0,
+        4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          2.476499999919628,
+          -7.6200000147241465
+        ],
+        "radius": 0.3749999957663211,
+        "uniqueXZ": 21,
+        "maxResidualMm": 1.9163473041761137e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09050000008036507,
+        -1.4724141905730903e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d3",
+      "header": "J2",
+      "sourcePad": "4",
+      "edgePad": "16",
+      "net": "D3/A3",
+      "edgeNet": "D3/A3",
+      "sourcePthXzMm": [
+        140.8811,
+        104.9771
+      ],
+      "sourceEdgeXzMm": [
+        139.6111,
+        104.9771
+      ],
+      "oldAnchorMm": [
+        0.027,
+        0.625,
+        -8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        0.027000000000001023,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        1.0234868508263162e-15,
+        0,
+        0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        0.027,
+        0.625,
+        -7.62
+      ],
+      "c49DifferenceMm": [
+        -1.0234868508263162e-15,
+        0,
+        4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -0.06349999437747074,
+          -7.620000014722874
+        ],
+        "radius": 0.37500000275614787,
+        "uniqueXZ": 21,
+        "maxResidualMm": 1.6642615080497691e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09049999437747176,
+        -1.4722869146055473e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d4",
+      "header": "J2",
+      "sourcePad": "5",
+      "edgePad": "17",
+      "net": "D4/I2C_SDA",
+      "edgeNet": "D4/I2C_SDA",
+      "sourcePthXzMm": [
+        140.8811,
+        107.5171
+      ],
+      "sourceEdgeXzMm": [
+        139.6111,
+        107.5171
+      ],
+      "oldAnchorMm": [
+        -2.513,
+        0.625,
+        -8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        -2.5130000000000052,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -5.329070518200751e-15,
+        0,
+        0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        -2.513,
+        0.625,
+        -7.62
+      ],
+      "c49DifferenceMm": [
+        5.329070518200751e-15,
+        0,
+        4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -2.6034999839515582,
+          -7.620000014724298
+        ],
+        "radius": 0.375000025779437,
+        "uniqueXZ": 21,
+        "maxResidualMm": 1.9749144347658287e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09049998395155301,
+        -1.4724293784240672e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d5",
+      "header": "J2",
+      "sourcePad": "6",
+      "edgePad": "18",
+      "net": "D5/I2C_SCL",
+      "edgeNet": "D5/I2C_SCL",
+      "sourcePthXzMm": [
+        140.8811,
+        110.0571
+      ],
+      "sourceEdgeXzMm": [
+        139.6111,
+        110.0571
+      ],
+      "oldAnchorMm": [
+        -5.053,
+        0.625,
+        -8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        -5.0530000000000115,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -1.1546319456101628e-14,
+        0,
+        0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        -5.053,
+        0.625,
+        -7.62
+      ],
+      "c49DifferenceMm": [
+        1.1546319456101628e-14,
+        0,
+        4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -5.1435001306349655,
+          -7.620000014724289
+        ],
+        "radius": 0.37500000668440703,
+        "uniqueXZ": 21,
+        "maxResidualMm": 2.256660732724569e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09050013063495399,
+        -1.4724284014278055e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d6",
+      "header": "J2",
+      "sourcePad": "7",
+      "edgePad": "19",
+      "net": "D6/TX",
+      "edgeNet": "D6/TX",
+      "sourcePthXzMm": [
+        140.8811,
+        112.5971
+      ],
+      "sourceEdgeXzMm": [
+        139.6111,
+        112.5971
+      ],
+      "oldAnchorMm": [
+        -7.593,
+        0.625,
+        -8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        -7.5930000000000035,
+        0.625,
+        -7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -3.552713678800501e-15,
+        0,
+        0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        -7.593,
+        0.625,
+        -7.62
+      ],
+      "c49DifferenceMm": [
+        3.552713678800501e-15,
+        0,
+        4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -7.68349991784608,
+          -7.620000014725107
+        ],
+        "radius": 0.37500001676931977,
+        "uniqueXZ": 21,
+        "maxResidualMm": 5.285339103600073e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.0904999178460768,
+        -1.4725102026602599e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-5v",
+      "header": "J1",
+      "sourcePad": "7",
+      "edgePad": "19",
+      "net": "VBUS",
+      "edgeNet": "VBUS",
+      "sourcePthXzMm": [
+        156.1211,
+        97.3571
+      ],
+      "sourceEdgeXzMm": [
+        157.3911,
+        97.3571
+      ],
+      "oldAnchorMm": [
+        7.647,
+        0.625,
+        8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        7.646999999999991,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -8.881784197001252e-15,
+        0,
+        -0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        7.647,
+        0.625,
+        7.62
+      ],
+      "c49DifferenceMm": [
+        8.881784197001252e-15,
+        0,
+        -4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          7.556500007097717,
+          7.620000014722974
+        ],
+        "radius": 0.3749999343398011,
+        "uniqueXZ": 21,
+        "maxResidualMm": 2.7058323548434515e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.0904999929022745,
+        1.4722969510216899e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-gnd",
+      "header": "J1",
+      "sourcePad": "6",
+      "edgePad": "18",
+      "net": "GND",
+      "edgeNet": "GND",
+      "sourcePthXzMm": [
+        156.1211,
+        99.8971
+      ],
+      "sourceEdgeXzMm": [
+        157.3911,
+        99.8971
+      ],
+      "oldAnchorMm": [
+        5.107,
+        0.625,
+        8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        5.106999999999999,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -8.881784197001252e-16,
+        0,
+        -0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        5.107,
+        0.625,
+        7.62
+      ],
+      "c49DifferenceMm": [
+        8.881784197001252e-16,
+        0,
+        -4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          5.016499932844011,
+          7.620000014722376
+        ],
+        "radius": 0.37500000668440703,
+        "uniqueXZ": 21,
+        "maxResidualMm": 2.256676298606486e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.0905000671559879,
+        1.472237176614044e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-3v3",
+      "header": "J1",
+      "sourcePad": "5",
+      "edgePad": "17",
+      "net": "VCC_3V3",
+      "edgeNet": "VCC_3V3",
+      "sourcePthXzMm": [
+        156.1211,
+        102.4371
+      ],
+      "sourceEdgeXzMm": [
+        157.3911,
+        102.4371
+      ],
+      "oldAnchorMm": [
+        2.5669999999999997,
+        0.625,
+        8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        2.566999999999993,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -6.661338147750939e-15,
+        0,
+        -0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        2.567,
+        0.625,
+        7.62
+      ],
+      "c49DifferenceMm": [
+        7.105427357601002e-15,
+        0,
+        -4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          2.4764999999187802,
+          7.6200000147241
+        ],
+        "radius": 0.37499999576615056,
+        "uniqueXZ": 21,
+        "maxResidualMm": 1.9163445735825846e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09050000008121284,
+        1.4724095720453079e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d10",
+      "header": "J1",
+      "sourcePad": "4",
+      "edgePad": "16",
+      "net": "D10/A10/MOSI",
+      "edgeNet": "D10/A10/MOSI",
+      "sourcePthXzMm": [
+        156.1211,
+        104.9771
+      ],
+      "sourceEdgeXzMm": [
+        157.3911,
+        104.9771
+      ],
+      "oldAnchorMm": [
+        0.027,
+        0.625,
+        8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        0.027000000000001023,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        1.0234868508263162e-15,
+        0,
+        -0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        0.027,
+        0.625,
+        7.62
+      ],
+      "c49DifferenceMm": [
+        -1.0234868508263162e-15,
+        0,
+        -4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -0.06349999437754694,
+          7.620000014724358
+        ],
+        "radius": 0.37500000275611944,
+        "uniqueXZ": 21,
+        "maxResidualMm": 1.6642710631842306e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09049999437754797,
+        1.4724353292194792e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d9",
+      "header": "J1",
+      "sourcePad": "3",
+      "edgePad": "15",
+      "net": "D9/A9/MISO",
+      "edgeNet": "D9/A9/MISO",
+      "sourcePthXzMm": [
+        156.1211,
+        107.5171
+      ],
+      "sourceEdgeXzMm": [
+        157.3911,
+        107.5171
+      ],
+      "oldAnchorMm": [
+        -2.513,
+        0.625,
+        8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        -2.5130000000000052,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -5.329070518200751e-15,
+        0,
+        -0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        -2.513,
+        0.625,
+        7.62
+      ],
+      "c49DifferenceMm": [
+        5.329070518200751e-15,
+        0,
+        -4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -2.603499983952129,
+          7.6200000147238045
+        ],
+        "radius": 0.3750000257793043,
+        "uniqueXZ": 21,
+        "maxResidualMm": 1.9749167584626193e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09049998395212366,
+        1.4723799957039319e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d8",
+      "header": "J1",
+      "sourcePad": "2",
+      "edgePad": "14",
+      "net": "D8/A8/SCK",
+      "edgeNet": "D8/A8/SCK",
+      "sourcePthXzMm": [
+        156.1211,
+        110.0571
+      ],
+      "sourceEdgeXzMm": [
+        157.3911,
+        110.0571
+      ],
+      "oldAnchorMm": [
+        -5.053,
+        0.625,
+        8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        -5.0530000000000115,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -1.1546319456101628e-14,
+        0,
+        -0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        -5.053,
+        0.625,
+        7.62
+      ],
+      "c49DifferenceMm": [
+        1.1546319456101628e-14,
+        0,
+        -4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -5.143500130635082,
+          7.620000014724578
+        ],
+        "radius": 0.37500000668436917,
+        "uniqueXZ": 21,
+        "maxResidualMm": 2.2566593899098208e-7
+      },
+      "fitToPthXzDeltaMm": [
+        -0.09050013063507034,
+        1.4724573560442877e-8
+      ]
+    },
+    {
+      "id": "xiao-s3-d7",
+      "header": "J1",
+      "sourcePad": "1",
+      "edgePad": "13",
+      "net": "D7/RX",
+      "edgeNet": "D7/RX",
+      "sourcePthXzMm": [
+        156.1211,
+        112.5971
+      ],
+      "sourceEdgeXzMm": [
+        157.3911,
+        112.5971
+      ],
+      "oldAnchorMm": [
+        -7.593,
+        0.625,
+        8.255
+      ],
+      "sourcePthInExistingFrameMm": [
+        -7.5930000000000035,
+        0.625,
+        7.6200000000000045
+      ],
+      "oldToPthDeltaMm": [
+        -3.552713678800501e-15,
+        0,
+        -0.6349999999999962
+      ],
+      "c49ExistingAnchorMm": [
+        -7.593,
+        0.625,
+        7.62
+      ],
+      "c49DifferenceMm": [
+        3.552713678800501e-15,
+        0,
+        -4.440892098500626e-15
+      ],
+      "sourcePcbHoleCircleFit": {
+        "center": [
+          -7.68152296984068,
+          7.620000094226198
+        ],
+        "radius": 0.3803515297649253,
+        "uniqueXZ": 51,
+        "maxResidualMm": 0.02739911819694163
+      },
+      "fitToPthXzDeltaMm": [
+        -0.08852296984067642,
+        9.422619307031255e-8
+      ]
+    }
+  ],
+  "limits": [
+    "OPL PCB has no explicit manufactured revision; body thickness1.6mm vs STEP1.25mm is unresolved.",
+    "Circle fitting observes existing STEP-derived PCB geometry, not actual copper metallurgy or physical sample.",
+    "Do not overwrite existing draft/header mapping from this research; exact configuration/hash approval required."
+  ]
+}

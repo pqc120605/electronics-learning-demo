@@ -12,8 +12,10 @@ for (const board of proposal.boards) {
       await expect(page.locator('[data-board-pad]')).toHaveCount(board.padCount)
       await page.getByText('SWD, debug và đầu cắm phụ', { exact: true }).click()
       if (board.id === 'esp32-s2-devkitc-1') {
-        await expect(page.getByRole('heading', { name: 'Micro-USB native', exact: true })).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Micro-USB qua cầu USB–UART', exact: true })).toBeVisible()
+        await expect(page.getByRole('heading', { name: 'USB native · tín hiệu trên MCU', exact: true })).toBeVisible()
+        await expect(page.getByText(/J4 là cổng USB native của ESP32-S2/)).toBeVisible()
+        await expect(page.getByRole('heading', { name: 'UART0 · phía MCU của cầu USB–UART', exact: true })).toBeVisible()
+        await expect(page.getByText(/J2 là cổng USB nối cầu CP2102 U3/)).toBeVisible()
       } else await expect(page.getByText(/Serial1 dùng USART1 trên D1 và D0/)).toBeVisible()
       await page.getByText('SWD, debug và đầu cắm phụ', { exact: true }).click()
       const picker = page.getByRole('combobox', { name: 'Chân header', exact: true })

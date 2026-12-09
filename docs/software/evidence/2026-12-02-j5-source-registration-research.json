@@ -1,0 +1,797 @@
+{
+  "method": "Requirements/source registration research only. Candidate source facts for proposal, not approved contacts/CAD. Height, copper visualization conventions, pad shape and number-to-net binding remain separate required inputs. No product mutation.",
+  "rows": [
+    {
+      "boardId": "esp32-c6-devkitc-1",
+      "source": "docs/research/downloads/2026-11-26-catalog-remaining/c6-layout.pdf",
+      "sourceSha256": "de37074086fb6d80111fc27bb63c2732015ee59d12074a9952d9c7c84f956266",
+      "modelAsset": "/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb?v=ea5bd7c66086",
+      "modelAssetSha256": "ea5bd7c660861e1ffb91ca7d6cee5733f65bde0e48dbcb796ce5ac6717ee2d68",
+      "registration": "Independent X/Z affine fit to every existing named J1/J3 source drill centre and registered header anchor; no model generation or new pin assignment.",
+      "transform": [
+        {
+          "slopeMmPerPoint": 0.09573866610826091,
+          "interceptMm": -28.106928874463406,
+          "maximumResidualMm": 0.0
+        },
+        {
+          "slopeMmPerPoint": 0.095738932922446,
+          "interceptMm": -42.36356431831357,
+          "maximumResidualMm": 3.555010662759095e-05
+        }
+      ],
+      "headerPairs": [
+        {
+          "pinId": "j1-1",
+          "pdfPoint": [
+            174.1922,
+            188.41379999999998
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -24.325
+          ]
+        },
+        {
+          "pinId": "j1-2",
+          "pdfPoint": [
+            174.1922,
+            214.94479999999993
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -21.785
+          ]
+        },
+        {
+          "pinId": "j1-3",
+          "pdfPoint": [
+            174.1922,
+            241.47480000000002
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -19.245
+          ]
+        },
+        {
+          "pinId": "j1-4",
+          "pdfPoint": [
+            174.1922,
+            268.00579999999997
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -16.705
+          ]
+        },
+        {
+          "pinId": "j1-5",
+          "pdfPoint": [
+            174.1922,
+            294.53579999999994
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -14.165
+          ]
+        },
+        {
+          "pinId": "j1-6",
+          "pdfPoint": [
+            174.1922,
+            321.0668
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -11.625
+          ]
+        },
+        {
+          "pinId": "j1-7",
+          "pdfPoint": [
+            174.1922,
+            347.59680000000003
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -9.085
+          ]
+        },
+        {
+          "pinId": "j1-8",
+          "pdfPoint": [
+            174.1922,
+            374.12780000000004
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -6.545
+          ]
+        },
+        {
+          "pinId": "j1-9",
+          "pdfPoint": [
+            174.1922,
+            400.6578
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -4.005
+          ]
+        },
+        {
+          "pinId": "j1-10",
+          "pdfPoint": [
+            174.1922,
+            427.1888
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -1.465
+          ]
+        },
+        {
+          "pinId": "j1-11",
+          "pdfPoint": [
+            174.1922,
+            453.71880000000004
+          ],
+          "modelMmXZ": [
+            -11.43,
+            1.075
+          ]
+        },
+        {
+          "pinId": "j1-12",
+          "pdfPoint": [
+            174.1922,
+            480.2493
+          ],
+          "modelMmXZ": [
+            -11.43,
+            3.615
+          ]
+        },
+        {
+          "pinId": "j1-13",
+          "pdfPoint": [
+            174.1922,
+            506.7798
+          ],
+          "modelMmXZ": [
+            -11.43,
+            6.155
+          ]
+        },
+        {
+          "pinId": "j1-14",
+          "pdfPoint": [
+            174.1922,
+            533.3103000000001
+          ],
+          "modelMmXZ": [
+            -11.43,
+            8.695
+          ]
+        },
+        {
+          "pinId": "j1-15",
+          "pdfPoint": [
+            174.1922,
+            559.8408
+          ],
+          "modelMmXZ": [
+            -11.43,
+            11.235
+          ]
+        },
+        {
+          "pinId": "j1-16",
+          "pdfPoint": [
+            174.1922,
+            586.3713
+          ],
+          "modelMmXZ": [
+            -11.43,
+            13.775
+          ]
+        },
+        {
+          "pinId": "j3-1",
+          "pdfPoint": [
+            412.9672,
+            188.41379999999998
+          ],
+          "modelMmXZ": [
+            11.43,
+            -24.325
+          ]
+        },
+        {
+          "pinId": "j3-2",
+          "pdfPoint": [
+            412.9672,
+            214.94479999999993
+          ],
+          "modelMmXZ": [
+            11.43,
+            -21.785
+          ]
+        },
+        {
+          "pinId": "j3-3",
+          "pdfPoint": [
+            412.9672,
+            241.47480000000002
+          ],
+          "modelMmXZ": [
+            11.43,
+            -19.245
+          ]
+        },
+        {
+          "pinId": "j3-4",
+          "pdfPoint": [
+            412.9672,
+            268.00579999999997
+          ],
+          "modelMmXZ": [
+            11.43,
+            -16.705
+          ]
+        },
+        {
+          "pinId": "j3-5",
+          "pdfPoint": [
+            412.9672,
+            294.53579999999994
+          ],
+          "modelMmXZ": [
+            11.43,
+            -14.165
+          ]
+        },
+        {
+          "pinId": "j3-6",
+          "pdfPoint": [
+            412.9672,
+            321.0668
+          ],
+          "modelMmXZ": [
+            11.43,
+            -11.625
+          ]
+        },
+        {
+          "pinId": "j3-7",
+          "pdfPoint": [
+            412.9672,
+            347.59680000000003
+          ],
+          "modelMmXZ": [
+            11.43,
+            -9.085
+          ]
+        },
+        {
+          "pinId": "j3-8",
+          "pdfPoint": [
+            412.9672,
+            374.12780000000004
+          ],
+          "modelMmXZ": [
+            11.43,
+            -6.545
+          ]
+        },
+        {
+          "pinId": "j3-9",
+          "pdfPoint": [
+            412.9672,
+            400.6578
+          ],
+          "modelMmXZ": [
+            11.43,
+            -4.005
+          ]
+        },
+        {
+          "pinId": "j3-10",
+          "pdfPoint": [
+            412.9672,
+            427.1888
+          ],
+          "modelMmXZ": [
+            11.43,
+            -1.465
+          ]
+        },
+        {
+          "pinId": "j3-11",
+          "pdfPoint": [
+            412.9672,
+            453.71880000000004
+          ],
+          "modelMmXZ": [
+            11.43,
+            1.075
+          ]
+        },
+        {
+          "pinId": "j3-12",
+          "pdfPoint": [
+            412.9672,
+            480.2493
+          ],
+          "modelMmXZ": [
+            11.43,
+            3.615
+          ]
+        },
+        {
+          "pinId": "j3-13",
+          "pdfPoint": [
+            412.9672,
+            506.7798
+          ],
+          "modelMmXZ": [
+            11.43,
+            6.155
+          ]
+        },
+        {
+          "pinId": "j3-14",
+          "pdfPoint": [
+            412.9672,
+            533.3103000000001
+          ],
+          "modelMmXZ": [
+            11.43,
+            8.695
+          ]
+        },
+        {
+          "pinId": "j3-15",
+          "pdfPoint": [
+            412.9672,
+            559.8408
+          ],
+          "modelMmXZ": [
+            11.43,
+            11.235
+          ]
+        },
+        {
+          "pinId": "j3-16",
+          "pdfPoint": [
+            412.9672,
+            586.3713
+          ],
+          "modelMmXZ": [
+            11.43,
+            13.775
+          ]
+        }
+      ],
+      "J5CandidateConfigurationFacts": [
+        {
+          "physicalNumberFromPrintedLayout": 1,
+          "sourceDrillCentrePoints": [
+            238.0122,
+            412.1988
+          ],
+          "registeredModelMmXZ": [
+            -5.319958328970788,
+            -2.900091054400839
+          ],
+          "drillDiameterMmFromSource": [
+            1.0921867029630405,
+            1.0921897467792638
+          ]
+        },
+        {
+          "physicalNumberFromPrintedLayout": 2,
+          "sourceDrillCentrePoints": [
+            211.4812,
+            412.1988
+          ],
+          "registeredModelMmXZ": [
+            -7.860000879489057,
+            -2.900091054400839
+          ],
+          "drillDiameterMmFromSource": [
+            1.0921867029630405,
+            1.0921897467792638
+          ]
+        }
+      ],
+      "pitchMm": 2.540042550518269
+    },
+    {
+      "boardId": "esp32-h2-devkitm-1",
+      "source": "docs/research/downloads/2026-11-26-catalog-remaining/h2-layout.pdf",
+      "sourceSha256": "6e5c7b7d60b8a8fa7ecaa66bd6c7520b941d9c3d1fa35d1fae093e279f5b0a13",
+      "modelAsset": "/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb?v=4915ce24eeab",
+      "modelAssetSha256": "4915ce24eeab5c8e9ede9a1752b92581544f2ceda264b233018d33049f3b1707",
+      "registration": "Independent X/Z affine fit to every existing named J1/J3 source drill centre and registered header anchor; no model generation or new pin assignment.",
+      "transform": [
+        {
+          "slopeMmPerPoint": 0.09736111347723132,
+          "interceptMm": -27.916566261776186,
+          "maximumResidualMm": 3.552713678800501e-15
+        },
+        {
+          "slopeMmPerPoint": 0.09736127934192998,
+          "interceptMm": -41.84770219691165,
+          "maximumResidualMm": 3.8944607705815315e-05
+        }
+      ],
+      "headerPairs": [
+        {
+          "pinId": "j1-1",
+          "pdfPoint": [
+            169.3342,
+            198.1556
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -22.555
+          ]
+        },
+        {
+          "pinId": "j1-2",
+          "pdfPoint": [
+            169.3342,
+            224.2446
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -20.015
+          ]
+        },
+        {
+          "pinId": "j1-3",
+          "pdfPoint": [
+            169.3342,
+            250.3326
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -17.475
+          ]
+        },
+        {
+          "pinId": "j1-4",
+          "pdfPoint": [
+            169.3342,
+            276.4206
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -14.935
+          ]
+        },
+        {
+          "pinId": "j1-5",
+          "pdfPoint": [
+            169.3342,
+            302.50960000000003
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -12.395
+          ]
+        },
+        {
+          "pinId": "j1-6",
+          "pdfPoint": [
+            169.3342,
+            328.5976
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -9.855
+          ]
+        },
+        {
+          "pinId": "j1-7",
+          "pdfPoint": [
+            169.3342,
+            354.6866
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -7.315
+          ]
+        },
+        {
+          "pinId": "j1-8",
+          "pdfPoint": [
+            169.3342,
+            380.77459999999996
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -4.775
+          ]
+        },
+        {
+          "pinId": "j1-9",
+          "pdfPoint": [
+            169.3342,
+            406.8626
+          ],
+          "modelMmXZ": [
+            -11.43,
+            -2.235
+          ]
+        },
+        {
+          "pinId": "j1-10",
+          "pdfPoint": [
+            169.3342,
+            432.9516
+          ],
+          "modelMmXZ": [
+            -11.43,
+            0.305
+          ]
+        },
+        {
+          "pinId": "j1-11",
+          "pdfPoint": [
+            169.3342,
+            459.03959999999995
+          ],
+          "modelMmXZ": [
+            -11.43,
+            2.845
+          ]
+        },
+        {
+          "pinId": "j1-12",
+          "pdfPoint": [
+            169.3342,
+            485.1286
+          ],
+          "modelMmXZ": [
+            -11.43,
+            5.385
+          ]
+        },
+        {
+          "pinId": "j1-13",
+          "pdfPoint": [
+            169.3342,
+            511.21659999999997
+          ],
+          "modelMmXZ": [
+            -11.43,
+            7.925
+          ]
+        },
+        {
+          "pinId": "j1-14",
+          "pdfPoint": [
+            169.3342,
+            537.3045999999999
+          ],
+          "modelMmXZ": [
+            -11.43,
+            10.465
+          ]
+        },
+        {
+          "pinId": "j1-15",
+          "pdfPoint": [
+            169.3342,
+            563.3936
+          ],
+          "modelMmXZ": [
+            -11.43,
+            13.005
+          ]
+        },
+        {
+          "pinId": "j3-1",
+          "pdfPoint": [
+            404.13019999999995,
+            198.1556
+          ],
+          "modelMmXZ": [
+            11.43,
+            -22.555
+          ]
+        },
+        {
+          "pinId": "j3-2",
+          "pdfPoint": [
+            404.13019999999995,
+            224.2446
+          ],
+          "modelMmXZ": [
+            11.43,
+            -20.015
+          ]
+        },
+        {
+          "pinId": "j3-3",
+          "pdfPoint": [
+            404.13019999999995,
+            250.3326
+          ],
+          "modelMmXZ": [
+            11.43,
+            -17.475
+          ]
+        },
+        {
+          "pinId": "j3-4",
+          "pdfPoint": [
+            404.13019999999995,
+            276.4206
+          ],
+          "modelMmXZ": [
+            11.43,
+            -14.935
+          ]
+        },
+        {
+          "pinId": "j3-5",
+          "pdfPoint": [
+            404.13019999999995,
+            302.50960000000003
+          ],
+          "modelMmXZ": [
+            11.43,
+            -12.395
+          ]
+        },
+        {
+          "pinId": "j3-6",
+          "pdfPoint": [
+            404.13019999999995,
+            328.5976
+          ],
+          "modelMmXZ": [
+            11.43,
+            -9.855
+          ]
+        },
+        {
+          "pinId": "j3-7",
+          "pdfPoint": [
+            404.13019999999995,
+            354.6866
+          ],
+          "modelMmXZ": [
+            11.43,
+            -7.315
+          ]
+        },
+        {
+          "pinId": "j3-8",
+          "pdfPoint": [
+            404.13019999999995,
+            380.77459999999996
+          ],
+          "modelMmXZ": [
+            11.43,
+            -4.775
+          ]
+        },
+        {
+          "pinId": "j3-9",
+          "pdfPoint": [
+            404.13019999999995,
+            406.8626
+          ],
+          "modelMmXZ": [
+            11.43,
+            -2.235
+          ]
+        },
+        {
+          "pinId": "j3-10",
+          "pdfPoint": [
+            404.13019999999995,
+            432.9516
+          ],
+          "modelMmXZ": [
+            11.43,
+            0.305
+          ]
+        },
+        {
+          "pinId": "j3-11",
+          "pdfPoint": [
+            404.13019999999995,
+            459.03959999999995
+          ],
+          "modelMmXZ": [
+            11.43,
+            2.845
+          ]
+        },
+        {
+          "pinId": "j3-12",
+          "pdfPoint": [
+            404.13019999999995,
+            485.1286
+          ],
+          "modelMmXZ": [
+            11.43,
+            5.385
+          ]
+        },
+        {
+          "pinId": "j3-13",
+          "pdfPoint": [
+            404.13019999999995,
+            511.21659999999997
+          ],
+          "modelMmXZ": [
+            11.43,
+            7.925
+          ]
+        },
+        {
+          "pinId": "j3-14",
+          "pdfPoint": [
+            404.13019999999995,
+            537.3045999999999
+          ],
+          "modelMmXZ": [
+            11.43,
+            10.465
+          ]
+        },
+        {
+          "pinId": "j3-15",
+          "pdfPoint": [
+            404.13019999999995,
+            563.3936
+          ],
+          "modelMmXZ": [
+            11.43,
+            13.005
+          ]
+        }
+      ],
+      "J5CandidateConfigurationFacts": [
+        {
+          "physicalNumberFromPrintedLayout": 1,
+          "sourceDrillCentrePoints": [
+            240.4252,
+            363.2936
+          ],
+          "registeredModelMmXZ": [
+            -4.5085010817901505,
+            -6.476972524176276
+          ],
+          "drillDiameterMmFromSource": [
+            1.092196970987581,
+            1.0921988316577704
+          ]
+        },
+        {
+          "physicalNumberFromPrintedLayout": 2,
+          "sourceDrillCentrePoints": [
+            214.3362,
+            363.2936
+          ],
+          "registeredModelMmXZ": [
+            -7.0485551712976395,
+            -6.476972524176276
+          ],
+          "drillDiameterMmFromSource": [
+            1.092196970987581,
+            1.0921988316577704
+          ]
+        }
+      ],
+      "pitchMm": 2.540054089507489
+    }
+  ]
+}

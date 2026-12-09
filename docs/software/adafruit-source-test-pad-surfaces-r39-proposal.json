@@ -1,0 +1,646 @@
+{
+  "id": "MM-ADAFRUIT-SOURCE-TEST-PAD-SURFACES-R39",
+  "revision": "R39",
+  "capabilities": [
+    "CAT-01",
+    "CAT-02",
+    "WRK-06",
+    "WRK-07"
+  ],
+  "localOnly": true,
+  "intendedBehavior": "Create six selectable contact regions on three existing official-Eagle/STEP-matched board models. Preserve the catalogue feature references and normalise the same contact ID for 2D, 3D, keyboard and touch.",
+  "lockedResearch": [
+    {
+      "path": ".tmp/agent-checks/adafruit-test-pad-source-registration.json",
+      "sha256": "ef3d75db57c7c830e9359c883ed6afed0f66b3d86359b196b3ad405f05cd1aa2"
+    },
+    {
+      "path": ".tmp/agent-checks/adafruit-test-pad-source-outlines.json",
+      "sha256": "d7c24bf2415b33ed9af129b12e2331e1ff5956e60837689b97ee0566e1596c1e"
+    },
+    {
+      "path": ".tmp/agent-checks/qtpy-source-pad-crosscheck-r18-research.json",
+      "sha256": "57f8ee3ebf00c17a25ef2f08f0ad4b8bfa5aa3c4f292ebd47cea92eab54e9968"
+    },
+    {
+      "path": ".tmp/agent-checks/feather-source-pad-crosscheck-v3.json",
+      "sha256": "50f0e445a7737acf91fe7fda4e2157f4b173d3037cafe299d8b3192123f15ce1"
+    }
+  ],
+  "display": {
+    "finish": "Copper reference display #B58A49",
+    "renderLiftMm": 0.01,
+    "renderLiftPurpose": "Numerical separation from the original PCB model only. Original board model and conductive anchor plane remain unchanged.",
+    "circularBoreBehavior": "Subtract the three exact source via bores from nominal copper. No selectable surface or marker inside any bore. Respect the documented side and blockers from the board or nearby parts.",
+    "traceConnection": "The P$1/SMD centers and trace intersections come from the checked revision. 5323 TP1 uses an off-centre copper anchor because its source centre is a drilled bore."
+  },
+  "topology": {
+    "sixNamedEndpoints": "Passive wiring on literal manufacturer net within its board instance. Only join a verified identical nonempty net on the same board; preserve source display names.",
+    "runtime": "Treat any attached R39 contact as an unsupported electrical/firmware circuit path until modeled. Continue preserving the wire data. Do not drive boot, reset, battery, USB or any other peripheral behavior through these endpoints."
+  },
+  "storage": "Keep existing board references, URLs, original draft bytes, wire IDs and firmware. Use a new BoardCircuitProfile contact revision for new drafts. Existing drafts adopt only through an explicitly reviewed, archived copy.",
+  "boundaries": [
+    "No production deployment or physical actions",
+    "No new jumper contact assignments",
+    "No change to existing board CAD or firmware",
+    "No new Blue Pill binding or variant"
+  ],
+  "checks": [
+    "Confirm checksum, slot, exact pad names, nets and cross-revision isolation for all six.",
+    "Check direct selectable copper in Chrome on both relevant faces and scope in 2D and 3D. Verify keyboard, touch, switching views, drilling/shape exclusions, masked and opposite faces, and another component blocking the ray.",
+    "Verify wire creation, saved identifiers, exact pad net joins, reopening and archived original, and runtime rejection before firmware or solver starts.",
+    "At least one high-contrast 3D render check for each board. Preserve known headers, Qwiic roles and prior R18/R17 body lookup."
+  ],
+  "targets": [
+    {
+      "boardId": "adafruit-qtpy-esp32-c3-5405",
+      "revision": "Adafruit QT Py ESP32-C3 Rev B · #5405",
+      "model": {
+        "path": "public/models/adafruit-qtpy-esp32-c3-5405.glb",
+        "sha256": "75030f7cdca39c06a58baed253b8b23e146a20f6797f224e45d2ab0107ced974"
+      },
+      "officialGuide": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board/pinouts",
+      "sourceControl": {
+        "x": -8.89,
+        "z": 10.3506
+      },
+      "exactPcbAndSchematic": [
+        {
+          "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.brd",
+          "sha256": "d9c5620930ac3b6500380f162366b1ce9b0c7a8be83dd7ec99f57aa68e0df580"
+        },
+        {
+          "path": "assets/boards/vendor/adafruit-qtpy-esp32-c3/Adafruit QT Py ESP32-C3.sch",
+          "sha256": "63abf3c6cfcdb395d58183ce560a01dfced6e0fa0d6fadd27339aaee45e66a95"
+        }
+      ],
+      "contacts": [
+        {
+          "contactId": "aux-r39-swc1",
+          "lookupFeatureId": "cad-swc1",
+          "sourceReference": "SWC1",
+          "label": "Pad RESET",
+          "sourcePin": "TP",
+          "literalSourceNet": "!RESET",
+          "side": "back",
+          "sourceCentreMm": [
+            -6.35,
+            -0.785,
+            -9.2074
+          ],
+          "wireAnchorMm": [
+            -6.35,
+            -0.785,
+            -9.2074
+          ],
+          "copper": {
+            "shape": "drilled-disc",
+            "sourceSmd": {
+              "name": "TP",
+              "x": "0",
+              "y": "0",
+              "dx": "1.27",
+              "dy": "1.27",
+              "layer": "1",
+              "roundness": "100",
+              "cream": "no"
+            },
+            "copperDiameterMm": 1.27,
+            "boreMask": []
+          }
+        },
+        {
+          "contactId": "aux-r39-swc2",
+          "lookupFeatureId": "cad-swc2",
+          "sourceReference": "SWC2",
+          "label": "Pad BOOT",
+          "sourcePin": "TP",
+          "literalSourceNet": "BOOT",
+          "side": "back",
+          "sourceCentreMm": [
+            5.6134,
+            -0.785,
+            -3.5559
+          ],
+          "wireAnchorMm": [
+            5.6134,
+            -0.785,
+            -3.5559
+          ],
+          "copper": {
+            "shape": "drilled-disc",
+            "sourceSmd": {
+              "name": "TP",
+              "x": "0",
+              "y": "0",
+              "dx": "1.27",
+              "dy": "1.27",
+              "layer": "1",
+              "roundness": "100",
+              "cream": "no"
+            },
+            "copperDiameterMm": 1.27,
+            "boreMask": [
+              {
+                "centreXzMm": [
+                  5.9154,
+                  -3.8099
+                ],
+                "drillDiameterMm": 0.3937,
+                "sameLiteralNet": "BOOT"
+              }
+            ]
+          }
+        },
+        {
+          "contactId": "aux-r39-vbat",
+          "lookupFeatureId": "cad-vbat",
+          "sourceReference": "VBAT",
+          "label": "BAT · nguồn ngoài",
+          "sourcePin": "P$1",
+          "literalSourceNet": "VBAT",
+          "side": "back",
+          "sourceCentreMm": [
+            1.955,
+            -0.785,
+            -7.7724
+          ],
+          "wireAnchorMm": [
+            1.955,
+            -0.785,
+            -7.7724
+          ],
+          "copper": {
+            "shape": "eagle-package-compound",
+            "originEagleMm": [
+              10.795,
+              18.923
+            ],
+            "transform": "MR270",
+            "sourceSmd": {
+              "name": "P$1",
+              "x": "0.8",
+              "y": "-0.05",
+              "dx": "0.5",
+              "dy": "0.5",
+              "layer": "1",
+              "roundness": "25",
+              "cream": "no"
+            },
+            "sourcePolygons": [
+              {
+                "attrs": {
+                  "width": "0.0762",
+                  "layer": "29"
+                },
+                "vertices": [
+                  {
+                    "x": "-1.25",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "0.55"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "-0.55",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "-0.75"
+                  },
+                  {
+                    "x": "-1.25",
+                    "y": "-0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "-0.55"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "0.55",
+                    "curve": "-90"
+                  }
+                ]
+              },
+              {
+                "attrs": {
+                  "width": "0.0762",
+                  "layer": "1"
+                },
+                "vertices": [
+                  {
+                    "x": "0.05",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "0.55"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "-0.55",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "-0.75"
+                  },
+                  {
+                    "x": "-1.25",
+                    "y": "-0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "-0.55"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "0.55",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "-1.25",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "0",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "0",
+                    "y": "0.45"
+                  },
+                  {
+                    "x": "-0.15",
+                    "y": "0.45"
+                  },
+                  {
+                    "x": "-0.15",
+                    "y": "0.15"
+                  },
+                  {
+                    "x": "-0.45",
+                    "y": "0.15"
+                  },
+                  {
+                    "x": "-0.45",
+                    "y": "-0.15"
+                  },
+                  {
+                    "x": "-0.15",
+                    "y": "-0.15"
+                  },
+                  {
+                    "x": "-0.15",
+                    "y": "-0.45"
+                  },
+                  {
+                    "x": "0.15",
+                    "y": "-0.45"
+                  },
+                  {
+                    "x": "0.15",
+                    "y": "-0.15"
+                  },
+                  {
+                    "x": "0.45",
+                    "y": "-0.15"
+                  },
+                  {
+                    "x": "0.45",
+                    "y": "0.15"
+                  },
+                  {
+                    "x": "0.15",
+                    "y": "0.15"
+                  },
+                  {
+                    "x": "0.15",
+                    "y": "0.45"
+                  },
+                  {
+                    "x": "0.05",
+                    "y": "0.45"
+                  }
+                ]
+              }
+            ],
+            "unionRule": "Union the rounded SMD and its filled copper polygon with the centred source stroke, clipped to the source mask opening. Retain the polarity cut-out in the polygon. Do not use the rectangle bounding the polygon as a hit region."
+          }
+        },
+        {
+          "contactId": "aux-r39-gnd",
+          "lookupFeatureId": "cad-gnd",
+          "sourceReference": "GND",
+          "label": "GND · pad nguồn ngoài",
+          "sourcePin": "P$1",
+          "literalSourceNet": "GND",
+          "side": "back",
+          "sourceCentreMm": [
+            -1.855,
+            -0.785,
+            -7.7724
+          ],
+          "wireAnchorMm": [
+            -1.855,
+            -0.785,
+            -7.7724
+          ],
+          "copper": {
+            "shape": "eagle-package-compound",
+            "originEagleMm": [
+              6.985,
+              18.923
+            ],
+            "transform": "MR270",
+            "sourceSmd": {
+              "name": "P$1",
+              "x": "0.8",
+              "y": "-0.05",
+              "dx": "0.5",
+              "dy": "0.5",
+              "layer": "1",
+              "roundness": "25",
+              "cream": "no"
+            },
+            "sourcePolygons": [
+              {
+                "attrs": {
+                  "width": "0.0762",
+                  "layer": "29"
+                },
+                "vertices": [
+                  {
+                    "x": "-1.25",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "0.55"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "-0.55",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "-0.75"
+                  },
+                  {
+                    "x": "-1.25",
+                    "y": "-0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "-0.55"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "0.55",
+                    "curve": "-90"
+                  }
+                ]
+              },
+              {
+                "attrs": {
+                  "width": "0.0762",
+                  "layer": "1"
+                },
+                "vertices": [
+                  {
+                    "x": "0",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "0.55"
+                  },
+                  {
+                    "x": "1.45",
+                    "y": "-0.55",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "1.25",
+                    "y": "-0.75"
+                  },
+                  {
+                    "x": "-1.25",
+                    "y": "-0.75",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "-0.55"
+                  },
+                  {
+                    "x": "-1.45",
+                    "y": "0.55",
+                    "curve": "-90"
+                  },
+                  {
+                    "x": "-1.25",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "-0.05",
+                    "y": "0.75"
+                  },
+                  {
+                    "x": "-0.05",
+                    "y": "0.15"
+                  },
+                  {
+                    "x": "-0.45",
+                    "y": "0.15"
+                  },
+                  {
+                    "x": "-0.45",
+                    "y": "-0.15"
+                  },
+                  {
+                    "x": "0.45",
+                    "y": "-0.15"
+                  },
+                  {
+                    "x": "0.45",
+                    "y": "0.15"
+                  },
+                  {
+                    "x": "0",
+                    "y": "0.15"
+                  }
+                ]
+              }
+            ],
+            "unionRule": "Union the rounded SMD and its filled copper polygon with the centred source stroke, clipped to the source mask opening. Retain the polarity cut-out in the polygon. Do not use the rectangle bounding the polygon as a hit region."
+          }
+        }
+      ]
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-5323",
+      "revision": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · no PSRAM",
+      "model": {
+        "path": "public/models/adafruit-feather-esp32-s3-5323.glb",
+        "sha256": "b655f774699e598c7f9102ecb8832b73eb503a0ea5ed0b6e118ac1f9102dda36"
+      },
+      "officialGuide": "https://learn.adafruit.com/adafruit-esp32-s3-feather/downloads",
+      "sourceControl": {
+        "x": -25.4,
+        "z": 11.43
+      },
+      "exactPcbAndSchematic": [
+        {
+          "path": "assets/boards/vendor/adafruit-feather-esp32-s3-5323/Adafruit ESP32-S3 8MB No PSRAM.brd",
+          "sha256": "9dab23011b3e716ada1c528eb8a8e5520728588e6c5c17594481ae1a482260a5"
+        },
+        {
+          "path": "assets/boards/vendor/adafruit-feather-esp32-s3-5323/Adafruit ESP32-S3 8MB No PSRAM.sch",
+          "sha256": "cb3653b2340bed165fd47e4b29e8becdfc43634ce9a31cd632034b2781720d5d"
+        }
+      ],
+      "contacts": [
+        {
+          "contactId": "aux-r39-tp1",
+          "lookupFeatureId": "cad-tp1",
+          "sourceReference": "TP1",
+          "label": "TP1 · BOOT0",
+          "sourcePin": "P$1",
+          "literalSourceNet": "BOOT0",
+          "side": "back",
+          "sourceCentreMm": [
+            -4.953,
+            -0.785,
+            6.0198
+          ],
+          "wireAnchorMm": [
+            -5.553,
+            -0.785,
+            6.0198
+          ],
+          "copper": {
+            "shape": "drilled-disc",
+            "sourceSmd": {
+              "name": "P$1",
+              "x": "0",
+              "y": "0",
+              "dx": "1.5",
+              "dy": "1.5",
+              "layer": "1",
+              "roundness": "100",
+              "cream": "no"
+            },
+            "copperDiameterMm": 1.5,
+            "boreMask": [
+              {
+                "centreXzMm": [
+                  -4.953,
+                  6.0198
+                ],
+                "drillDiameterMm": 0.3937,
+                "sameLiteralNet": "BOOT0"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-tft-5483",
+      "revision": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM",
+      "model": {
+        "path": "public/models/adafruit-feather-esp32-s3-tft-5483.glb",
+        "sha256": "f4136a50fb5621bbc5546fbc1c32adaf65f6de24acb23dea68db6b461200184b"
+      },
+      "officialGuide": "https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/downloads",
+      "sourceControl": {
+        "x": -25.4,
+        "z": 11.43
+      },
+      "exactPcbAndSchematic": [
+        {
+          "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/Adafruit ESP32-S3 TFT Feather.brd",
+          "sha256": "ed99375c1643c7b829075918f84c6d3cca69da2c295636c812301e5521cbbadd"
+        },
+        {
+          "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/Adafruit ESP32-S3 TFT Feather.sch",
+          "sha256": "f535fbb6924c1bb0feb972bf5c12b74e3b04adb15e59e907ee3d84eac45e74d6"
+        }
+      ],
+      "contacts": [
+        {
+          "contactId": "aux-r39-tp1",
+          "lookupFeatureId": "cad-tp1",
+          "sourceReference": "TP1",
+          "label": "TP1 · BOOT0",
+          "sourcePin": "P$1",
+          "literalSourceNet": "BOOT0",
+          "side": "front",
+          "sourceCentreMm": [
+            9.652,
+            0.785,
+            7.7597
+          ],
+          "wireAnchorMm": [
+            9.652,
+            0.785,
+            7.7597
+          ],
+          "copper": {
+            "shape": "drilled-disc",
+            "sourceSmd": {
+              "name": "P$1",
+              "x": "0",
+              "y": "0",
+              "dx": "1.5",
+              "dy": "1.5",
+              "layer": "1",
+              "roundness": "100",
+              "cream": "no"
+            },
+            "copperDiameterMm": 1.5,
+            "boreMask": [
+              {
+                "centreXzMm": [
+                  9.652,
+                  7.493
+                ],
+                "drillDiameterMm": 0.3937,
+                "sameLiteralNet": "BOOT0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

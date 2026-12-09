@@ -67,6 +67,45 @@ test('the lab tour finds a target inserted after the tour opens', async ({ page 
 
 const seen = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('mm-tour-seen') ?? '{}'))
 
+for (const width of [375, 1440]) test(`bench tour returns focus to Help at ${width}px`, async ({ page }) => {
+  test.setTimeout(60000)
+  await page.setViewportSize({ width, height: width === 375 ? 812 : 1000 })
+  await page.goto('/build/freestyle')
+  const help = page.getByRole('button', { name: 'Trợ giúp', exact: true })
+  const dialog = page.getByRole('dialog')
+  const openTour = async () => {
+    await help.press('Enter', { timeout: 20000 })
+    await page.getByRole('button', { name: /Hướng dẫn trang này/ }).press('Enter')
+    await expect(dialog.getByRole('heading', { level: 2 })).toBeFocused()
+  }
+  await openTour()
+  for (let step = 1; step <= 6; step++) {
+    await expect(dialog).toContainText(`Bước ${step}/6`)
+    await page.keyboard.press('ArrowRight')
+  }
+  await expect(dialog).toHaveCount(0)
+  await expect(help).toBeFocused()
+  await expect(page.locator('#root')).not.toHaveAttribute('inert')
+  expect((await seen(page)).freestyle).toBeGreaterThan(0)
+
+  await openTour()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(help).toBeFocused()
+})
+
+test('bench tour returns focus to Help when the first-entry invitation is removed', async ({ page }) => {
+  await page.goto('/build/freestyle')
+  const invitation = page.getByRole('complementary', { name: 'Hướng dẫn cho người mới' })
+  await invitation.getByRole('button', { name: 'Xem hướng dẫn', exact: true }).press('Enter', { timeout: 20000 })
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: 'Bỏ qua', exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(invitation).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Trợ giúp', exact: true })).toBeFocused()
+})
+
 test('home tour opens on request; keyboard stays inside, Esc skips and the choice is remembered', async ({ page }) => {
   await page.goto('/')
   const invite = page.getByRole('complementary', { name: 'Hướng dẫn cho người mới' })

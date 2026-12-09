@@ -1,3 +1,6 @@
+import {getBoardBodyOverlayR7,boardBodyOverlayR7Approval,boardBodyOverlayR7Manufacturer} from '../lib/boardBodyOverlayR7'
+import {getBoardBodyOverlayR9,boardBodyOverlayR9Approval} from '../lib/boardBodyOverlayR9'
+import {getReferenceBodyR10,boardBodyOverlayR10Approval} from '../lib/boardBodyOverlayR10'
 import type { BoardFeature, BoardModelManifest, BoardPin } from '../components/board/boardSceneTypes'
 import { arduinoBoardCadComponents } from './arduinoBoardCadComponents'
 import { getBoardAssetVersion } from './boardAssetVersions'
@@ -65,12 +68,40 @@ function cadDetail(d: Definition, component: typeof arduinoBoardCadComponents[st
 
 export const arduinoBoardModels: BoardModelManifest[] = definitions.map((d) => {
   const cad = arduinoBoardCadComponents[d.id]
+  const overlay=getBoardBodyOverlayR7(d.id)
+  const nano=getBoardBodyOverlayR9(d.id)
+  const diode=getReferenceBodyR10(d.id)
   const curated = new Map(d.componentRefs.map((ref) => [ref, curatedDetail(d,ref)]))
   const features: BoardFeature[] = cad.components.map((component) => {
+    const referenceBody=overlay?.parts.find(part=>part.reference===component.reference)
     const base = curated.get(component.reference) ?? cadDetail(d, component)
+    if(diode?.reference===component.reference)return {...base,id:diode.featureId,name:'D1 · Vishay SMP · tham chiếu STEP R10',
+      plainDescription:'Diode SS1P3L theo CAD Nano; thân package SMP lấy từ STEP Vishay, giữ nguyên hình học và màu nguồn. Phép căn theo đường bao footprint là quy ước tham chiếu, chưa đo lắp board thật.',
+      technicalRole:'Diode trên nhánh nguồn USB theo sơ đồ; không thêm mô hình chỉnh lưu, sụt áp, dòng rò hoặc nhiệt.',
+      connection:'SS1P3L-M3/84A theo Eagle nguồn. P$1 cathode = +5V; P$2 anode = VUSB. Giữ nguyên pad, net và dây.',
+      placementReason:'Giữ bất đối xứng STEP; tâm đường bao toàn package căn gốc outline CAD, không căn trung điểm pad hoặc co model. Khe hở 0,045 mm là quy ước hiển thị đã duyệt.',
+      safetyNote:'R10 · STEP package tham chiếu của Vishay, không phải bản quét diode đã lắp. Màu xanh từ file nguồn không phải màu đo sản phẩm; không tự thêm vạch cực hình học. Chưa kiểm chứng board thật hoặc khả năng lắp vừa.',
+      cadFootprint:{...component,has3dBody:true,pads:diode.sourcePads.map(p=>({number:p.id,net:p.net}))},placementEvidence:'cad' as const,roleEvidence:'source-backed' as const}
+    const taj=nano?.parts.find(part=>part.reference===component.reference)
+    if(taj)return {...base,id:taj.featureId,name:taj.reference+' · TAJ case A · thân tham chiếu R9',
+      plainDescription:'Tụ tantalum theo họ TAJ case A; thân danh định 3,20 × 1,60 × 1,60 mm theo KYOCERA AVX. Bổ sung ở mặt dưới theo CAD, không phải STEP hãng hoặc đo board thật.',
+      technicalRole:'Trị số CAD 4,7uF_16V. Không thêm mô hình điện, ESR, dòng rò hay mô phỏng nguồn.',
+      connection:'CAD literal '+taj.sourcePartNumberLiteral+' (giữ chữ O); '+taj.sourcePads.map(p=>p.number+'='+p.net).join(' · ')+'. Pad 1 là cực dương theo nguồn; không đổi pad/net/GPIO.',
+      placementReason:'Tâm là trung điểm hai pad, đối chiếu tâm Fab; hướng cực dương theo pad 1. Thân ở mặt dưới, khe hở 0,045 mm là quy ước tham chiếu.',
+      safetyNote:'Thân TAJ case A kích thước danh định, hình hộp và chân giản lược; màu/vạch cực là quy ước. Không khẳng định mã đặt hàng đã sửa, STEP hãng hoặc lắp vừa thực tế. Chưa kiểm chứng board thật.',
+      cadFootprint:{...component,has3dBody:true,pads:taj.sourcePads.map(p=>({number:p.number,net:p.net}))},placementEvidence:'cad' as const,roleEvidence:'source-backed' as const}
+    if(referenceBody)return {...base,id:referenceBody.featureId,name:referenceBody.reference+' · Bourns CG0603MLC-05E · thân tham chiếu R7',
+      plainDescription:'Bảo vệ ESD USB hai chiều theo họ Bourns CG0603MLC-05E. Thân danh định 1,6 × 0,85 × 0,51 mm theo datasheet; không phải STEP hoặc bản quét của hãng.',
+      technicalRole:'Bảo vệ ESD tham chiếu giữa '+referenceBody.sourcePads.map(pad=>pad.net).join(' và ')+'. Không mô phỏng xung hoặc đặc tuyến kẹp ESD.',
+      connection:'CAD literal '+referenceBody.sourceLiteralValue+'; '+referenceBody.sourcePads.map(pad=>pad.id+'='+pad.net).join(' · ')+'. Không đổi pad/net/GPIO.',
+      placementReason:'Tâm và góc xoay CAD được giữ nguyên; thân bổ sung riêng R7 theo datasheet Bourns Rev. E 07/20. Khe hở trên pad 0,045 mm là quy ước tham chiếu.',
+      safetyNote:'Thân kích thước danh định, cạnh sắc và màu quy ước; không phải model chi tiết nhà sản xuất. '+(d.id==='arduino-mega-2560-r3'?'Giữ tiền tố BRN trong value CAD; họ Bourns là cấu hình tham chiếu được duyệt. ':'')+'Chưa kiểm chứng board thật, BOM lắp thực tế hoặc hành vi ESD.',
+      cadFootprint:{...component,has3dBody:true,pads:referenceBody.sourcePads.map(pad=>({number:pad.id,net:pad.net}))},placementEvidence:'cad' as const,roleEvidence:'source-backed' as const}
+
     return { ...base, cadFootprint: { ...component }, placementEvidence: 'cad' as const, placementReason: 'Tọa độ, góc xoay và mặt lấy trực tiếp từ CAD. Lý do thiết kế riêng cho vị trí này chưa được xác minh.', roleEvidence: 'unverified' as const }
   })
-  const hotspots = features.map((item) => ({id:`hotspot-${item.id}`,featureId:item.id,label:item.name,nodeNames:item.cadFootprint?.has3dBody ? [item.designator ?? ''] : []}))
+  const referenceParts=[...(overlay?.parts??[]),...(nano?.parts??[]),...(diode?[diode]:[])]
+  const hotspots = features.map((item) => ({id:`hotspot-${item.id}`,featureId:item.id,label:item.name,nodeNames:referenceParts.find(part=>part.featureId===item.id)?[referenceParts.find(part=>part.featureId===item.id)!.nodeName]:item.cadFootprint?.has3dBody ? [item.designator ?? ''] : []}))
   const labelsById = new Map(d.pinNames.map((label, index) => [`pin-${index + 1}`, label]))
   const pads = padsByBoard[d.id]
   const pins: BoardPin[] = pads.map(pad => {
@@ -108,5 +139,5 @@ export const arduinoBoardModels: BoardModelManifest[] = definitions.map((d) => {
   const assetVersion=getBoardAssetVersion(`/models/${d.asset}.glb`)
   const url=`/models/${d.asset}.glb?v=${assetVersion}`
   const signalFlows=[{id:'program',title:'Nạp chương trình',summary:'Dữ liệu từ máy tính đi qua USB và cầu nối nối tiếp tới MCU.',steps:['IDE biên dịch sketch','USB truyền dữ liệu qua IC giao tiếp','Bootloader nhận firmware','MCU chạy chương trình'],relatedPinIds:[],note:`Board này dùng ${d.usbBridge}; bootloader phụ thuộc phiên bản.`},{id:'power',title:'Đường cấp nguồn',summary:'Nguồn vào được bảo vệ/ổn áp rồi phân phối tới các khối.',steps:['Nguồn vào qua USB hoặc cổng được hỗ trợ','Mạch bảo vệ và ổn áp xử lý nguồn','Rail nguồn cấp MCU và ngoại vi'],relatedPinIds:[],note:'Đây là sơ đồ khối tham khảo, không mô phỏng điện.'}]
-  return {id:d.id,assetUrl:url,assetVersion,features,hotspots,pins,signalFlows,pinPicking:true,pinoutEvidence:{summary:`Tọa độ chân ${d.name} lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.`,sourceLabel:`Pinout chính thức ${d.name}`,sourceUrl:`https://docs.arduino.cc/resources/pinouts/${d.id === 'arduino-mega-2560-r3' ? 'A000067' : d.id === 'arduino-nano-classic' ? 'A000005' : 'A000066'}-full-pinout.pdf`},audit:{status:'cad-reference',revision:cad.revision,sourceRefs:cad.sourceRefs,unverifiedReferences:cad.unverifiedReferences,auditNotes:cad.auditNotes},scenes:[{id:'pcb',label:'PCB theo CAD',assetUrl:url,assetVersion,hotspots,note:`${d.name} · CAD ${cad.revision}. Danh sách gồm đủ ${cad.components.length} footprint CAD; ${cad.components.filter((component)=>component.has3dBody).length} có mesh 3D trong GLB. Footprint còn lại không được dựng thành vật thể giả. Vị trí theo CAD; chức năng và BOM của clone cần xác minh riêng.`}]}
+  return {id:d.id,assetUrl:url,assetVersion,features,hotspots,pins,signalFlows,pinPicking:true,pinoutEvidence:{summary:`Tọa độ chân ${d.name} lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.`,sourceLabel:`Pinout chính thức ${d.name}`,sourceUrl:`https://docs.arduino.cc/resources/pinouts/${d.id === 'arduino-mega-2560-r3' ? 'A000067' : d.id === 'arduino-nano-classic' ? 'A000005' : 'A000066'}-full-pinout.pdf`},audit:{status:'cad-reference',revision:cad.revision,sourceRefs:[...(diode?[{path:'docs/software/2026-11-30-nano-d1-smp-reference-r10-proposal.json',sha256:boardBodyOverlayR10Approval,role:'User-approved R10 reference registration; not physical validation'},{...diode.stepSource,role:'Vishay source SMP package STEP, geometry/color unchanged under rigid transform'},{path:'public'+diode.overlayAssetPath,sha256:diode.overlaySha256,role:'Separate R10 D1 source package reference overlay'}]:[]),...(nano?[{path:boardBodyOverlayR9Approval?'docs/software/2026-11-30-nano-taj-reference-bodies-r9-proposal.json':'',sha256:boardBodyOverlayR9Approval,role:'User-approved R9 nominal reference, not physical validation'},{path:nano.manufacturer.datasheet.path,sha256:nano.manufacturer.datasheet.sha256,role:'KYOCERA AVX TAJ case A nominal dimensions'},{path:'public'+nano.overlayAssetPath,sha256:nano.overlaySha256,role:'Separate R9 two-body reference overlay, original preserved'}]:[]),...cad.sourceRefs.map(source=>overlay&&source.path==='public'+overlay.baseAssetPath?{...source,sha256:overlay.baseSha256,role:'Current locked original source asset; R7 separate overlay appended without replacing this GLB'}:source),...(overlay?[{path:boardBodyOverlayR7Manufacturer.datasheet.path,sha256:boardBodyOverlayR7Manufacturer.datasheet.sha256,role:'Bourns Rev. E 07/20 page2: nominal body envelope dimensions'},{path:'public'+overlay.overlayAssetPath,sha256:overlay.overlaySha256,role:'R7 approved dimensioned nominal reference overlay; original GLB retained'},{path:'docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json',sha256:boardBodyOverlayR7Approval,role:'User-approved reference geometry configuration'}]:[])],unverifiedReferences:cad.unverifiedReferences.filter(ref=>!referenceParts.some(part=>part.reference===ref)),auditNotes:[...cad.auditNotes,...(nano?['R9 adds two nominal TAJ case A reference bodies C2/C5; literal TAJA475MO16RNJ is retained. Original CAD and GLB remain unchanged; not manufacturer STEP or electrical/physical validation.']:[]),...(overlay?['R7 adds exactly two separate nominal reference bodies for Z1/Z2; source CAD index and original GLB remain immutable. Not manufacturer STEP or physical validation.']:[])]},scenes:[{id:'pcb',label:'PCB theo CAD',assetUrl:url,assetVersion,hotspots,note:`${d.name} · CAD ${cad.revision}. Danh sách gồm đủ ${cad.components.length} footprint CAD; ${cad.components.filter((component)=>component.has3dBody).length} có mesh 3D trong GLB nguồn. ${diode?'R10 bổ sung D1 từ STEP SMP Vishay với phép căn tham chiếu được khai báo. ' : ''}${nano?'R9 bổ sung hai thân TAJ case A kích thước danh định ở mặt dưới; không phải STEP hãng. ' : ''}${overlay?'R7 bổ sung hai thân kích thước danh định từ datasheet; không phải STEP hãng. ':''}Các footprint khác chưa có thân vẫn chỉ tra cứu. Vị trí theo CAD; chức năng và BOM của clone cần xác minh riêng.`}]}
 })

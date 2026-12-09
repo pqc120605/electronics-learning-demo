@@ -1,0 +1,35 @@
+{
+  "boardId": "seeed-xiao-esp32c3",
+  "baseSha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab",
+  "assetPath": "/models/seeed-xiao-esp32-c3-usb0-reference-r34.glb",
+  "assetSha256": "ff64d225ff4105edd1dcfea4d3912ae1c8ecf254c0cfc8fb053a996c7f94d0c4",
+  "nodeName": "REFERENCE_R34_USB0",
+  "featureId": "cad-usb0",
+  "boundsMm": {
+    "min": [
+      153.1866,
+      1.595,
+      100.5336
+    ],
+    "max": [
+      160.4866,
+      4.805,
+      109.4736
+    ]
+  },
+  "source": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/seeed-studio-xiao-esp32c3-3d-model.zip",
+  "topArt": {
+    "center": [
+      156.8366,
+      3.1999999999999997,
+      105.0036
+    ],
+    "size": [
+      7.300000000000011,
+      3.21,
+      8.939999999999998
+    ],
+    "color": "rgb(163,168,176)"
+  },
+  "approvalSha256": "7b6d1d2f5db05f5fa3d1f5950f9c6e8fbe51824adb0fb5df2e144378ef640748"
+}

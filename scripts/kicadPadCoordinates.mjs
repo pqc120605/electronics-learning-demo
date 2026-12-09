@@ -1,6 +1,8 @@
 /** Transform one pad's local KiCad footprint coordinates into board coordinates (millimetres). */
 export function transformPadToBoard(footprint, pad) {
-  const radians = footprint.rotation * Math.PI / 180
+  // KiCad placement angles rotate local pads clockwise in board XY (Y down).
+  // Absolute track endpoints, not the appearance of a symmetric header, establish this sign.
+  const radians = -footprint.rotation * Math.PI / 180
   const cos = Math.cos(radians)
   const sin = Math.sin(radians)
   return [

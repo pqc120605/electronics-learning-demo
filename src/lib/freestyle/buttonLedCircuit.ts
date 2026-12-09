@@ -1,5 +1,7 @@
 import { createNetIndexV2 } from '../circuitNetsV2'
-import type { CircuitDocV2, CircuitEndpointV2, CircuitPartV2 } from '../circuitDocV2'
+import {boardContactRuntimeIssue} from '../nanoEveryUsbTestpointsR26'
+import { validateCircuitDoc, type CircuitDocV2, type CircuitEndpointV2, type CircuitPartV2 } from '../circuitDocV2'
+import {getA12Board} from './a12Profiles'
 
 const pin = (partId: string, pinId: string): CircuitEndpointV2 => ({ kind: 'pin', partId, pinId })
 
@@ -38,6 +40,8 @@ export function buttonLedCircuit(prefix: 'a2' | 'a3' | 'a4' | 'a5' | 'a6' | 'a7'
   }
 
   function validate(doc: CircuitDocV2) {
+    const blocked=boardContactRuntimeIssue(doc)
+    if(blocked)return [blocked]
     const name = prefix.toUpperCase()
     if (doc.parts.length !== parts.length || parts.some(expected => !doc.parts.some(p => p.id === expected.id && p.type === expected.type))) {
       return [`Mạch ${name} cần một nút nhấn, một LED và hai điện trở.`]
@@ -45,7 +49,34 @@ export function buttonLedCircuit(prefix: 'a2' | 'a3' | 'a4' | 'a5' | 'a6' | 'a7'
     if (parts.some(expected => expected.value && doc.parts.find(p => p.id === expected.id)?.value?.ohm !== expected.value.ohm)) {
       return [`Dùng 10 kΩ kéo ${inputLabel} lên ${voltageLabel} và 1 kΩ nối tiếp LED.`]
     }
-    const index = createNetIndexV2(doc)
+    let fixtureDoc=doc
+    const controller=doc.parts.find(part=>part.id==='board')
+    const profile=controller?.boardProfile
+    if(prefix==='a12'&&profile){
+      const target=getA12Board(profile.boardId)
+      if(!target||target.button.gpio!==input||target.led.gpio!==output||target.voltageV!==volts){
+        return ['Bộ chân board không khớp mạch mẫu A12.']
+      }
+      const exact={vcc:target.power.pinId,gnd:target.ground.pinId,input:target.button.pinId,ledOut:target.led.pinId}
+      if(Object.entries(exact).some(([role,pad])=>profile.aliases[role]!==pad)){
+        return ['Ánh xạ chân nguồn hoặc GPIO không khớp mạch mẫu A12.']
+      }
+      const errors=validateCircuitDoc(doc).filter(issue=>issue.severity==='error')
+      if(errors.length)return errors.map(issue=>issue.message)
+      const rolesByPad=new Map(Object.entries(exact).map(([role,pad])=>[pad,role]))
+      const normalize=(end:CircuitEndpointV2):CircuitEndpointV2=>{
+        if(end.kind!=='pin'||end.partId!==controller.id)return end
+        const role=rolesByPad.get(end.pinId)
+        return role?{...end,pinId:role}:end
+      }
+      // Use one terminal for each approved actual pad and its lesson alias.
+      // Retain all wires so the fixture still detects an extra branch.
+      fixtureDoc={...doc,
+        wires:doc.wires.map(wire=>({...wire,from:normalize(wire.from),to:normalize(wire.to)})),
+        parts:doc.parts.map(part=>part===controller?{...part,boardProfile:undefined}:part),
+      }
+    }
+    const index = createNetIndexV2(fixtureDoc)
     const problems = nets.flatMap(group => {
       const keys = group.pins.map(([id, key]) => `${id}:${key}`)
       const net = index.netOf(keys[0])

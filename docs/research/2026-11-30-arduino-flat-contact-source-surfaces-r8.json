@@ -1,0 +1,439 @@
+{
+  "date": "2026-11-30T02:15:57.955Z",
+  "method": "Read-only point-in-triangle check against horizontal existing original-GLB faces at exact pad-layer plane, not nearest-body inference, no new geometry or pin assignment",
+  "rows": [
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_DTR0.X",
+      "sourceNet": "DTR",
+      "side": "back",
+      "anchorMm": [
+        140.1191,
+        -0.03999999898951501,
+        101.8286
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_VUCAP0.X",
+      "sourceNet": "TP_VUCAP",
+      "side": "back",
+      "anchorMm": [
+        129.1971,
+        -0.03999999898951501,
+        89.7636
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_USH0.X",
+      "sourceNet": "USHIELD",
+      "side": "back",
+      "anchorMm": [
+        123.2281,
+        -0.03999999898951501,
+        88.8746
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_CMP0.X",
+      "sourceNet": "CMP",
+      "side": "back",
+      "anchorMm": [
+        144.1831,
+        -0.03999999898951501,
+        108.3056
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "RESET-EN0.1",
+      "sourceNet": "RESET",
+      "side": "front",
+      "anchorMm": [
+        141.3891,
+        1.550000044517219,
+        104.3686
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "RESET-EN0.2",
+      "sourceNet": "RESET",
+      "side": "front",
+      "anchorMm": [
+        142.9131,
+        1.550000044517219,
+        104.3686
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_LCMD0.X",
+      "sourceNet": "L13",
+      "side": "back",
+      "anchorMm": [
+        133.1341,
+        -0.03999999898951501,
+        110.5916
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_TXL0.X",
+      "sourceNet": "N$36",
+      "side": "back",
+      "anchorMm": [
+        145.5801,
+        -0.03999999898951501,
+        92.9386
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_LL0.X",
+      "sourceNet": "N$1",
+      "side": "back",
+      "anchorMm": [
+        139.7381,
+        -0.03999999898951501,
+        88.4936
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_GATE0.X",
+      "sourceNet": "GATE_CMD",
+      "side": "back",
+      "anchorMm": [
+        126.2761,
+        -0.03999999898951501,
+        110.2106
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_PWRIN0.X",
+      "sourceNet": "PWRIN",
+      "side": "back",
+      "anchorMm": [
+        127.4191,
+        -0.03999999898951501,
+        123.4186
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 2
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_RX0.X",
+      "sourceNet": "M8RXD",
+      "side": "back",
+      "anchorMm": [
+        166.6621,
+        -0.03999999898951501,
+        97.5106
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_ONL0.X",
+      "sourceNet": "N$3",
+      "side": "back",
+      "anchorMm": [
+        170.8531,
+        -0.03999999898951501,
+        96.6216
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_RXL0.X",
+      "sourceNet": "N$35",
+      "side": "back",
+      "anchorMm": [
+        145.5801,
+        -0.03999999898951501,
+        95.9866
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_USBVCC0.X",
+      "sourceNet": "USBVCC",
+      "side": "back",
+      "anchorMm": [
+        124.1171,
+        -0.03999999898951501,
+        100.8126
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 2
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "TP_TX0.X",
+      "sourceNet": "M8TXD",
+      "side": "back",
+      "anchorMm": [
+        165.2651,
+        -0.03999999898951501,
+        99.6696
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "GROUND0.1",
+      "sourceNet": "GND",
+      "side": "back",
+      "anchorMm": [
+        126.4031,
+        -0.03999999898951501,
+        91.0336
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "reference": "GROUND0.2",
+      "sourceNet": "UGND",
+      "side": "back",
+      "anchorMm": [
+        124.8791,
+        -0.03999999898951501,
+        91.0336
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "reference": "D+0.X",
+      "sourceNet": "N$5",
+      "side": "back",
+      "anchorMm": [
+        128.6891,
+        -0.03999999898951501,
+        102.0826
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:11]",
+          "materialIndex": 12,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "reference": "D-0.X",
+      "sourceNet": "N$6",
+      "side": "back",
+      "anchorMm": [
+        128.6891,
+        -0.03999999898951501,
+        99.5426
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:11]",
+          "materialIndex": 12,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "reference": "RESET-EN0.1",
+      "sourceNet": "RESET",
+      "side": "front",
+      "anchorMm": [
+        124.9047,
+        1.550000044517219,
+        115.9128
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "reference": "RESET-EN0.2",
+      "sourceNet": "RESET",
+      "side": "front",
+      "anchorMm": [
+        126.4287,
+        1.550000044517219,
+        115.9128
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 1
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "reference": "GROUND0.1",
+      "sourceNet": "UGND",
+      "side": "back",
+      "anchorMm": [
+        107.7597,
+        -0.03999999898951501,
+        98.6408
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 2
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "reference": "GROUND0.2",
+      "sourceNet": "GND",
+      "side": "back",
+      "anchorMm": [
+        109.2837,
+        -0.03999999898951501,
+        98.6408
+      ],
+      "hits": [
+        {
+          "nodeName": "=>[0:1:1:16]",
+          "materialIndex": 17,
+          "triangles": 2
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

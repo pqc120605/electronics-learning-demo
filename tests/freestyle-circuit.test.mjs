@@ -72,6 +72,9 @@ test('fresh freestyle workspace has no default board, breadboard, circuit or cod
 test('old explicit sample drafts keep exact endpoint IDs, code and custom mappings', () => {
   const draft = fs.defaultFreestyleWorkspace('arduino-nano')
   draft.code = '// my custom code\nvoid setup() {}\nvoid loop() {}'
+  // Historical drafts predate the physical boardProfile registry. A current
+  // factory now installs that registry, so retain the actual legacy shape here.
+  delete draft.doc.parts.find(part => part.type === 'board').boardProfile
   draft.pinMap.ledOut = 7
   assert.deepEqual(fs.parseFreestyleWorkspace(JSON.stringify(draft)), draft)
   assert.equal(fs.parseFreestyleWorkspace(JSON.stringify({ ...draft, boardId: 'unavailable-board' })), null)
@@ -216,4 +219,14 @@ test('Pico samples run as Arduino C++ on the static web and existing Python draf
   assert.match(sample.code, /void setup/)
   const savedPython = { ...sample, language: 'micropython', code: 'print("giữ bản nháp")' }
   assert.deepEqual(fs.parseFreestyleWorkspace(JSON.stringify(savedPython)), savedPython)
+})
+
+
+test('a conflicting explicit profile is preserved as raw recovery instead of silently remapping aliases',()=>{
+ const draft=fs.defaultFreestyleWorkspace('arduino-nano')
+ assert.ok(draft.doc.parts.find(p=>p.type==='board').boardProfile,'current fixture has an explicit profile')
+ draft.pinMap.ledOut=7
+ const raw=JSON.stringify(draft)
+ assert.equal(fs.parseFreestyleWorkspace(raw),null)
+ assert.equal(JSON.stringify(draft),raw)
 })

@@ -1,0 +1,340 @@
+{
+  "at": "2026-11-30T12:00:24.320Z",
+  "scope": "Read-only source mesh bounds/transform/unit inspection, no CAD generated or exported",
+  "source": {
+    "path": "docs/research/downloads/2026-11-30-usb0-antmicro-models/USB-C_Receptacle_Mtconn_UBF31-0171.blend",
+    "sha256": "f1f331507aafac641d746ececc509a9067755b93780afe1976b6aa755c4c02f3"
+  },
+  "compression": {
+    "frames": 16,
+    "decodedBytes": 2076016
+  },
+  "object": {
+    "name": "OBSHAPE_9_IndexedFaceSet",
+    "address": "94244040",
+    "type": 1,
+    "dataAddress": "107143816",
+    "dataBlockType": "Mesh",
+    "parent": "0",
+    "location": [
+      0,
+      1.1920928955078125e-7,
+      0
+    ],
+    "scale": [
+      2.5399999618530273,
+      2.5399999618530273,
+      2.5399999618530273
+    ],
+    "rotationEuler": [
+      1.5707963705062866,
+      0,
+      0
+    ],
+    "rotationQuaternion": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "rotationMode": 1,
+    "matrix": [
+      2.5399999618530273,
+      0,
+      0,
+      0,
+      0,
+      -1.1102692809572545e-7,
+      2.5399999618530273,
+      0,
+      0,
+      -2.5399999618530273,
+      -1.1102692809572545e-7,
+      0,
+      0,
+      1.1920928955078125e-7,
+      0,
+      1
+    ],
+    "modifiers": {
+      "type": "ListBase",
+      "offset": 504,
+      "length": 16
+    },
+    "modifierFirstAddress": "88456184"
+  },
+  "units": {
+    "scaleLength": 1,
+    "system": 1,
+    "lengthUnit": 3
+  },
+  "vertexCount": 4187,
+  "rawBounds": {
+    "min": [
+      -1.885826826095581,
+      -0.33464527130126953,
+      -1.517716646194458
+    ],
+    "max": [
+      1.885826826095581,
+      1.3031492233276367,
+      1.5177165269851685
+    ],
+    "size": [
+      3.771653652191162,
+      1.6377944946289062,
+      3.0354331731796265
+    ]
+  },
+  "worldBoundsInSerializedUnits": {
+    "min": [
+      -4.7900000663441915,
+      -3.8549999461214024,
+      -0.8499990360989803
+    ],
+    "max": [
+      4.7900000663441915,
+      3.855000342646997,
+      3.309999118510228
+    ],
+    "size": [
+      9.580000132688383,
+      7.710000288768399,
+      4.159998154609209
+    ]
+  },
+  "worldBoundsPhysicalMm": {
+    "min": [
+      -4790.0000663441915,
+      -3854.9999461214024,
+      -849.9990360989804
+    ],
+    "max": [
+      4790.0000663441915,
+      3855.000342646997,
+      3309.999118510228
+    ],
+    "size": [
+      9580.000132688383,
+      7710.0002887683995,
+      4159.9981546092085
+    ]
+  },
+  "domains": {
+    "vdata": [
+      {
+        "name": "position",
+        "type": 48,
+        "address": "111510904",
+        "target": {
+          "type": "vec3f",
+          "size": 50244,
+          "count": 4187
+        }
+      }
+    ],
+    "edata": [
+      {
+        "name": ".edge_verts",
+        "type": 46,
+        "address": "111565464",
+        "target": {
+          "type": "vec2i",
+          "size": 97136,
+          "count": 12142
+        }
+      },
+      {
+        "name": "sharp_edge",
+        "type": 50,
+        "address": "88780792",
+        "target": {
+          "type": "DrawDataList",
+          "size": 12144,
+          "count": 1
+        }
+      }
+    ],
+    "pdata": [
+      {
+        "name": "material_index",
+        "type": 11,
+        "address": "111186904",
+        "target": {
+          "type": "MIntProperty",
+          "size": 32068,
+          "count": 8017
+        }
+      }
+    ],
+    "ldata": [
+      {
+        "name": ".corner_vert",
+        "type": 11,
+        "address": "110046216",
+        "target": {
+          "type": "MIntProperty",
+          "size": 97136,
+          "count": 24284
+        }
+      },
+      {
+        "name": ".corner_edge",
+        "type": 11,
+        "address": "89776056",
+        "target": {
+          "type": "MIntProperty",
+          "size": 97136,
+          "count": 24284
+        }
+      },
+      {
+        "name": "",
+        "type": 41,
+        "address": "108229176",
+        "target": {
+          "type": "vec2s",
+          "size": 97136,
+          "count": 24284
+        }
+      },
+      {
+        "name": "UVMap",
+        "type": 49,
+        "address": "111275848",
+        "target": {
+          "type": "vec2f",
+          "size": 194272,
+          "count": 24284
+        }
+      }
+    ]
+  },
+  "materialSchema": [
+    {
+      "name": "r",
+      "declaration": "r",
+      "type": "float",
+      "offset": 204,
+      "length": 4,
+      "array": 1,
+      "pointer": false
+    },
+    {
+      "name": "g",
+      "declaration": "g",
+      "type": "float",
+      "offset": 208,
+      "length": 4,
+      "array": 1,
+      "pointer": false
+    },
+    {
+      "name": "b",
+      "declaration": "b",
+      "type": "float",
+      "offset": 212,
+      "length": 4,
+      "array": 1,
+      "pointer": false
+    },
+    {
+      "name": "a",
+      "declaration": "a",
+      "type": "float",
+      "offset": 216,
+      "length": 4,
+      "array": 1,
+      "pointer": false
+    },
+    {
+      "name": "use_nodes",
+      "declaration": "use_nodes",
+      "type": "char",
+      "offset": 256,
+      "length": 1,
+      "array": 1,
+      "pointer": false
+    },
+    {
+      "name": "nodetree",
+      "declaration": "*nodetree",
+      "type": "bNodeTree",
+      "offset": 264,
+      "length": 8,
+      "array": 1,
+      "pointer": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "MADots Stroke",
+      "r": [
+        0.800000011920929
+      ],
+      "g": [
+        0.800000011920929
+      ],
+      "b": [
+        0.800000011920929
+      ],
+      "a": [
+        1
+      ],
+      "nodeTree": "0"
+    },
+    {
+      "name": "MAmetal_connector",
+      "r": [
+        0.6000000238418579
+      ],
+      "g": [
+        0.6000000238418579
+      ],
+      "b": [
+        0.6000000238418579
+      ],
+      "a": [
+        1
+      ],
+      "nodeTree": "88848488"
+    },
+    {
+      "name": "MAmetal_goldpins_1",
+      "r": [
+        0.49999991059303284
+      ],
+      "g": [
+        0.40178918838500977
+      ],
+      "b": [
+        0.08045736700296402
+      ],
+      "a": [
+        1
+      ],
+      "nodeTree": "108638872"
+    },
+    {
+      "name": "MAplastic_matte_black",
+      "r": [
+        0.800000011920929
+      ],
+      "g": [
+        0.800000011920929
+      ],
+      "b": [
+        0.800000011920929
+      ],
+      "a": [
+        1
+      ],
+      "nodeTree": "110495448"
+    }
+  ],
+  "limits": [
+    "Source bounds use serialized object matrix and declared scene scale; not measured physical part.",
+    "No Blender evaluation; nonzero modifiers/parents require resolution before reproduction.",
+    "No registration to XIAO source, model export, pad reassignment, or configuration approval implied."
+  ]
+}

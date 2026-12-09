@@ -6,6 +6,7 @@ import { createA7LocalService } from './scripts/a7-stm32-service.mjs'
 import { createA8LocalService } from './scripts/a8-ra4m1-service.mjs'
 import { createA9LocalService } from './scripts/a9-stm32-service.mjs'
 import { createA12LocalService } from './scripts/a12-local-service.mjs'
+import { createEsp32CloneSourceGateR22 } from './scripts/esp32CloneSourceGateR22.mjs'
 
 /**
  * 2026-11-14: dịch vụ công cụ cục bộ (biên dịch Arduino bằng arduino-cli, bootrom RP2040) chỉ có trên
@@ -38,9 +39,13 @@ function machMoLocalTools(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), machMoLocalTools()],
+  plugins: [react(), machMoLocalTools(), createEsp32CloneSourceGateR22()],
   // The repo also contains archived HTML pages that are not app entry points.
-  optimizeDeps: { entries: ['index.html'] },
+  optimizeDeps: {
+    entries: ['index.html'],
+    // The AVR worker imports this on the first run. Discovering it then can reload the active bench.
+    include: ['avr8js'],
+  },
   // The browser based STEP viewer loads CAD files cross-origin from this dev server.
   // Production hosting must set an equivalent narrowly-scoped CORS policy for /cad/*.step.
   server: {

@@ -1,5 +1,6 @@
 import { getR4PartByType, r4ControllerType, type R4Model } from '../data/catalogR4Parts'
 import { createNetIndexV2 } from '../lib/circuitNetsV2'
+import {boardContactRuntimeIssue} from '../lib/nanoEveryUsbTestpointsR26'
 import type { CircuitDocV2 } from '../lib/circuitDocV2'
 import { r4Rail, r4Voltage } from './catalogR4Fixtures'
 import { createR4Sensor, createR4Ds18b20, compensateR4Bme, decodeR4BmeCalibration, r4Stimulus } from './catalogR4Sensors'
@@ -27,6 +28,17 @@ function sensorFor(model:R4Model, env:()=>ReturnType<typeof r4Stimulus>) {
 }
 
 export function createR4Lab(doc:CircuitDocV2) {
+  const blocked=boardContactRuntimeIssue(doc)
+  // Preserve the lab interface for inspection without constructing any device engine.
+  if(blocked)return {
+    exercise:(_id:string,_sample:0|1):R4Result=>fail(blocked),thermostat:(_temperature:number):R4Result=>fail(blocked),
+    i2c:(_addr:number,_tx:readonly number[],_length=0,_delay=0)=>({error:blocked,data:[] as number[]}),
+    serial:(_id:string,_data:bigint,_flags:{latch?:boolean;blank?:boolean}={}):R4Result=>fail(blocked),
+    oneWire:(_id:string,_resetUs:number,_commands:readonly number[],_delay=0)=>({error:blocked,data:[] as number[],busy:undefined}),
+    setBlank:(_id:string,_blank:boolean,_cycles=0)=>false,advance:(_ms:number)=>{},
+    setStimulus:(_value:Partial<ReturnType<typeof r4Stimulus>>)=>{},signal:(_id:string,_name:string):0|'Z'=>'Z',
+    setSupply:(_id:string,_enabled:boolean)=>{},channels:(_id:string):NonNullable<R4Result['channels']>=>[],trace:():string[]=>[],
+  }
   const index=createNetIndexV2(doc)
   const net=(id:string,pin:string)=>index.netOf(id+':'+pin)?.key
   const controller=doc.parts.find(part=>part.type===r4ControllerType)

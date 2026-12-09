@@ -1,0 +1,9 @@
+Arduino ABX00083 · NANO_ESP32.step
+STEP: https://docs.arduino.cc/resources/models/ABX00083-step.zip
+PCB: https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip
+Original GLB SHA-256: aa402b945cb978ed1760d8fcc27367f61395f4c459cecf771e63fdaeadc92167
+R23: source-owned node names only; source geometry is unchanged.
+
+This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/deed.en
+
+

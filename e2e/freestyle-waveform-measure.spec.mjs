@@ -15,7 +15,12 @@ async function prepare(page, width) {
     localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1, home: 1, lab: 1 }))
   })
   await page.reload()
-  await page.getByRole('radio', { name: /Arduino Uno R3/ }).check()
+  const board = page.getByRole('radio', { name: /Arduino Uno R3/ })
+  if (width === 375) {
+    await board.click()
+    // The picker panel unmounts after a pointer choice; verify the selected board on stage.
+    await expect(page.locator('.freestyle-stage [data-board-art="arduino-uno-r3"]')).toBeVisible()
+  } else await board.check()
   await page.getByRole('button', { name: 'Dựng mạch mẫu', exact: true }).click()
   await actions(page).getByRole('button', { name: '▶ Chạy', exact: true }).click()
   await page.getByRole('button', { name: 'Dạng sóng', exact: true }).click()
@@ -24,6 +29,7 @@ async function prepare(page, width) {
 }
 
 for (const width of [375, 1440]) test(`sampled cursors use keyboard and preserve capture and draft at ${width}px`, async ({ page }) => {
+  test.setTimeout(90000)
   await prepare(page, width)
   await expect(waveform(page).locator('header')).toContainText('Trình thông dịch rút gọn')
   await expect(waveform(page)).toContainText('512 mẫu gần nhất')

@@ -13,9 +13,10 @@ export function ComponentDetails({ part, referenceBoard = false }: ComponentDeta
   const evidence = 'relatedLessonPartIds' in part ? getFeatureEvidence(part).labels : []
   return (
     <section className="component-details" aria-live="polite" aria-atomic="true">
-      <div className="details-heading"><span className="details-marker" aria-hidden="true">i</span><div><p>{'gpio' in part ? 'CHÂN ĐANG CHỌN' : referenceBoard ? 'TRÊN BOARD THAM CHIẾU' : 'LINH KIỆN ĐANG CHỌN'}</p><h3>{title}</h3></div></div>
+      <div className="details-heading"><span className="details-marker" aria-hidden="true">i</span><div><p>{'functions' in part ? 'CHÂN ĐANG CHỌN' : referenceBoard ? 'TRÊN BOARD THAM CHIẾU' : 'LINH KIỆN ĐANG CHỌN'}</p><h3>{title}</h3></div></div>
       {evidence.length > 0 && <p className="board-evidence-tags">{evidence.map((label) => <span key={label}>{label}</span>)}</p>}
       <p className="details-plain">{part.plainDescription}</p>
+      {'functions' in part&&((part.inspectionOnly)||(part.catalog&&part.catalog.status!=='named'))&&<p role="note">Chỉ tra cứu: {part.catalog?.status==='nc'?'không kết nối ở phiên bản này':part.catalog?.status==='reserved'?'chân dành riêng':'chưa đủ bằng chứng gán tín hiệu'}. Chọn tên chân không xác nhận có thể nối dây hoặc chạy firmware.</p>}
       <dl className="details-list">
         <div><dt>{referenceBoard ? 'Dữ liệu kết nối' : 'Trong mạch này'}</dt><dd>{part.connection}</dd></div>
         <div><dt>Tên kỹ thuật</dt><dd>{part.technicalRole}</dd></div>

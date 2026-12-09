@@ -1,0 +1,697 @@
+[
+  {
+    "boardId": "adafruit-qtpy-esp32-c3-5405",
+    "revision": "Adafruit QT Py ESP32-C3 Rev B · #5405",
+    "approval": "32917ee130614d849277171425da98b07b1a395c877524711898466e36052ce3",
+    "assetPath": "/models/adafruit-qtpy-esp32-c3-5405.glb",
+    "sha256": "75030f7cdca39c06a58baed253b8b23e146a20f6797f224e45d2ab0107ced974",
+    "sourceNode": "CAD_GEOMETRY_UNIDENTIFIED",
+    "groupId": "cad-cad-geometry-unidentified",
+    "items": [
+      {
+        "featureId": "cad-q2",
+        "reference": "Q2",
+        "nodeName": "Q2",
+        "materials": [
+          38,
+          39,
+          40,
+          41
+        ],
+        "sourceOccurrence": 126
+      },
+      {
+        "featureId": "cad-r5",
+        "reference": "R5",
+        "nodeName": "R5",
+        "materials": [
+          42,
+          43
+        ],
+        "sourceOccurrence": 128
+      },
+      {
+        "featureId": "cad-r6",
+        "reference": "R6",
+        "nodeName": "R6",
+        "materials": [
+          44,
+          45
+        ],
+        "sourceOccurrence": 129
+      },
+      {
+        "featureId": "cad-c7",
+        "reference": "C7",
+        "nodeName": "C7",
+        "materials": [
+          46,
+          47
+        ],
+        "sourceOccurrence": 130
+      },
+      {
+        "featureId": "cad-c9",
+        "reference": "C9",
+        "nodeName": "C9",
+        "materials": [
+          48,
+          49
+        ],
+        "sourceOccurrence": 131
+      },
+      {
+        "featureId": "cad-c10",
+        "reference": "C10",
+        "nodeName": "C10",
+        "materials": [
+          50,
+          51
+        ],
+        "sourceOccurrence": 132
+      },
+      {
+        "featureId": "cad-c11",
+        "reference": "C11",
+        "nodeName": "C11",
+        "materials": [
+          52,
+          53
+        ],
+        "sourceOccurrence": 133
+      },
+      {
+        "featureId": "cad-c14",
+        "reference": "C14",
+        "nodeName": "C14",
+        "materials": [
+          54,
+          55
+        ],
+        "sourceOccurrence": 134
+      },
+      {
+        "featureId": "cad-c15",
+        "reference": "C15",
+        "nodeName": "C15",
+        "materials": [
+          56,
+          57
+        ],
+        "sourceOccurrence": 135
+      },
+      {
+        "featureId": "cad-c16",
+        "reference": "C16",
+        "nodeName": "C16",
+        "materials": [
+          58,
+          59
+        ],
+        "sourceOccurrence": 136
+      },
+      {
+        "featureId": "cad-c17",
+        "reference": "C17",
+        "nodeName": "C17",
+        "materials": [
+          60,
+          61
+        ],
+        "sourceOccurrence": 137
+      },
+      {
+        "featureId": "cad-c18",
+        "reference": "C18",
+        "nodeName": "C18",
+        "materials": [
+          62,
+          63
+        ],
+        "sourceOccurrence": 138
+      },
+      {
+        "featureId": "cad-r3",
+        "reference": "R3",
+        "nodeName": "R3",
+        "materials": [
+          64,
+          65
+        ],
+        "sourceOccurrence": 139
+      },
+      {
+        "featureId": "cad-c3",
+        "reference": "C3",
+        "nodeName": "C3",
+        "materials": [
+          66,
+          67
+        ],
+        "sourceOccurrence": 140
+      },
+      {
+        "featureId": "cad-r1",
+        "reference": "R1",
+        "nodeName": "R1",
+        "materials": [
+          68,
+          69
+        ],
+        "sourceOccurrence": 141
+      },
+      {
+        "featureId": "cad-r2",
+        "reference": "R2",
+        "nodeName": "R2",
+        "materials": [
+          70,
+          71
+        ],
+        "sourceOccurrence": 142
+      },
+      {
+        "featureId": "cad-c2",
+        "reference": "C2",
+        "nodeName": "C2",
+        "materials": [
+          72,
+          73
+        ],
+        "sourceOccurrence": 143
+      },
+      {
+        "featureId": "cad-c4",
+        "reference": "C4",
+        "nodeName": "C4",
+        "materials": [
+          74,
+          75
+        ],
+        "sourceOccurrence": 144
+      },
+      {
+        "featureId": "cad-r4",
+        "reference": "R4",
+        "nodeName": "R4",
+        "materials": [
+          76,
+          77
+        ],
+        "sourceOccurrence": 145
+      },
+      {
+        "featureId": "cad-led1",
+        "reference": "LED1",
+        "nodeName": "LED1",
+        "materials": [
+          78,
+          79,
+          80,
+          81
+        ],
+        "sourceOccurrence": 148
+      },
+      {
+        "featureId": "cad-l1",
+        "reference": "L1",
+        "nodeName": "L1",
+        "materials": [
+          82,
+          83
+        ],
+        "sourceOccurrence": 151
+      },
+      {
+        "featureId": "cad-l2",
+        "reference": "L2",
+        "nodeName": "L2",
+        "materials": [
+          84,
+          85
+        ],
+        "sourceOccurrence": 152
+      },
+      {
+        "featureId": "cad-y1",
+        "reference": "Y1",
+        "nodeName": "Y1",
+        "materials": [
+          86,
+          87,
+          88,
+          89
+        ],
+        "sourceOccurrence": 153
+      },
+      {
+        "featureId": "cad-x1",
+        "reference": "X1",
+        "nodeName": "X1",
+        "materials": [
+          90,
+          91,
+          92
+        ],
+        "sourceOccurrence": 154
+      },
+      {
+        "featureId": "cad-q1",
+        "reference": "Q1",
+        "nodeName": "Q1",
+        "materials": [
+          93,
+          94,
+          95,
+          96
+        ],
+        "sourceOccurrence": 155
+      },
+      {
+        "featureId": "cad-u2",
+        "reference": "U2",
+        "nodeName": "U2",
+        "materials": [
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112
+        ],
+        "sourceOccurrence": 156
+      }
+    ]
+  },
+  {
+    "boardId": "adafruit-feather-esp32-s3-5323",
+    "revision": "Adafruit Feather ESP32-S3 #5323 · 8 MB flash · no PSRAM",
+    "approval": "32917ee130614d849277171425da98b07b1a395c877524711898466e36052ce3",
+    "assetPath": "/models/adafruit-feather-esp32-s3-5323.glb",
+    "sha256": "b655f774699e598c7f9102ecb8832b73eb503a0ea5ed0b6e118ac1f9102dda36",
+    "sourceNode": "CAD_GEOMETRY_UNIDENTIFIED",
+    "groupId": "cad-cad-geometry-unidentified",
+    "items": [
+      {
+        "featureId": "cad-x1",
+        "reference": "X1",
+        "nodeName": "CAD_PART_X1",
+        "materials": [
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "sourceOccurrence": 134
+      },
+      {
+        "featureId": "cad-chg",
+        "reference": "CHG",
+        "nodeName": "CHG",
+        "materials": [
+          44,
+          45
+        ],
+        "sourceOccurrence": 135
+      },
+      {
+        "featureId": "cad-d3",
+        "reference": "D3",
+        "nodeName": "D3",
+        "materials": [
+          46,
+          47
+        ],
+        "sourceOccurrence": 136
+      },
+      {
+        "featureId": "cad-u1",
+        "reference": "U1",
+        "nodeName": "CAD_PART_U1",
+        "materials": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "sourceOccurrence": 153
+      },
+      {
+        "featureId": "cad-ic1",
+        "reference": "IC1",
+        "nodeName": "IC1",
+        "materials": [
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154
+        ],
+        "sourceOccurrence": 154
+      },
+      {
+        "featureId": "cad-conn1",
+        "reference": "CONN1",
+        "nodeName": "CAD_PART_CONN1",
+        "materials": [
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161
+        ],
+        "sourceOccurrence": 155
+      },
+      {
+        "featureId": "cad-led1",
+        "reference": "LED1",
+        "nodeName": "LED1",
+        "materials": [
+          162,
+          163,
+          164,
+          165
+        ],
+        "sourceOccurrence": 156
+      },
+      {
+        "featureId": "cad-c11",
+        "reference": "C11",
+        "nodeName": "C11",
+        "materials": [
+          166,
+          167
+        ],
+        "sourceOccurrence": 157
+      }
+    ]
+  },
+  {
+    "boardId": "adafruit-feather-esp32-s3-tft-5483",
+    "revision": "Adafruit Feather ESP32-S3 TFT #5483 · 4 MB flash · 2 MB PSRAM",
+    "approval": "32917ee130614d849277171425da98b07b1a395c877524711898466e36052ce3",
+    "assetPath": "/models/adafruit-feather-esp32-s3-tft-5483.glb",
+    "sha256": "f4136a50fb5621bbc5546fbc1c32adaf65f6de24acb23dea68db6b461200184b",
+    "sourceNode": "CAD_GEOMETRY_UNIDENTIFIED",
+    "groupId": "cad-cad-geometry-unidentified",
+    "items": [
+      {
+        "featureId": "cad-x1",
+        "reference": "X1",
+        "nodeName": "CAD_PART_X1",
+        "materials": [
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "sourceOccurrence": 147
+      },
+      {
+        "featureId": "cad-chg",
+        "reference": "CHG",
+        "nodeName": "CHG",
+        "materials": [
+          50,
+          51
+        ],
+        "sourceOccurrence": 148
+      },
+      {
+        "featureId": "cad-d3",
+        "reference": "D3",
+        "nodeName": "D3",
+        "materials": [
+          52,
+          53
+        ],
+        "sourceOccurrence": 149
+      },
+      {
+        "featureId": "cad-sw2",
+        "reference": "SW2",
+        "nodeName": "SW2",
+        "materials": [
+          54,
+          55,
+          56,
+          57
+        ],
+        "sourceOccurrence": 164
+      },
+      {
+        "featureId": "cad-sw1",
+        "reference": "SW1",
+        "nodeName": "SW1",
+        "materials": [
+          58,
+          59,
+          60,
+          61
+        ],
+        "sourceOccurrence": 165
+      },
+      {
+        "featureId": "cad-ic1",
+        "reference": "IC1",
+        "nodeName": "IC1",
+        "materials": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "sourceOccurrence": 169
+      },
+      {
+        "featureId": "cad-conn1",
+        "reference": "CONN1",
+        "nodeName": "CAD_PART_CONN1",
+        "materials": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "sourceOccurrence": 170
+      },
+      {
+        "featureId": "cad-led1",
+        "reference": "LED1",
+        "nodeName": "LED1",
+        "materials": [
+          78,
+          79,
+          80,
+          81
+        ],
+        "sourceOccurrence": 171
+      },
+      {
+        "featureId": "cad-u6",
+        "reference": "U6",
+        "nodeName": "CAD_PART_U6",
+        "materials": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158
+        ],
+        "sourceOccurrence": 174
+      }
+    ]
+  }
+]

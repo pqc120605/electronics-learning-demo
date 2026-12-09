@@ -1,6 +1,7 @@
 import { createNetIndexV2 } from './circuitNetsV2'
 import { validateCircuitDoc, type CircuitDocDiagnostic, type CircuitDocV2, type CircuitPartV2 } from './circuitDocV2'
 import type { CircuitEndpointV2 } from './circuitDocV2'
+import { mandatoryOpenEndpointReason } from './mandatoryOpenContactsR29'
 
 export type LayoutPoint = { x: number; y: number }
 export type CircuitDocEditResult = { doc: CircuitDocV2; issues: CircuitDocDiagnostic[] }
@@ -50,6 +51,10 @@ export function removePart(doc: CircuitDocV2, partId: string): CircuitDocEditRes
 }
 
 export function addWire(doc: CircuitDocV2, wire: CircuitDocV2['wires'][number]): CircuitDocEditResult {
+  for (const end of ['from', 'to'] as const) {
+    const issue = mandatoryOpenEndpointReason(doc.parts, wire[end])
+    if (issue) return { doc, issues: [{ code: 'G3', severity: 'error', message: issue, path: `wires.${wire.id}.${end}` }] }
+  }
   return validateEdit(doc, withCounts(doc, doc.parts, [...doc.wires, structuredClone(wire)]))
 }
 
@@ -69,6 +74,10 @@ export function setPartValue(doc: CircuitDocV2, partId: string, value: CircuitPa
 export function editWireEndpoint(doc: CircuitDocV2, wireId: string, end: 'from' | 'to', endpoint: CircuitEndpointV2): CircuitDocEditResult {
   const wire = doc.wires.find(item => item.id === wireId)
   if (!wire) return { doc, issues: [{ code: 'G1', severity: 'error', message: `Không tìm thấy dây ${wireId}.`, path: 'wires' }] }
+  const previous = wire[end]
+  const samePin = previous.kind === 'pin' && endpoint.kind === 'pin' && previous.partId === endpoint.partId && previous.pinId === endpoint.pinId
+  const issue = samePin ? undefined : mandatoryOpenEndpointReason(doc.parts, endpoint)
+  if (issue) return { doc, issues: [{ code: 'G3', severity: 'error', message: issue, path: `wires.${wireId}.${end}` }] }
   const wires = doc.wires.map(item => item.id === wireId ? { ...item, [end]: structuredClone(endpoint) } : item)
   return validateEdit(doc, withCounts(doc, doc.parts, wires))
 }

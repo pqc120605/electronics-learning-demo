@@ -1,0 +1,374 @@
+{
+  "at": "2026-11-30T12:19:01.313Z",
+  "scope": "Read-only registration/unit hypothesis measurements; no transformed mesh, new CAD, pad/net assignment or approved import contract",
+  "sources": [
+    {
+      "path": "docs/research/2026-11-30-usb0-antmicro-source-islands.json",
+      "sha256": "b8e33ca213ee414720a4c275e6567fc14b53825293c131be53201b4aab2cba33"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-30-usb0-antmicro-models/footprint.kicad_mod",
+      "sha256": "95c5a2d05694d89a68c2fbc52c27f356f6fd90f61975ab89dc5dc8424d9498be"
+    },
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+      "sha256": "a761393935ff261a58fee3e3d7ecfb65152eaba8620de64ff7758fb0c043d1db"
+    },
+    {
+      "path": "docs/research/2026-11-30-usb0-antmicro-blend-details.json",
+      "sha256": "f51786ede6326c140049c213dbfaa0eaf42e08a582e898c2edbadf93f496dbf1"
+    }
+  ],
+  "unitConflict": {
+    "interpretation": "One serialized world unit as1mm is consistent with exact-MPN Antmicro SH footprint centers within about0.00142mm; this is an inferred source-asset convention, not the declared Blender scene scale or a physical measurement."
+  },
+  "antMatches": [
+    {
+      "serializedWorld": [
+        -4.319999994724753,
+        -1.2549998376210736
+      ],
+      "antFootprintHypothesis": [
+        -4.319999994724753,
+        1.2549998376210736
+      ],
+      "pad": [
+        -4.321,
+        1.255
+      ],
+      "residual": 0.00100000528842974
+    },
+    {
+      "serializedWorld": [
+        4.319999994724753,
+        -1.2549998376210736
+      ],
+      "antFootprintHypothesis": [
+        4.319999994724753,
+        1.2549998376210736
+      ],
+      "pad": [
+        4.32,
+        1.255
+      ],
+      "residual": 1.6246459287451572e-7
+    },
+    {
+      "serializedWorld": [
+        -4.319999994724753,
+        2.9250002268027027
+      ],
+      "antFootprintHypothesis": [
+        -4.319999994724753,
+        -2.9250002268027027
+      ],
+      "pad": [
+        -4.321,
+        -2.926
+      ],
+      "residual": 0.0014140569283289071
+    },
+    {
+      "serializedWorld": [
+        4.319999994724753,
+        2.9250002268027027
+      ],
+      "antFootprintHypothesis": [
+        4.319999994724753,
+        -2.9250002268027027
+      ],
+      "pad": [
+        4.32,
+        -2.926
+      ],
+      "residual": 0.0009997731973114105
+    }
+  ],
+  "maxAntResidualIfUnitIsMm": 0.0014140569283289071,
+  "c3Hypothesis": {
+    "formula": "C3 localX = serializedWorldY + offset; localY = serializedWorldX. This reflection accounts for Z-up source versus board Y-down only; must compose with board/model transforms before any approved build.",
+    "offsetMm": -3.502000194590815,
+    "shell": [
+      {
+        "source": [
+          -4.319999994724753,
+          -1.2549998376210736
+        ],
+        "hypotheticalC3Footprint": [
+          -4.757000032211888,
+          -4.319999994724753
+        ],
+        "expected": {
+          "pin": "S1",
+          "at": [
+            -4.7625,
+            -4.318
+          ],
+          "residual": 0.0058523178800638535
+        }
+      },
+      {
+        "source": [
+          4.319999994724753,
+          -1.2549998376210736
+        ],
+        "hypotheticalC3Footprint": [
+          -4.757000032211888,
+          4.319999994724753
+        ],
+        "expected": {
+          "pin": "S2",
+          "at": [
+            -4.7625,
+            4.318
+          ],
+          "residual": 0.0058523178800638535
+        }
+      },
+      {
+        "source": [
+          -4.319999994724753,
+          2.9250002268027027
+        ],
+        "hypotheticalC3Footprint": [
+          -0.5769999677881121,
+          -4.319999994724753
+        ],
+        "expected": {
+          "pin": "S3",
+          "at": [
+            -0.5715,
+            -4.318
+          ],
+          "residual": 0.00585231788006375
+        }
+      },
+      {
+        "source": [
+          4.319999994724753,
+          2.9250002268027027
+        ],
+        "hypotheticalC3Footprint": [
+          -0.5769999677881121,
+          4.319999994724753
+        ],
+        "expected": {
+          "pin": "S4",
+          "at": [
+            -0.5715,
+            4.318
+          ],
+          "residual": 0.00585231788006375
+        }
+      }
+    ],
+    "maxShellCenterResidualMm": 0.0058523178800638535,
+    "limits": [
+      "Numeric similarity does not prove identical manufactured connector revision.",
+      "C3 S5/S6 and empty mechanical holes are not paired with invented model contacts.",
+      "No nonuniform scaling, pad shifts or topology corrections applied."
+    ]
+  },
+  "lowerTails": {
+    "count": 16,
+    "rows": [
+      {
+        "centerX": -3.3299998760786593,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": -3.0699998525653314,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": -2.529999966771584,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": -2.269999943258256,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": -1.7499999719294976,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": -1.2499999529146777,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": -0.7499999717488066,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": -0.25000000950740997,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 0.25000000950740997,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 0.7499999717488066,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 1.2499999529146777,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 1.7499999719294976,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 2.269999943258256,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 2.529999966771584,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 3.0699998525653314,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      },
+      {
+        "centerX": 3.3299998760786593,
+        "tailRangeY": [
+          3.1300003824631104,
+          3.855000342646997
+        ],
+        "heightRangeZ": [
+          -0.0000016725019510926108,
+          0.31999816791867436
+        ]
+      }
+    ],
+    "c3SmdCenterLocalX": 0.05,
+    "sourceTailCenterLocalX": [
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102,
+      -0.009499832035761102
+    ]
+  },
+  "modifierStillRequiresContract": true,
+  "appearanceStillRequiresContract": true
+}

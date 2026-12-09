@@ -1,0 +1,379 @@
+{
+  "at": "2026-11-30T14:47:56.738Z",
+  "scope": "Read-only exact existing STEP product/BREP and serialized GLB correspondence. No CAD/generated geometry, pad binding, runtime or app label changes.",
+  "sources": [
+    {
+      "path": "public/cad/raspberry-pi-pico-r3.step",
+      "sha256": "ea5c693afee3de73e9fcaab1892a5ed44bf789438b9b1e5906e9c4f9859cab8b"
+    },
+    {
+      "path": "public/models/raspberry-pi-pico.glb",
+      "sha256": "aa1b6f4bb7b95187569451feb6f5d1f0ff4eb2b5ab42791d68a25c9e320f2671"
+    },
+    {
+      "path": "docs/research/2026-11-30-pico-onboard-primary-source-extract.json",
+      "sha256": "ec66e68e7111fef96a8a9127b0b6fb2b60a33143e2cd7205d98b9b21546b1071"
+    }
+  ],
+  "sourceChain": {
+    "product": 13401,
+    "formation": 22591,
+    "definition": 22003,
+    "shape": 4602,
+    "association": 9167,
+    "representation": 19830,
+    "relationship": 17528,
+    "brepRepresentation": 4967,
+    "transform": 17232,
+    "placedBasis": {
+      "origin": [
+        10.5,
+        1.76,
+        -49.2
+      ],
+      "x": [
+        -1,
+        0,
+        0
+      ],
+      "y": [
+        0,
+        1,
+        0
+      ],
+      "z": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "localBasis": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "x": [
+        1,
+        0,
+        0
+      ],
+      "y": [
+        0,
+        1,
+        0
+      ],
+      "z": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "bomJ1": {
+    "sheet": "BOM",
+    "row": "10",
+    "refCell": "C10",
+    "mpnCell": "P10",
+    "manufacturer": "EDAC",
+    "mpn": "690-005-298-486",
+    "description": "Socket, uUSB, B, RA, PTH/SMT"
+  },
+  "matches": [
+    {
+      "sourceSolid": 7947,
+      "sourceShell": 4264,
+      "nodeName": "CAD_GEOMETRY_002",
+      "existingFeatureId": "component-cad-geometry-002",
+      "sourceVertexPoints": 48,
+      "sourcePlacedBoundsMm": {
+        "min": [
+          6.71,
+          0.5,
+          -51.7
+        ],
+        "max": [
+          14.29,
+          3.02,
+          -46.7
+        ]
+      },
+      "glbBoundsMm": {
+        "min": [
+          6.709999870508909,
+          0.5000000237487257,
+          -51.69999971985817
+        ],
+        "max": [
+          14.290000312030315,
+          3.019999945536256,
+          -46.70000076293945
+        ]
+      },
+      "maximumBoundResidualMm": 7.629394502828291e-7,
+      "maximumSourceVertexResidualMm": 8.643802779673796e-7,
+      "sourceVertexPointEntities": [
+        14805,
+        743,
+        7782,
+        23039,
+        10490,
+        12353,
+        5330,
+        13257,
+        23065,
+        20562,
+        1296,
+        10572,
+        1229,
+        9161,
+        11828,
+        21657,
+        18461,
+        340,
+        22033,
+        15178,
+        2497,
+        1242,
+        14525,
+        10948,
+        6129,
+        10957,
+        10684,
+        18477,
+        109,
+        22063,
+        17646,
+        5145,
+        23159,
+        9009,
+        13859,
+        10128,
+        17712,
+        17398,
+        13351,
+        7935,
+        17994,
+        14154,
+        17634,
+        12248,
+        5555,
+        20979,
+        3651,
+        4350
+      ]
+    },
+    {
+      "sourceSolid": 16333,
+      "sourceShell": 21431,
+      "nodeName": "CAD_GEOMETRY_003",
+      "existingFeatureId": "component-cad-geometry-003",
+      "sourceVertexPoints": 16,
+      "sourcePlacedBoundsMm": {
+        "min": [
+          7.3,
+          2.68,
+          -52.300000000000004
+        ],
+        "max": [
+          13.7,
+          3.23,
+          -51.7
+        ]
+      },
+      "glbBoundsMm": {
+        "min": [
+          7.300000172108412,
+          2.67999991774559,
+          -52.299998700618744
+        ],
+        "max": [
+          13.700000010430813,
+          3.229999914765358,
+          -51.69999971985817
+        ]
+      },
+      "maximumBoundResidualMm": 0.000001299381260366772,
+      "maximumSourceVertexResidualMm": 0.000001481488300601306,
+      "sourceVertexPointEntities": [
+        8266,
+        1289,
+        8900,
+        21528,
+        17343,
+        5075,
+        17514,
+        14927,
+        6082,
+        2694,
+        17261,
+        7738,
+        5324,
+        17782,
+        3983,
+        22695
+      ]
+    },
+    {
+      "sourceSolid": 8985,
+      "sourceShell": 12503,
+      "nodeName": "CAD_GEOMETRY_004",
+      "existingFeatureId": "component-cad-geometry-004",
+      "sourceVertexPoints": 16,
+      "sourcePlacedBoundsMm": {
+        "min": [
+          7.9,
+          0.29000000000000004,
+          -52.300000000000004
+        ],
+        "max": [
+          13.1,
+          0.84,
+          -51.7
+        ]
+      },
+      "glbBoundsMm": {
+        "min": [
+          7.899999618530273,
+          0.2899999963119626,
+          -52.299998700618744
+        ],
+        "max": [
+          13.100000098347664,
+          0.8399999933317304,
+          -51.69999971985817
+        ]
+      },
+      "maximumBoundResidualMm": 0.000001299381260366772,
+      "maximumSourceVertexResidualMm": 0.0000015178880425666775,
+      "sourceVertexPointEntities": [
+        16388,
+        22042,
+        12185,
+        13504,
+        18192,
+        14801,
+        13693,
+        19324,
+        20514,
+        2213,
+        6536,
+        19058,
+        1916,
+        12870,
+        13446,
+        18437
+      ]
+    },
+    {
+      "sourceSolid": 16293,
+      "sourceShell": 4449,
+      "nodeName": "CAD_GEOMETRY_005",
+      "existingFeatureId": "component-cad-geometry-005",
+      "sourceVertexPoints": 16,
+      "sourcePlacedBoundsMm": {
+        "min": [
+          13.95,
+          1.7,
+          -52.300000000000004
+        ],
+        "max": [
+          14.5,
+          2.62,
+          -51.7
+        ]
+      },
+      "glbBoundsMm": {
+        "min": [
+          13.949999585747719,
+          1.7000000225380063,
+          -52.299998700618744
+        ],
+        "max": [
+          14.499999582767487,
+          2.6199999265372753,
+          -51.69999971985817
+        ]
+      },
+      "maximumBoundResidualMm": 0.000001299381260366772,
+      "maximumSourceVertexResidualMm": 0.0000015282088326161852,
+      "sourceVertexPointEntities": [
+        11352,
+        1836,
+        11445,
+        8162,
+        1042,
+        9740,
+        9454,
+        22930,
+        820,
+        20484,
+        11318,
+        18617,
+        6392,
+        15249,
+        22161,
+        8229
+      ]
+    },
+    {
+      "sourceSolid": 15556,
+      "sourceShell": 17377,
+      "nodeName": "CAD_GEOMETRY_006",
+      "existingFeatureId": "component-cad-geometry-006",
+      "sourceVertexPoints": 16,
+      "sourcePlacedBoundsMm": {
+        "min": [
+          6.5,
+          1.7,
+          -52.300000000000004
+        ],
+        "max": [
+          7.050000000000001,
+          2.62,
+          -51.7
+        ]
+      },
+      "glbBoundsMm": {
+        "min": [
+          6.500000134110451,
+          1.7000000225380063,
+          -52.299998700618744
+        ],
+        "max": [
+          7.0500001311302185,
+          2.6199999265372753,
+          -51.69999971985817
+        ]
+      },
+      "maximumBoundResidualMm": 0.000001299381260366772,
+      "maximumSourceVertexResidualMm": 0.0000014768251142987778,
+      "sourceVertexPointEntities": [
+        20472,
+        3056,
+        14105,
+        9081,
+        15842,
+        7735,
+        15460,
+        17618,
+        21626,
+        6268,
+        10791,
+        16912,
+        17644,
+        1073,
+        6162,
+        8204
+      ]
+    }
+  ],
+  "maximumSourceVertexResidualMm": 0.0000015282088326161852,
+  "limits": [
+    "Five source solids are parts of one USB CAD product, not five physical electronic components.",
+    "No material or individual mechanical-piece function inferred from generic solids.",
+    "BOM J1 association uses exact board reference source plus single USB product; not manufacturer STEP/package fit verification.",
+    "R3 source versus imported R3a PCB manufactured revision remains unverified.",
+    "No new USB signal/endpoint, power-path simulation or firmware capability."
+  ]
+}

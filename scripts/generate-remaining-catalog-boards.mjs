@@ -190,9 +190,9 @@ function espLayout(board) {
   })
   const type = key === 'c6' || key === 'h2' ? 'c' : 'micro'
   const usbLength = type === 'c' ? 7.35 : 5.5
-  m.usb.forEach((px,i) => d.usb(i ? 'J4' : 'J2', 'Cổng ' + (type === 'c' ? 'USB-C' : 'micro-USB') + (m.usb.length === 2 ? ' ' + (i + 1) : ''), point([px,0])[0], length / 2 - usbLength / 2 + .45, type))
-  const sw1 = key === 's2' ? 'RESET' : 'BOOT'
-  const sw2 = key === 's2' ? 'BOOT' : 'RESET'
+  m.usb.forEach((px,i) => d.usb(i ? 'J4' : 'J2', key === 's2' ? (i ? 'J4 · micro-USB native ESP32-S2' : 'J2 · micro-USB tới cầu USB–UART') : 'Cổng ' + (type === 'c' ? 'USB-C' : 'micro-USB') + (m.usb.length === 2 ? ' ' + (i + 1) : ''), point([px,0])[0], length / 2 - usbLength / 2 + .45, type))
+  const sw1 = 'BOOT'
+  const sw2 = 'RESET'
   d.button('SW1', 'Nút ' + sw1, ...point(m.sw[0]), 3.65)
   d.button('SW2', 'Nút ' + sw2, ...point(m.sw[1]), 3.65)
   d.ic('U2','Ổn áp 3,3 V', ...point(m.ldo), 2.8, 2, .95)

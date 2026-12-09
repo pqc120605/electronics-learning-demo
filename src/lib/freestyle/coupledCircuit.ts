@@ -1,4 +1,5 @@
 import { getCatalogPart } from '../../data/catalogParts'
+import {boardContactRuntimeIssue} from '../nanoEveryUsbTestpointsR26'
 import type { R2aModel } from '../../data/catalogR2aParts'
 import type { R2bModel } from '../../data/catalogR2bParts'
 import { componentRegistry } from '../../data/componentRegistry'
@@ -36,6 +37,8 @@ function hasResistor(parts: readonly CoupledPart[], a: string, b: string, minimu
 
 export function compileCoupledCircuit(doc: CircuitDocV2, boardId: string, pinMap: PinMap):
   { ok: true; graph: CoupledCircuit } | { ok: false; issues: string[] } {
+  const j5Issue=boardContactRuntimeIssue(doc)
+  if(j5Issue)return {ok:false,issues:[j5Issue]}
   const board = doc.parts.find(part => part.type === 'board')
   if (boardId !== 'arduino-uno-r3' || !board) return { ok: false, issues: ['Chọn Arduino Uno R3 cho phiên chạy HEX cùng mạch số.'] }
   if (doc.parts.length > 40 || doc.wires.length > 120) return { ok: false, issues: ['Miền chạy này hỗ trợ tối đa 40 linh kiện và 120 dây.'] }

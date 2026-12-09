@@ -1,0 +1,2686 @@
+{
+  "id": "MM-ESP32-CLONE-INDIVIDUAL-INSPECTION-R19",
+  "revision": "R19.1",
+  "date": "2026-12-01",
+  "status": "proposal-awaiting-user-approval",
+  "draftCorrection": "Initial unapproved scratch draft omitted the real asset-version files after an incorrect optional filename was filtered out. This revision pins both actual files and fails on any missing source; no user-approved configuration or product source was changed.",
+  "purpose": "Make all24existing named ESP32 clone source bodies individually inspectable with exact source PCB facts in2D/3D, and retain the two source artwork records as list-only. Local only.",
+  "capabilities": [
+    "CAT-01",
+    "CAT-02",
+    "WRK-06",
+    "WRK-07"
+  ],
+  "scope": {
+    "boards": 1,
+    "cadRecords": 26,
+    "existingSingleBodyIdentitiesToEnrich": 8,
+    "newIndividualBodyChildren": 16,
+    "newListOnlyArtworkRecords": 2,
+    "parentGroupsPreserved": 3,
+    "oldInformationRows": 15,
+    "totalInformationRows": 33,
+    "sourcePadRows": 172,
+    "newPhysicalPins": 0,
+    "newMarkersForSourcePads": 0,
+    "newGeometry": 0,
+    "newGpioAliases": 0,
+    "newFirmwareOrSolver": 0,
+    "newDraftFields": 0
+  },
+  "target": {
+    "catalogId": "esp32-devkit",
+    "legacyModelId": "esp32-devkit-v1-30pin",
+    "revision": "ESP32 Dev Kit Clone · Brij Modi reference design",
+    "baseAssetPath": "/models/esp32-devkit-v1-30pin.glb",
+    "baseSha256": "b3d0a6b0be0900f4ec6dc2e23ec2bd3a180ab78c359ade9a52b9604723c82f21",
+    "exactCloneOnly": true
+  },
+  "sources": [
+    {
+      "path": ".tmp/agent-checks/esp32-full-source-inspection-r19-research.json",
+      "sha256": "50fe6d37f95c415aa48a1702f4fe0bdea26ea3ebec980f0d3317e46effc3b663"
+    },
+    {
+      "path": "src/data/board-components/esp32-devkit.json",
+      "sha256": "7859a8dd403a0c53560d050c8d14a3e0d5557bf67faf3bb6605a21612d1e1a69"
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/esp32-devkit-v1-30pin.kicad_pcb",
+      "sha256": "2e83000844ac05297de6e5b4839d8e5c05f2b5d108fc9338b79ca86ffaecc0ec"
+    },
+    {
+      "path": "public/models/esp32-devkit-v1-30pin.glb",
+      "sha256": "b3d0a6b0be0900f4ec6dc2e23ec2bd3a180ab78c359ade9a52b9604723c82f21"
+    },
+    {
+      "path": "src/data/esp32DevkitModel.ts",
+      "sha256": "761cb91693640589d585462c86745b359350a96036b75a3a6ca6aa9d4f3dc86e"
+    },
+    {
+      "path": "scripts/kicadPadCoordinates.mjs",
+      "sha256": "fe781ab6db8d34ebf450c7dcdfbdbbafde8caf48ca7962f68d1090b682770739"
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/README.md",
+      "sha256": "19ab57a5de9c7be843e631cec63b54bb162f3f24af5df0733a6e88e85ef27f52"
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/upstream/ESP32 Dev Kit.kicad_sch",
+      "sha256": "8066429b23c6f45bb5bd2436a408f78948276f76791c7eadfdce2b27af148b21"
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/upstream/Connectors.kicad_sch",
+      "sha256": "57ee592f49d3f178e2d861863d5fe4940509890a2f6526f1af420a02b83ac251"
+    },
+    {
+      "path": "public/models/esp32-led-assembly.glb",
+      "sha256": "129265213475c1ad1e49373012ec90d493cd75bc83036470d16457a3a7f9c3d2"
+    },
+    {
+      "path": "src/data/boardAssetVersions.ts",
+      "sha256": "6446d5a3c0087d9414784beae0ad7fd8ff0a819eedede29e2cd41ad8e2620cf9"
+    },
+    {
+      "path": "src/data/board-asset-lock.json",
+      "sha256": "8b67123375d84b283a112f4419b0b744bea946ed7ddcb672b84eea046f04a176"
+    },
+    {
+      "path": "src/lib/boardInspection.ts",
+      "sha256": "a3a6212a631441603c2fbb5b419e6102be982954f592effb255089d08d4fc5ff"
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "pcb",
+      "path": "public/models/esp32-devkit-v1-30pin.glb",
+      "sha256": "b3d0a6b0be0900f4ec6dc2e23ec2bd3a180ab78c359ade9a52b9604723c82f21",
+      "bodies": [
+        {
+          "reference": "C1",
+          "nodeName": "C1",
+          "boundsMm": {
+            "min": [
+              153.86769995250256,
+              1.595,
+              104.60720001396984
+            ],
+            "max": [
+              155.86770004749746,
+              2.844999972060323,
+              105.85719998603017
+            ]
+          }
+        },
+        {
+          "reference": "C2",
+          "nodeName": "C2",
+          "boundsMm": {
+            "min": [
+              153.78759995250255,
+              1.595,
+              114.64020001396983
+            ],
+            "max": [
+              155.78760004749745,
+              2.844999972060323,
+              115.89019998603015
+            ]
+          }
+        },
+        {
+          "reference": "C3",
+          "nodeName": "C3",
+          "boundsMm": {
+            "min": [
+              149.06319995250254,
+              1.595,
+              114.61480001396984
+            ],
+            "max": [
+              151.06320004749745,
+              2.844999972060323,
+              115.86479998603016
+            ]
+          }
+        },
+        {
+          "reference": "C4",
+          "nodeName": "C4",
+          "boundsMm": {
+            "min": [
+              165.16080001396986,
+              1.595,
+              97.88219995250255
+            ],
+            "max": [
+              166.41079998603018,
+              2.844999972060323,
+              99.88220004749745
+            ]
+          }
+        },
+        {
+          "reference": "C5",
+          "nodeName": "C5",
+          "boundsMm": {
+            "min": [
+              168.59579995250255,
+              1.595,
+              117.96760001396984
+            ],
+            "max": [
+              170.59580004749745,
+              2.844999972060323,
+              119.21759998603017
+            ]
+          }
+        },
+        {
+          "reference": "C6",
+          "nodeName": "C6",
+          "boundsMm": {
+            "min": [
+              148.93619995250256,
+              1.595,
+              96.68240001396984
+            ],
+            "max": [
+              150.93620004749746,
+              2.844999972060323,
+              97.93239998603016
+            ]
+          }
+        },
+        {
+          "reference": "D1",
+          "nodeName": "D1",
+          "boundsMm": {
+            "min": [
+              158.7549999679625,
+              1.595,
+              104.35600002020972
+            ],
+            "max": [
+              162.5550000320375,
+              2.844999972060323,
+              105.95599997979032
+            ]
+          }
+        },
+        {
+          "reference": "D2",
+          "nodeName": "D2",
+          "boundsMm": {
+            "min": [
+              148.26980001396984,
+              1.595,
+              107.91519995250255
+            ],
+            "max": [
+              149.51979998603016,
+              2.6949999940395357,
+              109.91520004749745
+            ]
+          }
+        },
+        {
+          "reference": "J1",
+          "nodeName": "J1",
+          "boundsMm": {
+            "min": [
+              167.90224670823665,
+              1.3549998023360967,
+              102.36146066561341
+            ],
+            "max": [
+              173.31975140534342,
+              4.291579322218895,
+              110.33853654041886
+            ]
+          }
+        },
+        {
+          "reference": "J2",
+          "nodeName": "J2",
+          "boundsMm": {
+            "min": [
+              127.68079942064284,
+              -8.624999835193158,
+              92.07499999206513
+            ],
+            "max": [
+              165.78080000793486,
+              2.915000026077031,
+              94.61500000793488
+            ]
+          }
+        },
+        {
+          "reference": "J3",
+          "nodeName": "J3",
+          "boundsMm": {
+            "min": [
+              127.57919942064285,
+              -8.624999835193158,
+              117.57659999206513
+            ],
+            "max": [
+              165.67920000793487,
+              2.915000026077031,
+              120.11660000793488
+            ]
+          }
+        },
+        {
+          "reference": "Q1",
+          "nodeName": "Q1",
+          "boundsMm": {
+            "min": [
+              152.95739998696152,
+              1.595,
+              100.27380002793967
+            ],
+            "max": [
+              155.95740001303855,
+              2.7950000569969418,
+              102.77379997206032
+            ]
+          }
+        },
+        {
+          "reference": "Q2",
+          "nodeName": "Q2",
+          "boundsMm": {
+            "min": [
+              153.32429998696148,
+              1.595,
+              107.84300002793968
+            ],
+            "max": [
+              156.3243000130385,
+              2.7950000569969418,
+              110.34299997206033
+            ]
+          }
+        },
+        {
+          "reference": "R1",
+          "nodeName": "R1",
+          "boundsMm": {
+            "min": [
+              149.06319995250254,
+              1.595,
+              111.79499997150153
+            ],
+            "max": [
+              151.06320004749745,
+              2.044999992270023,
+              112.99500002849847
+            ]
+          }
+        },
+        {
+          "reference": "R2",
+          "nodeName": "R2",
+          "boundsMm": {
+            "min": [
+              149.28539997150153,
+              1.595,
+              100.72699995250257
+            ],
+            "max": [
+              150.48540002849847,
+              2.044999992270023,
+              102.72700004749747
+            ]
+          }
+        },
+        {
+          "reference": "R3",
+          "nodeName": "R3",
+          "boundsMm": {
+            "min": [
+              164.67779997150157,
+              1.595,
+              104.02899995250255
+            ],
+            "max": [
+              165.8778000284985,
+              2.044999992270023,
+              106.02900004749745
+            ]
+          }
+        },
+        {
+          "reference": "R4",
+          "nodeName": "R4",
+          "boundsMm": {
+            "min": [
+              153.91459995250256,
+              1.595,
+              96.70739997150153
+            ],
+            "max": [
+              155.91460004749746,
+              2.044999992270023,
+              97.90740002849847
+            ]
+          }
+        },
+        {
+          "reference": "R5",
+          "nodeName": "R5",
+          "boundsMm": {
+            "min": [
+              153.82429995250254,
+              1.595,
+              111.99819997150153
+            ],
+            "max": [
+              155.82430004749745,
+              2.044999992270023,
+              113.19820002849848
+            ]
+          }
+        },
+        {
+          "reference": "R6",
+          "nodeName": "R6",
+          "boundsMm": {
+            "min": [
+              150.96179997150153,
+              1.595,
+              107.91519995250255
+            ],
+            "max": [
+              152.16180002849848,
+              2.044999992270023,
+              109.91520004749745
+            ]
+          }
+        },
+        {
+          "reference": "SW1",
+          "nodeName": "SW1",
+          "boundsMm": {
+            "min": [
+              168.1999999050051,
+              1.595,
+              97.15000002793968
+            ],
+            "max": [
+              172.2000000949949,
+              3.1849999998509886,
+              99.64999997206033
+            ]
+          }
+        },
+        {
+          "reference": "SW2",
+          "nodeName": "SW2",
+          "boundsMm": {
+            "min": [
+              168.1999999050051,
+              1.595,
+              113.05000002793967
+            ],
+            "max": [
+              172.2000000949949,
+              3.1849999998509886,
+              115.54999997206032
+            ]
+          }
+        },
+        {
+          "reference": "U1",
+          "nodeName": "U1",
+          "boundsMm": {
+            "min": [
+              120.7999990862608,
+              1.595,
+              97.12650038743018
+            ],
+            "max": [
+              146.2999995407462,
+              4.695000089034438,
+              115.1264996125698
+            ]
+          }
+        },
+        {
+          "reference": "U2",
+          "nodeName": "U2",
+          "boundsMm": {
+            "min": [
+              157.62149993294477,
+              1.595,
+              108.20919989196658
+            ],
+            "max": [
+              164.12150006705522,
+              3.2950000225380065,
+              115.20920010803341
+            ]
+          }
+        },
+        {
+          "reference": "U3",
+          "nodeName": "U3",
+          "boundsMm": {
+            "min": [
+              158.35820005587937,
+              0.6749999795854079,
+              97.19500005587935
+            ],
+            "max": [
+              163.35819994412066,
+              1.5950000000000002,
+              102.19499994412064
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sceneId": "assembly",
+      "path": "public/models/esp32-led-assembly.glb",
+      "sha256": "129265213475c1ad1e49373012ec90d493cd75bc83036470d16457a3a7f9c3d2",
+      "bodies": [
+        {
+          "reference": "C1",
+          "nodeName": "C1",
+          "boundsMm": {
+            "min": [
+              -54.79949998603012,
+              1.595,
+              3.718499952502563
+            ],
+            "max": [
+              -53.5495000139698,
+              2.844999972060323,
+              5.718500047497466
+            ]
+          }
+        },
+        {
+          "reference": "C2",
+          "nodeName": "C2",
+          "boundsMm": {
+            "min": [
+              -64.8324999860301,
+              1.595,
+              3.6383999525025357
+            ],
+            "max": [
+              -63.582500013969785,
+              2.844999972060323,
+              5.638400047497438
+            ]
+          }
+        },
+        {
+          "reference": "C3",
+          "nodeName": "C3",
+          "boundsMm": {
+            "min": [
+              -64.80709998603011,
+              1.595,
+              -1.0860000474974538
+            ],
+            "max": [
+              -63.55710001396979,
+              2.844999972060323,
+              0.9140000474974483
+            ]
+          }
+        },
+        {
+          "reference": "C4",
+          "nodeName": "C4",
+          "boundsMm": {
+            "min": [
+              -48.82450004749739,
+              1.595,
+              15.01160001396984
+            ],
+            "max": [
+              -46.824499952502485,
+              2.844999972060323,
+              16.261599986030163
+            ]
+          }
+        },
+        {
+          "reference": "C5",
+          "nodeName": "C5",
+          "boundsMm": {
+            "min": [
+              -68.1598999860301,
+              1.595,
+              18.44659995250253
+            ],
+            "max": [
+              -66.90990001396978,
+              2.844999972060323,
+              20.446600047497434
+            ]
+          }
+        },
+        {
+          "reference": "C6",
+          "nodeName": "C6",
+          "boundsMm": {
+            "min": [
+              -46.87469998603011,
+              1.595,
+              -1.213000047497442
+            ],
+            "max": [
+              -45.624700013969786,
+              2.844999972060323,
+              0.7870000474974601
+            ]
+          }
+        },
+        {
+          "reference": "D1",
+          "nodeName": "D1",
+          "boundsMm": {
+            "min": [
+              -54.898299979790245,
+              1.595,
+              8.605799967962485
+            ],
+            "max": [
+              -53.298300020209645,
+              2.844999972060323,
+              12.405800032037478
+            ]
+          }
+        },
+        {
+          "reference": "D2",
+          "nodeName": "D2",
+          "boundsMm": {
+            "min": [
+              -58.8575000474974,
+              1.595,
+              -1.879399986030178
+            ],
+            "max": [
+              -56.8574999525025,
+              2.6949999940395357,
+              -0.6294000139698551
+            ]
+          }
+        },
+        {
+          "reference": "J1",
+          "nodeName": "J1",
+          "boundsMm": {
+            "min": [
+              -59.2808365404188,
+              1.3549998023360967,
+              17.75304670823663
+            ],
+            "max": [
+              -51.303760665613346,
+              4.291579322218895,
+              23.17055140534341
+            ]
+          }
+        },
+        {
+          "reference": "J2",
+          "nodeName": "J2",
+          "boundsMm": {
+            "min": [
+              -43.55730000793483,
+              -8.624999835193158,
+              -22.46840057935716
+            ],
+            "max": [
+              -41.01729999206508,
+              2.915000026077031,
+              15.631600007934843
+            ]
+          }
+        },
+        {
+          "reference": "J3",
+          "nodeName": "J3",
+          "boundsMm": {
+            "min": [
+              -69.05890000793481,
+              -8.624999835193158,
+              -22.57000057935714
+            ],
+            "max": [
+              -66.51889999206506,
+              2.915000026077031,
+              15.530000007934863
+            ]
+          }
+        },
+        {
+          "reference": "Q1",
+          "nodeName": "Q1",
+          "boundsMm": {
+            "min": [
+              -51.71609997206027,
+              1.595,
+              2.808199986961496
+            ],
+            "max": [
+              -49.216100027939625,
+              2.7950000569969418,
+              5.808200013038528
+            ]
+          }
+        },
+        {
+          "reference": "Q2",
+          "nodeName": "Q2",
+          "boundsMm": {
+            "min": [
+              -59.28529997206028,
+              1.595,
+              3.1750999869614724
+            ],
+            "max": [
+              -56.785300027939634,
+              2.7950000569969418,
+              6.175100013038503
+            ]
+          }
+        },
+        {
+          "reference": "R1",
+          "nodeName": "R1",
+          "boundsMm": {
+            "min": [
+              -61.93730002849841,
+              1.595,
+              -1.0860000474974538
+            ],
+            "max": [
+              -60.73729997150147,
+              2.044999992270023,
+              0.9140000474974483
+            ]
+          }
+        },
+        {
+          "reference": "R2",
+          "nodeName": "R2",
+          "boundsMm": {
+            "min": [
+              -51.66930004749741,
+              1.595,
+              -0.863800028498479
+            ],
+            "max": [
+              -49.669299952502506,
+              2.044999992270023,
+              0.3362000284984621
+            ]
+          }
+        },
+        {
+          "reference": "R3",
+          "nodeName": "R3",
+          "boundsMm": {
+            "min": [
+              -54.97130004749738,
+              1.595,
+              14.52859997150155
+            ],
+            "max": [
+              -52.97129995250248,
+              2.044999992270023,
+              15.72860002849849
+            ]
+          }
+        },
+        {
+          "reference": "R4",
+          "nodeName": "R4",
+          "boundsMm": {
+            "min": [
+              -46.84970002849842,
+              1.595,
+              3.765399952502552
+            ],
+            "max": [
+              -45.64969997150148,
+              2.044999992270023,
+              5.7654000474974545
+            ]
+          }
+        },
+        {
+          "reference": "R5",
+          "nodeName": "R5",
+          "boundsMm": {
+            "min": [
+              -62.14050002849843,
+              1.595,
+              3.6750999525025363
+            ],
+            "max": [
+              -60.94049997150149,
+              2.044999992270023,
+              5.675100047497439
+            ]
+          }
+        },
+        {
+          "reference": "R6",
+          "nodeName": "R6",
+          "boundsMm": {
+            "min": [
+              -58.8575000474974,
+              1.595,
+              0.8125999715015151
+            ],
+            "max": [
+              -56.8574999525025,
+              2.044999992270023,
+              2.012600028498457
+            ]
+          }
+        },
+        {
+          "reference": "SW1",
+          "nodeName": "SW1",
+          "boundsMm": {
+            "min": [
+              -48.59229997206026,
+              1.595,
+              18.05079990500508
+            ],
+            "max": [
+              -46.092300027939615,
+              3.1849999998509886,
+              22.050800094994884
+            ]
+          }
+        },
+        {
+          "reference": "SW2",
+          "nodeName": "SW2",
+          "boundsMm": {
+            "min": [
+              -64.49229997206025,
+              1.595,
+              18.05079990500508
+            ],
+            "max": [
+              -61.992300027939606,
+              3.1849999998509886,
+              22.050800094994884
+            ]
+          }
+        },
+        {
+          "reference": "U1",
+          "nodeName": "U1",
+          "boundsMm": {
+            "min": [
+              -64.06879961256975,
+              1.595,
+              -29.349200913739207
+            ],
+            "max": [
+              -46.06880038743014,
+              4.695000089034438,
+              -3.8492004592538023
+            ]
+          }
+        },
+        {
+          "reference": "U2",
+          "nodeName": "U2",
+          "boundsMm": {
+            "min": [
+              -64.15150010803335,
+              1.595,
+              7.472299932944765
+            ],
+            "max": [
+              -57.15149989196651,
+              3.2950000225380065,
+              13.972300067055215
+            ]
+          }
+        },
+        {
+          "reference": "U3",
+          "nodeName": "U3",
+          "boundsMm": {
+            "min": [
+              -51.13729994412057,
+              0.6749999795854079,
+              8.20900005587935
+            ],
+            "max": [
+              -46.13730005587928,
+              1.5950000000000002,
+              13.208999944120642
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "reference": "C1",
+      "featureId": "esp32-r19-source-c1",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "C1",
+      "valueLiteral": "10uf",
+      "footprint": "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 154.8677,
+        "yMm": 105.2322,
+        "rotationDeg": 180,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "Net-(D1-K)"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          153.86769995250256,
+          1.595,
+          104.60720001396984
+        ],
+        "max": [
+          155.86770004749746,
+          2.844999972060323,
+          105.85719998603017
+        ],
+        "center": [
+          154.8677,
+          2.2199999860301616,
+          105.2322
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "C2",
+      "featureId": "esp32-r19-source-c2",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "C2",
+      "valueLiteral": "10uf",
+      "footprint": "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 154.7876,
+        "yMm": 115.2652,
+        "rotationDeg": 180,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          153.78759995250255,
+          1.595,
+          114.64020001396983
+        ],
+        "max": [
+          155.78760004749745,
+          2.844999972060323,
+          115.89019998603015
+        ],
+        "center": [
+          154.7876,
+          2.2199999860301616,
+          115.2652
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "C3",
+      "featureId": "esp32-r19-source-c3",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "C3",
+      "valueLiteral": "0.1uf",
+      "footprint": "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 150.0632,
+        "yMm": 115.2398,
+        "rotationDeg": 180,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          149.06319995250254,
+          1.595,
+          114.61480001396984
+        ],
+        "max": [
+          151.06320004749745,
+          2.844999972060323,
+          115.86479998603016
+        ],
+        "center": [
+          150.0632,
+          2.2199999860301616,
+          115.2398
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "C4",
+      "featureId": "esp32-r19-source-c4",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "C4",
+      "valueLiteral": "100nf",
+      "footprint": "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 165.7858,
+        "yMm": 98.8822,
+        "rotationDeg": 90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "Net-(J1-Shield)"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          165.16080001396986,
+          1.595,
+          97.88219995250255
+        ],
+        "max": [
+          166.41079998603018,
+          2.844999972060323,
+          99.88220004749745
+        ],
+        "center": [
+          165.78580000000002,
+          2.2199999860301616,
+          98.8822
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "C5",
+      "featureId": "esp32-r19-source-c5",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "C5",
+      "valueLiteral": "0.1uf",
+      "footprint": "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 169.5958,
+        "yMm": 118.5926,
+        "rotationDeg": 0,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/5v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          168.59579995250255,
+          1.595,
+          117.96760001396984
+        ],
+        "max": [
+          170.59580004749745,
+          2.844999972060323,
+          119.21759998603017
+        ],
+        "center": [
+          169.5958,
+          2.2199999860301616,
+          118.5926
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "C6",
+      "featureId": "esp32-r19-source-c6",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "C6",
+      "valueLiteral": "100nf",
+      "footprint": "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 149.9362,
+        "yMm": 97.3074,
+        "rotationDeg": 180,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/DTR"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "/Boot"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          148.93619995250256,
+          1.595,
+          96.68240001396984
+        ],
+        "max": [
+          150.93620004749746,
+          2.844999972060323,
+          97.93239998603016
+        ],
+        "center": [
+          149.9362,
+          2.2199999860301616,
+          97.3074
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "D1",
+      "featureId": "usb-protection",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "usb-protection",
+      "sourceNodeName": "D1",
+      "valueLiteral": "D_Schottky",
+      "footprint": "D_SOD-123",
+      "sourcePcbPlacement": {
+        "xMm": 160.655,
+        "yMm": 105.156,
+        "rotationDeg": 0,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "Net-(D1-K)"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "/5v"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          158.7549999679625,
+          1.595,
+          104.35600002020972
+        ],
+        "max": [
+          162.5550000320375,
+          2.844999972060323,
+          105.95599997979032
+        ],
+        "center": [
+          160.655,
+          2.2199999860301616,
+          105.15600000000002
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "D2",
+      "featureId": "status-leds",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "status-leds",
+      "sourceNodeName": "D2",
+      "valueLiteral": "LED",
+      "footprint": "LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 148.8948,
+        "yMm": 108.9152,
+        "rotationDeg": -90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "Net-(D2-A)"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          148.26980001396984,
+          1.595,
+          107.91519995250255
+        ],
+        "max": [
+          149.51979998603016,
+          2.6949999940395357,
+          109.91520004749745
+        ],
+        "center": [
+          148.8948,
+          2.144999997019768,
+          108.9152
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "G***",
+      "featureId": "esp32-r19-source-graphic-g",
+      "recordMode": "new-list-only-source-graphic",
+      "valueLiteral": "LOGO",
+      "footprint": "Brij Logo",
+      "sourcePcbPlacement": {
+        "xMm": 136.881323,
+        "yMm": 100.742735,
+        "rotationDeg": 180,
+        "side": "back"
+      },
+      "sourcePads": [],
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "J1",
+      "featureId": "usb-connector",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "usb-connector",
+      "sourceNodeName": "J1",
+      "valueLiteral": "USB_B_Micro",
+      "footprint": "USB_Micro-B_Molex_47346-0001",
+      "sourcePcbPlacement": {
+        "xMm": 169.55,
+        "yMm": 106.35,
+        "rotationDeg": 90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/5v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "Net-(J1-D-)"
+        },
+        {
+          "sourceRow": 3,
+          "number": "3",
+          "net": "Net-(J1-D+)"
+        },
+        {
+          "sourceRow": 4,
+          "number": "4",
+          "net": "unconnected-(J1-ID-Pad4)"
+        },
+        {
+          "sourceRow": 5,
+          "number": "5",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 6,
+          "number": "6",
+          "net": "Net-(J1-Shield)"
+        },
+        {
+          "sourceRow": 7,
+          "number": "6",
+          "net": "Net-(J1-Shield)"
+        },
+        {
+          "sourceRow": 8,
+          "number": "6",
+          "net": "Net-(J1-Shield)"
+        },
+        {
+          "sourceRow": 9,
+          "number": "6",
+          "net": "Net-(J1-Shield)"
+        },
+        {
+          "sourceRow": 10,
+          "number": "6",
+          "net": "Net-(J1-Shield)"
+        },
+        {
+          "sourceRow": 11,
+          "number": "6",
+          "net": "Net-(J1-Shield)"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          167.90224670823665,
+          1.3549998023360967,
+          102.36146066561341
+        ],
+        "max": [
+          173.31975140534342,
+          4.291579322218895,
+          110.33853654041886
+        ],
+        "center": [
+          170.61099905679004,
+          2.823289562277496,
+          106.34999860301613
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "J2",
+      "featureId": "esp32-r19-source-j2",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "pin-headers",
+      "sourceNodeName": "J2",
+      "valueLiteral": "Conn_01x15",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "sourcePcbPlacement": {
+        "xMm": 164.5108,
+        "yMm": 93.345,
+        "rotationDeg": 90,
+        "side": "back"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 3,
+          "number": "3",
+          "net": "/D15"
+        },
+        {
+          "sourceRow": 4,
+          "number": "4",
+          "net": "/D2"
+        },
+        {
+          "sourceRow": 5,
+          "number": "5",
+          "net": "/D4"
+        },
+        {
+          "sourceRow": 6,
+          "number": "6",
+          "net": "/RX2"
+        },
+        {
+          "sourceRow": 7,
+          "number": "7",
+          "net": "/TX2"
+        },
+        {
+          "sourceRow": 8,
+          "number": "8",
+          "net": "/D5"
+        },
+        {
+          "sourceRow": 9,
+          "number": "9",
+          "net": "/D18"
+        },
+        {
+          "sourceRow": 10,
+          "number": "10",
+          "net": "/D19"
+        },
+        {
+          "sourceRow": 11,
+          "number": "11",
+          "net": "/D21"
+        },
+        {
+          "sourceRow": 12,
+          "number": "12",
+          "net": "/RX0"
+        },
+        {
+          "sourceRow": 13,
+          "number": "13",
+          "net": "/TX0"
+        },
+        {
+          "sourceRow": 14,
+          "number": "14",
+          "net": "/D22"
+        },
+        {
+          "sourceRow": 15,
+          "number": "15",
+          "net": "/D23"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          127.68079942064284,
+          -8.624999835193158,
+          92.07499999206513
+        ],
+        "max": [
+          165.78080000793486,
+          2.915000026077031,
+          94.61500000793488
+        ],
+        "center": [
+          146.73079971428885,
+          -2.8549999045580643,
+          93.34500000000001
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "J3",
+      "featureId": "esp32-r19-source-j3",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "pin-headers",
+      "sourceNodeName": "J3",
+      "valueLiteral": "Conn_01x15",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "sourcePcbPlacement": {
+        "xMm": 164.4092,
+        "yMm": 118.8466,
+        "rotationDeg": 90,
+        "side": "back"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/5v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 3,
+          "number": "3",
+          "net": "/D13"
+        },
+        {
+          "sourceRow": 4,
+          "number": "4",
+          "net": "/D12"
+        },
+        {
+          "sourceRow": 5,
+          "number": "5",
+          "net": "/D14"
+        },
+        {
+          "sourceRow": 6,
+          "number": "6",
+          "net": "/D27"
+        },
+        {
+          "sourceRow": 7,
+          "number": "7",
+          "net": "/D26"
+        },
+        {
+          "sourceRow": 8,
+          "number": "8",
+          "net": "/D25"
+        },
+        {
+          "sourceRow": 9,
+          "number": "9",
+          "net": "/D33"
+        },
+        {
+          "sourceRow": 10,
+          "number": "10",
+          "net": "/D32"
+        },
+        {
+          "sourceRow": 11,
+          "number": "11",
+          "net": "/D35"
+        },
+        {
+          "sourceRow": 12,
+          "number": "12",
+          "net": "/D34"
+        },
+        {
+          "sourceRow": 13,
+          "number": "13",
+          "net": "/VN"
+        },
+        {
+          "sourceRow": 14,
+          "number": "14",
+          "net": "/VP"
+        },
+        {
+          "sourceRow": 15,
+          "number": "15",
+          "net": "/EN"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          127.57919942064285,
+          -8.624999835193158,
+          117.57659999206513
+        ],
+        "max": [
+          165.67920000793487,
+          2.915000026077031,
+          120.11660000793488
+        ],
+        "center": [
+          146.62919971428886,
+          -2.8549999045580643,
+          118.8466
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "Q1",
+      "featureId": "esp32-r19-source-q1",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "boot-reset-control",
+      "sourceNodeName": "Q1",
+      "valueLiteral": "2N2222",
+      "footprint": "SOT-23",
+      "sourcePcbPlacement": {
+        "xMm": 154.4574,
+        "yMm": 101.5238,
+        "rotationDeg": -90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "Net-(Q1-B)"
+        },
+        {
+          "sourceRow": 3,
+          "number": "3",
+          "net": "/Boot"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          152.95739998696152,
+          1.595,
+          100.27380002793967
+        ],
+        "max": [
+          155.95740001303855,
+          2.7950000569969418,
+          102.77379997206032
+        ],
+        "center": [
+          154.45740000000004,
+          2.195000028498471,
+          101.5238
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "Q2",
+      "featureId": "esp32-r19-source-q2",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "boot-reset-control",
+      "sourceNodeName": "Q2",
+      "valueLiteral": "2N2222",
+      "footprint": "SOT-23",
+      "sourcePcbPlacement": {
+        "xMm": 154.8243,
+        "yMm": 109.093,
+        "rotationDeg": 90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "Net-(Q2-B)"
+        },
+        {
+          "sourceRow": 3,
+          "number": "3",
+          "net": "/EN"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          153.32429998696148,
+          1.595,
+          107.84300002793968
+        ],
+        "max": [
+          156.3243000130385,
+          2.7950000569969418,
+          110.34299997206033
+        ],
+        "center": [
+          154.8243,
+          2.195000028498471,
+          109.093
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "R1",
+      "featureId": "esp32-r19-source-r1",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "R1",
+      "valueLiteral": "330",
+      "footprint": "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 150.0632,
+        "yMm": 112.395,
+        "rotationDeg": 180,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "Net-(D2-A)"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          149.06319995250254,
+          1.595,
+          111.79499997150153
+        ],
+        "max": [
+          151.06320004749745,
+          2.044999992270023,
+          112.99500002849847
+        ],
+        "center": [
+          150.0632,
+          1.8199999961350113,
+          112.395
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "R2",
+      "featureId": "esp32-r19-source-r2",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "R2",
+      "valueLiteral": "10k",
+      "footprint": "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 149.8854,
+        "yMm": 101.727,
+        "rotationDeg": 90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "/Boot"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          149.28539997150153,
+          1.595,
+          100.72699995250257
+        ],
+        "max": [
+          150.48540002849847,
+          2.044999992270023,
+          102.72700004749747
+        ],
+        "center": [
+          149.8854,
+          1.8199999961350113,
+          101.72700000000002
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "R3",
+      "featureId": "esp32-r19-source-r3",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "R3",
+      "valueLiteral": "1M",
+      "footprint": "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 165.2778,
+        "yMm": 105.029,
+        "rotationDeg": -90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "Net-(J1-Shield)"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          164.67779997150157,
+          1.595,
+          104.02899995250255
+        ],
+        "max": [
+          165.8778000284985,
+          2.044999992270023,
+          106.02900004749745
+        ],
+        "center": [
+          165.27780000000004,
+          1.8199999961350113,
+          105.029
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "R4",
+      "featureId": "esp32-r19-source-r4",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "R4",
+      "valueLiteral": "1k",
+      "footprint": "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 154.9146,
+        "yMm": 97.3074,
+        "rotationDeg": 180,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/RTS"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "Net-(Q1-B)"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          153.91459995250256,
+          1.595,
+          96.70739997150153
+        ],
+        "max": [
+          155.91460004749746,
+          2.044999992270023,
+          97.90740002849847
+        ],
+        "center": [
+          154.9146,
+          1.8199999961350113,
+          97.3074
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "R5",
+      "featureId": "esp32-r19-source-r5",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "R5",
+      "valueLiteral": "10k",
+      "footprint": "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 154.8243,
+        "yMm": 112.5982,
+        "rotationDeg": 180,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "/EN"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          153.82429995250254,
+          1.595,
+          111.99819997150153
+        ],
+        "max": [
+          155.82430004749745,
+          2.044999992270023,
+          113.19820002849848
+        ],
+        "center": [
+          154.8243,
+          1.8199999961350113,
+          112.5982
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "R6",
+      "featureId": "esp32-r19-source-r6",
+      "recordMode": "new-child-of-existing-group",
+      "originalFeatureId": "board-passives",
+      "sourceNodeName": "R6",
+      "valueLiteral": "1k",
+      "footprint": "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "sourcePcbPlacement": {
+        "xMm": 151.5618,
+        "yMm": 108.9152,
+        "rotationDeg": -90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/DTR"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "Net-(Q2-B)"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          150.96179997150153,
+          1.595,
+          107.91519995250255
+        ],
+        "max": [
+          152.16180002849848,
+          2.044999992270023,
+          109.91520004749745
+        ],
+        "center": [
+          151.5618,
+          1.8199999961350113,
+          108.9152
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "REF**",
+      "featureId": "esp32-r19-source-graphic-ref",
+      "recordMode": "new-list-only-source-graphic",
+      "valueLiteral": "KiCad-Logo2_5mm_SilkScreen",
+      "footprint": "KiCad-Logo2_5mm_SilkScreen",
+      "sourcePcbPlacement": {
+        "xMm": 161.798,
+        "yMm": 112.5982,
+        "rotationDeg": 180,
+        "side": "back"
+      },
+      "sourcePads": [],
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "SW1",
+      "featureId": "boot-button",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "boot-button",
+      "sourceNodeName": "SW1",
+      "valueLiteral": "SW_Push",
+      "footprint": "SW_SPST_B3U-1000P",
+      "sourcePcbPlacement": {
+        "xMm": 170.2,
+        "yMm": 98.4,
+        "rotationDeg": 0,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/Boot"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          168.1999999050051,
+          1.595,
+          97.15000002793968
+        ],
+        "max": [
+          172.2000000949949,
+          3.1849999998509886,
+          99.64999997206033
+        ],
+        "center": [
+          170.2,
+          2.3899999999254944,
+          98.4
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "SW2",
+      "featureId": "reset-button",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "reset-button",
+      "sourceNodeName": "SW2",
+      "valueLiteral": "SW_Push",
+      "footprint": "SW_SPST_B3U-1000P",
+      "sourcePcbPlacement": {
+        "xMm": 170.2,
+        "yMm": 114.3,
+        "rotationDeg": 0,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "/EN"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          168.1999999050051,
+          1.595,
+          113.05000002793967
+        ],
+        "max": [
+          172.2000000949949,
+          3.1849999998509886,
+          115.54999997206032
+        ],
+        "center": [
+          170.2,
+          2.3899999999254944,
+          114.3
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "U1",
+      "featureId": "wroom-module",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "wroom-module",
+      "sourceNodeName": "U1",
+      "valueLiteral": "ESP32-WROOM-32",
+      "footprint": "ESP32-WROOM-32",
+      "sourcePcbPlacement": {
+        "xMm": 136.545,
+        "yMm": 106.1265,
+        "rotationDeg": 90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 3,
+          "number": "3",
+          "net": "/EN"
+        },
+        {
+          "sourceRow": 4,
+          "number": "4",
+          "net": "/VP"
+        },
+        {
+          "sourceRow": 5,
+          "number": "5",
+          "net": "/VN"
+        },
+        {
+          "sourceRow": 6,
+          "number": "6",
+          "net": "/D34"
+        },
+        {
+          "sourceRow": 7,
+          "number": "7",
+          "net": "/D35"
+        },
+        {
+          "sourceRow": 8,
+          "number": "8",
+          "net": "/D32"
+        },
+        {
+          "sourceRow": 9,
+          "number": "9",
+          "net": "/D33"
+        },
+        {
+          "sourceRow": 10,
+          "number": "10",
+          "net": "/D25"
+        },
+        {
+          "sourceRow": 11,
+          "number": "11",
+          "net": "/D26"
+        },
+        {
+          "sourceRow": 12,
+          "number": "12",
+          "net": "/D27"
+        },
+        {
+          "sourceRow": 13,
+          "number": "13",
+          "net": "/D14"
+        },
+        {
+          "sourceRow": 14,
+          "number": "14",
+          "net": "/D12"
+        },
+        {
+          "sourceRow": 15,
+          "number": "15",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 16,
+          "number": "16",
+          "net": "/D13"
+        },
+        {
+          "sourceRow": 17,
+          "number": "17",
+          "net": "unconnected-(U1-SHD{slash}SD2-Pad17)"
+        },
+        {
+          "sourceRow": 18,
+          "number": "18",
+          "net": "unconnected-(U1-SWP{slash}SD3-Pad18)"
+        },
+        {
+          "sourceRow": 19,
+          "number": "19",
+          "net": "unconnected-(U1-SCS{slash}CMD-Pad19)"
+        },
+        {
+          "sourceRow": 20,
+          "number": "20",
+          "net": "unconnected-(U1-SCK{slash}CLK-Pad20)"
+        },
+        {
+          "sourceRow": 21,
+          "number": "21",
+          "net": "unconnected-(U1-SDO{slash}SD0-Pad21)"
+        },
+        {
+          "sourceRow": 22,
+          "number": "22",
+          "net": "unconnected-(U1-SDI{slash}SD1-Pad22)"
+        },
+        {
+          "sourceRow": 23,
+          "number": "23",
+          "net": "/D15"
+        },
+        {
+          "sourceRow": 24,
+          "number": "24",
+          "net": "/D2"
+        },
+        {
+          "sourceRow": 25,
+          "number": "25",
+          "net": "/Boot"
+        },
+        {
+          "sourceRow": 26,
+          "number": "26",
+          "net": "/D4"
+        },
+        {
+          "sourceRow": 27,
+          "number": "27",
+          "net": "/RX2"
+        },
+        {
+          "sourceRow": 28,
+          "number": "28",
+          "net": "/TX2"
+        },
+        {
+          "sourceRow": 29,
+          "number": "29",
+          "net": "/D5"
+        },
+        {
+          "sourceRow": 30,
+          "number": "30",
+          "net": "/D18"
+        },
+        {
+          "sourceRow": 31,
+          "number": "31",
+          "net": "/D19"
+        },
+        {
+          "sourceRow": 32,
+          "number": "32",
+          "net": "unconnected-(U1-NC-Pad32)"
+        },
+        {
+          "sourceRow": 33,
+          "number": "33",
+          "net": "/D21"
+        },
+        {
+          "sourceRow": 34,
+          "number": "34",
+          "net": "/RX0"
+        },
+        {
+          "sourceRow": 35,
+          "number": "35",
+          "net": "/TX0"
+        },
+        {
+          "sourceRow": 36,
+          "number": "36",
+          "net": "/D22"
+        },
+        {
+          "sourceRow": 37,
+          "number": "37",
+          "net": "/D23"
+        },
+        {
+          "sourceRow": 38,
+          "number": "38",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 39,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 40,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 41,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 42,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 43,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 44,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 45,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 46,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 47,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 48,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 49,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 50,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 51,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 52,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 53,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 54,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 55,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 56,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 57,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 58,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 59,
+          "number": "39",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 60,
+          "number": "39",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          120.7999990862608,
+          1.595,
+          97.12650038743018
+        ],
+        "max": [
+          146.2999995407462,
+          4.695000089034438,
+          115.1264996125698
+        ],
+        "center": [
+          133.5499993135035,
+          3.1450000445172193,
+          106.1265
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "U2",
+      "featureId": "regulator",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "regulator",
+      "sourceNodeName": "U2",
+      "valueLiteral": "AMS1117-3.3",
+      "footprint": "SOT-223-3_TabPin2",
+      "sourcePcbPlacement": {
+        "xMm": 160.8715,
+        "yMm": 111.7092,
+        "rotationDeg": -90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 3,
+          "number": "2",
+          "net": "/3.3v"
+        },
+        {
+          "sourceRow": 4,
+          "number": "3",
+          "net": "Net-(D1-K)"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          157.62149993294477,
+          1.595,
+          108.20919989196658
+        ],
+        "max": [
+          164.12150006705522,
+          3.2950000225380065,
+          115.20920010803341
+        ],
+        "center": [
+          160.8715,
+          2.4450000112690033,
+          111.7092
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    },
+    {
+      "reference": "U3",
+      "featureId": "usb-uart",
+      "recordMode": "enrich-existing-single-body-identity",
+      "originalFeatureId": "usb-uart",
+      "sourceNodeName": "U3",
+      "valueLiteral": "CP2102-GMR_NRND",
+      "footprint": "VFQFN-28-1EP_5x5mm",
+      "sourcePcbPlacement": {
+        "xMm": 160.8582,
+        "yMm": 99.695,
+        "rotationDeg": 90,
+        "side": "front"
+      },
+      "sourcePads": [
+        {
+          "sourceRow": 1,
+          "number": "1",
+          "net": "unconnected-(U3-DCD-Pad1)"
+        },
+        {
+          "sourceRow": 2,
+          "number": "2",
+          "net": "unconnected-(U3-RI-Pad2)"
+        },
+        {
+          "sourceRow": 3,
+          "number": "3",
+          "net": "GND"
+        },
+        {
+          "sourceRow": 4,
+          "number": "4",
+          "net": "Net-(J1-D+)"
+        },
+        {
+          "sourceRow": 5,
+          "number": "5",
+          "net": "Net-(J1-D-)"
+        },
+        {
+          "sourceRow": 6,
+          "number": "6",
+          "net": "/5v"
+        },
+        {
+          "sourceRow": 7,
+          "number": "7",
+          "net": "unconnected-(U3-REGIN-Pad7)"
+        },
+        {
+          "sourceRow": 8,
+          "number": "8",
+          "net": "/5v"
+        },
+        {
+          "sourceRow": 9,
+          "number": "9",
+          "net": "unconnected-(U3-RST-Pad9)"
+        },
+        {
+          "sourceRow": 10,
+          "number": "10",
+          "net": "unconnected-(U3-NC-Pad10)"
+        },
+        {
+          "sourceRow": 11,
+          "number": "11",
+          "net": "unconnected-(U3-~{SUSPEND}-Pad11)"
+        },
+        {
+          "sourceRow": 12,
+          "number": "12",
+          "net": "unconnected-(U3-SUSPEND-Pad12)"
+        },
+        {
+          "sourceRow": 13,
+          "number": "13",
+          "net": "unconnected-(U3-NC-Pad13)"
+        },
+        {
+          "sourceRow": 14,
+          "number": "14",
+          "net": "unconnected-(U3-NC-Pad14)"
+        },
+        {
+          "sourceRow": 15,
+          "number": "15",
+          "net": "unconnected-(U3-NC-Pad15)"
+        },
+        {
+          "sourceRow": 16,
+          "number": "16",
+          "net": "unconnected-(U3-NC-Pad16)"
+        },
+        {
+          "sourceRow": 17,
+          "number": "17",
+          "net": "unconnected-(U3-NC-Pad17)"
+        },
+        {
+          "sourceRow": 18,
+          "number": "18",
+          "net": "unconnected-(U3-NC-Pad18)"
+        },
+        {
+          "sourceRow": 19,
+          "number": "19",
+          "net": "unconnected-(U3-NC-Pad19)"
+        },
+        {
+          "sourceRow": 20,
+          "number": "20",
+          "net": "unconnected-(U3-NC-Pad20)"
+        },
+        {
+          "sourceRow": 21,
+          "number": "21",
+          "net": "unconnected-(U3-NC-Pad21)"
+        },
+        {
+          "sourceRow": 22,
+          "number": "22",
+          "net": "unconnected-(U3-NC-Pad22)"
+        },
+        {
+          "sourceRow": 23,
+          "number": "23",
+          "net": "unconnected-(U3-CTS-Pad23)"
+        },
+        {
+          "sourceRow": 24,
+          "number": "24",
+          "net": "/RTS"
+        },
+        {
+          "sourceRow": 25,
+          "number": "25",
+          "net": "/TX0"
+        },
+        {
+          "sourceRow": 26,
+          "number": "26",
+          "net": "/RX0"
+        },
+        {
+          "sourceRow": 27,
+          "number": "27",
+          "net": "unconnected-(U3-DSR-Pad27)"
+        },
+        {
+          "sourceRow": 28,
+          "number": "28",
+          "net": "/DTR"
+        },
+        {
+          "sourceRow": 29,
+          "number": "29",
+          "net": "GND"
+        }
+      ],
+      "sourceBoundsModelMm": {
+        "min": [
+          158.35820005587937,
+          0.6749999795854079,
+          97.19500005587935
+        ],
+        "max": [
+          163.35819994412066,
+          1.5950000000000002,
+          102.19499994412064
+        ],
+        "center": [
+          160.8582,
+          1.1349999897927041,
+          99.695
+        ]
+      },
+      "claim": "Existing source body identity/PCB facts only. No new geometry, electrical execution, GPIO alias or contact endpoint.",
+      "identityAndRole": "Use exact source category/value/package and PCB pad-net facts; distinguish an interpretation of a named net from independently verified schematic/physical behavior."
+    }
+  ],
+  "repeatedSourcePadNumbers": [
+    {
+      "reference": "J1",
+      "number": "6",
+      "rows": 6,
+      "nets": [
+        "Net-(J1-Shield)"
+      ]
+    },
+    {
+      "reference": "U1",
+      "number": "39",
+      "rows": 22,
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "reference": "U2",
+      "number": "2",
+      "rows": 2,
+      "nets": [
+        "/3.3v"
+      ]
+    }
+  ],
+  "implementation": {
+    "sourceBinding": "Separate source-locked metadata/decorator. Match exact catalog alias, legacy model ID, base asset/version and source reference/package/value. Do not change original esp32DevkitModel or R14-locked sources to bypass identity checks.",
+    "bodySelection": "Keep all15existing feature IDs. Add16child IDs from the approved rows for R1–R6/C1–C6/Q1/Q2/J2/J3. Prepend their existing-node hotspots so a real body hit returns the exact child. Retain original three parent groups and their group-focus behavior. No new GLB aliases/buffers/materials or marker geometry.",
+    "existingSingles": "Enrich eight existing single-body IDs with exact designator/CAD metadata; preserve original text/limits unless exact PCB facts can be added without overstating evidence. Parent/group and external-lesson feature text stays distinct.",
+    "artwork": "Add exactly two list-only source-artwork identities G***/REF**. Do not bind them to the two anonymous source surface node names or claim missing physical components.",
+    "dataUi": "Provide exact category, literal source value/package and pad/net facts per currently inspected source record in catalog and bench2D/3D. Existing detailed2D CAD targets remain unchanged. Use actual source body bounds for3D hit/focus. PCB-only pad information must be labeled PCB-only, not fabricated schematic gate/pin data.",
+    "repeatedPads": "J1.6 has6source pad rows on the shield net; U1.39 has22source pad rows on GND; U2.2 has2rows on /3.3v. Preserve all172rows with sourceRow ordinals; never treat duplicate logical numbers as extra GPIOs or merge away physical CAD rows. Stable row keys include source-row occurrence, not pad number alone.",
+    "preservation": "Keep all30ESP32 registered header contacts and the full28-board1469ID registry unchanged. Keep partId/pinId, net/GPIO/header/breadboard mapping, all wires, raw drafts, code/firmware/provider/solver state and approved R1 seating geometry unchanged.",
+    "sourceFrames": "Header footprint origin is at pin1 while body center is17.78mm away. Preserve exact source placement and body bounds separately. No correction of that legitimate datum difference and no centroid marker used as a wire endpoint."
+  },
+  "acceptance": [
+    "Validate26source reference/package/value identities and all172PCBpad rows against the exact raw source/derived dataset; retain repeated logical pad numbers with separate row ordinals. Fail on source hash, variant/model ID or identity mismatch.",
+    "Verify24existing named body groups remain byte/array/material-identical in both approved scenes.8single IDs enriched,16new child IDs, two new list-only artwork IDs; all15old IDs and3parent groups preserved.",
+    "Actual individual hover/click/focus and group selection in catalog/bench2D/3D for all16new children, plus8single records and two artwork lookups; no invented hit targets for list-only records.",
+    "375/1440 keyboard/touch, mounted/rotated breadboard and underside occlusion, near-focus/group-focus, stale board/component/reset and source-load failure behavior.",
+    "Check exact30ESP32 and1469fullregistry IDs, all connections/drafts/source assets unchanged; run affected R1–R18 native/Chrome regression, typecheck/internal build and independent QA before any completion claim."
+  ],
+  "limits": [
+    "This is the exact Brij Modi ESP32 Dev Kit Clone30-pin source, not a universal physical DevKitV1, measured kit or MCU electrical validation.",
+    "Source pad facts are PCB facts; the upstream schematic graph was not independently recomputed in this research. Preserve explicit schematic/physical uncertainty instead of upgrading all existing prose claims.",
+    "Generic source package geometry/CP2102 substitution remains reference geometry, not exact top marking or manufacturer-specific fitted part proof.",
+    "No permission for missing-contact markers/GPIO wiring, waveform execution, new hardware CAD, firmware/device activity or public release.",
+    "R14 role classification and R18QT Py source tables are separate exact configurations; neither is approved by this proposal."
+  ],
+  "notYetImplemented": true
+}

@@ -1,0 +1,469 @@
+{
+  "id": "MM-NAMED-PIN-INSPECTION-ROLES-R14",
+  "revision": "R14.1",
+  "approvalSha256": "d830006055fff61587e7cec6033777f428efff84f8d5b4ea5fd736cb0ab0c573",
+  "assignments": [
+    {
+      "boardId": "arduino-uno-r3",
+      "boardRevision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-1",
+      "expected": {
+        "label": "CIPO",
+        "header": "ICSP0",
+        "pad": "1",
+        "net": "MISO",
+        "gpio": null,
+        "anchor": [
+          0.177838,
+          0.010135,
+          0.101194
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "boardRevision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-4",
+      "expected": {
+        "label": "COPI",
+        "header": "ICSP0",
+        "pad": "4",
+        "net": "MOSI",
+        "gpio": null,
+        "anchor": [
+          0.180378,
+          0.010135,
+          0.103734
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "boardRevision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-1",
+      "expected": {
+        "label": "CIPO",
+        "header": "ICSP1",
+        "pad": "1",
+        "net": "MISO2",
+        "gpio": null,
+        "anchor": [
+          0.135039,
+          0.010135,
+          0.084176
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "boardRevision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-4",
+      "expected": {
+        "label": "COPI",
+        "header": "ICSP1",
+        "pad": "4",
+        "net": "MOSI2",
+        "gpio": null,
+        "anchor": [
+          0.132499,
+          0.010135,
+          0.086716
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "boardRevision": "Arduino Nano classic · source CAD import (V3.3)",
+      "pinId": "pin-J4-1",
+      "expected": {
+        "label": "CIPO",
+        "header": "J4",
+        "pad": "1",
+        "net": "D12/MISO",
+        "gpio": null,
+        "anchor": [
+          0.168719,
+          0.001595,
+          0.107544
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI của ATmega328P tại J4 ICSP theo CAD/pinout Nano classic. Nano này dùng FT232RL cho USB–UART; không áp mô tả hai header MCU/ATmega16U2 của Uno/Mega. Không thay net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "boardRevision": "Arduino Nano classic · source CAD import (V3.3)",
+      "pinId": "pin-J4-4",
+      "expected": {
+        "label": "COPI",
+        "header": "J4",
+        "pad": "4",
+        "net": "D11/MOSI",
+        "gpio": null,
+        "anchor": [
+          0.166179,
+          0.001595,
+          0.105004
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI của ATmega328P tại J4 ICSP theo CAD/pinout Nano classic. Nano này dùng FT232RL cho USB–UART; không áp mô tả hai header MCU/ATmega16U2 của Uno/Mega. Không thay net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "boardRevision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-1",
+      "expected": {
+        "label": "CIPO",
+        "header": "ICSP0",
+        "pad": "1",
+        "net": "PB3",
+        "gpio": null,
+        "anchor": [
+          0.161354,
+          0.010135,
+          0.101181
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "boardRevision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-4",
+      "expected": {
+        "label": "COPI",
+        "header": "ICSP0",
+        "pad": "4",
+        "net": "PB2",
+        "gpio": null,
+        "anchor": [
+          0.163894,
+          0.010135,
+          0.103721
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "boardRevision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-1",
+      "expected": {
+        "label": "CIPO",
+        "header": "ICSP1",
+        "pad": "1",
+        "net": "MISO2",
+        "gpio": null,
+        "anchor": [
+          0.118555,
+          0.010135,
+          0.084163
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "boardRevision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-4",
+      "expected": {
+        "label": "COPI",
+        "header": "ICSP1",
+        "pad": "4",
+        "net": "MOSI2",
+        "gpio": null,
+        "anchor": [
+          0.116015,
+          0.010135,
+          0.086703
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Đường dữ liệu SPI CIPO/COPI theo nhãn CAD/pinout. Hai header MCU chính và ATmega16U2 giữ độc lập; không hợp nhất net hoặc thực thi SPI.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "boardRevision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "pinId": "jp1-3",
+      "expected": {
+        "label": "B0",
+        "header": "JP1",
+        "pad": "3",
+        "net": "GPIO46_1",
+        "gpio": null,
+        "anchor": [
+          -0.0127111,
+          0.0085,
+          0.0076200999999999994
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Tiếp điểm tín hiệu tên B0/B1 đúng pinout Nano ESP32; giữ net nguồn CAD, không thêm số GPIO, chiều I/O hay chức năng firmware từ lần phân loại này.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "boardRevision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "pinId": "jp1-12",
+      "expected": {
+        "label": "VUSB",
+        "header": "JP1",
+        "pad": "12",
+        "net": "VUSB",
+        "gpio": null,
+        "anchor": [
+          0.010018,
+          0.0085,
+          0.00762
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "power",
+      "roleExplanation": "Đường nguồn từ USB theo pinout ABX00083; metadata hiển thị không tự cấp 5 V vào circuit hoặc tự tạo alias nguồn.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "boardRevision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "pinId": "jp1-13",
+      "expected": {
+        "label": "B1",
+        "header": "JP1",
+        "pad": "13",
+        "net": "GPIO0_1",
+        "gpio": null,
+        "anchor": [
+          0.012558,
+          0.0085,
+          0.00762
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "signal",
+      "roleExplanation": "Tiếp điểm tín hiệu tên B0/B1 đúng pinout Nano ESP32; giữ net nguồn CAD, không thêm số GPIO, chiều I/O hay chức năng firmware từ lần phân loại này.",
+      "manufacturerPinoutUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico",
+      "boardRevision": "Pico R3 · CAD tham chiếu chính hãng",
+      "pinId": "j0-35",
+      "expected": {
+        "label": "ADC_VREF",
+        "header": "J0",
+        "pad": "35",
+        "net": "ADC_VREF",
+        "gpio": null,
+        "anchor": [
+          0.01939,
+          0.0005,
+          -0.03693
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "passive",
+      "roleExplanation": "Tham chiếu và nguồn analog của ADC theo tài liệu board; không phải GPIO hoặc nguồn cấp tổng quát. passive ở đây chỉ là nhóm thông tin tham chiếu, không gán linh kiện thụ động hay mô hình điện.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico",
+      "boardRevision": "Pico R3 · CAD tham chiếu chính hãng",
+      "pinId": "j0-37",
+      "expected": {
+        "label": "3V3_EN",
+        "header": "J0",
+        "pad": "37",
+        "net": "3V3_EN",
+        "gpio": null,
+        "anchor": [
+          0.01939,
+          0.0005,
+          -0.04201
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "control",
+      "roleExplanation": "Đầu điều khiển enable bộ nguồn 3,3 V theo tài liệu board; vai trò hiển thị không thực hiện tắt nguồn trong trình mô phỏng.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "boardRevision": "Pico W · CAD tham chiếu chính hãng",
+      "pinId": "j0-35",
+      "expected": {
+        "label": "ADC_VREF",
+        "header": "J0",
+        "pad": "35",
+        "net": "ADC_VREF",
+        "gpio": null,
+        "anchor": [
+          0.0193901,
+          0.00001,
+          -0.036929899999999995
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "passive",
+      "roleExplanation": "Tham chiếu và nguồn analog của ADC theo tài liệu board; không phải GPIO hoặc nguồn cấp tổng quát. passive ở đây chỉ là nhóm thông tin tham chiếu, không gán linh kiện thụ động hay mô hình điện.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "boardRevision": "Pico W · CAD tham chiếu chính hãng",
+      "pinId": "j0-37",
+      "expected": {
+        "label": "3V3_EN",
+        "header": "J0",
+        "pad": "37",
+        "net": "3V3_EN",
+        "gpio": null,
+        "anchor": [
+          0.0193901,
+          0.00001,
+          -0.042009899999999996
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "control",
+      "roleExplanation": "Đầu điều khiển enable bộ nguồn 3,3 V theo tài liệu board; vai trò hiển thị không thực hiện tắt nguồn trong trình mô phỏng.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "boardRevision": "Pico 2 · CAD tham chiếu chính hãng",
+      "pinId": "j0-35",
+      "expected": {
+        "label": "ADC_VREF",
+        "header": "J0",
+        "pad": "35",
+        "net": "ADC_VREF",
+        "gpio": null,
+        "anchor": [
+          0.00889,
+          0.0009599999999999999,
+          -0.01143
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "passive",
+      "roleExplanation": "Tham chiếu và nguồn analog của ADC theo tài liệu board; không phải GPIO hoặc nguồn cấp tổng quát. passive ở đây chỉ là nhóm thông tin tham chiếu, không gán linh kiện thụ động hay mô hình điện.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "boardRevision": "Pico 2 · CAD tham chiếu chính hãng",
+      "pinId": "j0-37",
+      "expected": {
+        "label": "3V3_EN",
+        "header": "J0",
+        "pad": "37",
+        "net": "3V3_EN",
+        "gpio": null,
+        "anchor": [
+          0.00889,
+          0.0009599999999999999,
+          -0.016509999999999997
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "control",
+      "roleExplanation": "Đầu điều khiển enable bộ nguồn 3,3 V theo tài liệu board; vai trò hiển thị không thực hiện tắt nguồn trong trình mô phỏng.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "boardRevision": "Pico 2 H · SC1632 · with headers",
+      "pinId": "j0-35",
+      "expected": {
+        "label": "ADC_VREF",
+        "header": "J0",
+        "pad": "35",
+        "net": "ADC_VREF",
+        "gpio": null,
+        "anchor": [
+          0.00889,
+          0.00359,
+          -0.01143
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "passive",
+      "roleExplanation": "Tham chiếu và nguồn analog của ADC theo tài liệu board; không phải GPIO hoặc nguồn cấp tổng quát. passive ở đây chỉ là nhóm thông tin tham chiếu, không gán linh kiện thụ động hay mô hình điện.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "boardRevision": "Pico 2 H · SC1632 · with headers",
+      "pinId": "j0-37",
+      "expected": {
+        "label": "3V3_EN",
+        "header": "J0",
+        "pad": "37",
+        "net": "3V3_EN",
+        "gpio": null,
+        "anchor": [
+          0.00889,
+          0.00359,
+          -0.016509999999999997
+        ],
+        "catalogRole": "unresolved",
+        "catalogStatus": "named"
+      },
+      "newInspectionRole": "control",
+      "roleExplanation": "Đầu điều khiển enable bộ nguồn 3,3 V theo tài liệu board; vai trò hiển thị không thực hiện tắt nguồn trong trình mô phỏng.",
+      "manufacturerPinoutUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+    }
+  ]
+}

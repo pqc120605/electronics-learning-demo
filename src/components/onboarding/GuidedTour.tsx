@@ -49,6 +49,29 @@ export function GuidedTour({ tour, onClose }: { tour: TourDefinition; onClose: (
     setRect(width > 0 && height > 0 ? { top, left, width, height } : null)
   }, [])
 
+  // Capture the page's focus before the step effect focuses the dialog title.
+  useLayoutEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const card = cardRef.current
+    const root = document.getElementById('root')
+    root?.setAttribute('inert', '')
+    root?.setAttribute('aria-hidden', 'true')
+    document.documentElement.classList.add('mm-tour-open')
+    return () => {
+      root?.removeAttribute('inert')
+      root?.removeAttribute('aria-hidden')
+      document.documentElement.classList.remove('mm-tour-open')
+      const focused = document.activeElement
+      if (focused && focused !== document.body && !card?.contains(focused)) return
+      if (previous?.isConnected && previous !== document.body && !card?.contains(previous)) {
+        previous.focus({ preventScroll: true })
+        if (document.activeElement === previous) return
+      }
+      // The invitation or menu item is usually removed once the tour opens.
+      findTarget(['.help-menu-button'])?.focus({ preventScroll: true })
+    }
+  }, [cardRef])
+
   // Đổi bước: tìm vùng, cuộn vào giữa, đo lại sau khi cuộn xong.
   useLayoutEffect(() => {
     let settle: number | undefined
@@ -99,21 +122,6 @@ export function GuidedTour({ tour, onClose }: { tour: TourDefinition; onClose: (
       setCardStyle({ left: side, top: Math.min(Math.max(12, rect.top), vh - height - 12) })
     }
   }, [rect, index])
-
-  // Modal thật: phần còn lại của trang không nhận focus/chuột; trả focus khi đóng.
-  useEffect(() => {
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    const root = document.getElementById('root')
-    root?.setAttribute('inert', '')
-    root?.setAttribute('aria-hidden', 'true')
-    document.documentElement.classList.add('mm-tour-open')
-    return () => {
-      root?.removeAttribute('inert')
-      root?.removeAttribute('aria-hidden')
-      document.documentElement.classList.remove('mm-tour-open')
-      previous?.focus?.({ preventScroll: true })
-    }
-  }, [])
 
   const go = (delta: number) => setIndex(current => Math.min(tour.steps.length - 1, Math.max(0, current + delta)))
 

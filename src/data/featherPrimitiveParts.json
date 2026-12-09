@@ -1,0 +1,251 @@
+{
+  "revision": "MM-FEATHER-SOURCE-PRIMITIVE-INSPECTION-R1",
+  "method": "Read-only STEP assembly transform and VERTEX_POINT-to-existing GLB primitive matching, unique one-to-one solid assignment; no geometry generated.",
+  "matchingToleranceMm": 0.0001,
+  "viewerTransformMm": [
+    "STEPworldX -25.4",
+    "STEPworldZ -0.785",
+    "11.43 -STEPworldY"
+  ],
+  "physicalValidation": "not performed",
+  "models": [
+    {
+      "id": "adafruit-feather-esp32-s3-5323",
+      "sourceNode": "CAD_GEOMETRY_UNIDENTIFIED",
+      "meshIndex": 34,
+      "glbSha256": "b655f774699e598c7f9102ecb8832b73eb503a0ea5ed0b6e118ac1f9102dda36",
+      "parts": [
+        {
+          "reference": "X1",
+          "primitiveRange": [
+            0,
+            4
+          ],
+          "materialRange": [
+            39,
+            43
+          ],
+          "sourceVertices": 224,
+          "boundsMm": {
+            "min": [
+              -18.428,
+              0.785,
+              -11.138
+            ],
+            "max": [
+              -10.528,
+              5.585,
+              -2.538
+            ]
+          },
+          "nodeName": "CAD_PART_X1",
+          "stepOccurrenceEntityId": 134,
+          "stepShapeRepresentationEntityId": 75570,
+          "stepBrepRepresentationEntityId": 315,
+          "stepTransformationEntityId": 23,
+          "stepSolidEntityIdRange": [
+            331,
+            335
+          ]
+        },
+        {
+          "reference": "CONN1",
+          "primitiveRange": [
+            116,
+            122
+          ],
+          "materialRange": [
+            155,
+            161
+          ],
+          "sourceVertices": 482,
+          "boundsMm": {
+            "min": [
+              -4.498,
+              0.785,
+              -2.96
+            ],
+            "max": [
+              -0.898729,
+              5.085,
+              3.04
+            ]
+          },
+          "nodeName": "CAD_PART_CONN1",
+          "stepOccurrenceEntityId": 155,
+          "stepShapeRepresentationEntityId": 75578,
+          "stepBrepRepresentationEntityId": 323,
+          "stepTransformationEntityId": 44,
+          "stepSolidEntityIdRange": [
+            454,
+            460
+          ]
+        },
+        {
+          "reference": "U1",
+          "primitiveRange": [
+            9,
+            106
+          ],
+          "materialRange": [
+            48,
+            145
+          ],
+          "sourceVertices": 1528,
+          "boundsMm": {
+            "min": [
+              5.24,
+              0.785,
+              -7.7
+            ],
+            "max": [
+              25.739999,
+              3.335,
+              7.7
+            ]
+          },
+          "nodeName": "CAD_PART_U1",
+          "stepOccurrenceEntityId": 153,
+          "stepShapeRepresentationEntityId": 75576,
+          "stepBrepRepresentationEntityId": 321,
+          "stepTransformationEntityId": 42,
+          "stepSolidEntityIdRange": [
+            345,
+            442
+          ]
+        }
+      ],
+      "assetPath": "/models/adafruit-feather-esp32-s3-5323.glb",
+      "stepSource": {
+        "path": "assets/boards/vendor/adafruit-feather-esp32-s3-5323/5323 Feather ESP32-S3.step",
+        "sha256": "ffad2a32aec0f0e1ed99280dc6f9904cdbbcd034b209285982a342423e37ec1e"
+      },
+      "cadSource": {
+        "path": "assets/boards/vendor/adafruit-feather-esp32-s3-5323/Adafruit ESP32-S3 8MB No PSRAM.brd",
+        "rawSha256": "9dab23011b3e716ada1c528eb8a8e5520728588e6c5c17594481ae1a482260a5",
+        "normalizedLfSha256": "5b06b9c6291545a2c9da0993a642e513a75c5901e26836a2ee559077147abcca",
+        "normalization": "CRLF to LF only"
+      }
+    },
+    {
+      "id": "adafruit-feather-esp32-s3-tft-5483",
+      "sourceNode": "CAD_GEOMETRY_UNIDENTIFIED",
+      "meshIndex": 38,
+      "glbSha256": "f4136a50fb5621bbc5546fbc1c32adaf65f6de24acb23dea68db6b461200184b",
+      "parts": [
+        {
+          "reference": "X1",
+          "primitiveRange": [
+            0,
+            4
+          ],
+          "materialRange": [
+            45,
+            49
+          ],
+          "sourceVertices": 224,
+          "boundsMm": {
+            "min": [
+              10.655,
+              -5.585,
+              -11.074
+            ],
+            "max": [
+              18.555,
+              -0.785,
+              -2.474
+            ]
+          },
+          "nodeName": "CAD_PART_X1",
+          "stepOccurrenceEntityId": 147,
+          "stepShapeRepresentationEntityId": 76117,
+          "stepBrepRepresentationEntityId": 284,
+          "stepTransformationEntityId": 24,
+          "stepSolidEntityIdRange": [
+            300,
+            304
+          ]
+        },
+        {
+          "reference": "CONN1",
+          "primitiveRange": [
+            26,
+            32
+          ],
+          "materialRange": [
+            71,
+            77
+          ],
+          "sourceVertices": 482,
+          "boundsMm": {
+            "min": [
+              11.495112,
+              -5.090876,
+              -1.583315
+            ],
+            "max": [
+              17.495111,
+              -0.790876,
+              2.015956
+            ]
+          },
+          "nodeName": "CAD_PART_CONN1",
+          "stepOccurrenceEntityId": 170,
+          "stepShapeRepresentationEntityId": 76124,
+          "stepBrepRepresentationEntityId": 291,
+          "stepTransformationEntityId": 47,
+          "stepSolidEntityIdRange": [
+            330,
+            336
+          ]
+        },
+        {
+          "reference": "U6",
+          "primitiveRange": [
+            37,
+            113
+          ],
+          "materialRange": [
+            82,
+            158
+          ],
+          "sourceVertices": 1336,
+          "boundsMm": {
+            "min": [
+              -25.218518,
+              0.785,
+              -7.685872
+            ],
+            "max": [
+              -5.218519,
+              3.335,
+              7.714128
+            ]
+          },
+          "nodeName": "CAD_PART_U6",
+          "stepOccurrenceEntityId": 174,
+          "stepShapeRepresentationEntityId": 76128,
+          "stepBrepRepresentationEntityId": 295,
+          "stepTransformationEntityId": 51,
+          "stepSolidEntityIdRange": [
+            344,
+            420
+          ]
+        }
+      ],
+      "assetPath": "/models/adafruit-feather-esp32-s3-tft-5483.glb",
+      "stepSource": {
+        "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/5483 Feather ESP32-S3 TFT.step",
+        "sha256": "f1e22e626838b5a648c60eceb8bee87e420afbeb6f515d08f1fd8c77e3d98903"
+      },
+      "cadSource": {
+        "path": "assets/boards/vendor/adafruit-feather-esp32-s3-tft-5483/Adafruit ESP32-S3 TFT Feather.brd",
+        "rawSha256": "ed99375c1643c7b829075918f84c6d3cca69da2c295636c812301e5521cbbadd",
+        "normalizedLfSha256": "abfe3190c80f0fe3661998a4ea43cc30625adb4294c4dce3532287cb3d07492d",
+        "normalization": "CRLF to LF only"
+      }
+    }
+  ],
+  "indexConventions": "GLB primitive and material ranges are zero-based inclusive indices; STEP occurrence/representation/transformation/solid numbers are actual #entity IDs.",
+  "observedResidualUpperBoundMm": 0.000001
+}

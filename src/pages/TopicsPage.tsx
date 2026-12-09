@@ -1,4 +1,5 @@
 import { BeginnerResumeCard } from '../components/learning/BeginnerResumeCard'
+import { LearningProgressReportDownload } from '../components/learning/LearningProgressReport'
 import { Link } from 'react-router-dom'
 import { LearningPath } from '../components/LearningPath'
 import { getLearningResume, learningPathOrder } from '../data/learningPath'
@@ -55,6 +56,7 @@ export function TopicsPage() {
       <h2 id="topic-path-title" className="topic-path-title">Lộ trình bài thực hành</h2>
       <LearningPath lastLessonId={progress.lastLessonId} startedLessonIds={progress.startedLessonIds} completedLessonIds={progress.selfReportedCompletedLessonIds} headingLevel="h3" />
       <p className="topic-scope-note">{`Đã bắt đầu ${progress.startedLessonIds.length}/${learningPathOrder.length} bài; tự đánh dấu hoàn thành ${progress.selfReportedCompletedLessonIds.length}/${learningPathOrder.length} bài. Tiến độ chỉ lưu trên trình duyệt này và không xác minh đã chạy phần cứng.`}</p>
+      <LearningProgressReportDownload />
       <details><summary className="topic-path-title">Khám phá chủ đề kiến thức</summary>
       <h2 className="topic-path-title">Chủ đề kiến thức</h2>
       <div className="topic-grid">{topics.map(topic => <article className="topic-tile" key={topic.number}>

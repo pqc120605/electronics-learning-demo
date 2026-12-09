@@ -12,6 +12,7 @@ for (const width of [375, 1440]) {
     await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
     await page.goto('/app/lab/freestyle?board=arduino-uno-r3')
     await page.getByRole('button', { name: 'Dựng mạch mẫu' }).click()
+    if (width === 375) await page.getByRole('button', { name: 'Thao tác', exact: true }).click()
     await page.getByRole('button', { name: 'Bản nháp', exact: true }).click()
     const design = await download(page, 'Xuất dự án .machmo.json')
     const workspace = JSON.parse(design.bytes.toString()).workspace

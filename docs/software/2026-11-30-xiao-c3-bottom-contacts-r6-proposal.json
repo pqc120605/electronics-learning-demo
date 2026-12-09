@@ -1,0 +1,413 @@
+{
+  "id": "MM-XIAO-C3-BOTTOM-CONTACTS-R6",
+  "status": "proposal-for-user-approval",
+  "date": "2026-11-30",
+  "purpose": "Add eight exact existing underside copper contact sites to XIAO C3 inspection and source-bounded wiring in2D/3D. Preserve approved R5 main headers and seating; no new geometry, GPIO assignment or firmware binary.",
+  "target": {
+    "boardId": "seeed-xiao-esp32c3",
+    "revision": "XIAO ESP32-C3 · schematic v1.3 · 2026-01-15",
+    "units": "mm",
+    "mainHeaderContacts": 14,
+    "additionalBottomContactSites": 8,
+    "totalPhysicalContactSites": 22,
+    "scope": "Local only; exact source CAD/GLB revision, not all XIAO variants or physical kits."
+  },
+  "parents": [
+    {
+      "id": "MM-XIAO-C3-PIN-SEAT-CORRECTION-R5",
+      "path": "docs/software/2026-11-30-xiao-c3-pin-seat-correction-r5-proposal.json",
+      "sha256": "5EFD5801726104A3DDD8B953BF3E653D042EF839409AE110DE44E6DF647BDB5A"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+      "sha256": "A761393935FF261A58FEE3E3D7ECFB65152EABA8620DE64FF7758FB0C043D1DB"
+    },
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/02 XIAO ESP32-C3.kicad_sch",
+      "sha256": "F2D4A788FDA969994542680A6BE022F7AC8E0BB94338607480E1D97F6C5C0C89"
+    },
+    {
+      "path": "public/models/seeed-xiao-esp32-c3.glb",
+      "sha256": "1C9DDCC5D43AB72AF3BF44808CDE942365C5E863A3C63C566E6DF0C3AC42E9AB"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.inventory.json",
+      "sha256": "65F1391B48E3A646F8B06A4ED4685B1967149C4207103D5B0A064311C8DE5447"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.pin-anchors.json",
+      "sha256": "E5674F3001BF4F5272CE70F2A56CD99677E712549F8341C16818A18BCB8FE3BB"
+    },
+    {
+      "path": "src/data/xiaoC3PinCorrectionR5.json",
+      "sha256": "A78B4DCC5AA4F784C0E8D8755C27E9AD6E524BBEFCA7756ACF67BE56C899F22B"
+    },
+    {
+      "path": "src/data/benchBoardPins.json",
+      "sha256": "DE6B58741E03CEEEEA6B78AC33C40672E41FDC0E1B4F9CFC5AC66595C4776404"
+    }
+  ],
+  "coordinates": {
+    "transform": "model[X,Z]mm = sourcePCB[X,Y]mm; no offset, swap or reflection",
+    "exposedBottomYmm": -0.04,
+    "observedBottomYmm": -0.03999999898951501,
+    "componentTopYmm": 0,
+    "verificationToleranceMm": 0.001,
+    "sourcePcbThicknessMm": 1.6,
+    "actualGlbPcbYmm": [
+      0,
+      1.509999972768128
+    ],
+    "note": "Use the exposed GLB bottom face; do not use nominal PCB thickness or top-header Y1.55mm for these bottom lands."
+  },
+  "existingGeometry": {
+    "nodeIndex": 49,
+    "nodeName": "=>[0:1:1:13]",
+    "meshIndex": 48,
+    "meshName": "xiao-c3_pad",
+    "primitiveIndex": 0,
+    "materialIndex": 12,
+    "indexConvention": "Zero-based inclusive triangle ranges within the existing parsed primitive/batch, not vertex indices.",
+    "matching": "Each of eight ranges is one isolated connected triangle component with exact source center/shape. Center ray reaches its bottom face with normal (0,-1,0). The whole pad node must never receive one contact identity.",
+    "preservation": "No GLB/mesh/tessellation changes. Overlay markers may use exact centers. Any triangle classification must first verify the locked GLB bytes and preserve vertex/normal/index/material semantics."
+  },
+  "contacts": [
+    {
+      "id": "aux-bat0-1",
+      "reference": "BAT0",
+      "pad": "1",
+      "sourceNet": "VBAT",
+      "role": "power",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Paste",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        148.8186,
+        -0.04,
+        100.5586
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": null,
+      "sourcePackage": "TP-80X40MIL",
+      "modelExtentXzMm": [
+        1.016,
+        2.032
+      ],
+      "sourceLines": {
+        "pcb": 26507,
+        "childSchematic": 12820
+      },
+      "existingTriangleRangeInclusive": [
+        36704,
+        36811
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-gnd0-1",
+      "reference": "GND0",
+      "pad": "1",
+      "sourceNet": "GND",
+      "role": "ground",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Paste",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        150.7236,
+        -0.04,
+        100.5586
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": "j1-6",
+      "sourcePackage": "TP-80X40MIL",
+      "modelExtentXzMm": [
+        1.016,
+        2.032
+      ],
+      "sourceLines": {
+        "pcb": 11047,
+        "childSchematic": 14937
+      },
+      "existingTriangleRangeInclusive": [
+        36320,
+        36427
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-tp1-t",
+      "reference": "TP1",
+      "pad": "T",
+      "sourceNet": "GND",
+      "role": "ground",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        154.5336,
+        -0.04,
+        106.2736
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": "j1-6",
+      "sourcePackage": "TP-D45MIL",
+      "modelExtentXzMm": [
+        1.143,
+        1.143
+      ],
+      "sourceLines": {
+        "pcb": 11156,
+        "childSchematic": 13879
+      },
+      "existingTriangleRangeInclusive": [
+        36428,
+        36519
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-tp2-t",
+      "reference": "TP2",
+      "pad": "T",
+      "sourceNet": "D2",
+      "role": "signal",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        151.9936,
+        -0.04,
+        103.7336
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": "j2-3",
+      "sourcePackage": "TP-D45MIL",
+      "modelExtentXzMm": [
+        1.143,
+        1.143
+      ],
+      "sourceLines": {
+        "pcb": 10966,
+        "childSchematic": 15782
+      },
+      "existingTriangleRangeInclusive": [
+        36228,
+        36319
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-tp3-t",
+      "reference": "TP3",
+      "pad": "T",
+      "sourceNet": "D3",
+      "role": "signal",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        157.0736,
+        -0.04,
+        103.7336
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": "j2-4",
+      "sourcePackage": "TP-D45MIL",
+      "modelExtentXzMm": [
+        1.143,
+        1.143
+      ],
+      "sourceLines": {
+        "pcb": 11237,
+        "childSchematic": 12482
+      },
+      "existingTriangleRangeInclusive": [
+        36520,
+        36611
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-tp4-t",
+      "reference": "TP4",
+      "pad": "T",
+      "sourceNet": "D4",
+      "role": "signal",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        151.9936,
+        -0.04,
+        106.2736
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": "j2-5",
+      "sourcePackage": "TP-D45MIL",
+      "modelExtentXzMm": [
+        1.143,
+        1.143
+      ],
+      "sourceLines": {
+        "pcb": 26616,
+        "childSchematic": 14497
+      },
+      "existingTriangleRangeInclusive": [
+        36812,
+        36903
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-tp5-t",
+      "reference": "TP5",
+      "pad": "T",
+      "sourceNet": "D5",
+      "role": "signal",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        157.0736,
+        -0.04,
+        106.2736
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": "j2-6",
+      "sourcePackage": "TP-D45MIL",
+      "modelExtentXzMm": [
+        1.143,
+        1.143
+      ],
+      "sourceLines": {
+        "pcb": 26697,
+        "childSchematic": 15411
+      },
+      "existingTriangleRangeInclusive": [
+        36904,
+        36995
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    },
+    {
+      "id": "aux-tp6-t",
+      "reference": "TP6",
+      "pad": "T",
+      "sourceNet": "EN",
+      "role": "control",
+      "side": "bottom",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ],
+      "anchorMm": [
+        154.5336,
+        -0.04,
+        103.7336
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "sameNetMainPin": null,
+      "sourcePackage": "TP-D45MIL",
+      "modelExtentXzMm": [
+        1.143,
+        1.143
+      ],
+      "sourceLines": {
+        "pcb": 11318,
+        "childSchematic": 11667
+      },
+      "existingTriangleRangeInclusive": [
+        36612,
+        36703
+      ],
+      "status": "named",
+      "inspectionOnly": false
+    }
+  ],
+  "netContract": [
+    "Keep eight distinct partId/pinId contact identities. Only exact same source net establishes internal electrical joins; never connect VBAT to3V3/5V or EN to a GPIO by name similarity.",
+    "GND0.1 andTP1.T share GND with existingj1-6; TP2..TP5 share D2..D5 with the declared main pin. Main-header GPIO meanings remain unchanged; resolve repeated sites through their existing exact main-pin identity.",
+    "VBAT andEN are named source lands only: do not add battery charging/regulation behavior, supply energization, reset action, flashing or debug execution. Unsupported electrical/firmware contexts remain explicit.",
+    "No new C49 breadboard contact is created. These bottom solder lands do not plug into breadboard holes; seating continues to use only the14 approved mainPTH contacts."
+  ],
+  "revisionAndRecovery": [
+    "Retain R5 mapping revision/hash for the14main contacts. A separate auxiliaryRevision/auxiliarySha256 pair must gate availability of these8sites; reject future/mixed auxiliary revisions.",
+    "Fresh C3 workspaces may explicitly carry thisR6 auxiliary revision after approval. Existing legacy andR5 drafts keep their prior contact scope and exact original bytes until the user opts into a separate reviewed copy. R5 remains executable under its approved14contact scope.",
+    "Preserve existing partId/pinId, code, values, bends and seating. No automatic hole rewiring, duplicate header endpoints, silent upgrade or overwritten raw recovery. Quota/blockedstorage/staletab must preserve both copies and state actual durability."
+  ],
+  "displayAndInteraction": [
+    "Both2D and3D expose all22source contact sites with stable sameIDs. Explicit bottom-side label and show/flip controls distinguish underside solderlands from top headers; selected entries remain reachable by keyboard/tap.",
+    "Hover/select shows rawreference.pad, exactnet, source/revision, side andlimits. Markers atbottom centers mustnot select an unrelated top-side pad atsameXZ.",
+    "Source schematic Value=DNP coexists with dnpno/on_boardyes/in_bomyes. Existing copper geometry mustnot be hidden or described as absent because of that value. Physical population/accessibility remain unverified."
+  ],
+  "acceptance": [
+    "Verify all8sourcecenters, shape/side/net, lockedhashes andexistingtrianglecomponents independently; each isdistinctfromall14mainPTHandcompanioncastellations.",
+    "Test22selectablepositions in2D/3D at375/1440px, undersidehover/flip/keyboard/tap, correctsame-netjoins andnegativeVBAT/ENtopologies; sourcegeometrybuffers unchanged.",
+    "Test fresh/legacyR5/reviewedcopy/import/share/reload/future/mixed/quota/staletab recovery andR5seatLED regression, all28boards/all19C49profiles.",
+    "Validate exactsame-net GPIO coupling only against alreadyapproved runners/roles; do not weaken strictfirmwaretopology to accept other nets. Typecheck, localbuild andngspicegate remain required."
+  ],
+  "exclusions": [
+    "No public deployment/GitHub/MiniPC operation.",
+    "No GPIO/nativefirmware binary change, battery charger/regulator model or physical validation.",
+    "No newCAD/footprint geometry or changes to the immutableR1–R5 proposals.",
+    "Not exhaustive additionaltestpoint coverage of28boards; otherboardcontacts andBluePillunknownbindings remain open."
+  ],
+  "blockingUnknowns": []
+}

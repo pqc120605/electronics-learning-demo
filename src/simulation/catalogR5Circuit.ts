@@ -2,6 +2,7 @@ import { getR5PartByType, r5ControllerType } from '../data/catalogR5Parts'
 import { getComponentDefinition } from '../data/componentRegistry'
 import type { CircuitDocV2 } from '../lib/circuitDocV2'
 import { createNetIndexV2 } from '../lib/circuitNetsV2'
+import {boardContactRuntimeIssue} from '../lib/nanoEveryUsbTestpointsR26'
 
 const volts = (value?: string, suffix = 'V') => {
   if (!value?.trim().endsWith(suffix)) return undefined
@@ -16,6 +17,8 @@ export function needR5(condition: unknown, message: string): asserts condition {
 }
 
 export function createR5Circuit(doc: CircuitDocV2, partId: string) {
+  const blocked=boardContactRuntimeIssue(doc)
+  if(blocked)throw Error(blocked)
   const part = doc.parts.find(item => item.id === partId)
   const model = part && getR5PartByType(part.type)
   if (!model) throw new Error('Chọn một IC R5 trên bàn lắp mạch.')

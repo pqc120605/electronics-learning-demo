@@ -10,6 +10,8 @@ import { LEGACY_BREADBOARD, type BreadboardSpec } from '../data/catalogR2cBoards
 import { holeNet, holeToMm, parseHole, type BreadboardHole, type GridHole } from './breadboardGrid'
 import type { CircuitDocV2, CircuitPartV2, CircuitMountV2 } from './circuitDocV2'
 import { c49Contacts, c49HoleCovered, c49OverlapsComponent, boardC49SeatOf, c49Position } from './c49BoardMount'
+import { boardProfileIssue, boardProfilePinsMm, getBenchBoardProfile } from './boardCircuitPins'
+import {getJ5R21Target,hasJ5R21} from './j5MeasurementContactsR21'
 
 export type GeometrySource = 'cad' | 'parametric' | 'unknown'
 export type ResolvedPartGeometry = {
@@ -25,8 +27,8 @@ export type CircuitRegistryEntry = ComponentDefinition & Partial<{
   geometrySource: 'cad' | 'parametric' | 'unknown'
 }>
 type MountGate = 'G2' | 'G4'
-type MountResult = { ok: true } | { ok: false; code: MountGate; reason: string }
-const mountFailure = (code: MountGate, reason: string): MountResult => ({ ok: false, code, reason })
+type MountResult = { ok: true } | { ok: false; code: MountGate; reason: string; obstruction?: 'wire-endpoint' }
+const mountFailure = (code: MountGate, reason: string, obstruction?: 'wire-endpoint'): MountResult => ({ ok: false, code, reason, ...(obstruction ? { obstruction } : {}) })
 
 const ROWS = 'abcdefghij'
 const ROTATIONS = [0, 90, 180, 270]
@@ -92,6 +94,12 @@ export function resolvePartGeometry(type: string, lessonId = 'blink', registry: 
     geometrySource: override?.geometrySource ?? (model.kind === 'source-cad-mesh' ? 'cad' : model.kind === 'parametric-mesh' ? 'parametric' : 'unknown'),
     mount: override?.mount ?? model.mount,
   }
+}
+
+/** Exact selected-board geometry; legacy lesson documents keep their original aliases. */
+export function resolveCircuitPartGeometry(part: CircuitPartV2, lessonId = 'blink', registry: readonly CircuitRegistryEntry[] = componentRegistry): ResolvedPartGeometry | null {
+  if (part.type === 'board' && part.boardProfile) return { legsMm: [], pinsMm: boardProfilePinsMm(part.boardProfile), geometrySource: getBenchBoardProfile(part.boardProfile.boardId)?.geometrySource ?? 'unknown', mount: 'bench' }
+  return resolvePartGeometry(part.type, lessonId, registry)
 }
 
 /** R2C measures DIP orientation along the board length. The KiCad mesh runs along its local Z axis. */
@@ -185,7 +193,11 @@ export function canMount(part: CircuitPartV2, mount: CircuitMountV2, doc: Circui
     for (const wire of Array.isArray(doc.wires) ? doc.wires : []) {
       for (const endpoint of [wire?.from, wire?.to]) {
         if (endpoint?.kind === 'pin' && endpoint.partId === part.id) {
-          return mountFailure('G4', 'Board đang có dây trên đầu chân trực tiếp. Tháo dây đó trước, rồi nối qua hàng lỗ trống sau khi cắm.')
+          const profile=part.boardProfile
+          // R21 solder lands are independent of the main headers seated below the board.
+          const solderPad=profile&&profile.boardId===c49Position(seat).boardId&&!boardProfileIssue(profile)&&hasJ5R21(profile.boardId,profile)
+            &&getJ5R21Target(profile.boardId)?.contacts.some(contact=>contact.id===endpoint.pinId)
+          if(!solderPad)return mountFailure('G4', 'Board đang có dây trên đầu chân trực tiếp. Tháo dây đó trước, rồi nối qua hàng lỗ trống sau khi cắm.')
         }
         const hole = endpoint?.kind === 'hole' && parseHole(endpoint.holeId, spec)
         if (hole && hole.kind === 'grid' && c49HoleCovered(seat, hole)) {
@@ -219,6 +231,7 @@ export function canMount(part: CircuitPartV2, mount: CircuitMountV2, doc: Circui
     const used = occupancy(doc, doc.lessonId, registry)
     for (const key of keys) {
       if (used[key]?.legs.some(leg => leg.partId !== part.id)) return mountFailure('G4', `Lỗ ${key} đã có chân linh kiện khác.`)
+      if (used[key]?.wireEndpoints.length) return mountFailure('G4', `Lỗ ${key} đã có đầu dây. Chọn lỗ trống cùng dải hoặc dời dây trước.`, 'wire-endpoint')
     }
     return { ok: true }
   }

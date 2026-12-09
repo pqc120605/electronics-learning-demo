@@ -1,0 +1,886 @@
+{
+  "id": "MM-NANO-EVERY-UART-UPDI-SOT363-R32",
+  "revision": "R32",
+  "state": "proposal",
+  "scope": "local",
+  "capabilities": [
+    "CAT-01",
+    "CAT-02",
+    "WRK-06",
+    "WRK-07"
+  ],
+  "board": "Arduino Nano Every ABX00028 · NANOEveryV4.0",
+  "evidence": {
+    "path": ".tmp/agent-checks/nanoevery-sot363-clearance-r32.json",
+    "sha256": "fa46a30ee036ee088b86d2a27d1cce65a689d79df45cc78cea891427ddcf90a1"
+  },
+  "lockedInputs": [
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/nano-every-cad.zip",
+      "sha256": "677b2a708410b5ba54c226dd5ab043b4333cf5f634ef4e0362fbfbabeb76b222"
+    },
+    {
+      "path": ".tmp/agent-checks/nanoevery-bom-evidence/report.json",
+      "sha256": "a8117b14156ff791ebff9c50c69692af2d00444018017e1c3cb4dde32e0d6ffc"
+    },
+    {
+      "path": ".tmp/agent-checks/nanoevery-source-ipc.txt",
+      "sha256": "cb365ac11f61af48855a2958f5fecd68cdacae4af62d6256a6141452ac7fb812"
+    },
+    {
+      "path": "src/data/nanoEverySourceInspectionR25.json",
+      "sha256": "0c7c324e578f2a0d7531f272008b86f6b3e74df8891bebc84bf9f2e4f03995fb"
+    },
+    {
+      "path": "public/models/board-catalog-remaining-1/arduino-nano-every.glb",
+      "sha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a"
+    },
+    {
+      "path": "public/models/nanoevery-c190-reference-r30.glb",
+      "sha256": "4553fe164e948ddb1afdadc90dcbbb1f1285f9acd8e633cd2e3c69e3a82b9a06"
+    },
+    {
+      "path": "public/board-reference/topview/arduino-nano-every.png",
+      "sha256": "eecf410c6212caed919225609f196a2f0f62b676ad388f569c30d1aed148f0d4"
+    },
+    {
+      "path": "public/models/nanoevery-testpoints-r26.glb",
+      "sha256": "d0c618a47569f86eb0846776030f5917bae7385eff89536bb7e182dd3ff578e2"
+    }
+  ],
+  "publicSource": {
+    "arduino": "https://docs.arduino.cc/resources/schematics/ABX00028-schematics.pdf",
+    "datasheet": "https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf#page=11",
+    "package": "https://assets.nexperia.com/documents/package-information/SOT363.pdf#page=2",
+    "r16": "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L#page=4",
+    "step": {
+      "url": "https://assets.nexperia.com/documents/design-support/SOT363.step",
+      "status": "NOT_RUN",
+      "reason": "Manufacturer server denied the transfer; exact STEP surfaces unavailable."
+    }
+  },
+  "placement": {
+    "boardSurfaceYmm": 1.6,
+    "axes": "[U,height,W] in mm. local y=0 is the existing top surface. Transform per part without changing PCB/display registration.",
+    "parts": [
+      {
+        "reference": "Q1",
+        "featureId": "model-q1",
+        "manufacturerMPN": "BSS138PS,115",
+        "packageName": "SOT363 (SC-88)",
+        "centreXzMm": [
+          16.81,
+          3.11
+        ],
+        "axisU": [
+          0.706259,
+          -0.707953
+        ],
+        "axisW": [
+          0.707953,
+          0.706259
+        ],
+        "envelopeUHeightWMm": [
+          2,
+          0.95,
+          2.1
+        ],
+        "role": "MOSFET kênh N kép ở các nhánh UART TX/RX giữa ATSAMD11D14A và ATmega4809. Tên net chính xác theo IPC.",
+        "pads": [
+          {
+            "number": "1",
+            "net": "TX_D11"
+          },
+          {
+            "number": "2",
+            "net": "+3V3"
+          },
+          {
+            "number": "3",
+            "net": "TX0"
+          },
+          {
+            "number": "4",
+            "net": "RX_D11"
+          },
+          {
+            "number": "5",
+            "net": "+3V3"
+          },
+          {
+            "number": "6",
+            "net": "RX0"
+          }
+        ],
+        "generatorPrimitives": [
+          {
+            "name": "Thân",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.515,
+              0
+            ],
+            "sizeMm": [
+              2,
+              0.87,
+              1.25
+            ],
+            "srgb": "#303134"
+          },
+          {
+            "name": "Dấu chân 1",
+            "shape": "cylinderY24",
+            "centreMm": [
+              -0.73,
+              0.947,
+              0.37
+            ],
+            "sizeMm": [
+              0.18,
+              0.006,
+              0.18
+            ],
+            "srgb": "#c4c6c8"
+          },
+          {
+            "name": "Chân 1 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.29,
+              0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 1 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.195,
+              0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 1 · đáy",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.075,
+              0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 2 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.29,
+              0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 2 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.195,
+              0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 2 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.075,
+              0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 3 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.29,
+              0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 3 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.195,
+              0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 3 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.075,
+              0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 4 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.29,
+              -0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 4 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.195,
+              -0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 4 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.075,
+              -0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 5 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.29,
+              -0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 5 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.195,
+              -0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 5 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.075,
+              -0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 6 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.29,
+              -0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 6 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.195,
+              -0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 6 · đáy",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.075,
+              -0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          }
+        ]
+      },
+      {
+        "reference": "Q2",
+        "featureId": "model-q2",
+        "manufacturerMPN": "BSS138PS,115",
+        "packageName": "SOT363 (SC-88)",
+        "centreXzMm": [
+          16.81,
+          -3.11
+        ],
+        "axisU": [
+          -0.706259,
+          -0.707953
+        ],
+        "axisW": [
+          0.707953,
+          -0.706259
+        ],
+        "envelopeUHeightWMm": [
+          2,
+          0.95,
+          2.1
+        ],
+        "role": "MOSFET kênh N kép ở nhánh TX_UPDI/UPDI. Giữ nguyên các pad 3/4/5 không có tên net trong IPC.",
+        "pads": [
+          {
+            "number": "1",
+            "net": "TX_UPDI"
+          },
+          {
+            "number": "2",
+            "net": "+3V3"
+          },
+          {
+            "number": "3",
+            "net": null
+          },
+          {
+            "number": "4",
+            "net": null
+          },
+          {
+            "number": "5",
+            "net": null
+          },
+          {
+            "number": "6",
+            "net": "UPDI"
+          }
+        ],
+        "generatorPrimitives": [
+          {
+            "name": "Thân",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.515,
+              0
+            ],
+            "sizeMm": [
+              2,
+              0.87,
+              1.25
+            ],
+            "srgb": "#303134"
+          },
+          {
+            "name": "Dấu chân 1",
+            "shape": "cylinderY24",
+            "centreMm": [
+              -0.73,
+              0.947,
+              0.37
+            ],
+            "sizeMm": [
+              0.18,
+              0.006,
+              0.18
+            ],
+            "srgb": "#c4c6c8"
+          },
+          {
+            "name": "Chân 1 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.29,
+              0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 1 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.195,
+              0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 1 · đáy",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.075,
+              0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 2 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.29,
+              0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 2 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.195,
+              0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 2 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.075,
+              0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 3 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.29,
+              0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 3 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.195,
+              0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 3 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.075,
+              0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 4 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.29,
+              -0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 4 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.195,
+              -0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 4 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0.65,
+              0.075,
+              -0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 5 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.29,
+              -0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 5 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.195,
+              -0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 5 · đáy",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.075,
+              -0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 6 · phần trên",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.29,
+              -0.71
+            ],
+            "sizeMm": [
+              0.25,
+              0.12,
+              0.23
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 6 · đoạn gập",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.195,
+              -0.82
+            ],
+            "sizeMm": [
+              0.25,
+              0.21,
+              0.11
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Chân 6 · đáy",
+            "shape": "box",
+            "centreMm": [
+              -0.65,
+              0.075,
+              -0.925
+            ],
+            "sizeMm": [
+              0.25,
+              0.15,
+              0.25
+            ],
+            "srgb": "#aeb2b8"
+          }
+        ]
+      },
+      {
+        "reference": "R16",
+        "featureId": "model-r16",
+        "manufacturerMPN": "RC0402FR-074K7L",
+        "packageName": "0402 (1005 metric)",
+        "centreXzMm": [
+          16.25,
+          5.08
+        ],
+        "axisU": [
+          0.707107,
+          0.707107
+        ],
+        "axisW": [
+          -0.707107,
+          0.707107
+        ],
+        "envelopeUHeightWMm": [
+          1,
+          0.35,
+          0.5
+        ],
+        "role": "Điện trở 4,7 kΩ kéo nhánh TX_D11 lên +3V3 theo IPC. Giữ nguyên vị trí MNT và căn trục dài theo hai pad IPC.",
+        "pads": [
+          {
+            "number": "1",
+            "net": "TX_D11"
+          },
+          {
+            "number": "2",
+            "net": "+3V3"
+          }
+        ],
+        "generatorPrimitives": [
+          {
+            "name": "Thân gốm và lớp phủ",
+            "shape": "box",
+            "centreMm": [
+              0,
+              0.175,
+              0
+            ],
+            "sizeMm": [
+              0.6,
+              0.35,
+              0.5
+            ],
+            "srgb": "#39383b"
+          },
+          {
+            "name": "Đầu 1 tham chiếu IPC",
+            "shape": "box",
+            "centreMm": [
+              -0.4,
+              0.175,
+              0
+            ],
+            "sizeMm": [
+              0.2,
+              0.35,
+              0.5
+            ],
+            "srgb": "#aeb2b8"
+          },
+          {
+            "name": "Đầu 2 tham chiếu IPC",
+            "shape": "box",
+            "centreMm": [
+              0.4,
+              0.175,
+              0
+            ],
+            "sizeMm": [
+              0.2,
+              0.35,
+              0.5
+            ],
+            "srgb": "#aeb2b8"
+          }
+        ]
+      }
+    ],
+    "convention": "Independently authored reference shapes. Boxes and simplified gull-wing segments approximate appearance; colors, standoff and pin-dot material are visualization choices. No vendor STEP included and no as-built implication.",
+    "removeOldFromDisplay": [
+      {
+        "reference": "R16",
+        "featureId": "model-r16",
+        "sourceNode": "SMT",
+        "materialIndices": [
+          250,
+          251,
+          252
+        ],
+        "retain": "Replace with the newly oriented reference body, same feature ID and pad/net data."
+      },
+      {
+        "reference": "R20",
+        "featureId": "model-r20",
+        "sourceNode": "SMT",
+        "materialIndices": [
+          262,
+          263,
+          264
+        ],
+        "retain": "DNP. Keep footprint and both IPC pad/net rows available for lookup, without a fitted body."
+      }
+    ]
+  },
+  "rendering": "Apply to exact version-locked display geometry after verification. Keep original GLB and original parsed geometry for fallback and R26 proof. Update the top-down image from the same filtered display geometry in the existing board coordinate frame; keep original PNG and projection for fallback. Use source footprint and list for R20 without a fabricated body. Keep R30 and any separately approved R31 overlay.",
+  "preservation": "Keep all 38 current Nano Every selectable contact IDs, saved profiles, original pin and terminal data, wire positions/identity, draft formats and all board-level electrical behavior. Keep all exact source pad/net rows, including R20. Scope is inspection only; IC1 and any board-level schematic/firmware/runtime changes stay outside this configuration.",
+  "acceptance": [
+    "Recheck proposal SHA, source SHAs, original node/material ownership, pad order and relative orientation before build.",
+    "Remove exactly the six listed display batches in two groups and add three reference bodies. If any locked input fails, fall back to the earlier valid source display with accurate status.",
+    "Verify the model bounds and 2D projection orientation, no unintended overlap at nominal placement, stable feature IDs, name/function and pad/net visibility in Bàn lắp and Thư viện.",
+    "Chrome local at 375/1440 px for hover, direct pick/tap, keyboard, close-up, R20 lookup and cross-view selection. Recheck R26 proof, prior draft/wires, R30 overlay and local build."
+  ]
+}

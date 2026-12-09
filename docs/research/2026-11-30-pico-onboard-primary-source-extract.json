@@ -1,0 +1,1786 @@
+{
+  "at": "2026-11-30T14:10:03.377973+00:00",
+  "scope": "Read-only original BOM cell values and schematic text; no workbook changes, formula evaluation, model generation or new hardware assignments",
+  "sources": [
+    {
+      "path": "assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx",
+      "sha256": "7ad41b0ef9d00272bda2e81b98c3dd109f5b01ca60f354378b7e4fbd3962a0f6"
+    },
+    {
+      "path": "assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf",
+      "sha256": "e953cefe8fea17870a45cd1937706e19b9689b2d75a1d3432783cf017b002300"
+    }
+  ],
+  "sheets": [
+    {
+      "name": "BOM",
+      "rows": [
+        {
+          "row": "1",
+          "cells": [
+            {
+              "cell": "A1",
+              "value": "Item",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B1",
+              "value": "QTY",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C1",
+              "value": "Reference",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D1",
+              "value": "Part",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E1",
+              "value": "Voltage",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "F1",
+              "value": "Current",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G1",
+              "value": "Power",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H1",
+              "value": "Material",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I1",
+              "value": "Size",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J1",
+              "value": "Tolerance",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K1",
+              "value": "Tempco",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "L1",
+              "value": "Dielectric",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "M1",
+              "value": "Frequency",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N1",
+              "value": "Package",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O1",
+              "value": "Manufacturer",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P1",
+              "value": "Manuf. Part No",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q1",
+              "value": "Description",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "2",
+          "cells": [
+            {
+              "cell": "A2",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B2",
+              "value": "2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C2",
+              "value": "C1,C2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D2",
+              "value": "47u",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E2",
+              "value": "6.3V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H2",
+              "value": "Ceramic",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I2",
+              "value": "2.0x1.25x1.25mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J2",
+              "value": "0.2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K2",
+              "value": "X5R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "L2",
+              "value": "X5R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N2",
+              "value": "M2012",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O2",
+              "value": "Murata",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P2",
+              "value": "GRM21BR60J476ME01L",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q2",
+              "value": "Capacitor, MLCC, 47u, M2012, 6.3V, 20%, X5R",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "3",
+          "cells": [
+            {
+              "cell": "A3",
+              "value": "2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B3",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C3",
+              "value": "C3",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D3",
+              "value": "1n",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E3",
+              "value": "25V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H3",
+              "value": "Ceramic",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I3",
+              "value": "0.6x0.3x0.3mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J3",
+              "value": "0.1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K3",
+              "value": "X7R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "L3",
+              "value": "X7R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N3",
+              "value": "M0603",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O3",
+              "value": "Murata",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P3",
+              "value": "GRM033R71E102KA01D",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q3",
+              "value": "Capacitor, MLCC, 1n, M0603, 25V, 10%, X7R",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "4",
+          "cells": [
+            {
+              "cell": "A4",
+              "value": "3",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B4",
+              "value": "9",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C4",
+              "value": "C4,C5,C6,C7,C8,C9,C10,C11,C15",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D4",
+              "value": "100n",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E4",
+              "value": "6.3V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H4",
+              "value": "Ceramic",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I4",
+              "value": "0.6x0.3x0.3mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J4",
+              "value": "0.1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K4",
+              "value": "X5R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "L4",
+              "value": "X5R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N4",
+              "value": "M0603",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O4",
+              "value": "Murata",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P4",
+              "value": "GRM033R60J104KE19D",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q4",
+              "value": "Capacitor, MLCC, 100n, M0603, 6.3V, 10%, X5R",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "5",
+          "cells": [
+            {
+              "cell": "A5",
+              "value": "4",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B5",
+              "value": "4",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C5",
+              "value": "C12,C13,C14,C18",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D5",
+              "value": "2u2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E5",
+              "value": "6.3V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H5",
+              "value": "Ceramic",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I5",
+              "value": "1.0x0.5x0.5mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J5",
+              "value": "0.2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K5",
+              "value": "X5R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "L5",
+              "value": "X5R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N5",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O5",
+              "value": "Murata",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P5",
+              "value": "GRM155R60J225ME01D",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q5",
+              "value": "Capacitor, MLCC, 2u2, M1005, 6.3V, 20%, X5R",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "6",
+          "cells": [
+            {
+              "cell": "A6",
+              "value": "5",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B6",
+              "value": "2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C6",
+              "value": "C16,C17",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D6",
+              "value": "15p",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E6",
+              "value": "25V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H6",
+              "value": "Ceramic",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I6",
+              "value": "0.6x0.3x0.3mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J6",
+              "value": "0.05",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K6",
+              "value": "C0G",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "L6",
+              "value": "C0G",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N6",
+              "value": "M0603",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O6",
+              "value": "Murata",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P6",
+              "value": "GRM0335C1E150JA01D",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q6",
+              "value": "Capacitor, MLCC, 15p, M0603, 25V, 5%, C0G",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "7",
+          "cells": [
+            {
+              "cell": "A7",
+              "value": "6",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B7",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C7",
+              "value": "D1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D7",
+              "value": "MBR120VLSFT1G",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "F7",
+              "value": "1A",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I7",
+              "value": "4.2x1.65x0.95mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N7",
+              "value": "SOD-123FL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O7",
+              "value": "OnSemi",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P7",
+              "value": "MBR120VLSFT1G",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q7",
+              "value": "Diode, Schottky, 20V, 300mV@1A, 1A avg, SOD-123FL",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "8",
+          "cells": [
+            {
+              "cell": "A8",
+              "value": "7",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B8",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C8",
+              "value": "D2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D8",
+              "value": "Green",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "F8",
+              "value": "20mA max",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I8",
+              "value": "1.6x1.15x0.55mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O8",
+              "value": "Avago",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P8",
+              "value": "QSME-C194",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q8",
+              "value": "LED, SMT, Green, M1608",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "9",
+          "cells": [
+            {
+              "cell": "A9",
+              "value": "8",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B9",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C9",
+              "value": "J0",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D9",
+              "value": "CON_PICO_40W",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q9",
+              "value": "NOT FITTED",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "10",
+          "cells": [
+            {
+              "cell": "A10",
+              "value": "9",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B10",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C10",
+              "value": "J1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D10",
+              "value": "690-005-298-486",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O10",
+              "value": "EDAC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P10",
+              "value": "690-005-298-486",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q10",
+              "value": "Socket, uUSB, B, RA, PTH/SMT",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "11",
+          "cells": [
+            {
+              "cell": "A11",
+              "value": "10",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B11",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C11",
+              "value": "J2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D11",
+              "value": "CON_PICO_3W",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q11",
+              "value": "NOT FITTED",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "12",
+          "cells": [
+            {
+              "cell": "A12",
+              "value": "11",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B12",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C12",
+              "value": "L1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D12",
+              "value": "2u2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I12",
+              "value": "2.5x2x1.2mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J12",
+              "value": "0.2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N12",
+              "value": "M2520",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O12",
+              "value": "Bourns",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P12",
+              "value": "SRN2512-2R2M",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q12",
+              "value": "Inductor, SMT, 2520, 2u2, IRMS=2.3A, ISAT=2.7A, DCR=0.102R",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "13",
+          "cells": [
+            {
+              "cell": "A13",
+              "value": "12",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B13",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C13",
+              "value": "Q1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D13",
+              "value": "DMG1012T",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "F13",
+              "value": "450mA",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G13",
+              "value": "0.28W",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N13",
+              "value": "SOT523",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O13",
+              "value": "Diodes Inc.",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P13",
+              "value": "DMG1012T",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q13",
+              "value": "Mosfet, N, SOT523, Vt=1V, Vgs=6V, Vds=20V, 450mA, 280mW",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "14",
+          "cells": [
+            {
+              "cell": "A14",
+              "value": "13",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B14",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C14",
+              "value": "R1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D14",
+              "value": "10K",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E14",
+              "value": "50V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G14",
+              "value": "63mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H14",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I14",
+              "value": "1x0.5x0.35mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J14",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K14",
+              "value": "100ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N14",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O14",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P14",
+              "value": "RC0402FR-0710KL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q14",
+              "value": "Resistor, Chip, 10K, M1005, 63mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "15",
+          "cells": [
+            {
+              "cell": "A15",
+              "value": "14",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B15",
+              "value": "3",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C15",
+              "value": "R2,R6,R8",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D15",
+              "value": "100K",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E15",
+              "value": "50V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G15",
+              "value": "63mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H15",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I15",
+              "value": "1x0.5x0.35mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J15",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K15",
+              "value": "100ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N15",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O15",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P15",
+              "value": "RC0402FR-07100KL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q15",
+              "value": "Resistor, Chip, 100K, M1005, 63mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "16",
+          "cells": [
+            {
+              "cell": "A16",
+              "value": "15",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B16",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C16",
+              "value": "R3",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D16",
+              "value": "470R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E16",
+              "value": "50V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G16",
+              "value": "63mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H16",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I16",
+              "value": "1x0.5x0.35mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J16",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K16",
+              "value": "100ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N16",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O16",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P16",
+              "value": "RC0402FR-07470RL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q16",
+              "value": "Resistor, Chip, 470R, M1005, 63mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "17",
+          "cells": [
+            {
+              "cell": "A17",
+              "value": "16",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B17",
+              "value": "2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C17",
+              "value": "R4,R15",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N17",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q17",
+              "value": "Resistor, Chip, M1005, NOT FITTED",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "18",
+          "cells": [
+            {
+              "cell": "A18",
+              "value": "17",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B18",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C18",
+              "value": "R5",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D18",
+              "value": "200K",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E18",
+              "value": "50V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G18",
+              "value": "63mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H18",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I18",
+              "value": "1x0.5x0.35mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J18",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K18",
+              "value": "100ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N18",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O18",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P18",
+              "value": "RC0402FR-07200KL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q18",
+              "value": "Resistor, Chip, 200K, M1005, 63mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "19",
+          "cells": [
+            {
+              "cell": "A19",
+              "value": "18",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B19",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C19",
+              "value": "R7",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D19",
+              "value": "200R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E19",
+              "value": "75V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G19",
+              "value": "100mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H19",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I19",
+              "value": "1.6x0.8x0.45mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J19",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K19",
+              "value": "100ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N19",
+              "value": "M1608",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O19",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P19",
+              "value": "RC0603FR-07200RL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q19",
+              "value": "Resistor, Chip, 200R, M1608, 100mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "20",
+          "cells": [
+            {
+              "cell": "A20",
+              "value": "19",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B20",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C20",
+              "value": "R9",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D20",
+              "value": "1R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E20",
+              "value": "50V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G20",
+              "value": "63mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H20",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I20",
+              "value": "1x0.5x0.35mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J20",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K20",
+              "value": "200ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N20",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O20",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P20",
+              "value": "RC0402FR-071RL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q20",
+              "value": "Resistor, Chip, 1R, M1005, 63mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "21",
+          "cells": [
+            {
+              "cell": "A21",
+              "value": "20",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B21",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C21",
+              "value": "R10",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D21",
+              "value": "5K6",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E21",
+              "value": "50V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G21",
+              "value": "63mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H21",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I21",
+              "value": "1x0.5x0.35mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J21",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K21",
+              "value": "100ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N21",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O21",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P21",
+              "value": "RC0402FR-075K6L",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q21",
+              "value": "Resistor, Chip, 5K6, M1005, 63mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "22",
+          "cells": [
+            {
+              "cell": "A22",
+              "value": "21",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B22",
+              "value": "2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C22",
+              "value": "R11,R14",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D22",
+              "value": "1K",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E22",
+              "value": "50V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G22",
+              "value": "63mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H22",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I22",
+              "value": "1x0.5x0.35mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J22",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K22",
+              "value": "100ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N22",
+              "value": "M1005",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O22",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P22",
+              "value": "RC0402FR-071KL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q22",
+              "value": "Resistor, Chip, 1K, M1005, 63mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "23",
+          "cells": [
+            {
+              "cell": "A23",
+              "value": "22",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B23",
+              "value": "2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C23",
+              "value": "R12,R13",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D23",
+              "value": "27R",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "E23",
+              "value": "25V",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "G23",
+              "value": "50mW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "H23",
+              "value": "Thick Film",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I23",
+              "value": "0.6x0.3x0.23mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "J23",
+              "value": "0.01",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K23",
+              "value": "200ppm/degC",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N23",
+              "value": "M0603",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O23",
+              "value": "Yageo",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P23",
+              "value": "RC0201FR-0727RL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q23",
+              "value": "Resistor, Chip, 27R, M0603, 50mW, 1%",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "24",
+          "cells": [
+            {
+              "cell": "A24",
+              "value": "23",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B24",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C24",
+              "value": "SW1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D24",
+              "value": "TP-1221U-K9K5325",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O24",
+              "value": "Toneparts",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P24",
+              "value": "TP-1221U-K9K5325",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q24",
+              "value": "Tact switch 4.2x3.4mm",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "25",
+          "cells": [
+            {
+              "cell": "A25",
+              "value": "24",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B25",
+              "value": "6",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C25",
+              "value": "TP1,TP2,TP3,TP4,TP5,TP6",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q25",
+              "value": "NOT FITTED",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "26",
+          "cells": [
+            {
+              "cell": "A26",
+              "value": "25",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B26",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C26",
+              "value": "U1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D26",
+              "value": "RP2040",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I26",
+              "value": "7x7mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N26",
+              "value": "7x7 QFN",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O26",
+              "value": "Raspberry Pi",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P26",
+              "value": "RP2040",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q26",
+              "value": "Microcontroller, Dual M0+",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "27",
+          "cells": [
+            {
+              "cell": "A27",
+              "value": "26",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B27",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C27",
+              "value": "U2",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D27",
+              "value": "RT6150B-33GQW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I27",
+              "value": "2.5x2.5x0.8mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "M27",
+              "value": "1MHz",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N27",
+              "value": "WDFN-10 2.5x2.5",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O27",
+              "value": "Richtek",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P27",
+              "value": "RT6150B-33GQW",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q27",
+              "value": "SMPS, 1MHz, 800mA, Buck-Boost, Vin=1.8-5.5, Vout=3V3",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "28",
+          "cells": [
+            {
+              "cell": "A28",
+              "value": "27",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B28",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C28",
+              "value": "U3",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D28",
+              "value": "W25Q16JVUXIQ",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "N28",
+              "value": "USON_2x3mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O28",
+              "value": "Winbond",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P28",
+              "value": "W25Q16JVUXIQ",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q28",
+              "value": "Serial NOR Flash, QSPI, 16MBit, 8-pin USON 2x3mm 133MHz",
+              "formulaNotEvaluated": false
+            }
+          ]
+        },
+        {
+          "row": "29",
+          "cells": [
+            {
+              "cell": "A29",
+              "value": "28",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "B29",
+              "value": "1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "C29",
+              "value": "X1",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "D29",
+              "value": "12MHz",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "I29",
+              "value": "3.2x2.5x0.6mm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "K29",
+              "value": "30ppm",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "M29",
+              "value": "12MHz",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "O29",
+              "value": "AEL",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "P29",
+              "value": "X12M000000S096",
+              "formulaNotEvaluated": false
+            },
+            {
+              "cell": "Q29",
+              "value": "Xtal, SMT, 3.2x2.5mm, 30ppm, 50R, Fundamental, 10p load, 12MHz",
+              "formulaNotEvaluated": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schematicPages": [
+    {
+      "page": 1,
+      "text": "5\n5\n4\n4\n3\n3\n2\n2\n1\n1\nD D\nC C\nB B\nA A\nADC current = ~150uA\nFor best performance use\nexternal 3.0V shunt ref\n(e.g. LM4040)\nFor lower offset (at expense\nof noise) connect VREF to\n3V3 with lower resistance\nADC GPIO pins have diode to VDDIO (other GPIO do not)\nFET stops leakage through ADC3 pin diode into 3V3 net \nwhen 3V3 supply is off (VSYS present but 3V3_EN low)\nDEBUG\nAGND\nBOOTSEL\nDisable Flash boot\n(forces USB boot)\nLED\nPS=0: PFM mode (default, best efficiency)\nPS=1: PWM mode (improved ripple but much\n        worse efficiency at light loads)\nD1\nD2\nD3\nVBUS VSYS 3V3\n1V1\n3V3\n3V3\n3V3 1V1\n3V3\n1V1\n3V3\nVBUS VSYS\nVSYS\n3V3\n3V3\n3V3\n3V3\n3V3\nTitle\nSize Ref Rev\nDate: Sheet of\nwww.raspberrypi.org\n© Raspberry Pi\nDrawn By\nRPI-PICO 3\nRaspberry Pi Pico\nA3\n1 1Friday, January 15, 2021\nJames Adams\n2020\nTitle\nSize Ref Rev\nDate: Sheet of\nwww.raspberrypi.org\n© Raspberry Pi\nDrawn By\nRPI-PICO 3\nRaspberry Pi Pico\nA3\n1 1Friday, January 15, 2021\nJames Adams\n2020\nTitle\nSize Ref Rev\nDate: Sheet of\nwww.raspberrypi.org\n© Raspberry Pi\nDrawn By\nRPI-PICO 3\nRaspberry Pi Pico\nA3\n1 1Friday, January 15, 2021\nJames Adams\n2020\nR5\n200K\n1%\nM1005\n63mW\nC18\n2u2\n6.3V\n20%\nM1005\nX5R\nSW1\nTP-1221U-K9K5325\n1 2\n3 4\nU2\nRT6150B-33GQW\nVOUT 1\nLX2 2\nGND 3\nLX1 4\nVIN5\nEN6\nPS7\nVINA8\nGND 9\nFB 10\nGND_PAD 11\nC17\n15p\n25V\n5%\nM0603\nC0G\nTP1\nR10\n5K6\n1%\nM1005\n63mW\nR2\n100K\n1%\nM1005\n63mW\nTP6\nC4\n100n\n6.3V\n10%\nM0603\nX5R\nL1\n2u2\nC7\n100n\n6.3V\n10%\nM0603\nX5R\nJ2\nCON_PICO_3W\n1\n2\n3\nC1\n47u\n6.3V\n20%\nM2012\nX5R\nR14\n1K\n1%\nM1005\n63mW\nC12\n2u2\n6.3V\n20%\nM1005\nX5R\nR3\n470R\n1%\nM1005\n63mW\nR11\n1K\n1%\nM1005\n63mW\nU1\nRP2040\nIOVDD1\nGPIO02\nGPIO13\nGPIO24\nGPIO35\nGPIO46\nGPIO57\nGPIO68\nGPIO79\nIOVDD10\nGPIO811\nGPIO912\nGPIO1013\nGPIO1114\nGPIO1215\nGPIO1316\nGPIO1417\nGPIO1518\nTESTEN19\nXIN20\nXOUT21\nIOVDD22\nDVDD23\nSWCLK24\nSWDIO25\nRUN26\nGPIO1627\nGPIO1728\nGPIO18 29GPIO19 30GPIO20 31GPIO21 32IOVDD 33GPIO22 34GPIO23 35GPIO24 36GPIO25 37GPIO26_ADC0 38GPIO27_ADC1 39GPIO28_ADC2 40GPIO29_ADC3 41IOVDD 42\nADC_AVDD 43VREG_VIN 44VREG_VOUT 45USB_DM 46USB_DP 47USB_VDD 48IOVDD 49DVDD 50QSPI_SD3 51QSPI_SCLK 52QSPI_SD0 53QSPI_SD2 54QSPI_SD1 55QSPI_SS 56\nGND57\nTP5\nC8\n100n\n6.3V\n10%\nM0603\nX5R\nC14\n2u2\n6.3V\n20%\nM1005\nX5R\nD2\nGreen\nR4\nNO-FIT\ntolerance\nM1005\npower\nQ1\nDMG1012T\n3\n1\n2\nR8\n100K\n1%\nM1005\n63mW\nR15\nNO-FIT\ntolerance\nM1005\npower\nTP4\nC11\n100n\n6.3V\n10%\nM0603\nX5R\nC2\n47u\n6.3V\n20%\nM2012\nX5R\nD1\nMBR120VLSFT1G\n2 1\nX1\n12MHz\n2\n1\n4\n3\nC5\n100n\n6.3V\n10%\nM0603\nX5R\nR12\n27R\n1%\nM0603\n50mW\nJ0\nCON_PICO_40W\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n40\n39\n38\n37\n36\n35\n34\n33\n32\n31\n30\n29\n28\n27\n26\n25\n24\n23\n22\n21\nC16\n15p\n25V\n5%\nM0603\nC0G\nC10\n100n\n6.3V\n10%\nM0603\nX5R\nC13\n2u2\n6.3V\n20%\nM1005\nX5R\nTP3\nU3\nW25Q16JVUXIQ\nCS 1\nDO_IO1 2\nWP_IO2 3\nGND4\nDI_IO0 5CLK 6\nHOLD_IO3 7\nVCC8\nPAD9\nC15\n100n\n6.3V\n10%\nM0603\nX5R\nJ1\n690-005-298-486\n1\n2\n3\n4\n5\n6\n7\n8\n9\nC3\n1n\n25V\n10%\nM0603\nX7R\nR13\n27R\n1%\nM0603\n50mW\nC9\n100n\n6.3V\n10%\nM0603\nX5R\nR7\n200R\n1%\nM1608\n100mW\nTP2\nR1\n10K\n1%\nM1005\n63mW\nR6\n100K\n1%\nM1005\n63mW\nR9\n1R\n1%\nM1005\n63mW\nC6\n100n\n6.3V\n10%\nM0603\nX5R\nUSB_DM\nUSB_DP\nGPIO0\nGPIO1\nGPIO2\nGPIO3\nGPIO4\nGPIO5\nGPIO6\nGPIO7\nGPIO8\nGPIO9\nGPIO10\nGPIO11\nGPIO12\nGPIO13\nGPIO14\nGPIO16\nGPIO17\nGPIO18\nGPIO19\nGPIO20\nGPIO21\nGPIO22\nGPIO23\nGPIO24\nGPIO25\nGPIO26_ADC0\nGPIO27_ADC1\nGPIO28_ADC2\nGPIO29_ADC3\nUSB_DMX\nUSB_DPX\nQSPI_SD3\nQSPI_SCLK\nQSPI_SD0\nQSPI_SD2\nQSPI_SD1\nQSPI_SS\nXIN\nXOUT\nQSPI_SS\nQSPI_SCLK\nQSPI_SD0\nQSPI_SD1\nQSPI_SD2\nQSPI_SD3\nGPIO14\nGPIO15\nGPIO0\nGPIO1\nGPIO2\nGPIO3\nGPIO4\nGPIO5\nGPIO6\nGPIO7\nGPIO8\nGPIO9\nGPIO10\nGPIO11\nGPIO12\nGPIO13\nGPIO25\nGPIO21\nGPIO20\nGPIO19\nGPIO18\nGPIO17\nGPIO16\nGPIO22\nADC_AVDD\nGPIO15\nRUN\nSWCLK\nSWDIO\nADC_VREF\nSWCLK\nSWDIO\n3V3_EN\nGPIO29_ADC3\nUSB_DP\nUSB_DM\nADC_VREF\nGPIO28_ADC2\nGPIO27_ADC1\nGPIO26_ADC0\nRUN\n3V3_EN\nGPIO24\nXIN XOUT\nXR\nGPIO23"
+    }
+  ],
+  "limits": [
+    "Official source revisions must be matched to the existing STEP and rendered nodes before role mapping.",
+    "BOM membership alone does not identify a rendered mesh, placement or physical fitted part."
+  ]
+}

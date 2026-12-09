@@ -1,0 +1,458 @@
+{
+  "at": "2026-11-30T14:15:44.674Z",
+  "scope": "Numeric read-only identity crosswalk for existing PicoR3 source bodies; no app data, geometry, pins/net bindings, firmware or workbook changes",
+  "sources": [
+    {
+      "path": "src/data/board-components/raspberry-pi-pico.json",
+      "sha256": "40773d66f86690d6f164d35575381127c73be2beabe7411343498fbbbbff6e61"
+    },
+    {
+      "path": "docs/research/2026-11-30-pico-component-candidate-crosswalk.json",
+      "sha256": "31b9e6c7b6129bb590a51894e0ddf526f11581d16ff81b8baf05610a8dbc6d85"
+    },
+    {
+      "path": "docs/research/2026-11-30-pico-onboard-primary-source-extract.json",
+      "sha256": "ec66e68e7111fef96a8a9127b0b6fb2b60a33143e2cd7205d98b9b21546b1071"
+    },
+    {
+      "path": "public/models/raspberry-pi-pico.glb",
+      "sha256": "aa1b6f4bb7b95187569451feb6f5d1f0ff4eb2b5ab42791d68a25c9e320f2671"
+    },
+    {
+      "path": "assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3a-PUBLIC.brd",
+      "sha256": "c9c6d1e95409b68b77501093ef42ea266d7f30025f907e4a962167e088bedebd"
+    }
+  ],
+  "matchedReferences": 8,
+  "matchedExistingGroups": 7,
+  "toleranceMm": 0.00001,
+  "maxObservedCenterResidualMm": 0.0000012455454481982566,
+  "identities": [
+    {
+      "reference": "D1",
+      "nodeName": "PICO_REF_ONSEMI",
+      "sourceBatchIndex": 0,
+      "existingFeatureId": "component-pico-ref-onsemi",
+      "sourcePcbPositionMm": [
+        16.5,
+        -44.4
+      ],
+      "renderedCenterMm": [
+        16.500000841915607,
+        0.9750000026542693,
+        -44.39999908208847
+      ],
+      "renderedEnvelopeMm": [
+        1.6499999910593033,
+        0.9499999578110874,
+        3.600001335144043
+      ],
+      "centerResidualMm": 0.0000012455454481982566,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "VSYS"
+        },
+        {
+          "number": "2",
+          "net": "VBUS"
+        }
+      ],
+      "manufacturer": "OnSemi",
+      "mpn": "MBR120VLSFT1G",
+      "value": "MBR120VLSFT1G",
+      "bomDescription": "Diode, Schottky, 20V, 300mV@1A, 1A avg, SOD-123FL",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C7",
+        "manufacturerCell": "O7",
+        "mpnCell": "P7",
+        "descriptionCell": "Q7"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    },
+    {
+      "reference": "L1",
+      "nodeName": "PICO_BOURNS",
+      "sourceBatchIndex": 0,
+      "existingFeatureId": "component-pico-bourns",
+      "sourcePcbPositionMm": [
+        16.5,
+        -40.1
+      ],
+      "renderedCenterMm": [
+        16.499999910593033,
+        1.100000023143366,
+        -40.09999893605709
+      ],
+      "renderedEnvelopeMm": [
+        2.0000003278255463,
+        1.1999999987892807,
+        2.5000013411045074
+      ],
+      "centerResidualMm": 0.000001067692897290612,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "N1248345"
+        },
+        {
+          "number": "2",
+          "net": "N1248352"
+        }
+      ],
+      "manufacturer": "Bourns",
+      "mpn": "SRN2512-2R2M",
+      "value": "2u2",
+      "bomDescription": "Inductor, SMT, 2520, 2u2, IRMS=2.3A, ISAT=2.7A, DCR=0.102R",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C12",
+        "manufacturerCell": "O12",
+        "mpnCell": "P12",
+        "descriptionCell": "Q12"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    },
+    {
+      "reference": "C1",
+      "nodeName": "PICO_MURATA",
+      "sourceBatchIndex": 0,
+      "existingFeatureId": "component-pico-murata",
+      "sourcePcbPositionMm": [
+        13.4,
+        -42.6
+      ],
+      "renderedCenterMm": [
+        13.400000054389238,
+        1.1250000388827175,
+        -42.6000002771616
+      ],
+      "renderedEnvelopeMm": [
+        1.9999993965029716,
+        1.2500000302679837,
+        1.250002533197403
+      ],
+      "centerResidualMm": 2.82447764980697e-7,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "VSYS"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "manufacturer": "Murata",
+      "mpn": "GRM21BR60J476ME01L",
+      "value": "47u",
+      "bomDescription": "Capacitor, MLCC, 47u, M2012, 6.3V, 20%, X5R",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C2",
+        "manufacturerCell": "O2",
+        "mpnCell": "P2",
+        "descriptionCell": "Q2"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    },
+    {
+      "reference": "C2",
+      "nodeName": "PICO_MURATA",
+      "sourceBatchIndex": 1,
+      "existingFeatureId": "component-pico-murata",
+      "sourcePcbPositionMm": [
+        13.4,
+        -37.6
+      ],
+      "renderedCenterMm": [
+        13.400000054389238,
+        1.1250000388827175,
+        -37.59999945759773
+      ],
+      "renderedEnvelopeMm": [
+        1.9999993965029716,
+        1.2500000302679837,
+        1.2499988079071045
+      ],
+      "centerResidualMm": 5.451223812076857e-7,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "3V3"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        }
+      ],
+      "manufacturer": "Murata",
+      "mpn": "GRM21BR60J476ME01L",
+      "value": "47u",
+      "bomDescription": "Capacitor, MLCC, 47u, M2012, 6.3V, 20%, X5R",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C2",
+        "manufacturerCell": "O2",
+        "mpnCell": "P2",
+        "descriptionCell": "Q2"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    },
+    {
+      "reference": "U2",
+      "nodeName": "PICO_RICHTEK",
+      "sourceBatchIndex": 0,
+      "existingFeatureId": "component-pico-richtek",
+      "sourcePcbPositionMm": [
+        13.4,
+        -40.1
+      ],
+      "renderedCenterMm": [
+        13.400000054389238,
+        0.8749999979045242,
+        -40.09999893605709
+      ],
+      "renderedEnvelopeMm": [
+        2.500000409781933,
+        0.7499999483115971,
+        2.5000013411045074
+      ],
+      "centerResidualMm": 0.0000010653322046939105,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "3V3"
+        },
+        {
+          "number": "2",
+          "net": "N1248352"
+        },
+        {
+          "number": "3",
+          "net": "GND"
+        },
+        {
+          "number": "4",
+          "net": "N1248345"
+        },
+        {
+          "number": "5",
+          "net": "VSYS"
+        },
+        {
+          "number": "6",
+          "net": "3V3_EN"
+        },
+        {
+          "number": "7",
+          "net": "GPIO23"
+        },
+        {
+          "number": "8",
+          "net": "VSYS"
+        },
+        {
+          "number": "9",
+          "net": "GND"
+        },
+        {
+          "number": "10",
+          "net": "3V3"
+        },
+        {
+          "number": "11",
+          "net": "GND"
+        }
+      ],
+      "manufacturer": "Richtek",
+      "mpn": "RT6150B-33GQW",
+      "value": "RT6150B-33GQW",
+      "bomDescription": "SMPS, 1MHz, 800mA, Buck-Boost, Vin=1.8-5.5, Vout=3V3",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C27",
+        "manufacturerCell": "O27",
+        "mpnCell": "P27",
+        "descriptionCell": "Q27"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    },
+    {
+      "reference": "Q1",
+      "nodeName": "PICO_DIODES",
+      "sourceBatchIndex": 0,
+      "existingFeatureId": "component-pico-diodes",
+      "sourcePcbPositionMm": [
+        16.9,
+        -32.7
+      ],
+      "renderedCenterMm": [
+        16.900000162422657,
+        0.9000000136438757,
+        -32.70000033080578
+      ],
+      "renderedEnvelopeMm": [
+        1.5999991446733475,
+        0.7999999797903001,
+        0.8000023663043976
+      ],
+      "centerResidualMm": 3.685289421247878e-7,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "3V3"
+        },
+        {
+          "number": "2",
+          "net": "GPIO29_ADC3"
+        },
+        {
+          "number": "3",
+          "net": "N1286133"
+        }
+      ],
+      "manufacturer": "Diodes Inc.",
+      "mpn": "DMG1012T",
+      "value": "DMG1012T",
+      "bomDescription": "Mosfet, N, SOT523, Vt=1V, Vgs=6V, Vds=20V, 450mA, 280mW",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C13",
+        "manufacturerCell": "O13",
+        "mpnCell": "P13",
+        "descriptionCell": "Q13"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    },
+    {
+      "reference": "X1",
+      "nodeName": "PICO_AEL",
+      "sourceBatchIndex": 0,
+      "existingFeatureId": "component-pico-ael",
+      "sourcePcbPositionMm": [
+        8.2,
+        -16.45
+      ],
+      "renderedCenterMm": [
+        8.200000040233135,
+        0.8000000088941306,
+        -16.44999999552965
+      ],
+      "renderedEnvelopeMm": [
+        3.200000151991844,
+        0.5999999702908099,
+        2.499999478459358
+      ],
+      "centerResidualMm": 4.0480726712457976e-8,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "XIN"
+        },
+        {
+          "number": "2",
+          "net": "GND"
+        },
+        {
+          "number": "3",
+          "net": "XR"
+        },
+        {
+          "number": "4",
+          "net": "GND"
+        }
+      ],
+      "manufacturer": "AEL",
+      "mpn": "X12M000000S096",
+      "value": "12MHz",
+      "bomDescription": "Xtal, SMT, 3.2x2.5mm, 30ppm, 50R, Fundamental, 10p load, 12MHz",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C29",
+        "manufacturerCell": "O29",
+        "mpnCell": "P29",
+        "descriptionCell": "Q29"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    },
+    {
+      "reference": "U3",
+      "nodeName": "PICO_WINBOND",
+      "sourceBatchIndex": 0,
+      "existingFeatureId": "component-pico-winbond",
+      "sourcePcbPositionMm": [
+        6.7,
+        -31.9
+      ],
+      "renderedCenterMm": [
+        6.700000027194619,
+        0.8000000088941306,
+        -31.89999982714653
+      ],
+      "renderedEnvelopeMm": [
+        1.999999862164259,
+        0.5999999702908099,
+        2.99999862909317
+      ],
+      "centerResidualMm": 1.7497962409963644e-7,
+      "padNets": [
+        {
+          "number": "1",
+          "net": "QSPI_SS"
+        },
+        {
+          "number": "2",
+          "net": "QSPI_SD1"
+        },
+        {
+          "number": "3",
+          "net": "QSPI_SD2"
+        },
+        {
+          "number": "4",
+          "net": "GND"
+        },
+        {
+          "number": "5",
+          "net": "QSPI_SD0"
+        },
+        {
+          "number": "6",
+          "net": "QSPI_SCLK"
+        },
+        {
+          "number": "7",
+          "net": "QSPI_SD3"
+        },
+        {
+          "number": "8",
+          "net": "3V3"
+        },
+        {
+          "number": "9",
+          "net": "Net_7"
+        }
+      ],
+      "manufacturer": "Winbond",
+      "mpn": "W25Q16JVUXIQ",
+      "value": "W25Q16JVUXIQ",
+      "bomDescription": "Serial NOR Flash, QSPI, 16MBit, 8-pin USON 2x3mm 133MHz",
+      "bomLocator": {
+        "sheet": "BOM",
+        "referenceCell": "C28",
+        "manufacturerCell": "O28",
+        "mpnCell": "P28",
+        "descriptionCell": "Q28"
+      },
+      "sourceMappingScope": "Existing source metadata only; not a new circuit pin assignment or real fitted-part observation"
+    }
+  ],
+  "limits": [
+    "PCB source R3a, STEP/BOM/schematic R3; source-level correspondence only, manufactured revision/fitted samples unverified.",
+    "D1 BOM bounding description4.2x1.65x0.95mm differs from serialized model3.6x1.65x0.95mm. U2 BOM height0.8mm differs from serialized0.75mm. Do not repair source or call nominal descriptions measured geometry.",
+    "C1/C2 are two source batches under one existing PICO_MURATA feature. Individual selection still requires an explicit source-preserving geometry-node naming contract; current analysis does not implement it.",
+    "Do not transfer this BOM to PicoW/Pico2/Pico2H or derive new power/SPI/boot behavior from descriptive roles."
+  ]
+}

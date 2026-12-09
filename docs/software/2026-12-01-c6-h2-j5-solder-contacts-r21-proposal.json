@@ -1,0 +1,496 @@
+{
+  "id": "MM-C6-H2-J5-SOLDER-CONTACTS-R21",
+  "revision": "R21",
+  "date": "2026-12-01",
+  "status": "proposal-awaiting-final-independent-review-and-exact-user-approval",
+  "capabilities": [
+    "CAT-01",
+    "CAT-02",
+    "WRK-06",
+    "WRK-07"
+  ],
+  "purpose": "Define four board-scoped J5 solder contacts, throughholes and copper lands for the existing C6/H2 reference models. Support the same endpoint identities in 2D and 3D, with persistent wire-side choices. Local only. This scope does not provide full connector/shunt bodies or internal-power emulation.",
+  "sources": [
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/c6-layout.pdf",
+      "sha256": "de37074086fb6d80111fc27bb63c2732015ee59d12074a9952d9c7c84f956266"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/c6-schematic.pdf",
+      "sha256": "ac01136198f286f11a3628e1ca39d22714aa6ce059cba85bd0c39e641c415a8a"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/h2-layout.pdf",
+      "sha256": "6e5c7b7d60b8a8fa7ecaa66bd6c7520b941d9c3d1fa35d1fae093e279f5b0a13"
+    },
+    {
+      "path": "docs/research/downloads/2026-11-26-catalog-remaining/h2-schematic.pdf",
+      "sha256": "92c2c27462d4f669746966ad572548c98f6e2581e9e113eabedc16861cf7e811"
+    },
+    {
+      "path": "public/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb",
+      "sha256": "ea5bd7c660861e1ffb91ca7d6cee5733f65bde0e48dbcb796ce5ac6717ee2d68"
+    },
+    {
+      "path": "public/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb",
+      "sha256": "4915ce24eeab5c8e9ede9a1752b92581544f2ceda264b233018d33049f3b1707"
+    }
+  ],
+  "researchEvidence": [
+    {
+      "path": ".tmp/agent-checks/j5-pdf-drawings-research.json",
+      "sha256": "c23e8f22cba8c498bac8583f919bada547ae95e84b5788ef203b3fcad22905b5"
+    },
+    {
+      "path": ".tmp/agent-checks/j5-source-registration-research.json",
+      "sha256": "8271a7d63f1a3f54cbf76a8c7295d1c8d3c886ded351bf52021a2e2296a8c860"
+    },
+    {
+      "path": ".tmp/agent-checks/j5-source-disposition.json",
+      "sha256": "7eef0c77ef3ecb678c6de61bac40817c3d6241478d2986faa30703495a9ee3d7"
+    }
+  ],
+  "targets": [
+    {
+      "boardId": "esp32-c6-devkitc-1",
+      "layoutRevision": "v1.2",
+      "schematicRevision": "v1.4",
+      "baseAssetPath": "/models/board-catalog-remaining-1/esp32-c6-devkitc-1.glb",
+      "baseSha256": "ea5bd7c660861e1ffb91ca7d6cee5733f65bde0e48dbcb796ce5ac6717ee2d68",
+      "registration": {
+        "method": "Independent X/Z affine fit to every existing named J1/J3 source drill centre and registered header anchor; no model generation or new pin assignment.",
+        "headerCentres": 32,
+        "transform": [
+          {
+            "slopeMmPerPoint": 0.09573866610826091,
+            "interceptMm": -28.106928874463406,
+            "maximumResidualMm": 0
+          },
+          {
+            "slopeMmPerPoint": 0.095738932922446,
+            "interceptMm": -42.36356431831357,
+            "maximumResidualMm": 0.00003555010662759095
+          }
+        ],
+        "maximumResidualMm": 0.00003555010662759095,
+        "sourcePitchMm": 2.540042550518269
+      },
+      "existingPcb": {
+        "nodeName": "PCB",
+        "primitives": [
+          {
+            "sourceMaterial": 0,
+            "positions": {
+              "bufferView": 0,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0,
+                -0.02590000070631504
+              ],
+              "max": [
+                0.01269999984651804,
+                0.0015999999595806003,
+                0.02590000070631504
+              ]
+            },
+            "indexCount": 36
+          },
+          {
+            "sourceMaterial": 1,
+            "positions": {
+              "bufferView": 3,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0.000004999999873689376,
+                -0.02590000070631504
+              ],
+              "max": [
+                0.01269999984651804,
+                0.00013499999477062374,
+                0.02590000070631504
+              ]
+            },
+            "indexCount": 36
+          }
+        ],
+        "preserveAllOtherPrimitives": true
+      },
+      "contacts": [
+        {
+          "id": "aux-j5-1",
+          "connector": "J5",
+          "pad": "1",
+          "sourceNet": "VCC_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            238.0122,
+            412.1988
+          ],
+          "sourceCentreModelXzMm": [
+            -5.319958328970788,
+            -2.900091054400839
+          ],
+          "landShape": "ellipse",
+          "landSizeXzMm": [
+            1.7779627682965136,
+            1.7779677233027447
+          ],
+          "drillSizeXzMm": [
+            1.0921867029630405,
+            1.0921897467792638
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -5.319958328970788,
+            1.635,
+            -2.900091054400839
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -4.599958328970788,
+              1.635,
+              -2.900091054400839
+            ],
+            "bottom": [
+              -4.599958328970788,
+              -0.035,
+              -2.900091054400839
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        },
+        {
+          "id": "aux-j5-2",
+          "connector": "J5",
+          "pad": "2",
+          "sourceNet": "ESP_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            211.4812,
+            412.1988
+          ],
+          "sourceCentreModelXzMm": [
+            -7.860000879489057,
+            -2.900091054400839
+          ],
+          "landShape": "ellipse",
+          "landSizeXzMm": [
+            1.7779627682965136,
+            1.7779677233027447
+          ],
+          "drillSizeXzMm": [
+            1.0921867029630405,
+            1.0921897467792638
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -7.860000879489057,
+            1.635,
+            -2.900091054400839
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -7.140000879489057,
+              1.635,
+              -2.900091054400839
+            ],
+            "bottom": [
+              -7.140000879489057,
+              -0.035,
+              -2.900091054400839
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        }
+      ]
+    },
+    {
+      "boardId": "esp32-h2-devkitm-1",
+      "layoutRevision": "v1.2",
+      "schematicRevision": "v1.3",
+      "baseAssetPath": "/models/board-catalog-remaining-1/esp32-h2-devkitm-1.glb",
+      "baseSha256": "4915ce24eeab5c8e9ede9a1752b92581544f2ceda264b233018d33049f3b1707",
+      "registration": {
+        "method": "Independent X/Z affine fit to every existing named J1/J3 source drill centre and registered header anchor; no model generation or new pin assignment.",
+        "headerCentres": 30,
+        "transform": [
+          {
+            "slopeMmPerPoint": 0.09736111347723132,
+            "interceptMm": -27.916566261776186,
+            "maximumResidualMm": 3.552713678800501e-15
+          },
+          {
+            "slopeMmPerPoint": 0.09736127934192998,
+            "interceptMm": -41.84770219691165,
+            "maximumResidualMm": 0.000038944607705815315
+          }
+        ],
+        "maximumResidualMm": 0.000038944607705815315,
+        "sourcePitchMm": 2.540054089507489
+      },
+      "existingPcb": {
+        "nodeName": "PCB",
+        "primitives": [
+          {
+            "sourceMaterial": 0,
+            "positions": {
+              "bufferView": 0,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0,
+                -0.024129999801516533
+              ],
+              "max": [
+                0.01269999984651804,
+                0.0015999999595806003,
+                0.024129999801516533
+              ]
+            },
+            "indexCount": 36
+          },
+          {
+            "sourceMaterial": 1,
+            "positions": {
+              "bufferView": 3,
+              "componentType": 5126,
+              "count": 24,
+              "type": "VEC3",
+              "min": [
+                -0.01269999984651804,
+                0.000004999999873689376,
+                -0.024129999801516533
+              ],
+              "max": [
+                0.01269999984651804,
+                0.00013499999477062374,
+                0.024129999801516533
+              ]
+            },
+            "indexCount": 36
+          }
+        ],
+        "preserveAllOtherPrimitives": true
+      },
+      "contacts": [
+        {
+          "id": "aux-j5-1",
+          "connector": "J5",
+          "pad": "1",
+          "sourceNet": "VCC_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            240.4252,
+            363.2936
+          ],
+          "sourceCentreModelXzMm": [
+            -4.5085010817901505,
+            -6.476972524176276
+          ],
+          "landShape": "rectangle",
+          "landSizeXzMm": [
+            1.7780086543211984,
+            1.7780116833423254
+          ],
+          "drillSizeXzMm": [
+            1.092196970987581,
+            1.0921988316577704
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -4.5085010817901505,
+            1.635,
+            -6.476972524176276
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -3.7885010817901508,
+              1.635,
+              -6.476972524176276
+            ],
+            "bottom": [
+              -3.7885010817901508,
+              -0.035,
+              -6.476972524176276
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        },
+        {
+          "id": "aux-j5-2",
+          "connector": "J5",
+          "pad": "2",
+          "sourceNet": "ESP_3V3",
+          "role": "passive",
+          "gpio": null,
+          "inspectionOnly": false,
+          "sourceCentrePdfPoints": [
+            214.3362,
+            363.2936
+          ],
+          "sourceCentreModelXzMm": [
+            -7.0485551712976395,
+            -6.476972524176276
+          ],
+          "landShape": "ellipse",
+          "landSizeXzMm": [
+            1.7780086543211984,
+            1.7780116833423254
+          ],
+          "drillSizeXzMm": [
+            1.092196970987581,
+            1.0921988316577704
+          ],
+          "logicalAnchorConvention": "Source pad centre X/Z at nominal upper-copper plane. The empty drill centre is never a pointer hit or rendered copper disc.",
+          "logicalAnchorMm": [
+            -7.0485551712976395,
+            1.635,
+            -6.476972524176276
+          ],
+          "viewSurfaceContactPointsMm": {
+            "top": [
+              -6.32855517129764,
+              1.635,
+              -6.476972524176276
+            ],
+            "bottom": [
+              -6.32855517129764,
+              -0.035,
+              -6.476972524176276
+            ]
+          },
+          "provenance": "Printed physical numbering plus source copper route and schematic net. Symbol left/right is not used as physical pin order."
+        }
+      ]
+    }
+  ],
+  "geometry": {
+    "units": "mm;GLB coordinates convert to metres once",
+    "pcbYmm": [
+      0,
+      1.6
+    ],
+    "copper": {
+      "topPlaneYmm": 1.6,
+      "bottomPlaneYmm": 0,
+      "thicknessMm": 0.035,
+      "topOuterYmm": 1.635,
+      "bottomOuterYmm": -0.035,
+      "colorRgb": [
+        0.76,
+        0.55,
+        0.22
+      ],
+      "finishEvidence": "Nominal visualization convention,not measured finish or manufacturer stackup."
+    },
+    "holeMethod": "Replace exactly both existing PCB box primitives by source-frame solids with two throughholes. Keep each source layer extents/materials; every other primitive buffer/transform/color stays identical. Preserve original GLB bytes and attach a separate verified derived replacement/overlay.",
+    "sourceLayerOverlap": "The two original PCB boxes overlap. Preserve that existing reference convention; do not call them a measured stackup or one globally watertight BRep.",
+    "tessellation": {
+      "minimumCircleSegments": 68,
+      "maximumCircleSagittaMm": 0.001,
+      "additionalSegments": "May add only angles needed to close rectangular boundaries/conforming seams; never displace approved centres/land/drill dimensions.",
+      "errorContract": "For each elliptical land or drill, require max(a,b) * (1 - cos(maxAngularInterval/2)) <= 0.001 mm, independently of segment count. Use at least 68 uniform segments, including cardinal extrema, plus any conforming seam/corner angles. Preserve all approved centres and dimensions."
+    },
+    "surfaces": "True top/bottom copper lands with open elliptical drills; source-circle becomes minuscule registered ellipse from independent X/Z fits. H2 pad1 rectangular land with open drill. No copper disc at hole centre; no metalized-barrel thickness or mating-pin body is asserted.",
+    "limits": "Pad centre and X/Z dimensions derive from scaled source PDF vectors;Y/copperthickness/color are declared nominal conventions. Model/source production revisions are not certified equivalent."
+  },
+  "interactions": {
+    "canonicalEndpoints": "Four board-scoped endpoint definitions across two targets, not four globally unique pinId strings. Each target uses aux-j5-1/2. Identity is partId/pinId plus the exact board/revision/hash. Top and bottom faces share one electrical endpoint.",
+    "pointer": "Accept only the nearest visible outward copper land surface. J5 must not use the generic 16-pixel centre fallback. Reject drill voids, bore walls, backfaces and occluded/opposite lands, including angled rays through bores and grazing views. Pointer/touch events carry the actual hit face.",
+    "keyboard": "Existing all-pin selectors expose each new endpoint once. Require an explicit top/bottom view choice, defaulting to top, and verified geometry before a selection can create a wire. Show source net and limits; do not promote contacts to GPIO aliases.",
+    "endpointResolution": "Resolve each rendered wire endpoint using wireId, from/to, partId, pinId and the stored face. Transform the fixed board-local surface contact point by the exact part/seat pose. Two wires can occupy opposite faces of the same pad. Keep the canonical source pad centre unchanged and unsuitable as a pointer target.",
+    "wireFaces": "Use the optional wireContactFaces workspace field specified below, separate from existing 2D wireLayout bends. Only new or explicitly edited J5 wires receive hints. Face choices never duplicate electrical endpoints, change nets or rewrite themselves when the camera moves.",
+    "absentFaceHint": "For a new, otherwise valid canonical J5 endpoint without a stored face hint, render at the declared top-surface contact point. Existing non-J5 wires retain historical geometry.",
+    "preserve2Dand3D": "Top/bottom views share endpoint IDs and one net graph. 2D bend coordinates remain separate from 3D face hints."
+  },
+  "compatibility": {
+    "scope": "An explicit per-document revision/hash pair controls the two new contacts on each target. Old, future or forged scope values cannot silently expose them.",
+    "fresh": "New blank C6/H2 workspaces use the approved latest scope. Existing fixed A3 fixtures retain their exact historical inputs.",
+    "existing": "Old drafts stay runnable under their old scope and retain their original bytes. Opt-in adoption creates a reviewed copy with a new identity and raw recovery. No automatic migration, save or wire reinterpretation.",
+    "parser": "Validate bounded optional face hints against existing wire IDs/endpoints and the exact source scope. Invalid presentation metadata cannot change electrical topology; the invalid-entry policy above applies.",
+    "historicCodeLocks": "R14 code hashes remain historical review baselines. Shared registry extensions may not change the 21 old contact identities/roles or old profile behaviour. Record before/after snapshots and current live regression checks; never silently refresh a historical approval hash.",
+    "discriminant": {
+      "revisionField": "measurementContactsRevision",
+      "revisionValue": "MM-C6-H2-J5-SOLDER-CONTACTS-R21",
+      "shaField": "measurementContactsSha256",
+      "shaValueDefinition": "The exact SHA-256 of this final proposal, recorded externally after approval and embedded in the derived dataset/profile; no self-referential JSON hash.",
+      "targets": "Only the two exact target board IDs and original asset hashes in this proposal. A missing pair means historical scope. Incomplete, wrong, future or other-board pairs are unsupported and must not be coerced."
+    },
+    "cacheIdentity": "Model, geometry and pin caches include canonical board ID, original asset SHA-256, R21 revision/hash and legacy/latest scope. A latest catalog view cannot contaminate a legacy bench or another board instance.",
+    "legacyGeometry": "Legacy drafts keep the original PCB rendering and pin set until reviewed-copy adoption. Latest catalog and fresh R21 workspaces may use verified derived geometry. Original GLB bytes and identity remain unchanged; no global asset-URL rewrite.",
+    "adoption": "Preview never writes the original. A candidate gets a new UUID, revision 1, embedded raw recovery and an explicit review state. User acceptance is required before persisting its new scope or wiring. Cancel returns the original bytes and identity. Persistence archives and verifies the original, checks CAS immediately before writing, and rolls back on stale-tab, quota or read-back failure. Failed adoption leaves an exportable review copy. Success increments the candidate revision; repeated adoption cannot duplicate contacts.",
+    "seat": "Keep existing approved seat/header anchors, pose and revision unchanged. Activate R21 only if the seat board ID and physical source variant match. Unknown or forged seats fail closed. Test seating only where an existing approved C49 fit exists; do not invent a new mechanical-fit claim."
+  },
+  "electricalLimits": {
+    "newPowerOrGpioAliases": 0,
+    "autoJumperClosure": false,
+    "autoSupply": false,
+    "autoNetJoin": false,
+    "newFirmware": false,
+    "newSolver": false,
+    "samePadFaces": "Two copper faces of one printed pad use one passive endpoint. They do not connect J5.1 to J5.2.",
+    "passiveMeaning": "Passive is an application endpoint role, not evidence of physical rail isolation. Manufacturer source names pad 1 VCC_3V3 and pad 2 ESP_3V3. The application has not modeled their internal rail, jumper or supply connections. No automatic net join is a model boundary, not a claim that the real pads float.",
+    "sourcePower": "Source net names do not establish actual voltage, current, bridge or jumper state.",
+    "runs": "A wire referencing either new J5 endpoint must block every bench execution entrypoint accepting the circuit/workspace before engine initialization, with an explicit unsupported internal-power/current-measurement reason. Cover UI and direct adapters, import, reload, stale selection and fixed-A3 selection. Unknown-scope attempts also fail closed. Never alias, bypass or drop such a wire and run a fixture. Merely selecting an unwired J5 contact or carrying unused R21 metadata does not invalidate ordinary A3 behaviour under its approved power assumption. Firmware-only tools without a bench circuit are not evidence of J5 operation."
+  },
+  "acceptance": [
+    "Verify exact approved configuration and source hashes before generation. Preserve original GLB/CAD and every old contact ID, main-header anchor and firmware fixture.",
+    "Both replacement PCB primitives have open drills at all four centres. Check per-layer closure, winding, non-degenerate triangles, conforming seams and absence of hole-centre faces; preserve source bounds/materials and every other primitive.",
+    "Verify all four numbers/nets/centres/land and drill dimensions against PDF vectors. Do not register from text labels or schematic symbol left/right. Enforce the sagitta limit independently, including cardinal extrema and rectangular corners.",
+    "Exercise nearest outward land hits at multiple angles from both faces, empty bore centres, angled rays through bores, bore walls, grazing/backface/occlusion cases, rotated boards, approved seats and 375/1440 layouts. J5 never uses centre-proximity fallback.",
+    "Select and wire all four board-scoped endpoints in 2D/3D. Opposite faces of the same pad can support separate wires. Camera changes, board rotation and valid seating preserve face choice and one net graph.",
+    "Verify reversal, bend/colour edits, deletion, reconnection, board replacement, undo/redo, reload, sharing, export/import and invalid hints. Preserve reviewed-copy preview/adoption/cancel, raw recovery, stale-write/quota handling and identity revisions.",
+    "Missing/wrong assets, partial patches, fetch failure and scope mismatch must never create interactive J5 terminals or discard stored wires. Legacy/latest caches stay isolated.",
+    "Test the runtime guard at every bench UI and direct circuit-adapter entrypoint, not only a disabled Run button. A wired or unknown-scope J5 endpoint cannot initialize an engine. Unwired J5 metadata and ordinary A3 fixtures retain their prior contract.",
+    "Run affected R1–R20 contact/inspection/migration, R14.1/R22 provenance and A3 fixture regressions, TypeScript and internal build. Independent source/CAD/software review and physical validation remain separate from user configuration approval."
+  ],
+  "unconfiguredOutsideScope": [
+    "Actual angled/straight J5 connector and shunt body dimensions/SKU are unknown. Do not derive them from main-header height.",
+    "No plating-barrel thickness, measured finish or physical stackup certification.",
+    "No internal supply/jumper/current-meter model or new firmware.",
+    "Blue Pill bindings and other missing component bodies/functions remain separate, unfinished work."
+  ],
+  "blockingInputs": [],
+  "independentReview": {
+    "status": "pending-final-revision-review",
+    "scope": "Draft 1 source facts reviewed; revised surface, persistence, migration and runtime contracts await final review. Requirements only; no geometry, firmware or product implementation generated."
+  },
+  "publicActions": false,
+  "modelArtifactsGenerated": false,
+  "supersedes": {
+    "path": ".tmp/c6-h2-j5-solder-contacts-r21-draft1.json",
+    "sha256": "5ba9f9ae30b8f0d1cf504c4c2445804adf0f28d1c66da764e303ce0617a4e879",
+    "reason": "Resolve source-reviewed surface/persistence/scope/runtime contracts and correct64segment sagitta excess. No previous userapproval/modelgeneration/implementation."
+  },
+  "faceHintSchema": {
+    "property": "wireContactFaces",
+    "version": 1,
+    "shape": "{version:1,byWireId:Record<existingWireId,{from?:\"top\"|\"bottom\",to?:\"top\"|\"bottom\"}>}",
+    "maximumEntries": 500,
+    "validation": "Accept only a plain own-property map. Reject prototype keys, arrays, unknown versions and faces. Each hint must match an existing wire endpoint on the exact configured C6/H2 board, with a valid R21 scope and pin aux-j5-1/2. A face hint cannot make an unknown endpoint valid.",
+    "invalid": "Preserve original raw data and show a presentation-recovery diagnostic with export available. Do not normalize or autosave rejected metadata. Preview may use the default top surface with a visible warning only when the endpoint and scope are otherwise valid. Never drop or rewrite electrical wires.",
+    "editing": "Bend, colour and lesson-role edits preserve face choices. Reversing a wire swaps from/to hints. Delete removes only that wire entry; undo/redo restores the document, 2D bends and face hints together. Reconnection clears only the changed end unless a verified new J5 selection explicitly supplies its face. The other end stays unchanged. Board replacement cannot transfer same-named J5 IDs or faces across variants without a reviewed mapping.",
+    "transfer": "Workspace parsing, portable sharing, JSON export/import, reload, clone/history and reviewed-copy adoption preserve valid hints. Unknown or future metadata must not be silently normalized and saved over the original raw data."
+  },
+  "geometryActivation": {
+    "composition": "Verify the original asset SHA, both PCB primitive buffers/materials/bounds and the derived patch. Remove exactly both opaque PCB primitives before inserting their perforated replacements and copper. Never overlay perforated geometry on a solid PCB. Every other primitive remains source-identical.",
+    "interactive": "Expose new physical J5 pointer/wiring controls only after replacement geometry is verified for the current board and scope. Source facts remain readable by text if geometry is unavailable, but text-only selection cannot create a wire.",
+    "failure": "For missing, wrong, partial or failed geometry, render the original board with a clear J5-unavailable diagnostic. Preserve old contacts and raw data; disable new J5 physical hits/wiring. Existing J5 wires remain stored/exportable and visibly unresolved, never discarded or snapped to old pins. Keep existing valid non-J5 runtime behaviour.",
+    "twoD": "Show actual open bores and source-shaped lands on the appropriate face in the approved 2D projection. Clip or replace the underlying PCB image at the bores; a ring drawn over an opaque filled hole is insufficient. Use the same endpoint IDs as 3D."
+  },
+  "buildAndProvenance": "Before any build gate depends on research, archive exact evidence at durable repository-eligible paths. Temporary paths in researchEvidence are historical references. Do not require ignored temporary inputs in a distributable checkout. Keep approved proposal, source asset and derived-data checks exact."
+}

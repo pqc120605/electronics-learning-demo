@@ -1,3 +1,5 @@
+import { sketchBoards, type SketchBoard } from '../sketchInterpreter'
+import { getC49R2Profile } from '../c49BoardMount'
 import { getA3Board } from './a3EspProfiles'
 import { getA4Board } from './a4EspProfiles'
 import { getA5Board } from './a5PicoProfiles'
@@ -7,6 +9,7 @@ import { getA8Board } from './a8Ra4m1Profiles'
 import { getA9Board } from './a9Stm32Profiles'
 import { getA11Board } from './a11EspRuntime'
 import { getA12Board } from './a12Profiles'
+import { getBenchBoardProfile } from '../boardCircuitPins'
 
 export type FreestyleEngine = 'avr' | 'micropython' | 'interpreter'
 export type FreestyleLanguage = 'cpp' | 'micropython'
@@ -25,6 +28,7 @@ export type FreestyleBoard = {
   languages: readonly FreestyleLanguage[]
   defaultPins: PinMap
   limitation: string
+  inspectionOnly?: true
 }
 
 const pins = (ledOut: number, input: number, trig: number, echo: number, seg: number[]): PinMap => ({ ledOut, input, trig, echo, ...Object.fromEntries(seg.map((value, index) => [`seg${index}`, value])) } as PinMap)
@@ -45,6 +49,7 @@ const c3FixtureBoard: FreestyleBoard = { id: 'esp32-c3-devkitm-1', name: 'ESP32-
   limitation: 'ESP-EMU chạy firmware biên dịch cho mạch nút nhấn và LED A2.' }
 
 export function getFreestyleBoard(id: string): FreestyleBoard {
+  id = ({ 'arduino-nano-classic': 'arduino-nano', 'arduino-mega-2560-r3': 'arduino-mega-2560' } as Record<string,string>)[id] ?? id
   const a12 = getA12Board(id)
   if (a12) return {
     id, name: a12.name, short: a12.name, logic: a12.voltageV === 5 ? '5 V' : '3,3 V', languages: ['cpp'],
@@ -97,5 +102,42 @@ export function getFreestyleBoard(id: string): FreestyleBoard {
     defaultPins: pins(a5.led.gpio, a5.button.gpio, -1, -1, [-1, -1, -1, -1, -1, -1, -1]),
     limitation: 'rp2040js chạy firmware C biên dịch cho mạch nút nhấn và LED A5.',
   }
-  return id === c3FixtureBoard.id ? c3FixtureBoard : freestyleBoards.find(board => board.id === id) ?? freestyleBoards[2]
+  const known = id === c3FixtureBoard.id ? c3FixtureBoard : freestyleBoards.find(board => board.id === id)
+  if (known) return known
+  const reference = getBenchBoardProfile(id)
+  if (reference) return { id, name: reference.name, short: reference.name, logic: '3,3 V', languages: ['cpp'],
+    defaultPins: pins(-1, -1, -1, -1, [-1,-1,-1,-1,-1,-1,-1]), inspectionOnly: true,
+    limitation: 'Tra cứu, chọn chân và nối dây theo hình học nguồn. Chưa có cấu hình chạy điện/firmware cho board này; không chạy bằng board thay thế.' }
+  return freestyleBoards[2]
+}
+
+export function sketchBoardFor(boardId: string): SketchBoard {
+  const existing = sketchBoards.find(board => board.id === boardId)
+  if (existing) return existing
+  const profile = getC49R2Profile(boardId)
+  if (!profile) return sketchBoards[0]
+  return { id: boardId, name: profile.name, mcu: profile.name,
+    pins: [profile.acceptanceCircuit.simulationPin], analogAliases: {}, adcPins: [], adcBits: 10, pwmBits: 8,
+    note: 'Mô hình rút gọn của mạch LED trên Adafruit #239.' }
+}
+
+/** Nhãn chân như người dùng viết trong code: D13/A0 cho Arduino, GP15 cho Pico, PA5 cho Blue Pill, GPIO 23 cho ESP32. */
+export function pinDisplayName(boardId: string, pin: number): string {
+  const profile = getA3Board(boardId)
+  const pad = profile && [profile.button, profile.led].find(item => item.gpio === pin)
+  if (pad) return `${pad.label} · GPIO${pin}`
+  const board = sketchBoardFor(boardId)
+  const named = Object.entries(board.nameAliases ?? {}).find(([name, value]) => value === pin && /^P[A-C]\d+$/.test(name))?.[0]
+  if (boardId === 'stm32-blue-pill-f103') return named ?? `#${pin}`
+  const analog = Object.entries(board.analogAliases).find(([, value]) => value === pin)?.[0]
+  if (boardId.startsWith('arduino') || boardId === 'stm32-nucleo-f401re') return analog ?? `D${pin}${named ? ` · ${named}` : ''}`
+  if (boardId === 'raspberry-pi-pico') return `GP${pin}`
+  return `GPIO ${pin}`
+}
+
+/** Tên chân để chèn vào code C++ mẫu. */
+export function pinCodeName(boardId: string, pin: number): string {
+  const board = sketchBoardFor(boardId)
+  if (boardId === 'stm32-blue-pill-f103') return Object.entries(board.nameAliases ?? {}).find(([name, value]) => value === pin && /^P[A-C]\d+$/.test(name))?.[0] ?? String(pin)
+  return Object.entries(board.analogAliases).find(([, value]) => value === pin)?.[0] ?? String(pin)
 }

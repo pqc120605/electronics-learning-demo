@@ -1,0 +1,255 @@
+{
+  "id": "MM-XIAO-C3-SWITCH-REFERENCE-BODIES-R33",
+  "revision": "R33",
+  "date": "2026-12-08",
+  "status": "proposal-awaiting-user-approval",
+  "capabilityIds": [
+    "CAT-02",
+    "WRK-07"
+  ],
+  "purpose": "Expose the front-side BOOT and RESET bodies separately in 2D and 3D as reference geometry for the existing v1.3 model.",
+  "boardId": "seeed-xiao-esp32c3",
+  "boardRevision": "Seeed XIAO ESP32-C3 v1.3 KiCad 2026-01-16",
+  "sourceMpn": "TD-1183SN-A3N-D1R",
+  "sources": [
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+      "sha256": "a761393935ff261a58fee3e3d7ecfb65152eaba8620de64ff7758fb0c043d1db"
+    },
+    {
+      "path": "public/models/seeed-xiao-esp32-c3.glb",
+      "sha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.inventory.json",
+      "sha256": "65f1391b48e3a646f8b06a4ed4685b1967149c4207103d5b0a064311c8de5447"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.pin-anchors.json",
+      "sha256": "e5674f3001bf4f5272ce70f2a56cd99677e712549f8341c16818a18bcb8fe3bb"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-c3-four-body-source-properties.json",
+      "sha256": "9b62b7c8c5f9c844731fabf2b43d2452f31a8e58d92ac68c6849da458aa9ed8f"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-c3-legacy-source-crosswalk-2026-12-08.json",
+      "sha256": "ffe2107372887edd761a74f4218bf8eaf3786c8dc2bf2a60b5077fc9383da24a"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-c3-seeed-step-2023-inspection.json",
+      "sha256": "f63f9beb15c723cf36f56232d28bbf41a2329f5dab21edc9c5ed72ddaec835c6"
+    },
+    {
+      "path": "src/data/xiaoC3Q1ReferenceBodyR12.json",
+      "sha256": "f1a661c0721791ffcb8753c14acf36defb2d4c64341ae3ab2fda21ae45b11ba9"
+    }
+  ],
+  "publicSources": {
+    "pcb": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_KiCad_260116.zip",
+    "seeedOlderStep": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/seeed-studio-xiao-esp32c3-3d-model.zip",
+    "dealonFamilyDrawing": "https://atta.szlcsc.com/upload/public/pdf/source/20220901/EF5320EBD3927591276314AE389CDD0A.pdf",
+    "alternateCurrentDealonMpn": "https://www.lcsc.com/pl/product-detail/C2905194.html"
+  },
+  "geometry": {
+    "frame": "Board scene X/Z equals PCB X/Y without offset. Positive scene Y out of the front side.",
+    "construction": "Two independent simplified nonsimulating reference shapes. Each shape consists of a horizontal rectangular housing and a centered vertical circular cap touching the housing at its upper plane. No STEP triangles are imported.",
+    "housing": {
+      "sizeXzMm": [
+        2.5,
+        3
+      ],
+      "bottomYmm": 1.595,
+      "heightMm": 1.2,
+      "colorSrgb": [
+        0.34,
+        0.36,
+        0.38
+      ]
+    },
+    "cap": {
+      "diameterMm": 1.5,
+      "heightMm": 0.5,
+      "sides": 24,
+      "colorSrgb": [
+        0.16,
+        0.17,
+        0.18
+      ]
+    },
+    "heightMm": 1.7,
+    "totalTopYmm": 3.295,
+    "pcbTopYmm": 1.51,
+    "copperTopYmm": 1.55,
+    "nominalHeightBasis": "Older Seeed STEP switch bodies align with the v1.3 PCB outline and both footprint centers, but their package suffix and the production revision are unknown. The STEP PCB is 1.00 mm thick, and v1.3 KiCad lists 1.60 mm. Use the 1.70 mm height only for the selected reference.",
+    "referenceConventions": "Cap, height split, sRGB colors and 0.045 mm gap above visible copper are reference modeling conventions. Housing plan comes from the DEALON family drawing. Termination, peg, solder, internal movement and underside geometry are excluded.",
+    "clearanceLimits": "Bounds check against source component AABBs in the candidate vertical range and existing main header anchor points. No measurement of real board clearance or support for a different revision."
+  },
+  "targets": [
+    {
+      "reference": "BOOT0",
+      "featureId": "cad-boot0",
+      "nodeName": "REFERENCE_R33_BOOT0",
+      "centerXzMm": [
+        139.5476,
+        100.5586
+      ],
+      "kicadRotationDeg": 90,
+      "sourcePads": [
+        {
+          "number": "",
+          "style": "np_thru_hole",
+          "drill": 0.7,
+          "center": [
+            139.5476,
+            100.5586
+          ],
+          "size": [
+            0.7,
+            0.7
+          ],
+          "net": null
+        },
+        {
+          "number": "1",
+          "style": "smd",
+          "center": [
+            139.5476,
+            102.2836
+          ],
+          "size": [
+            1.8,
+            0.65
+          ],
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "style": "smd",
+          "center": [
+            139.5476,
+            98.8336
+          ],
+          "size": [
+            1.8,
+            0.65
+          ],
+          "net": "D9"
+        }
+      ],
+      "maxEnvelopeXzMm": {
+        "min": [
+          138.2976,
+          99.0586
+        ],
+        "max": [
+          140.7976,
+          102.0586
+        ]
+      },
+      "nearestExistingGlbBodyAabb": {
+        "nodeName": "ANT0",
+        "gapMm": 1.445
+      },
+      "nearestApprovedHeaderAnchor": {
+        "pinId": "j2-7",
+        "distanceToRectangleMm": 1.67512
+      }
+    },
+    {
+      "reference": "RST0",
+      "featureId": "cad-rst0",
+      "nodeName": "REFERENCE_R33_RST0",
+      "centerXzMm": [
+        139.5476,
+        109.4486
+      ],
+      "kicadRotationDeg": -90,
+      "sourcePads": [
+        {
+          "number": "",
+          "style": "np_thru_hole",
+          "drill": 0.7,
+          "center": [
+            139.5476,
+            109.4486
+          ],
+          "size": [
+            0.7,
+            0.7
+          ],
+          "net": null
+        },
+        {
+          "number": "1",
+          "style": "smd",
+          "center": [
+            139.5476,
+            107.7236
+          ],
+          "size": [
+            1.8,
+            0.65
+          ],
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "style": "smd",
+          "center": [
+            139.5476,
+            111.1736
+          ],
+          "size": [
+            1.8,
+            0.65
+          ],
+          "net": "EN"
+        }
+      ],
+      "maxEnvelopeXzMm": {
+        "min": [
+          138.2976,
+          107.9486
+        ],
+        "max": [
+          140.7976,
+          110.9486
+        ]
+      },
+      "nearestExistingGlbBodyAabb": {
+        "nodeName": "C54",
+        "gapMm": 1.23338
+      },
+      "nearestApprovedHeaderAnchor": {
+        "pinId": "j1-1",
+        "distanceToRectangleMm": 1.67512
+      }
+    }
+  ],
+  "application": {
+    "overlay": "Separate hash-verified local geometry layer; load independently of the existing R12.1 geometry and R5/R6 contact data. Preserve the fallback reference list and show the existing retry control on a layer failure.",
+    "inspection": "Use existing feature and lookup IDs, front-face hover/focus/click/tap in both views, and camera focus only after verified rendering. Display source part, BOOT/RESET function and reference-height limit.",
+    "preserve": [
+      "existing base GLB and source PCB structure",
+      "pins and footprint/net geometry",
+      "pin selection and routing",
+      "R5/R6 mounts and R12.1",
+      "drafts with existing IDs",
+      "firmware and simulation"
+    ],
+    "excluded": [
+      "USB0 and X4",
+      "Blue Pill J4/J5",
+      "electrical contact interaction or physical reset",
+      "public deployment",
+      "physical validation"
+    ]
+  },
+  "verification": [
+    "Validate source hashes, exact dimensions and y ranges, determinism and source placement.",
+    "Check top-only overlays and same IDs in Bàn lắp and Thư viện using Chrome 375px touch and 1440px pointer/keyboard.",
+    "Confirm older source-only lookup and verified layer retry, exact draft retention and R5/R6/R12.1 regressions."
+  ],
+  "independentReview": "Pending"
+}

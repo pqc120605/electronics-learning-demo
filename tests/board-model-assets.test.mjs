@@ -1,10 +1,29 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 
 const root = new URL('../', import.meta.url)
+async function assertExistingPrimitiveBody(server, manifest, bytes, reference) {
+  const [{parseBoardGlb},{classifyBoardPrimitiveParts,getBoardPrimitivePart}]=await Promise.all([
+    server.ssrLoadModule('/src/components/board/glbParser.ts'),server.ssrLoadModule('/src/lib/boardPrimitiveParts.ts')])
+  const mapped=getBoardPrimitivePart(manifest.id,reference)
+  assert.ok(mapped,'Part must have a source-backed primitive mapping')
+  const geometry=classifyBoardPrimitiveParts(parseBoardGlb(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)),createHash('sha256').update(bytes).digest('hex'))
+  const feature=manifest.features.find(feature=>feature.designator===reference)
+  assert.equal(feature.cadFootprint.has3dBody,true)
+  assert.match(feature.placementReason,/STEP/)
+  assert.ok(geometry.batches.some(batch=>batch.nodeName===mapped.nodeName))
+  const box=geometry.nodeBounds.find(node=>node.nodeName===mapped.nodeName)
+  assert.ok(box)
+  for(let axis=0;axis<3;axis++){
+    assert.ok(Math.abs(box.min[axis]*1000-mapped.boundsMm.min[axis])<.001)
+    assert.ok(Math.abs(box.max[axis]*1000-mapped.boundsMm.max[axis])<.001)
+  }
+  assert.deepEqual(manifest.hotspots.find(h=>h.featureId===feature.id).nodeNames,[mapped.nodeName])
+}
 const manifestUrl = new URL('assets/boards/archive/stm32-bluepill-sinakarvandi/manifest.json', root)
 const glbUrl = new URL('assets/boards/archive/stm32-bluepill-sinakarvandi/stm32-bluepill-sinakarvandi.glb', root)
 const pcbUrl = new URL('assets/boards/community/stm32-bluepill-sinakarvandi/bluepill_board/bluepill_board.kicad_pcb', root)
@@ -124,11 +143,12 @@ test('Adafruit Feather ESP32-S3 PID #5323 exposes CAD mesh, unmeshed footprints,
     assert.ok(manifest.pins.every((pin) => pin.anchor && pin.headerReference && pin.padNumber))
     assert.ok(manifest.features.some((feature) => feature.designator === 'U1' && feature.name.includes('ESP32-S3-MINI-1')))
     assert.ok(manifest.features.some((feature) => feature.designator === 'U4' && feature.name.includes('BME280')))
-    assert.ok(manifest.features.some((feature) => feature.designator === 'U1' && feature.cadFootprint?.has3dBody === false), 'the MCU remains a selectable CAD footprint without pretending an unmatched mesh is its body')
-    assert.equal(manifest.features.filter((feature) => feature.cadFootprint && !feature.cadFootprint.has3dBody).length, 14)
+    assert.ok(manifest.features.some((feature) => feature.designator === 'U4' && feature.cadFootprint?.has3dBody === false), 'unpopulated BME280 footprint stays list-only')
+    assert.equal(manifest.features.filter((feature) => feature.cadFootprint && !feature.cadFootprint.has3dBody).length, 11)
     assert.ok(manifest.features.some((feature) => feature.name.includes('chưa định danh') && feature.roleEvidence === 'unverified'))
     assert.ok(manifest.hotspots.some((hotspot) => hotspot.featureId === manifest.features.find((feature) => feature.designator === 'JP1').id && hotspot.nodeNames.length === 0))
     const bytes = await readFile(new URL(`public/models/${id}.glb`, root))
+    await assertExistingPrimitiveBody(server,manifest,bytes,'U1')
     assert.equal(bytes.toString('ascii', 0, 4), 'glTF')
     const length = bytes.readUInt32LE(12)
     const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + length))
@@ -166,8 +186,8 @@ test('Adafruit Feather ESP32-S3 TFT PID #5483 exposes its exact revision and mat
     assert.equal(manifest.pinPicking, true)
     assert.equal(manifest.pins.length, 28)
     assert.ok(manifest.pins.every((pin) => pin.anchor && pin.headerReference && pin.padNumber))
-    assert.equal(selection.getDefaultBoardFeatureId(id), 'cad-u6', 'select the MCU footprint by default without fabricating a body')
-    assert.ok(manifest.features.some((feature) => feature.designator === 'U6' && feature.name.includes('ESP32-S3-MINI-1') && feature.cadFootprint?.has3dBody === false))
+    assert.equal(selection.getDefaultBoardFeatureId(id), 'cad-u6', 'preserve the stable MCU selection ID')
+    assert.ok(manifest.features.some((feature) => feature.designator === 'U6' && feature.name.includes('ESP32-S3-MINI-1') && feature.cadFootprint?.has3dBody === true))
     assert.ok(manifest.features.some((feature) => feature.designator === 'DISP1' && feature.name.includes('TFT')))
     assert.ok(manifest.features.some((feature) => feature.designator === 'U4' && feature.name.includes('BME280')))
     assert.ok(manifest.features.some((feature) => feature.name.includes('chưa định danh') && feature.roleEvidence === 'unverified'))
@@ -177,7 +197,8 @@ test('Adafruit Feather ESP32-S3 TFT PID #5483 exposes its exact revision and mat
     const length = bytes.readUInt32LE(12)
     const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + length))
     for (const reference of ['PCB', 'DISP1', 'X3', 'CAD_GEOMETRY_UNIDENTIFIED']) assert.ok(gltf.nodes.some((node) => node.name === reference), `${reference} should have selectable source geometry`)
-    assert.ok(!gltf.nodes.some((node) => node.name === 'U6'), 'do not invent an MCU package body when the STEP has none')
+    assert.ok(!gltf.nodes.some((node) => node.name === 'U6'), 'the original GLB keeps its anonymous source grouping unchanged')
+    await assertExistingPrimitiveBody(server,manifest,bytes,'U6')
     const notice = await readFile(new URL(`public/models/${id}.NOTICE.txt`, root), 'utf8')
     assert.match(notice, /CC BY-SA 3\.0/)
     assert.match(notice, /MIT License/)

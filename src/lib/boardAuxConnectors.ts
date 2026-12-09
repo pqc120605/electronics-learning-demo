@@ -1,12 +1,17 @@
+import {xiaoC3Bottom} from './xiaoC3AuxRevision'
+import {r8Target,r8Contact,r8SourceNote,r8SourceUrl} from './arduinoFlatContactsR8'
+import {unoR11,r11Contact,r11SourceNote} from './unoAnnularContactsR11'
 import approval from '../../docs/research/2026-11-27-esp32-c3-electrical-firmware-a2-proposal.json'
 import type { BoardPin } from '../components/board/boardSceneTypes'
 import { getA3Board } from './freestyle/a3EspProfiles'
 import { getA9Board } from './freestyle/a9Stm32Profiles'
 import { getA10Board } from './freestyle/a10AvrRuntime'
 import arduinoPads from '../data/arduino-header-pins.json'
+import auxR2 from '../data/benchBoardAuxPinsR2.json'
+import pinSnapshot from '../data/benchBoardPins.json'
 
-type PinRole = 'signal' | 'ground' | 'voltage-reference' | 'power' | 'reserved' | 'nc' | 'absent'
-type AuxPin = { label: string; number?: string; role: PinRole; anchor?: [number, number, number] }
+type PinRole = 'signal' | 'ground' | 'voltage-reference' | 'power' | 'reserved' | 'nc' | 'absent' | 'control' | 'unresolved' | 'passive'
+type AuxPin = { label: string; number?: string; role: PinRole; anchor?: [number, number, number]; id?: string; existingPinId?: string; netName?: string; inspectionOnly?: boolean }
 export type AuxConnector = { id: string; title: string; pins: AuxPin[]; source: string; note: string }
 
 function pinRole(label: string): PinRole {
@@ -50,7 +55,7 @@ function arduinoContacts(pads: NumberedPads, xy: ReadonlyArray<readonly [number,
 const r4Icsp = [[177.8381, 101.1936], [180.3781, 101.1936], [177.8381, 103.7336],
   [180.3781, 103.7336], [177.8381, 106.2736], [180.3781, 106.2736]] as const
 
-export function getBoardAuxConnectors(boardId: string): AuxConnector[] {
+function legacyBoardAuxConnectors(boardId: string): AuxConnector[] {
   const a10 = getA10Board(boardId)
   if (a10) {
     const source = a10.sources[2]
@@ -109,9 +114,9 @@ export function getBoardAuxConnectors(boardId: string): AuxConnector[] {
   if (boardId === 'esp32-s2-devkitc-1') {
     const source = 'https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html'
     return [
-      { id: 'USB', title: 'Micro-USB native', source, note: 'Cổng này dùng USB trực tiếp của ESP32-S2.', pins: named(['GPIO19 / USB D−', 'GPIO20 / USB D+']) },
-      { id: 'USB-UART', title: 'Micro-USB qua cầu USB–UART', source,
-        note: 'Cầu USB–UART nối đến UART0. Danh sách dưới đây ghi tên tín hiệu phía ESP32-S2.', pins: named(['GPIO43 / UART0 TX', 'GPIO44 / UART0 RX']) },
+      { id: 'USB', title: 'USB native · tín hiệu trên MCU', source, note: 'J4 là cổng USB native của ESP32-S2. GPIO19 (D−) và GPIO20 (D+) cũng có ở header J3.20/J3.19. Hai dòng dưới đây chỉ là tra cứu chức năng, không phải danh sách tiếp điểm vật lý của J4. Chưa mô phỏng cáp hoặc giao thức USB.', pins: named(['GPIO19 / USB D−', 'GPIO20 / USB D+']) },
+      { id: 'USB-UART', title: 'UART0 · phía MCU của cầu USB–UART', source,
+        note: 'J2 là cổng USB nối cầu CP2102 U3; các dòng GPIO43/TX và GPIO44/RX mô tả phía UART giữa MCU và cầu, không phải tiếp điểm D+/D− của J2. Các tín hiệu cũng có ở header J3.2/J3.3. Chỉ tra cứu, không thêm chân hay mô phỏng USB.', pins: named(['GPIO43 / UART0 TX', 'GPIO44 / UART0 RX']) },
     ]
   }
   if (every.boards.includes(boardId)) return [{ id: 'SWD', title: 'SWD · Pad mặt dưới của SAMD11', source: every.source,
@@ -126,7 +131,7 @@ export function getBoardAuxConnectors(boardId: string): AuxConnector[] {
       .map((pin, i): AuxPin => locations ? { ...pin, anchor: [locations[i][0] / 1000, 0.000785, locations[i][1] / 1000] } : pin)
     return [{ id: 'CONN1', title: 'CONN1 · STEMMA QT', source: adafruit.sources[index],
       note: index === 0 ? 'Cùng bus với header, nguồn 3,3 V.'
-        : 'Nguồn VSENSOR 3,3 V có chân điều khiển riêng của biến thể Feather.' + (index === 1 ? ' CONN1 ở mặt sau.' : ''), pins }]
+        : 'Nguồn VSENSOR 3,3 V có chân điều khiển riêng của biến thể Feather. Thân CONN1 đã được nhận diện theo STEP/GLB nguồn; tọa độ chọn vẫn là pad hàn, không phải đầu tiếp xúc cáp.' + (index === 1 ? ' CONN1 ở mặt trên.' : ' CONN1 ở mặt dưới.'), pins }]
   }
   if (boardId === 'stm32-blue-pill-f103') {
     const evidence = getA9Board(boardId)!.boardEvidence
@@ -143,17 +148,77 @@ export function getBoardAuxConnectors(boardId: string): AuxConnector[] {
   return []
 }
 
+export function getBoardAuxConnectors(boardId: string): AuxConnector[] {
+  if(boardId==='seeed-xiao-esp32c3')return xiaoC3Bottom.contacts.map(contact=>({id:contact.reference,title:contact.reference+' · Tiếp điểm mặt dưới R6',
+    source:xiaoC3Bottom.sources[0].path,note:'Đồng mặt dưới từ CAD v1.3; Value=DNP không đồng nghĩa không có đồng. Không tự cấp nguồn VBAT hoặc reset/flash EN; chưa kiểm chứng board thật.',
+    pins:[{id:contact.id,number:contact.pad,label:contact.sourceNet,role:contact.role as PinRole,netName:contact.sourceNet,anchor:contact.anchorMm.map(x=>x/1000) as [number,number,number]}]}))
+
+  const original=legacyBoardAuxConnectors(boardId)
+  const added=auxR2.boards.find(board=>board.id===boardId)
+  const replaced=new Set(added?.pins.map(pin=>pin.connector)??[])
+  const groups=original.filter(group=>!replaced.has(group.id)&&!(boardId==='arduino-nano-every'&&group.id==='SWD'))
+    .map(group=>({...group,pins:group.pins.map(pin=>{
+      const duplicate=auxR2.reused.find(item=>item.boardId===boardId&&item.connector===group.id)
+      if(!duplicate||!pin.number)return pin
+      const id=duplicate.stableIds[Number(pin.number)-1]
+      const existing=pinSnapshot.boards.find(board=>board.id===boardId)?.pins.find(candidate=>candidate.id===id)
+      return existing?{...pin,existingPinId:id,anchor:existing.anchorMm.map(x=>x/1000) as [number,number,number]}:pin
+    })}))
+  const r8=r8Target(boardId)
+  if(boardId===unoR11.boardId)for(const reference of [...new Set(unoR11.contacts.map(c=>c.canonicalReference))])groups.push({id:reference,title:reference+' · Tiếp điểm thụ động R11',source:r8SourceUrl(boardId),note:r11SourceNote,pins:unoR11.contacts.filter(c=>c.canonicalReference===reference).map(c=>({id:c.id,number:c.canonicalPad,label:c.sourceNet,role:'passive',netName:c.sourceNet,anchor:c.anchorMm.map(v=>v/1000) as [number,number,number]}))})
+  for(const reference of [...new Set(r8?.contacts.map(c=>c.reference)??[])])groups.push({id:reference,title:reference+' · Tiếp điểm thụ động R8',source:r8SourceUrl(boardId),note:r8SourceNote,
+    pins:r8!.contacts.filter(c=>c.reference===reference).map(c=>({id:c.id,number:c.pad,label:c.sourceNet,role:'passive',netName:c.sourceNet,anchor:c.anchorMm.map(x=>x/1000) as [number,number,number]}))})
+  if(!added)return groups
+  const connectors=[...new Set(added.pins.map(pin=>pin.connector))]
+  for(const connector of connectors){
+    const previous=original.find(group=>group.id===connector)??original[0]
+    const binding = auxR2.bindingRevisions.find(binding=>binding.boardId===boardId)
+    const note=binding
+      ?(boardId==='raspberry-pi-pico-2'
+        ?'R3 đã duyệt: D1/SWCLK, D2/GND, D3/SWDIO theo pinout chính thức của hãng và hướng model nguồn. '
+        :'R4 đã duyệt: pad hàn connector1/SWCLK,2/GND,3/SWDIO theo đặc tả hãng kết hợp hướng model nguồn. Không phải đầu tiếp xúc cáp; chưa đo board thật. ')
+        +'Giữ nguyên ID/tọa độ R2. Đây là pad debug, không phải GPIO; không thực thi SWD hoặc nạp firmware. Tên net là ánh xạ theo tài liệu hãng, không phải netlist trích từ STEP.'
+      :boardId==='arduino-nano-every'
+      ?'J2 mặt dưới: chân 4 là UPDI của ATmega4809 theo CAD và pinout hãng. SWDIO, SWCLK và RESET thuộc SAMD11. Serial qua cầu USB SAMD11 dùng USART3. Serial1 dùng USART1 trên D1 và D0. Các pad debug chỉ hỗ trợ tra cứu tín hiệu và nối dây theo cấu hình board.'
+      :boardId==='stm32-blue-pill-f103'
+      ?'Tọa độ trên mô hình tái dựng giáo dục. Chưa đối chiếu cách đánh số chân với tín hiệu trên clone thật; chỉ tra cứu, không nối dây. Không phải đầu tiếp xúc của header ngang.'
+      :boardId.startsWith('raspberry-pi-pico-2')
+      ?'Ba vị trí tiếp điểm theo model nguồn. Tên X âm/giữa/dương chỉ thứ tự hình học; chưa xác minh hướng chân1 và tín hiệu. Chỉ tra cứu, không nối dây.'
+      :boardId.startsWith('stm32-nucleo')
+      ?'Mỗi pad jumper là một endpoint riêng theo PCB MB1136. Không tự nối các pad với nhau, không tự chọn nguồn. CN2.1–2 là nhánh SWCLK, CN2.3–4 là nhánh SWDIO; phía ST-LINK và MCU khác nhau.'
+      :boardId==='arduino-mega-2560-r3'
+      ?'JP5 là footprint không lắp ở phía ATmega16U2 USB, không phải GPIO của ATmega2560. Marker nằm trên pad đồng, không phải đầu header.'
+      :'Pad CONN1 ở mặt dưới theo CAD Eagle. Thân đầu cắm đã được nhận diện theo STEP/GLB nguồn; không coi pad hàn là đầu tiếp xúc cáp. MT1/MT2 là pad cơ khí, chỉ tra cứu.'
+    groups.push({id:connector,title:previous?.id===connector?previous.title:`${connector} · Pad phụ theo nguồn R2`,source:binding?.sourceUrl??previous?.source??'',note,
+      pins:added.pins.filter(pin=>pin.connector===connector).map(pin=>({id:pin.id,number:pin.padNumber??undefined,
+        label:pin.functionalSignal??`${pin.connector} · ${pin.padNumber??pin.id.split('-').slice(2).join('-')} · Chưa gán tín hiệu`,
+        role:pin.role as PinRole,anchor:pin.anchorMm.map(x=>x/1000) as [number,number,number],
+        netName:pin.cadNet??undefined,inspectionOnly:pin.inspectionOnly,
+      }))})
+  }
+  return groups
+}
+
+export function isFeatherTftBottomConnector(boardId: string, connector?: string): boolean {
+  return boardId === 'adafruit-feather-esp32-s3-tft-5483' && connector === 'CONN1'
+}
+
 export function getAnchoredAuxPins(boardId: string, revision: string): BoardPin[] {
+  // R6 contacts are already included once in the explicitly latest catalog model.
+  if(boardId==='seeed-xiao-esp32c3')return []
   return getBoardAuxConnectors(boardId).flatMap(group => group.pins.flatMap((pin, index) => {
-    if (!pin.anchor || !pin.number) return []
-    const id = auxPinId(group.id, pin.number)
-    return [{ id, label: pin.label, headerReference: group.id, padNumber: pin.number,
+    if(pin.id&&r8Contact(boardId,pin.id))return [] // Already present once in the latest catalog model.
+    if(pin.id&&r11Contact(boardId,pin.id))return []
+    if (!pin.anchor || pin.existingPinId || (!pin.number&&!pin.id)) return []
+    const id = pin.id??auxPinId(group.id, pin.number!)
+    return [{ id, label: pin.label, headerReference: group.id, padNumber: pin.number, netName:pin.netName, inspectionOnly:pin.inspectionOnly,
       position: 200 + index, side: 'reference' as const, anchor: pin.anchor,
-      plainDescription: group.title, technicalRole: pin.label, connection: `${group.id} · ${pin.number}`,
-      safetyNote: group.note, functions: [pin.label], catalog: {
-        key: [boardId, revision, group.id, pin.number].map(encodeURIComponent).join('/'), revision,
-        sourceUrl: group.source, status: pin.role === 'reserved' ? 'reserved' as const : pin.role === 'nc' ? 'nc' as const : 'named' as const,
-        role: pin.role === 'ground' ? 'ground' as const : pin.role === 'power' || pin.role === 'voltage-reference' ? 'power' as const : 'signal' as const,
+      surfaceSide: isFeatherTftBottomConnector(boardId, group.id) ? 'bottom' as const : undefined,
+      plainDescription: group.title, technicalRole: pin.label, connection: `${group.id} · ${pin.number ?? 'Chưa xác định số chân'}`,
+      safetyNote: group.note, functions: pin.role==='unresolved'?[]:[pin.label], catalog: {
+        key: [boardId, revision, group.id, pin.number??id].map(encodeURIComponent).join('/'), revision,
+        sourceUrl: group.source, status: pin.role === 'unresolved'?'unresolved' as const:pin.role === 'reserved' ? 'reserved' as const : pin.role === 'nc' ? 'nc' as const : 'named' as const,
+        role: pin.role === 'unresolved'?'unresolved' as const:pin.role==='control'?'control' as const:pin.role === 'ground' ? 'ground' as const : pin.role === 'power' || pin.role === 'voltage-reference' ? 'power' as const : 'signal' as const,
       } }]
   }))
 }

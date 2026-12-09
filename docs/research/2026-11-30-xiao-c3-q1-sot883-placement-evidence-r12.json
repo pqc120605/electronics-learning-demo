@@ -1,0 +1,196 @@
+{
+  "date": "2026-11-30",
+  "scope": "Read-only proposal evidence; no geometry generated",
+  "boardId": "seeed-xiao-esp32c3",
+  "sourcePcb": {
+    "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+    "sha256": "a761393935ff261a58fee3e3d7ecfb65152eaba8620de64ff7758fb0c043d1db",
+    "q1BlockSha256": "ea5da0dbe425a37abea1ed2a24d1017b3a89130057f32b331d72185a6cea505a"
+  },
+  "inventory": {
+    "path": "src/data/seeed-xiao-esp32c3.inventory.json",
+    "sha256": "65f1391b48e3a646f8b06a4ed4685b1967149c4207103d5b0a064311c8de5447",
+    "q1": {
+      "reference": "Q1",
+      "value": "LP0404N3T5G",
+      "footprint": "PMOS_1.0_0.6_0.35MM",
+      "x": 148.5646,
+      "y": 103.8606,
+      "rotation": 0,
+      "side": "front",
+      "dnp": false,
+      "bomPresent": true,
+      "packageModel": null,
+      "pads": [
+        {
+          "number": "1",
+          "net": "VBAT"
+        },
+        {
+          "number": "2",
+          "net": "USB_FUSED_5V"
+        },
+        {
+          "number": "3",
+          "net": "VIN"
+        }
+      ],
+      "label": "MOSFET LP0404N3T5G · Q1",
+      "description": "BOM KiCad ghi mã LP0404N3T5G tại Q1.",
+      "role": "MOSFET theo mã linh kiện; package 3D board-specific chưa có mesh đã xác minh.",
+      "evidence": "source-backed",
+      "has3dBody": false
+    }
+  },
+  "sourcePads": [
+    {
+      "number": "1",
+      "localXzMm": [
+        0,
+        -0.325
+      ],
+      "sourceXzMm": [
+        148.5646,
+        103.5356
+      ],
+      "net": "VBAT",
+      "landSizeBeforePadRotationMm": [
+        0.5,
+        0.25
+      ],
+      "padRotationDeg": 0
+    },
+    {
+      "number": "2",
+      "localXzMm": [
+        -0.175,
+        0.325
+      ],
+      "sourceXzMm": [
+        148.3896,
+        104.1856
+      ],
+      "net": "USB_FUSED_5V",
+      "landSizeBeforePadRotationMm": [
+        0.25,
+        0.15
+      ],
+      "padRotationDeg": 90
+    },
+    {
+      "number": "3",
+      "localXzMm": [
+        0.175,
+        0.325
+      ],
+      "sourceXzMm": [
+        148.7396,
+        104.1856
+      ],
+      "net": "VIN",
+      "landSizeBeforePadRotationMm": [
+        0.25,
+        0.15
+      ],
+      "padRotationDeg": 90
+    }
+  ],
+  "sourceSilkscreenEnvelope": {
+    "centerXzMm": [
+      148.5646,
+      103.8606
+    ],
+    "sizeXzMm": [
+      0.6,
+      1
+    ],
+    "layer": "F.SilkS",
+    "notBodyMeasurement": true
+  },
+  "sourceGlb": {
+    "path": "public/models/seeed-xiao-esp32-c3.glb",
+    "sha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab",
+    "pcbNode": {
+      "nodeName": "=>[0:1:1:17]",
+      "center": [
+        0.14850109815597534,
+        0.000754999986384064,
+        0.10500359907746315
+      ],
+      "radius": 0.013761543498392063,
+      "min": [
+        0.13802359998226166,
+        0,
+        0.09611359983682632
+      ],
+      "max": [
+        0.15897859632968903,
+        0.001509999972768128,
+        0.11389359831809998
+      ]
+    },
+    "topCopperNode": {
+      "nodeName": "=>[0:1:1:13]",
+      "center": [
+        0.1486852467060089,
+        0.000755000022763852,
+        0.10500359907746315
+      ],
+      "radius": 0.013907740341552446,
+      "min": [
+        0.13858239352703094,
+        -0.000039999998989515007,
+        0.0954786017537117
+      ],
+      "max": [
+        0.15878809988498688,
+        0.001550000044517219,
+        0.1145285964012146
+      ]
+    },
+    "existingNamedQ1Body": false
+  },
+  "manufacturer": {
+    "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/lrc-lp0404n3t5g.pdf",
+    "sha256": "91e2985ebe6ca06cdec25d6de220c7da46140aaa355f69a91bc752d62c1b10c4",
+    "pagesVisuallyReviewed": [
+      1,
+      6
+    ],
+    "revision": "Rev.G Aug.2024",
+    "package": "SOT883",
+    "nominalDEAMm": [
+      1,
+      0.6,
+      0.48
+    ],
+    "minDEAMm": [
+      0.95,
+      0.55,
+      0.43
+    ],
+    "maxDEAMm": [
+      1.05,
+      0.65,
+      0.53
+    ],
+    "terminalNominalMm": {
+      "e": 0.64,
+      "e1": 0.34,
+      "L": 0.24,
+      "L1": 0.27,
+      "b": 0.15,
+      "b1": 0.49
+    },
+    "a1LimitsMm": [
+      0,
+      0.05
+    ]
+  },
+  "findings": [
+    "Source long silhouette axis is PCB Y/model Z; manufacturer D1mm aligns modelZ, E0.6mm aligns modelX.",
+    "Source land-row separation0.65mm differs from nominal package terminal pitch0.64mm by0.01mm; source small-land spacing0.35mm differs from nominal0.34mm by0.01mm. Do not stretch body or move source pads.",
+    "Footprint suffix0.35mm conflicts manufacturer nominalA0.48mm; proposal explicitly chooses manufacturer nominal height.",
+    "Manufacturer picture identifies D/G/S geometrically, but this proposal does not change numbered source-pad functions or electrical model. No exact measured/STEP registration proven."
+  ]
+}

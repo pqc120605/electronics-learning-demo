@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
-const root='docs/agents/runs/MM-SW-FREESTYLE-UX-002/screenshots'
+const root='.tmp/persona-regression-screenshots'
 const bench=page=>page.locator('.freestyle-bench')
 async function start(page,width=1440){
  await page.setViewportSize({width,height:width===375?812:900})
@@ -25,12 +25,12 @@ test('fresh home and room have no implicit board, circuit, code, or saved replac
 })
 test('board selection changes 2D art, accessible pins, schematic and correct 3D assets',async({page})=>{
  await start(page)
- const boards=[['ESP32 DevKit V1','esp32-devkit','GPIO 23'],['ESP32-S3-DevKitC-1','esp32-s3-devkitc-1','GPIO 4'],['Arduino Uno R3','arduino-uno-r3','D13'],['Arduino Nano classic','arduino-nano','D13'],['Arduino Mega 2560 R3','arduino-mega-2560','D13'],['Raspberry Pi Pico','raspberry-pi-pico','GP15'],['STM32 Blue Pill','stm32-blue-pill-f103','PA5'],['STM32 Nucleo','stm32-nucleo-f401re','D13 · PA5']]
- for(const [name,id,label] of boards){
-  await page.getByRole('radio',{name:new RegExp(name)}).check()
-  await expect(page.locator(`[data-board-art="${id}"]`)).toBeVisible()
-  if(!id.startsWith('stm32'))await expect(page.locator('[data-diagram-endpoint="board:ledOut"]')).toHaveAttribute('aria-label',`board:ledOut · ${label}`)
-  else {await expect(page.locator('[data-diagram-endpoint="board:ledOut"]')).toHaveCount(0);await expect(page.locator('.breadboard-diagram-diagnostic').first()).toContainText('chưa có tọa độ')}
+ const boards=['esp32-devkit','esp32-s3-devkitc-1','arduino-uno-r3','arduino-nano','arduino-mega-2560','raspberry-pi-pico','stm32-blue-pill-f103','stm32-nucleo']
+ for(const id of boards){
+  await page.locator('input[name="freestyle-board"][value="'+id+'"]').check()
+  await expect(page.locator('[data-board-art="'+id+'"]')).toBeVisible()
+  const profile=await page.evaluate(async id=>(await import('/src/lib/boardCircuitPins.ts')).getBenchBoardProfile(id),id)
+  for(const pin of profile.pins.filter(pin=>!pin.auxiliary))await expect(page.locator('[data-diagram-endpoint="board:'+pin.id+'"]')).toHaveCount(1)
  }
  await sample(page)
  const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
@@ -41,12 +41,15 @@ test('board selection changes 2D art, accessible pins, schematic and correct 3D 
  const loaded=[];page.on('response',r=>{if(r.url().includes('/models/')&&r.ok())loaded.push(r.url())})
  await page.getByRole('button',{name:'Lắp mạch 3D',exact:true}).click()
  await expect(page.locator('.freestyle-assembly canvas')).toBeVisible()
- await expect.poll(()=>loaded.some(url=>url.includes('arduino-uno-r3.meshopt.glb'))).toBe(true)
+ await expect.poll(() => loaded.map(url => new URL(url).pathname)).toEqual(expect.arrayContaining([
+  '/models/arduino-uno-r3.glb',
+  '/models/arduino-uno-r3-usb-protection-r7.glb',
+ ]))
  await expect(page.locator('.freestyle-assembly-meta')).not.toContainText('Đang tải model')
  await page.locator('.freestyle-assembly canvas').screenshot({path:`${root}/uno-3d.png`})
  await page.getByRole('button',{name:'Nhìn từ trên',exact:true}).click()
  await page.getByRole('button',{name:'Mở bảng thao tác',exact:true}).click()
- await page.getByRole('radio',{name:/Raspberry Pi Pico/}).check()
+ await page.locator('input[name="freestyle-board"][value="raspberry-pi-pico"]').check()
  await expect.poll(()=>loaded.some(url=>url.includes('raspberry-pi-pico.glb'))).toBe(true)
  await expect(page.locator('.freestyle-assembly-meta')).toContainText('Raspberry Pi Pico')
 })

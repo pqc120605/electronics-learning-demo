@@ -1,0 +1,1235 @@
+{
+  "at": "2026-11-30T12:14:39.356Z",
+  "scope": "Read-only existing named pin role gap; not a new hardware assignment or permission to generate runtime/CAD",
+  "rows": [
+    {
+      "boardId": "arduino-uno-r3",
+      "revision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-1",
+      "header": "ICSP0",
+      "pad": "1",
+      "label": "CIPO",
+      "net": "MISO",
+      "anchor": [
+        0.177838,
+        0.010135,
+        0.101194
+      ],
+      "functions": [
+        "Tiếp điểm theo CAD"
+      ],
+      "plainDescription": "Chân CIPO, pad 1 của ICSP0 trên Arduino Uno R3.",
+      "technicalRole": "Tiếp điểm theo CAD",
+      "connection": "Net MISO trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-uno-r3/Uno%20Rev3/ICSP0/1",
+        "revision": "Uno Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Uno R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Uno R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+          "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-uno-r3.glb",
+          "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-uno-r3-usb-protection-r7.glb",
+          "sha256": "35c59aa381580f034e83a80ae965da856e5eb66e86e14634ea9dddfaecd99118",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "revision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-4",
+      "header": "ICSP0",
+      "pad": "4",
+      "label": "COPI",
+      "net": "MOSI",
+      "anchor": [
+        0.180378,
+        0.010135,
+        0.103734
+      ],
+      "functions": [
+        "Tiếp điểm theo CAD"
+      ],
+      "plainDescription": "Chân COPI, pad 4 của ICSP0 trên Arduino Uno R3.",
+      "technicalRole": "Tiếp điểm theo CAD",
+      "connection": "Net MOSI trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-uno-r3/Uno%20Rev3/ICSP0/4",
+        "revision": "Uno Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Uno R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Uno R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+          "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-uno-r3.glb",
+          "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-uno-r3-usb-protection-r7.glb",
+          "sha256": "35c59aa381580f034e83a80ae965da856e5eb66e86e14634ea9dddfaecd99118",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "revision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-1",
+      "header": "ICSP1",
+      "pad": "1",
+      "label": "CIPO",
+      "net": "MISO2",
+      "anchor": [
+        0.135039,
+        0.010135,
+        0.084176
+      ],
+      "functions": [
+        "Tiếp điểm theo CAD"
+      ],
+      "plainDescription": "Chân CIPO, pad 1 của ICSP1 trên Arduino Uno R3.",
+      "technicalRole": "Tiếp điểm theo CAD",
+      "connection": "Net MISO2 trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-uno-r3/Uno%20Rev3/ICSP1/1",
+        "revision": "Uno Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Uno R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Uno R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+          "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-uno-r3.glb",
+          "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-uno-r3-usb-protection-r7.glb",
+          "sha256": "35c59aa381580f034e83a80ae965da856e5eb66e86e14634ea9dddfaecd99118",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r3",
+      "revision": "Arduino Uno Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-4",
+      "header": "ICSP1",
+      "pad": "4",
+      "label": "COPI",
+      "net": "MOSI2",
+      "anchor": [
+        0.132499,
+        0.010135,
+        0.086716
+      ],
+      "functions": [
+        "Tiếp điểm theo CAD"
+      ],
+      "plainDescription": "Chân COPI, pad 4 của ICSP1 trên Arduino Uno R3.",
+      "technicalRole": "Tiếp điểm theo CAD",
+      "connection": "Net MOSI2 trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-uno-r3/Uno%20Rev3/ICSP1/4",
+        "revision": "Uno Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Uno R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Uno R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+          "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-uno-r3.glb",
+          "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-uno-r3-usb-protection-r7.glb",
+          "sha256": "35c59aa381580f034e83a80ae965da856e5eb66e86e14634ea9dddfaecd99118",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "revision": "Arduino Nano classic · source CAD import (V3.3)",
+      "pinId": "pin-J4-1",
+      "header": "J4",
+      "pad": "1",
+      "label": "CIPO",
+      "net": "D12/MISO",
+      "anchor": [
+        0.168719,
+        0.001595,
+        0.107544
+      ],
+      "functions": [
+        "SPI CIPO",
+        "ICSP của MCU chính"
+      ],
+      "plainDescription": "Chân CIPO, pad 1 của J4 trên Arduino Nano classic.",
+      "technicalRole": "SPI CIPO · ICSP của MCU chính",
+      "connection": "Net D12/MISO trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-nano-classic/Nano%20classic/J4/1",
+        "revision": "Nano classic",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Nano classic lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Nano classic",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "docs/software/2026-11-30-nano-d1-smp-reference-r10-proposal.json",
+          "sha256": "ff8a8f19e8f6e157476e94fa582f4633908193862afec40b0407bdad226911c8",
+          "role": "User-approved R10 reference registration; not physical validation"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-vishay-smp-reference/SMP Package.STEP",
+          "sha256": "47d887db8b938b223175260a2f1e372cd218e226dd7815d25f0b767afbc2398f",
+          "role": "Vishay source SMP package STEP, geometry/color unchanged under rigid transform"
+        },
+        {
+          "path": "public/models/arduino-nano-classic-smp-reference-r10.glb",
+          "sha256": "4bacb6d4aee5910988f7ce66f04170d90b937b78e5cc5cff98c5d8e76365f9ef",
+          "role": "Separate R10 D1 source package reference overlay"
+        },
+        {
+          "path": "docs/software/2026-11-30-nano-taj-reference-bodies-r9-proposal.json",
+          "sha256": "0f07026a3836ecf0b063da282daf4782a9b0825cd33e70c456c4b53c1d7d2615",
+          "role": "User-approved R9 nominal reference, not physical validation"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/kyocera-avx-taj.pdf",
+          "sha256": "dd60ace79c228051cac79d64cd8b377fded1f0d84cc241a5d9c2299ceb603c6a",
+          "role": "KYOCERA AVX TAJ case A nominal dimensions"
+        },
+        {
+          "path": "public/models/arduino-nano-classic-taj-reference-r9.glb",
+          "sha256": "6057818cb8bca89fa34b2688be6381e4d1da9885cfb774f7cea538b0f8eafc4f",
+          "role": "Separate R9 two-body reference overlay, original preserved"
+        },
+        {
+          "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+          "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-nano-classic.glb",
+          "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55",
+          "role": "rendered reference mesh; some CAD footprints have no 3D body"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "revision": "Arduino Nano classic · source CAD import (V3.3)",
+      "pinId": "pin-J4-4",
+      "header": "J4",
+      "pad": "4",
+      "label": "COPI",
+      "net": "D11/MOSI",
+      "anchor": [
+        0.166179,
+        0.001595,
+        0.105004
+      ],
+      "functions": [
+        "SPI COPI",
+        "ICSP của MCU chính"
+      ],
+      "plainDescription": "Chân COPI, pad 4 của J4 trên Arduino Nano classic.",
+      "technicalRole": "SPI COPI · ICSP của MCU chính",
+      "connection": "Net D11/MOSI trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-nano-classic/Nano%20classic/J4/4",
+        "revision": "Nano classic",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Nano classic lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Nano classic",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "docs/software/2026-11-30-nano-d1-smp-reference-r10-proposal.json",
+          "sha256": "ff8a8f19e8f6e157476e94fa582f4633908193862afec40b0407bdad226911c8",
+          "role": "User-approved R10 reference registration; not physical validation"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-vishay-smp-reference/SMP Package.STEP",
+          "sha256": "47d887db8b938b223175260a2f1e372cd218e226dd7815d25f0b767afbc2398f",
+          "role": "Vishay source SMP package STEP, geometry/color unchanged under rigid transform"
+        },
+        {
+          "path": "public/models/arduino-nano-classic-smp-reference-r10.glb",
+          "sha256": "4bacb6d4aee5910988f7ce66f04170d90b937b78e5cc5cff98c5d8e76365f9ef",
+          "role": "Separate R10 D1 source package reference overlay"
+        },
+        {
+          "path": "docs/software/2026-11-30-nano-taj-reference-bodies-r9-proposal.json",
+          "sha256": "0f07026a3836ecf0b063da282daf4782a9b0825cd33e70c456c4b53c1d7d2615",
+          "role": "User-approved R9 nominal reference, not physical validation"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/kyocera-avx-taj.pdf",
+          "sha256": "dd60ace79c228051cac79d64cd8b377fded1f0d84cc241a5d9c2299ceb603c6a",
+          "role": "KYOCERA AVX TAJ case A nominal dimensions"
+        },
+        {
+          "path": "public/models/arduino-nano-classic-taj-reference-r9.glb",
+          "sha256": "6057818cb8bca89fa34b2688be6381e4d1da9885cfb774f7cea538b0f8eafc4f",
+          "role": "Separate R9 two-body reference overlay, original preserved"
+        },
+        {
+          "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+          "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-nano-classic.glb",
+          "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55",
+          "role": "rendered reference mesh; some CAD footprints have no 3D body"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "revision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-1",
+      "header": "ICSP0",
+      "pad": "1",
+      "label": "CIPO",
+      "net": "PB3",
+      "anchor": [
+        0.161354,
+        0.010135,
+        0.101181
+      ],
+      "functions": [
+        "SPI CIPO",
+        "ICSP của MCU chính"
+      ],
+      "plainDescription": "Chân CIPO, pad 1 của ICSP0 trên Arduino Mega 2560 R3.",
+      "technicalRole": "SPI CIPO · ICSP của MCU chính",
+      "connection": "Net PB3 trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-mega-2560-r3/Mega%202560%20Rev3/ICSP0/1",
+        "revision": "Mega 2560 Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Mega 2560 R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Mega 2560 R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+          "sha256": "ea023dff4dd53aa2c331e7b853031e411c1524d663bd84d922b2b0b65f16b248",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3.glb",
+          "sha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3-usb-protection-r7.glb",
+          "sha256": "bb42246965ea225b67b69575289923b7dfe61022111df2cb7eb6641a0268b794",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "revision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP0-4",
+      "header": "ICSP0",
+      "pad": "4",
+      "label": "COPI",
+      "net": "PB2",
+      "anchor": [
+        0.163894,
+        0.010135,
+        0.103721
+      ],
+      "functions": [
+        "SPI COPI",
+        "ICSP của MCU chính"
+      ],
+      "plainDescription": "Chân COPI, pad 4 của ICSP0 trên Arduino Mega 2560 R3.",
+      "technicalRole": "SPI COPI · ICSP của MCU chính",
+      "connection": "Net PB2 trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-mega-2560-r3/Mega%202560%20Rev3/ICSP0/4",
+        "revision": "Mega 2560 Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Mega 2560 R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Mega 2560 R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+          "sha256": "ea023dff4dd53aa2c331e7b853031e411c1524d663bd84d922b2b0b65f16b248",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3.glb",
+          "sha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3-usb-protection-r7.glb",
+          "sha256": "bb42246965ea225b67b69575289923b7dfe61022111df2cb7eb6641a0268b794",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "revision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-1",
+      "header": "ICSP1",
+      "pad": "1",
+      "label": "CIPO",
+      "net": "MISO2",
+      "anchor": [
+        0.118555,
+        0.010135,
+        0.084163
+      ],
+      "functions": [
+        "SPI CIPO",
+        "ATmega16U2"
+      ],
+      "plainDescription": "Chân CIPO, pad 1 của ICSP1 trên Arduino Mega 2560 R3.",
+      "technicalRole": "SPI CIPO · ATmega16U2",
+      "connection": "Net MISO2 trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-mega-2560-r3/Mega%202560%20Rev3/ICSP1/1",
+        "revision": "Mega 2560 Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Mega 2560 R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Mega 2560 R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+          "sha256": "ea023dff4dd53aa2c331e7b853031e411c1524d663bd84d922b2b0b65f16b248",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3.glb",
+          "sha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3-usb-protection-r7.glb",
+          "sha256": "bb42246965ea225b67b69575289923b7dfe61022111df2cb7eb6641a0268b794",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "revision": "Arduino Mega 2560 Rev3 · source CAD import",
+      "pinId": "pin-ICSP1-4",
+      "header": "ICSP1",
+      "pad": "4",
+      "label": "COPI",
+      "net": "MOSI2",
+      "anchor": [
+        0.116015,
+        0.010135,
+        0.086703
+      ],
+      "functions": [
+        "SPI COPI",
+        "ATmega16U2"
+      ],
+      "plainDescription": "Chân COPI, pad 4 của ICSP1 trên Arduino Mega 2560 R3.",
+      "technicalRole": "SPI COPI · ATmega16U2",
+      "connection": "Net MOSI2 trên PCB tham chiếu.",
+      "safetyNote": "Mức logic GPIO tham chiếu 5 V. Đối chiếu pinout và revision trước khi đấu.",
+      "catalog": {
+        "key": "arduino-mega-2560-r3/Mega%202560%20Rev3/ICSP1/4",
+        "revision": "Mega 2560 Rev3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Tọa độ chân Arduino Mega 2560 R3 lấy từ pad CAD Arduino. Đối chiếu tên và revision trước khi nối board thật.",
+        "sourceLabel": "Pinout chính thức Arduino Mega 2560 R3",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+          "sha256": "ea023dff4dd53aa2c331e7b853031e411c1524d663bd84d922b2b0b65f16b248",
+          "license": "CC BY-SA 4.0 (verify upstream archive terms before redistribution)"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3.glb",
+          "sha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408",
+          "role": "Current locked original source asset; R7 separate overlay appended without replacing this GLB"
+        },
+        {
+          "path": "docs/research/downloads/2026-11-30-missing-board-body-primary-a/bourns-cg0603mlc-05e-12e.pdf",
+          "sha256": "2b3c76a6f0ee15af053cabf62936226c45b39dda528b71b4ced7dde5511212a9",
+          "role": "Bourns Rev. E 07/20 page2: nominal body envelope dimensions"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3-usb-protection-r7.glb",
+          "sha256": "bb42246965ea225b67b69575289923b7dfe61022111df2cb7eb6641a0268b794",
+          "role": "R7 approved dimensioned nominal reference overlay; original GLB retained"
+        },
+        {
+          "path": "docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json",
+          "sha256": "63cc108379fefff952229f1eab3af4aa0da65e745f8a90a8b256d956884c7d7c",
+          "role": "User-approved reference geometry configuration"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "revision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "pinId": "jp1-3",
+      "header": "JP1",
+      "pad": "3",
+      "label": "B0",
+      "net": "GPIO46_1",
+      "anchor": [
+        -0.0127111,
+        0.0085,
+        0.0076200999999999994
+      ],
+      "functions": [
+        "B0"
+      ],
+      "plainDescription": "Chân B0 trên JP1, theo pinout Arduino ABX00083.",
+      "technicalRole": "Chân trên header Arduino",
+      "connection": "JP1 · pad 3 · net GPIO46_1",
+      "safetyNote": "GPIO Nano ESP32 dùng mức 3,3 V. Tra chức năng B0, B1 và RESET trước khi đấu.",
+      "catalog": {
+        "key": "arduino-nano-esp32/Nano%20ESP32%20%C2%B7%20ABX00083/JP1/3",
+        "revision": "Nano ESP32 · ABX00083",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Đã đối chiếu 30 chân header theo pinout ABX00083, PCB và chân STEP. Điểm chọn theo tâm chân STEP. Sai lệch ngang so với PCB tối đa 0.127 mm.",
+        "sourceLabel": "Pinout Arduino ABX00083",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "url": "https://docs.arduino.cc/resources/models/ABX00083-step.zip",
+          "sha256": "b1fdadf95323994f7d7698962f2814ba3490cde1fb53701050067fbd5017ce98",
+          "role": "Hình học STEP"
+        },
+        {
+          "url": "https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip",
+          "sha256": "e0c66c3df14d6c60b5736368a36c3837b9cb7fc04e4c0a99dcb36e2931aa96d8",
+          "role": "Vị trí pad PCB"
+        },
+        {
+          "url": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+          "role": "Tên chân Arduino"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "revision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "pinId": "jp1-12",
+      "header": "JP1",
+      "pad": "12",
+      "label": "VUSB",
+      "net": "VUSB",
+      "anchor": [
+        0.010018,
+        0.0085,
+        0.00762
+      ],
+      "functions": [
+        "VUSB"
+      ],
+      "plainDescription": "Chân VUSB trên JP1, theo pinout Arduino ABX00083.",
+      "technicalRole": "Chân trên header Arduino",
+      "connection": "JP1 · pad 12 · net VUSB",
+      "safetyNote": "GPIO Nano ESP32 dùng mức 3,3 V. Tra chức năng B0, B1 và RESET trước khi đấu.",
+      "catalog": {
+        "key": "arduino-nano-esp32/Nano%20ESP32%20%C2%B7%20ABX00083/JP1/12",
+        "revision": "Nano ESP32 · ABX00083",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Đã đối chiếu 30 chân header theo pinout ABX00083, PCB và chân STEP. Điểm chọn theo tâm chân STEP. Sai lệch ngang so với PCB tối đa 0.127 mm.",
+        "sourceLabel": "Pinout Arduino ABX00083",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "url": "https://docs.arduino.cc/resources/models/ABX00083-step.zip",
+          "sha256": "b1fdadf95323994f7d7698962f2814ba3490cde1fb53701050067fbd5017ce98",
+          "role": "Hình học STEP"
+        },
+        {
+          "url": "https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip",
+          "sha256": "e0c66c3df14d6c60b5736368a36c3837b9cb7fc04e4c0a99dcb36e2931aa96d8",
+          "role": "Vị trí pad PCB"
+        },
+        {
+          "url": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+          "role": "Tên chân Arduino"
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "revision": "ABX00083 · STEP và PCB Arduino chính hãng",
+      "pinId": "jp1-13",
+      "header": "JP1",
+      "pad": "13",
+      "label": "B1",
+      "net": "GPIO0_1",
+      "anchor": [
+        0.012558,
+        0.0085,
+        0.00762
+      ],
+      "functions": [
+        "B1"
+      ],
+      "plainDescription": "Chân B1 trên JP1, theo pinout Arduino ABX00083.",
+      "technicalRole": "Chân trên header Arduino",
+      "connection": "JP1 · pad 13 · net GPIO0_1",
+      "safetyNote": "GPIO Nano ESP32 dùng mức 3,3 V. Tra chức năng B0, B1 và RESET trước khi đấu.",
+      "catalog": {
+        "key": "arduino-nano-esp32/Nano%20ESP32%20%C2%B7%20ABX00083/JP1/13",
+        "revision": "Nano ESP32 · ABX00083",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "Đã đối chiếu 30 chân header theo pinout ABX00083, PCB và chân STEP. Điểm chọn theo tâm chân STEP. Sai lệch ngang so với PCB tối đa 0.127 mm.",
+        "sourceLabel": "Pinout Arduino ABX00083",
+        "sourceUrl": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+      },
+      "sources": [
+        {
+          "url": "https://docs.arduino.cc/resources/models/ABX00083-step.zip",
+          "sha256": "b1fdadf95323994f7d7698962f2814ba3490cde1fb53701050067fbd5017ce98",
+          "role": "Hình học STEP"
+        },
+        {
+          "url": "https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip",
+          "sha256": "e0c66c3df14d6c60b5736368a36c3837b9cb7fc04e4c0a99dcb36e2931aa96d8",
+          "role": "Vị trí pad PCB"
+        },
+        {
+          "url": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+          "role": "Tên chân Arduino"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico",
+      "revision": "Pico R3 · CAD tham chiếu chính hãng",
+      "pinId": "j0-35",
+      "header": "J0",
+      "pad": "35",
+      "label": "ADC_VREF",
+      "net": "ADC_VREF",
+      "anchor": [
+        0.01939,
+        0.0005,
+        -0.03693
+      ],
+      "functions": [
+        "ADC reference"
+      ],
+      "plainDescription": "Chân tham chiếu điện áp cho bộ ADC.",
+      "technicalRole": "Tham chiếu analog của ADC; không phải GPIO.",
+      "connection": "Pad J0.35 thuộc net ADC_VREF trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không nối nhầm ADC_VREF với nguồn hoặc tín hiệu 5 V; theo datasheet đúng board/MCU.",
+      "catalog": {
+        "key": "raspberry-pi-pico/Pico%20R3%20%C2%B7%20thi%E1%BA%BFt%20k%E1%BA%BF%20tham%20chi%E1%BA%BFu%20ch%C3%ADnh%20h%C3%A3ng/J0/35",
+        "revision": "Pico R3 · thiết kế tham chiếu chính hãng",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 tâm pad xuyên lỗ J0 lấy từ Raspberry Pi Pico R3 Allegro, nhập bằng KiCad CLI 10.0.7; đã căn trục và mặt board với STEP Pico R3. Tên net giữ nguyên theo Allegro; tên chân và chức năng lấy từ sơ đồ pinout Raspberry Pi.",
+        "sourceLabel": "Pinout hãng Pico R3",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-r3.step",
+          "sha256": "ea5c693afee3de73e9fcaab1892a5ed44bf789438b9b1e5906e9c4f9859cab8b",
+          "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "path": "assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3a-PUBLIC.brd",
+          "sha256": "C9C6D1E95409B68B77501093EF42EA266D7F30025F907E4A962167E088BEDEBD",
+          "role": "Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico",
+      "revision": "Pico R3 · CAD tham chiếu chính hãng",
+      "pinId": "j0-37",
+      "header": "J0",
+      "pad": "37",
+      "label": "3V3_EN",
+      "net": "3V3_EN",
+      "anchor": [
+        0.01939,
+        0.0005,
+        -0.04201
+      ],
+      "functions": [
+        "Regulator enable"
+      ],
+      "plainDescription": "Chân cho phép bộ ổn áp 3,3 V hoạt động.",
+      "technicalRole": "Kéo xuống GND sẽ tắt nguồn 3,3 V của board.",
+      "connection": "Pad J0.37 thuộc net 3V3_EN trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không dùng như GPIO hoặc chân cấp tải; kéo thấp có thể làm board mất nguồn.",
+      "catalog": {
+        "key": "raspberry-pi-pico/Pico%20R3%20%C2%B7%20thi%E1%BA%BFt%20k%E1%BA%BF%20tham%20chi%E1%BA%BFu%20ch%C3%ADnh%20h%C3%A3ng/J0/37",
+        "revision": "Pico R3 · thiết kế tham chiếu chính hãng",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 tâm pad xuyên lỗ J0 lấy từ Raspberry Pi Pico R3 Allegro, nhập bằng KiCad CLI 10.0.7; đã căn trục và mặt board với STEP Pico R3. Tên net giữ nguyên theo Allegro; tên chân và chức năng lấy từ sơ đồ pinout Raspberry Pi.",
+        "sourceLabel": "Pinout hãng Pico R3",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-r3.step",
+          "sha256": "ea5c693afee3de73e9fcaab1892a5ed44bf789438b9b1e5906e9c4f9859cab8b",
+          "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "path": "assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3a-PUBLIC.brd",
+          "sha256": "C9C6D1E95409B68B77501093EF42EA266D7F30025F907E4A962167E088BEDEBD",
+          "role": "Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "revision": "Pico W · CAD tham chiếu chính hãng",
+      "pinId": "j0-35",
+      "header": "J0",
+      "pad": "35",
+      "label": "ADC_VREF",
+      "net": "ADC_VREF",
+      "anchor": [
+        0.0193901,
+        0.00001,
+        -0.036929899999999995
+      ],
+      "functions": [
+        "ADC reference"
+      ],
+      "plainDescription": "Chân tham chiếu điện áp cho bộ ADC.",
+      "technicalRole": "Tham chiếu analog của ADC; không phải GPIO.",
+      "connection": "Pad J0.35 thuộc net ADC_VREF trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không nối nhầm ADC_VREF với nguồn hoặc tín hiệu 5 V; theo datasheet đúng board/MCU.",
+      "catalog": {
+        "key": "raspberry-pi-pico-w/Pico%20W%20%C2%B7%20thi%E1%BA%BFt%20k%E1%BA%BF%20tham%20chi%E1%BA%BFu%20ch%C3%ADnh%20h%C3%A3ng/J0/35",
+        "revision": "Pico W · thiết kế tham chiếu chính hãng",
+        "sourceUrl": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 tâm pad xuyên lỗ J0 lấy từ Raspberry Pi Pico W R3 Allegro, nhập bằng KiCad CLI 10.0.7; đã căn trục và mặt board với STEP Pico W R3. Tên net giữ nguyên theo Allegro; tên chân và chức năng lấy từ sơ đồ pinout Raspberry Pi.",
+        "sourceLabel": "Pinout hãng Pico W R3",
+        "sourceUrl": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-w.stp",
+          "sha256": "fa3af83ac3163504264fac1d60aaf2d5bb25ea3df44e302771e905576a718f21",
+          "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "path": "assets/boards/vendor/raspberry-pi/official-allegro/rpi-picow-r3-2.brd",
+          "sha256": "574C6112A3418DFF77717F87E62839F5205CF9FD1899350F4CE16610DEE731A5",
+          "role": "Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "revision": "Pico W · CAD tham chiếu chính hãng",
+      "pinId": "j0-37",
+      "header": "J0",
+      "pad": "37",
+      "label": "3V3_EN",
+      "net": "3V3_EN",
+      "anchor": [
+        0.0193901,
+        0.00001,
+        -0.042009899999999996
+      ],
+      "functions": [
+        "Regulator enable"
+      ],
+      "plainDescription": "Chân cho phép bộ ổn áp 3,3 V hoạt động.",
+      "technicalRole": "Kéo xuống GND sẽ tắt nguồn 3,3 V của board.",
+      "connection": "Pad J0.37 thuộc net 3V3_EN trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không dùng như GPIO hoặc chân cấp tải; kéo thấp có thể làm board mất nguồn.",
+      "catalog": {
+        "key": "raspberry-pi-pico-w/Pico%20W%20%C2%B7%20thi%E1%BA%BFt%20k%E1%BA%BF%20tham%20chi%E1%BA%BFu%20ch%C3%ADnh%20h%C3%A3ng/J0/37",
+        "revision": "Pico W · thiết kế tham chiếu chính hãng",
+        "sourceUrl": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 tâm pad xuyên lỗ J0 lấy từ Raspberry Pi Pico W R3 Allegro, nhập bằng KiCad CLI 10.0.7; đã căn trục và mặt board với STEP Pico W R3. Tên net giữ nguyên theo Allegro; tên chân và chức năng lấy từ sơ đồ pinout Raspberry Pi.",
+        "sourceLabel": "Pinout hãng Pico W R3",
+        "sourceUrl": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-w.stp",
+          "sha256": "fa3af83ac3163504264fac1d60aaf2d5bb25ea3df44e302771e905576a718f21",
+          "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "path": "assets/boards/vendor/raspberry-pi/official-allegro/rpi-picow-r3-2.brd",
+          "sha256": "574C6112A3418DFF77717F87E62839F5205CF9FD1899350F4CE16610DEE731A5",
+          "role": "Official Allegro board source; J0 through-hole pad centers and net names imported with KiCad CLI 10.0.7"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "revision": "Pico 2 · CAD tham chiếu chính hãng",
+      "pinId": "j0-35",
+      "header": "J0",
+      "pad": "35",
+      "label": "ADC_VREF",
+      "net": "ADC_VREF",
+      "anchor": [
+        0.00889,
+        0.0009599999999999999,
+        -0.01143
+      ],
+      "functions": [
+        "ADC reference"
+      ],
+      "plainDescription": "Chân tham chiếu điện áp cho bộ ADC.",
+      "technicalRole": "Tham chiếu analog của ADC; không phải GPIO.",
+      "connection": "Pad J0.35 thuộc net ADC_VREF trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không nối nhầm ADC_VREF với nguồn hoặc tín hiệu 5 V; theo datasheet đúng board/MCU.",
+      "catalog": {
+        "key": "raspberry-pi-pico-2/Pico%202%20%C2%B7%20thi%E1%BA%BFt%20k%E1%BA%BF%20tham%20chi%E1%BA%BFu%20ch%C3%ADnh%20h%C3%A3ng%20%C2%B7%20kh%C3%B4ng%20header/J0/35",
+        "revision": "Pico 2 · thiết kế tham chiếu chính hãng · không header",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 chân J0 được căn theo mô hình STEP Pico 2; vị trí pad dùng layout Pico R3 do Raspberry Pi xác nhận cùng bố trí/pinout. Không có Allegro riêng cho Pico 2 trong nguồn cục bộ, vì vậy phần tọa độ là phép chuyển theo kích thước và hướng USB của STEP, chưa phải đối chiếu PCB Pico 2 riêng.",
+        "sourceLabel": "Pinout hãng Pico 2",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-2.step",
+          "sha256": "d49ada10d893cfcb07cb4abced0a0a0cadca4c4150f153d874268ca06171a24f",
+          "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+          "role": "Manufacturer states Pico 2 and Pico 2 with headers share physical layout and pinout with non-wireless Pico; used to transfer the 40-pin layout, not as a board-specific Allegro source"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "revision": "Pico 2 · CAD tham chiếu chính hãng",
+      "pinId": "j0-37",
+      "header": "J0",
+      "pad": "37",
+      "label": "3V3_EN",
+      "net": "3V3_EN",
+      "anchor": [
+        0.00889,
+        0.0009599999999999999,
+        -0.016509999999999997
+      ],
+      "functions": [
+        "Regulator enable"
+      ],
+      "plainDescription": "Chân cho phép bộ ổn áp 3,3 V hoạt động.",
+      "technicalRole": "Kéo xuống GND sẽ tắt nguồn 3,3 V của board.",
+      "connection": "Pad J0.37 thuộc net 3V3_EN trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không dùng như GPIO hoặc chân cấp tải; kéo thấp có thể làm board mất nguồn.",
+      "catalog": {
+        "key": "raspberry-pi-pico-2/Pico%202%20%C2%B7%20thi%E1%BA%BFt%20k%E1%BA%BF%20tham%20chi%E1%BA%BFu%20ch%C3%ADnh%20h%C3%A3ng%20%C2%B7%20kh%C3%B4ng%20header/J0/37",
+        "revision": "Pico 2 · thiết kế tham chiếu chính hãng · không header",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 chân J0 được căn theo mô hình STEP Pico 2; vị trí pad dùng layout Pico R3 do Raspberry Pi xác nhận cùng bố trí/pinout. Không có Allegro riêng cho Pico 2 trong nguồn cục bộ, vì vậy phần tọa độ là phép chuyển theo kích thước và hướng USB của STEP, chưa phải đối chiếu PCB Pico 2 riêng.",
+        "sourceLabel": "Pinout hãng Pico 2",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-2.step",
+          "sha256": "d49ada10d893cfcb07cb4abced0a0a0cadca4c4150f153d874268ca06171a24f",
+          "license": "Raspberry Pi model-file terms; see bundled notice and board-specific restrictions",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+          "role": "Manufacturer states Pico 2 and Pico 2 with headers share physical layout and pinout with non-wireless Pico; used to transfer the 40-pin layout, not as a board-specific Allegro source"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "revision": "Pico 2 H · SC1632 · with headers",
+      "pinId": "j0-35",
+      "header": "J0",
+      "pad": "35",
+      "label": "ADC_VREF",
+      "net": "ADC_VREF",
+      "anchor": [
+        0.00889,
+        0.00359,
+        -0.01143
+      ],
+      "functions": [
+        "ADC reference"
+      ],
+      "plainDescription": "Chân tham chiếu điện áp cho bộ ADC.",
+      "technicalRole": "Tham chiếu analog của ADC; không phải GPIO.",
+      "connection": "Pad J0.35 thuộc net ADC_VREF trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không nối nhầm ADC_VREF với nguồn hoặc tín hiệu 5 V; theo datasheet đúng board/MCU.",
+      "catalog": {
+        "key": "raspberry-pi-pico-2-h/Pico%202%20H%20%C2%B7%20SC1632%20%C2%B7%20with%20headers/J0/35",
+        "revision": "Pico 2 H · SC1632 · with headers",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 chân J0 được căn theo mô hình STEP Pico 2 H; vị trí pad dùng layout Pico R3 do Raspberry Pi xác nhận cùng bố trí/pinout. Không có Allegro riêng cho Pico 2 H trong nguồn cục bộ, vì vậy phần tọa độ là phép chuyển theo kích thước và hướng USB của STEP, chưa phải đối chiếu PCB Pico 2 H riêng.",
+        "sourceLabel": "Pinout hãng Pico 2 H",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-2-h-step-source/rpi_pico2h.step",
+          "sha256": "e1d6614bd8e5bb94aae2eef9452be244da56d48f4f1c363e71f19eff1fe69d4f",
+          "license": "MIT; original license and accuracy disclaimer bundled with STEP source and board notice",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+          "role": "Manufacturer states Pico 2 and Pico 2 with headers share physical layout and pinout with non-wireless Pico; used to transfer the 40-pin layout, not as a board-specific Allegro source"
+        }
+      ]
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "revision": "Pico 2 H · SC1632 · with headers",
+      "pinId": "j0-37",
+      "header": "J0",
+      "pad": "37",
+      "label": "3V3_EN",
+      "net": "3V3_EN",
+      "anchor": [
+        0.00889,
+        0.00359,
+        -0.016509999999999997
+      ],
+      "functions": [
+        "Regulator enable"
+      ],
+      "plainDescription": "Chân cho phép bộ ổn áp 3,3 V hoạt động.",
+      "technicalRole": "Kéo xuống GND sẽ tắt nguồn 3,3 V của board.",
+      "connection": "Pad J0.37 thuộc net 3V3_EN trong CAD tham chiếu. Chức năng được đối chiếu với pinout chính hãng; chọn chân chỉ tra cứu, không tạo kết nối điện trong mô hình.",
+      "safetyNote": "Không dùng như GPIO hoặc chân cấp tải; kéo thấp có thể làm board mất nguồn.",
+      "catalog": {
+        "key": "raspberry-pi-pico-2-h/Pico%202%20H%20%C2%B7%20SC1632%20%C2%B7%20with%20headers/J0/37",
+        "revision": "Pico 2 H · SC1632 · with headers",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+        "status": "named",
+        "role": "unresolved"
+      },
+      "benchRole": "unresolved",
+      "benchWireable": true,
+      "source": {
+        "summary": "40 chân J0 được căn theo mô hình STEP Pico 2 H; vị trí pad dùng layout Pico R3 do Raspberry Pi xác nhận cùng bố trí/pinout. Không có Allegro riêng cho Pico 2 H trong nguồn cục bộ, vì vậy phần tọa độ là phép chuyển theo kích thước và hướng USB của STEP, chưa phải đối chiếu PCB Pico 2 H riêng.",
+        "sourceLabel": "Pinout hãng Pico 2 H",
+        "sourceUrl": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      },
+      "sources": [
+        {
+          "path": "public/cad/raspberry-pi-pico-2-h-step-source/rpi_pico2h.step",
+          "sha256": "e1d6614bd8e5bb94aae2eef9452be244da56d48f4f1c363e71f19eff1fe69d4f",
+          "license": "MIT; original license and accuracy disclaimer bundled with STEP source and board notice",
+          "role": "Official mechanical STEP; converted locally to GLB"
+        },
+        {
+          "url": "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf",
+          "role": "Official pinout; physical labels, alternate functions and electrical notes"
+        },
+        {
+          "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+          "role": "Manufacturer states Pico 2 and Pico 2 with headers share physical layout and pinout with non-wireless Pico; used to transfer the 40-pin layout, not as a board-specific Allegro source"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "rows": 21,
+    "boards": 8
+  },
+  "limits": [
+    "Existing named coordinates can already be selected/wired; role unresolved is not a missing physical pin claim.",
+    "Catalog descriptive metadata and frozen CircuitDoc electrical/alias roles are separate. No automatic alias/power/SPI/firmware changes inferred."
+  ]
+}

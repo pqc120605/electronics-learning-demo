@@ -1,0 +1,1007 @@
+{
+  "id": "ARDUINO-OMITTED-CONTACT-SOURCE-RESEARCH",
+  "date": "2026-11-30",
+  "status": "research-not-configuration-approval",
+  "boards": [
+    {
+      "boardId": "arduino-uno-r3",
+      "transform": "Source PCB XY = model XZ, mm; never add inventory modelOffset twice",
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+          "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e"
+        },
+        {
+          "path": "src/data/board-components/arduino-uno-r3.json",
+          "sha256": "f51e09603aaddaef9c364e984df3bf088fdf4c2453ae8a960e20926415b51c46"
+        },
+        {
+          "path": "public/models/arduino-uno-r3.glb",
+          "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6"
+        }
+      ],
+      "sourceLocationCount": 30,
+      "locations": [
+        {
+          "sourceXzMm": [
+            140.1191,
+            101.8286
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_DTR0.X",
+              "sourceNet": "DTR",
+              "sourceXYmm": [
+                140.1191,
+                101.8286
+              ],
+              "modelXzMm": [
+                140.1191,
+                101.8286
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            129.1971,
+            89.7636
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_VUCAP0.X",
+              "sourceNet": "TP_VUCAP",
+              "sourceXYmm": [
+                129.1971,
+                89.7636
+              ],
+              "modelXzMm": [
+                129.1971,
+                89.7636
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            122.7201,
+            92.3036
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_D-0.X",
+              "sourceNet": "D-",
+              "sourceXYmm": [
+                122.7201,
+                92.3036
+              ],
+              "modelXzMm": [
+                122.7201,
+                92.3036
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            123.2281,
+            88.8746
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_USH0.X",
+              "sourceNet": "USHIELD",
+              "sourceXYmm": [
+                123.2281,
+                88.8746
+              ],
+              "modelXzMm": [
+                123.2281,
+                88.8746
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            144.1831,
+            108.3056
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_CMP0.X",
+              "sourceNet": "CMP",
+              "sourceXYmm": [
+                144.1831,
+                108.3056
+              ],
+              "modelXzMm": [
+                144.1831,
+                108.3056
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            120.1801,
+            92.3036
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_D+0.X",
+              "sourceNet": "D+",
+              "sourceXYmm": [
+                120.1801,
+                92.3036
+              ],
+              "modelXzMm": [
+                120.1801,
+                92.3036
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            135.6741,
+            105.5116
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_XT4.X",
+              "sourceNet": "XT2",
+              "sourceXYmm": [
+                135.6741,
+                105.5116
+              ],
+              "modelXzMm": [
+                135.6741,
+                105.5116
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            141.3891,
+            104.3686
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "RESET-EN0.1",
+              "sourceNet": "RESET",
+              "sourceXYmm": [
+                141.3891,
+                104.3686
+              ],
+              "modelXzMm": [
+                141.3891,
+                104.3686
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            142.9131,
+            104.3686
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "RESET-EN0.2",
+              "sourceNet": "RESET",
+              "sourceXYmm": [
+                142.9131,
+                104.3686
+              ],
+              "modelXzMm": [
+                142.9131,
+                104.3686
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            156.7561,
+            111.4806
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_XT1.X",
+              "sourceNet": "XTAL1",
+              "sourceXYmm": [
+                156.7561,
+                111.4806
+              ],
+              "modelXzMm": [
+                156.7561,
+                111.4806
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            154.2161,
+            111.4806
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_XT2.X",
+              "sourceNet": "XTAL2",
+              "sourceXYmm": [
+                154.2161,
+                111.4806
+              ],
+              "modelXzMm": [
+                154.2161,
+                111.4806
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            135.0391,
+            89.2556
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "JP2.3",
+              "sourceNet": "PB5",
+              "sourceXYmm": [
+                135.0391,
+                89.2556
+              ],
+              "modelXzMm": [
+                135.0391,
+                89.2556
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            },
+            {
+              "rawReference": "TP_PB5.X",
+              "sourceNet": "PB5",
+              "sourceXYmm": [
+                135.0391,
+                89.2556
+              ],
+              "modelXzMm": [
+                135.0391,
+                89.2556
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            132.4991,
+            89.2556
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "JP2.4",
+              "sourceNet": "PB7",
+              "sourceXYmm": [
+                132.4991,
+                89.2556
+              ],
+              "modelXzMm": [
+                132.4991,
+                89.2556
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            },
+            {
+              "rawReference": "TP_PB7.X",
+              "sourceNet": "PB7",
+              "sourceXYmm": [
+                132.4991,
+                89.2556
+              ],
+              "modelXzMm": [
+                132.4991,
+                89.2556
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            133.1341,
+            110.5916
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_LCMD0.X",
+              "sourceNet": "L13",
+              "sourceXYmm": [
+                133.1341,
+                110.5916
+              ],
+              "modelXzMm": [
+                133.1341,
+                110.5916
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            145.5801,
+            92.9386
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_TXL0.X",
+              "sourceNet": "N$36",
+              "sourceXYmm": [
+                145.5801,
+                92.9386
+              ],
+              "modelXzMm": [
+                145.5801,
+                92.9386
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            139.7381,
+            88.4936
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_LL0.X",
+              "sourceNet": "N$1",
+              "sourceXYmm": [
+                139.7381,
+                88.4936
+              ],
+              "modelXzMm": [
+                139.7381,
+                88.4936
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            126.2761,
+            110.2106
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_GATE0.X",
+              "sourceNet": "GATE_CMD",
+              "sourceXYmm": [
+                126.2761,
+                110.2106
+              ],
+              "modelXzMm": [
+                126.2761,
+                110.2106
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            127.4191,
+            123.4186
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_PWRIN0.X",
+              "sourceNet": "PWRIN",
+              "sourceXYmm": [
+                127.4191,
+                123.4186
+              ],
+              "modelXzMm": [
+                127.4191,
+                123.4186
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            166.6621,
+            97.5106
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_RX0.X",
+              "sourceNet": "M8RXD",
+              "sourceXYmm": [
+                166.6621,
+                97.5106
+              ],
+              "modelXzMm": [
+                166.6621,
+                97.5106
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            122.7201,
+            94.8436
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_XUSB0.X",
+              "sourceNet": "XUSB",
+              "sourceXYmm": [
+                122.7201,
+                94.8436
+              ],
+              "modelXzMm": [
+                122.7201,
+                94.8436
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            170.8531,
+            96.6216
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_ONL0.X",
+              "sourceNet": "N$3",
+              "sourceXYmm": [
+                170.8531,
+                96.6216
+              ],
+              "modelXzMm": [
+                170.8531,
+                96.6216
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            145.5801,
+            95.9866
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_RXL0.X",
+              "sourceNet": "N$35",
+              "sourceXYmm": [
+                145.5801,
+                95.9866
+              ],
+              "modelXzMm": [
+                145.5801,
+                95.9866
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            135.0391,
+            91.7956
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "JP2.1",
+              "sourceNet": "PB4",
+              "sourceXYmm": [
+                135.0391,
+                91.7956
+              ],
+              "modelXzMm": [
+                135.0391,
+                91.7956
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            },
+            {
+              "rawReference": "TP_PB4.X",
+              "sourceNet": "PB4",
+              "sourceXYmm": [
+                135.0391,
+                91.7956
+              ],
+              "modelXzMm": [
+                135.0391,
+                91.7956
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            120.1801,
+            94.8436
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_UGND0.X",
+              "sourceNet": "UGND",
+              "sourceXYmm": [
+                120.1801,
+                94.8436
+              ],
+              "modelXzMm": [
+                120.1801,
+                94.8436
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            132.4991,
+            91.7956
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "JP2.2",
+              "sourceNet": "PB6",
+              "sourceXYmm": [
+                132.4991,
+                91.7956
+              ],
+              "modelXzMm": [
+                132.4991,
+                91.7956
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            },
+            {
+              "rawReference": "TP_PB6.X",
+              "sourceNet": "PB6",
+              "sourceXYmm": [
+                132.4991,
+                91.7956
+              ],
+              "modelXzMm": [
+                132.4991,
+                91.7956
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            130.5941,
+            105.5116
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_XT3.X",
+              "sourceNet": "XT1",
+              "sourceXYmm": [
+                130.5941,
+                105.5116
+              ],
+              "modelXzMm": [
+                130.5941,
+                105.5116
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "inside-drill-annular-contact-not-flat-centre",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            124.1171,
+            100.8126
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_USBVCC0.X",
+              "sourceNet": "USBVCC",
+              "sourceXYmm": [
+                124.1171,
+                100.8126
+              ],
+              "modelXzMm": [
+                124.1171,
+                100.8126
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            165.2651,
+            99.6696
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "TP_TX0.X",
+              "sourceNet": "M8TXD",
+              "sourceXYmm": [
+                165.2651,
+                99.6696
+              ],
+              "modelXzMm": [
+                165.2651,
+                99.6696
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            126.4031,
+            91.0336
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "GROUND0.1",
+              "sourceNet": "GND",
+              "sourceXYmm": [
+                126.4031,
+                91.0336
+              ],
+              "modelXzMm": [
+                126.4031,
+                91.0336
+              ],
+              "sourceLayer": "B.Cu",
+              "candidatePlaneYmm": -0.04,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            124.8791,
+            91.0336
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "GROUND0.2",
+              "sourceNet": "UGND",
+              "sourceXYmm": [
+                124.8791,
+                91.0336
+              ],
+              "modelXzMm": [
+                124.8791,
+                91.0336
+              ],
+              "sourceLayer": "B.Cu",
+              "candidatePlaneYmm": -0.04,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-nano-classic",
+      "transform": "Source PCB XY = model XZ, mm; never add inventory modelOffset twice",
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-nano-classic-official-import.kicad_pcb",
+          "sha256": "4fb7eb838bc706df4bbc270a8bcfa5473e08ea86d3f6d581db6c4f408a49c216"
+        },
+        {
+          "path": "src/data/board-components/arduino-nano-classic.json",
+          "sha256": "e7df807660db7be99603d960356c4c4d9b23a44f7143192600032a1092084fbc"
+        },
+        {
+          "path": "public/models/arduino-nano-classic.glb",
+          "sha256": "43c1f8047b7f83c3b955f91097fc42dc24d8f147a68f9e844bbb6da710beff55"
+        }
+      ],
+      "sourceLocationCount": 2,
+      "locations": [
+        {
+          "sourceXzMm": [
+            128.6891,
+            102.0826
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "D+0.X",
+              "sourceNet": "N$5",
+              "sourceXYmm": [
+                128.6891,
+                102.0826
+              ],
+              "modelXzMm": [
+                128.6891,
+                102.0826
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            128.6891,
+            99.5426
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "D-0.X",
+              "sourceNet": "N$6",
+              "sourceXYmm": [
+                128.6891,
+                99.5426
+              ],
+              "modelXzMm": [
+                128.6891,
+                99.5426
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boardId": "arduino-mega-2560-r3",
+      "transform": "Source PCB XY = model XZ, mm; never add inventory modelOffset twice",
+      "sources": [
+        {
+          "path": "assets/boards/arduino-reference/arduino-mega-2560-r3-official-import.kicad_pcb",
+          "sha256": "ea023dff4dd53aa2c331e7b853031e411c1524d663bd84d922b2b0b65f16b248"
+        },
+        {
+          "path": "src/data/board-components/arduino-mega-2560-r3.json",
+          "sha256": "1d37d70aaf097ca51b4b72e255b61f8d0cc9ecbfa348d3aa8c1784bd3bc9b8c9"
+        },
+        {
+          "path": "public/models/arduino-mega-2560-r3.glb",
+          "sha256": "adf1fcf07b4a6d9ae8cd0cede3570019b85ae57c0370d2305c3e5ccc4cd2d408"
+        }
+      ],
+      "sourceLocationCount": 4,
+      "locations": [
+        {
+          "sourceXzMm": [
+            124.9047,
+            115.9128
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "RESET-EN0.1",
+              "sourceNet": "RESET",
+              "sourceXYmm": [
+                124.9047,
+                115.9128
+              ],
+              "modelXzMm": [
+                124.9047,
+                115.9128
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            126.4287,
+            115.9128
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "RESET-EN0.2",
+              "sourceNet": "RESET",
+              "sourceXYmm": [
+                126.4287,
+                115.9128
+              ],
+              "modelXzMm": [
+                126.4287,
+                115.9128
+              ],
+              "sourceLayer": "F.Cu",
+              "candidatePlaneYmm": 1.55,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            107.7597,
+            98.6408
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "GROUND0.1",
+              "sourceNet": "UGND",
+              "sourceXYmm": [
+                107.7597,
+                98.6408
+              ],
+              "modelXzMm": [
+                107.7597,
+                98.6408
+              ],
+              "sourceLayer": "B.Cu",
+              "candidatePlaneYmm": -0.04,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        },
+        {
+          "sourceXzMm": [
+            109.2837,
+            98.6408
+          ],
+          "rawAliases": [
+            {
+              "rawReference": "GROUND0.2",
+              "sourceNet": "GND",
+              "sourceXYmm": [
+                109.2837,
+                98.6408
+              ],
+              "modelXzMm": [
+                109.2837,
+                98.6408
+              ],
+              "sourceLayer": "B.Cu",
+              "candidatePlaneYmm": -0.04,
+              "centreSurface": "existing-source-copper-per-independent-ray-audit",
+              "authority": "research candidate, no registry assignment or new endpoint"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "36 source locations are not certified independent physical terminals. Coincident/overlapping source sites need explicit alias and annular selection semantics.",
+    "Ten Uno source centers lie inside existing drills; do not invent flat center faces or shift anchors to +0.6mm test probes.",
+    "Nano raw N$5/N$6 must stay raw. USB D+/D- roles confirmed separately against upstream Eagle; not GPIO/new USB execution.",
+    "UGND/GND stay separate source nets. No solder-jumper closing, inferred GPIO, firmware or physical population.",
+    "Manufacturing fiducials and unconnected ORIGIN0 excluded from electrical-contact scope.",
+    "Plane values here are future candidate display anchors; actual GLB values -0.03999999898951501/1.550000044517219 from independent source ray evidence."
+  ],
+  "next": "Prepare exact revision/hash with explicit duplicate/annular semantics and user approval before registry or geometry changes."
+}

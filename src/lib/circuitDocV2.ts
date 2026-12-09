@@ -1,8 +1,12 @@
 import { componentRegistry } from '../data/componentRegistry'
-import { canMount, occupancy, resolvePartGeometry, type CircuitRegistryEntry, type GeometrySource } from './mountResolve'
+import { mandatoryOpenPinReason, mandatoryOpenWireMessage } from './mandatoryOpenContactsR29'
+import { canMount, occupancy, resolveCircuitPartGeometry, type CircuitRegistryEntry, type GeometrySource } from './mountResolve'
+import { boardPartPins, boardProfileIssue, getBenchBoardProfile, canWireBoardPin, type BoardCircuitProfile } from './boardCircuitPins'
 import { LEGACY_BREADBOARD, isBreadboardSpec, type BreadboardConfig, type BreadboardSpec } from '../data/catalogR2cBoards'
 import { breadboardCounts, formatHole, parseHole } from './breadboardGrid'
 import { C49_SPEC, isC49Seat, type C49Seat } from './c49BoardMount'
+import { XIAO_C3, XIAO_C3_R5, isR5Mapping } from './xiaoC3PinRevision'
+import {XIAO_S3,XIAO_S3_R13,isR13Mapping} from './xiaoS3PinRevision'
 
 export type CircuitMountV2 =
   | { kind: 'breadboard'; board: 'bb1'; col: number; row: number; rotation: 0 | 90 | 180 | 270 }
@@ -16,11 +20,16 @@ export type CircuitPartV2 = {
   intentionalShort?: boolean
   geometrySource?: GeometrySource
   boardSeat?: C49Seat
+  boardProfile?: BoardCircuitProfile
 }
 
 export type CircuitEndpointV2 =
   | { kind: 'pin'; partId: string; pinId: string }
   | { kind: 'hole'; holeId: string }
+
+export function circuitEndpointId(endpoint: CircuitEndpointV2): string {
+  return endpoint.kind === 'pin' ? `${endpoint.partId}:${endpoint.pinId}` : endpoint.holeId
+}
 
 export type CircuitDocV2 = {
   schema: 2
@@ -102,16 +111,25 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
     }
     if (part.intentionalShort !== undefined && typeof part.intentionalShort !== 'boolean') issues.push(makeIssue('G1', 'error', 'intentionalShort nếu có phải là boolean.', `${path}.intentionalShort`))
     if (part.geometrySource !== undefined && !['cad', 'parametric', 'unknown'].includes(String(part.geometrySource))) issues.push(makeIssue('G1', 'error', 'geometrySource phải là cad, parametric hoặc unknown.', `${path}.geometrySource`))
+    if (part.boardProfile !== undefined) {
+      const issue = part.type !== 'board' || doc.lessonId !== 'freestyle' ? 'Cấu hình chân chỉ thuộc board trên bàn lắp tự do.' : boardProfileIssue(part.boardProfile)
+      if (issue) issues.push(makeIssue('G1', 'error', issue, `${path}.boardProfile`))
+    }
     if (part.boardSeat !== undefined && (part.type !== 'board' || part.mount.kind !== 'bench'
       || doc.lessonId !== 'freestyle' || spec !== C49_SPEC || !isC49Seat(part.boardSeat))) {
       issues.push(makeIssue('G4', 'error', 'Vị trí cắm cần đúng board, cấu hình cơ khí và phạm vi cột trên Adafruit #239.', `${path}.boardSeat`))
     }
+    if (part.boardSeat && 'boardId' in part.boardSeat && part.boardSeat.boardId === XIAO_C3
+      && ((part.boardSeat.profile === XIAO_C3_R5) !== isR5Mapping(part.boardProfile))) {
+      issues.push(makeIssue('G4', 'error', 'Revision chân và vị trí cắm XIAO C3 không khớp; giữ bản gốc để khôi phục.', `${path}.boardSeat`))
+    }
+    if(part.boardSeat&&'boardId' in part.boardSeat&&part.boardSeat.boardId===XIAO_S3&&((part.boardSeat.profile===XIAO_S3_R13)!==isR13Mapping(part.boardProfile)))issues.push(makeIssue('G4','error','Revision chân và vị trí cắm XIAO S3 không khớp; giữ bản gốc để khôi phục.',`${path}.boardSeat`))
     const definition = registry.find(item => item.id === part.type)
     if (!definition) {
       issues.push(makeIssue('G2', 'error', `Không có loại linh kiện “${part.type}” trong registry.`, `${path}.type`))
       continue
     }
-    const geometry = resolvePartGeometry(part.type, doc.lessonId, registry)
+    const geometry = resolveCircuitPartGeometry(part, doc.lessonId, registry)
     if (!geometry) {
       issues.push(makeIssue('G2', 'error', `Thiếu metadata hình học cho “${part.type}”.`, path))
       continue
@@ -126,7 +144,8 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
       issues.push(makeIssue('G2', 'warning', `G2b: hình học “${part.type}” có nguồn ${geometry.geometrySource}; không xem là hình học vật lý đã xác thực.`, `${path}.geometrySource`))
     }
     const mount = canMount(part as unknown as CircuitDocV2['parts'][number], part.mount, doc, registry)
-    if (!mount.ok) {
+    // The occupancy pass below reports every conflicting hole with exact pin/wire IDs.
+    if (!mount.ok && mount.obstruction !== 'wire-endpoint') {
       issues.push(makeIssue(mount.code, 'error', mount.reason, `${path}.mount`))
     }
   }
@@ -144,8 +163,15 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
       if (endpoint.kind === 'pin') {
         const part = doc.parts.find(item => item.id === endpoint.partId)
         const definition = part && registry.find(item => item.id === part.type)
-        if (!part || !definition || !definition.pins.some(pin => pin.id === endpoint.pinId)) issues.push(makeIssue('G3', 'error', `Endpoint pin ${endpoint.partId}:${endpoint.pinId} không tồn tại trong part/registry.`, `${path}.${end}`))
-        else if (!resolvePartGeometry(part.type, doc.lessonId, registry)?.pinsMm[endpoint.pinId]) issues.push(makeIssue('G2', 'error', `G2a: pin endpoint ${endpoint.partId}:${endpoint.pinId} thiếu tọa độ pinsMm.`, `${path}.${end}`))
+        const pins = part?.boardProfile ? boardPartPins(part) : definition?.pins
+        const physical = part?.boardProfile && getBenchBoardProfile(part.boardProfile.boardId,part.boardProfile)?.pins.find(pin => pin.id === endpoint.pinId)
+        if (!part || !definition || !pins?.some(pin => pin.id === endpoint.pinId)) issues.push(makeIssue('G3', 'error', `Endpoint pin ${endpoint.partId}:${endpoint.pinId} không tồn tại trong part/registry.`, `${path}.${end}`))
+        else if (physical && !canWireBoardPin(physical)) issues.push(makeIssue('G3', 'error', `Chân ${physical.label} là NC/reserved hoặc chưa xác định; không cho nối dây.`, `${path}.${end}`))
+        else if (!resolveCircuitPartGeometry(part, doc.lessonId, registry)?.pinsMm[endpoint.pinId]) issues.push(makeIssue('G2', 'error', `G2a: pin endpoint ${endpoint.partId}:${endpoint.pinId} thiếu tọa độ pinsMm.`, `${path}.${end}`))
+        else {
+          const openReason = mandatoryOpenPinReason(part, endpoint.pinId)
+          if (openReason) issues.push(makeIssue('G3', 'warning', mandatoryOpenWireMessage(wire.id, openReason), `${path}.${end}`))
+        }
       } else {
         const hole = parseHole(endpoint.holeId, spec)
         if (!hole || activeBoard?.id !== hole.board) issues.push(makeIssue('G4', 'error', `Lỗ “${endpoint.holeId}” không hợp lệ hoặc không có breadboard tương ứng.`, `${path}.${end}`))
@@ -178,7 +204,7 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
     }
     const part = doc.parts.find(item => item.id === open.partId)
     const definition = part && registry.find(item => item.id === part.type)
-    if (!part || !definition?.pins.some(pin => pin.id === open.pinId)) issues.push(makeIssue('G3', 'error', `openPins trỏ tới chân không tồn tại ${String(open.partId)}:${String(open.pinId)}.`, `openPins[${index}]`))
+    if (!part || !(part.boardProfile ? boardPartPins(part) : definition?.pins)?.some(pin => pin.id === open.pinId)) issues.push(makeIssue('G3', 'error', `openPins trỏ tới chân không tồn tại ${String(open.partId)}:${String(open.pinId)}.`, `openPins[${index}]`))
   }
 
   if (doc.expect.partCount !== doc.parts.length) issues.push(makeIssue('G1', 'error', 'expect.partCount không khớp parts.length.', 'expect.partCount'))

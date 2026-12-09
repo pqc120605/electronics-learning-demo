@@ -1,0 +1,803 @@
+{
+  "approvalSha256": "4447f841dd6188c2b0a98fba1e1a99fcf04a469c995b87f58be54457f08aca65",
+  "boardId": "arduino-nano-every",
+  "baseAssetPath": "/models/board-catalog-remaining-1/arduino-nano-every.glb",
+  "baseSha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+  "overlayAssetPath": "/models/nanoevery-c190-reference-r30.glb",
+  "overlaySha256": "4553fe164e948ddb1afdadc90dcbbb1f1285f9acd8e633cd2e3c69e3a82b9a06",
+  "packageSource": "https://docs.broadcom.com/doc/AV02-0551EN#page=3",
+  "parts": [
+    {
+      "reference": "DL1",
+      "featureId": "model-dl1",
+      "meshName": "R30_DL1",
+      "mpn": "HSMY-C190",
+      "modelCentreMm": [
+        -19.69,
+        5.79
+      ],
+      "cathodeAxis": "+X",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$3",
+          "ipcMm": [
+            1.09982,
+            3.0988
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        },
+        {
+          "terminal": "C",
+          "net": "GND",
+          "ipcMm": [
+            2.70002,
+            3.0988
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.0012,
+      "primitives": [
+        {
+          "name": "Upper substrate",
+          "centerUHeightW": [
+            0,
+            0.135,
+            0
+          ],
+          "sizeUHeightW": [
+            1.6,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            -19.69,
+            1.735,
+            5.79
+          ],
+          "size": [
+            1.6,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Lower substrate",
+          "centerUHeightW": [
+            0,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            -19.69,
+            1.645,
+            5.79
+          ],
+          "size": [
+            1,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Diffused epoxy",
+          "centerUHeightW": [
+            0,
+            0.485,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.61,
+            0.8
+          ],
+          "srgb": "#eeeeea",
+          "center": [
+            -19.69,
+            2.085,
+            5.79
+          ],
+          "size": [
+            1,
+            0.61,
+            0.8
+          ]
+        },
+        {
+          "name": "Anode terminal",
+          "centerUHeightW": [
+            -0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            -20.34,
+            1.645,
+            5.79
+          ],
+          "size": [
+            0.3,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Cathode terminal",
+          "centerUHeightW": [
+            0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            -19.040000000000003,
+            1.645,
+            5.79
+          ],
+          "size": [
+            0.3,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Cathode line",
+          "centerUHeightW": [
+            0.31,
+            0.795,
+            0
+          ],
+          "sizeUHeightW": [
+            0.1,
+            0.01,
+            0.6
+          ],
+          "srgb": "#535452",
+          "center": [
+            -19.380000000000003,
+            2.395,
+            5.79
+          ],
+          "size": [
+            0.1,
+            0.01,
+            0.6
+          ]
+        }
+      ],
+      "boundsMm": {
+        "min": [
+          -20.490000000000002,
+          1.6,
+          5.39
+        ],
+        "max": [
+          -18.89,
+          2.4,
+          6.19
+        ]
+      }
+    },
+    {
+      "reference": "DL2",
+      "featureId": "model-dl2",
+      "meshName": "R30_DL2",
+      "mpn": "HSMG-C190",
+      "modelCentreMm": [
+        -19.69,
+        -5.81
+      ],
+      "cathodeAxis": "+X",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$2",
+          "ipcMm": [
+            1.09982,
+            14.69898
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        },
+        {
+          "terminal": "C",
+          "net": "GND",
+          "ipcMm": [
+            2.70002,
+            14.69898
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 180
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.00102,
+      "primitives": [
+        {
+          "name": "Upper substrate",
+          "centerUHeightW": [
+            0,
+            0.135,
+            0
+          ],
+          "sizeUHeightW": [
+            1.6,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            -19.69,
+            1.735,
+            -5.81
+          ],
+          "size": [
+            1.6,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Lower substrate",
+          "centerUHeightW": [
+            0,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            -19.69,
+            1.645,
+            -5.81
+          ],
+          "size": [
+            1,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Diffused epoxy",
+          "centerUHeightW": [
+            0,
+            0.485,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.61,
+            0.8
+          ],
+          "srgb": "#eeeeea",
+          "center": [
+            -19.69,
+            2.085,
+            -5.81
+          ],
+          "size": [
+            1,
+            0.61,
+            0.8
+          ]
+        },
+        {
+          "name": "Anode terminal",
+          "centerUHeightW": [
+            -0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            -20.34,
+            1.645,
+            -5.81
+          ],
+          "size": [
+            0.3,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Cathode terminal",
+          "centerUHeightW": [
+            0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            -19.040000000000003,
+            1.645,
+            -5.81
+          ],
+          "size": [
+            0.3,
+            0.09,
+            0.8
+          ]
+        },
+        {
+          "name": "Cathode line",
+          "centerUHeightW": [
+            0.31,
+            0.795,
+            0
+          ],
+          "sizeUHeightW": [
+            0.1,
+            0.01,
+            0.6
+          ],
+          "srgb": "#535452",
+          "center": [
+            -19.380000000000003,
+            2.395,
+            -5.81
+          ],
+          "size": [
+            0.1,
+            0.01,
+            0.6
+          ]
+        }
+      ],
+      "boundsMm": {
+        "min": [
+          -20.490000000000002,
+          1.6,
+          -6.21
+        ],
+        "max": [
+          -18.89,
+          2.4,
+          -5.409999999999999
+        ]
+      }
+    },
+    {
+      "reference": "DL3",
+      "featureId": "model-dl3",
+      "meshName": "R30_DL3",
+      "mpn": "HSMY-C190",
+      "modelCentreMm": [
+        4.01,
+        0.44
+      ],
+      "cathodeAxis": "-Z",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$11",
+          "ipcMm": [
+            25.60066,
+            7.65048
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        },
+        {
+          "terminal": "C",
+          "net": "RX_D11",
+          "ipcMm": [
+            25.60066,
+            9.25068
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.00066,
+      "primitives": [
+        {
+          "name": "Upper substrate",
+          "centerUHeightW": [
+            0,
+            0.135,
+            0
+          ],
+          "sizeUHeightW": [
+            1.6,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            4.01,
+            1.735,
+            0.44
+          ],
+          "size": [
+            0.8,
+            0.09,
+            1.6
+          ]
+        },
+        {
+          "name": "Lower substrate",
+          "centerUHeightW": [
+            0,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            4.01,
+            1.645,
+            0.44
+          ],
+          "size": [
+            0.8,
+            0.09,
+            1
+          ]
+        },
+        {
+          "name": "Diffused epoxy",
+          "centerUHeightW": [
+            0,
+            0.485,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.61,
+            0.8
+          ],
+          "srgb": "#eeeeea",
+          "center": [
+            4.01,
+            2.085,
+            0.44
+          ],
+          "size": [
+            0.8,
+            0.61,
+            1
+          ]
+        },
+        {
+          "name": "Anode terminal",
+          "centerUHeightW": [
+            -0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            4.01,
+            1.645,
+            1.09
+          ],
+          "size": [
+            0.8,
+            0.09,
+            0.3
+          ]
+        },
+        {
+          "name": "Cathode terminal",
+          "centerUHeightW": [
+            0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            4.01,
+            1.645,
+            -0.21000000000000002
+          ],
+          "size": [
+            0.8,
+            0.09,
+            0.3
+          ]
+        },
+        {
+          "name": "Cathode line",
+          "centerUHeightW": [
+            0.31,
+            0.795,
+            0
+          ],
+          "sizeUHeightW": [
+            0.1,
+            0.01,
+            0.6
+          ],
+          "srgb": "#535452",
+          "center": [
+            4.01,
+            2.395,
+            0.13
+          ],
+          "size": [
+            0.6,
+            0.01,
+            0.1
+          ]
+        }
+      ],
+      "boundsMm": {
+        "min": [
+          3.61,
+          1.6,
+          -0.36000000000000004
+        ],
+        "max": [
+          4.41,
+          2.4,
+          1.24
+        ]
+      }
+    },
+    {
+      "reference": "DL4",
+      "featureId": "model-dl4",
+      "meshName": "R30_DL4",
+      "mpn": "HSMY-C190",
+      "modelCentreMm": [
+        2.46,
+        0.44
+      ],
+      "cathodeAxis": "-Z",
+      "pads": [
+        {
+          "terminal": "A",
+          "net": "N$12",
+          "ipcMm": [
+            24.05126,
+            7.65048
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        },
+        {
+          "terminal": "C",
+          "net": "TX_D11",
+          "ipcMm": [
+            24.05126,
+            9.25068
+          ],
+          "envelopeMm": [
+            0.89916,
+            0.94996
+          ],
+          "ipcRotationDeg": 270
+        }
+      ],
+      "maxIpcToPlacementCentreDeltaMm": 0.00126,
+      "primitives": [
+        {
+          "name": "Upper substrate",
+          "centerUHeightW": [
+            0,
+            0.135,
+            0
+          ],
+          "sizeUHeightW": [
+            1.6,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            2.46,
+            1.735,
+            0.44
+          ],
+          "size": [
+            0.8,
+            0.09,
+            1.6
+          ]
+        },
+        {
+          "name": "Lower substrate",
+          "centerUHeightW": [
+            0,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.09,
+            0.8
+          ],
+          "srgb": "#ddddd3",
+          "center": [
+            2.46,
+            1.645,
+            0.44
+          ],
+          "size": [
+            0.8,
+            0.09,
+            1
+          ]
+        },
+        {
+          "name": "Diffused epoxy",
+          "centerUHeightW": [
+            0,
+            0.485,
+            0
+          ],
+          "sizeUHeightW": [
+            1,
+            0.61,
+            0.8
+          ],
+          "srgb": "#eeeeea",
+          "center": [
+            2.46,
+            2.085,
+            0.44
+          ],
+          "size": [
+            0.8,
+            0.61,
+            1
+          ]
+        },
+        {
+          "name": "Anode terminal",
+          "centerUHeightW": [
+            -0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            2.46,
+            1.645,
+            1.09
+          ],
+          "size": [
+            0.8,
+            0.09,
+            0.3
+          ]
+        },
+        {
+          "name": "Cathode terminal",
+          "centerUHeightW": [
+            0.65,
+            0.045,
+            0
+          ],
+          "sizeUHeightW": [
+            0.3,
+            0.09,
+            0.8
+          ],
+          "srgb": "#b1b8be",
+          "center": [
+            2.46,
+            1.645,
+            -0.21000000000000002
+          ],
+          "size": [
+            0.8,
+            0.09,
+            0.3
+          ]
+        },
+        {
+          "name": "Cathode line",
+          "centerUHeightW": [
+            0.31,
+            0.795,
+            0
+          ],
+          "sizeUHeightW": [
+            0.1,
+            0.01,
+            0.6
+          ],
+          "srgb": "#535452",
+          "center": [
+            2.46,
+            2.395,
+            0.13
+          ],
+          "size": [
+            0.6,
+            0.01,
+            0.1
+          ]
+        }
+      ],
+      "boundsMm": {
+        "min": [
+          2.06,
+          1.6,
+          -0.36000000000000004
+        ],
+        "max": [
+          2.86,
+          2.4,
+          1.24
+        ]
+      }
+    }
+  ]
+}

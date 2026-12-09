@@ -51,12 +51,14 @@ self.addEventListener('fetch', (event) => {
   const bundledAsset = url.pathname.startsWith('/assets/') && /\.(?:js|css|wasm)$/.test(url.pathname)
   const boardModel = /^\/models\/[a-z0-9-]+\.glb$/i.test(url.pathname)
     || (/^\/models\/optimized\/[a-z0-9-]+\.meshopt\.glb$/.test(url.pathname) && /^[0-9a-f]{12}$/.test(url.searchParams.get('v') ?? ''))
+  const r39PadGeometry = /^\/models\/adafruit-(?:qtpy-esp32-c3-5405|feather-esp32-s3-5323|feather-esp32-s3-tft-5483)\.r39-pad-geometry\.json$/.test(url.pathname)
+    && /^[0-9a-f]{12}$/.test(url.searchParams.get('v') ?? '')
   const spiceEngine = url.pathname === '/vendor/eecircuit-engine/spice.wasm'
   // Cache complete immutable app assets and published simulation assets after use.
-  if ((bundledAsset || boardModel || spiceEngine) && !request.headers.has('range')) {
+  if ((bundledAsset || boardModel || r39PadGeometry || spiceEngine) && !request.headers.has('range')) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME)
-      const cached = await cache.match(request)
+      const cached = r39PadGeometry && request.cache === 'reload' ? undefined : await cache.match(request)
       if (cached) return cached
       const response = await fetch(request)
       if (response.status === 200 && response.type === 'basic') await cache.put(request, response.clone()).catch(() => {})

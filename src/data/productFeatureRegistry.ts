@@ -54,7 +54,7 @@ export const productFeatureRegistry: Record<ProductFeatureId, ProductFeature> = 
     state: 'limited', publicRoute: R.publicProjects, appRoute: R.appProjects, publicLabel: 'Dự án', appLabel: 'Dự án', icon: '⌘',
   },
   classroom: {
-    id: 'classroom', title: 'Lớp học và bộ kit', summary: 'Lập kế hoạch bài thực hành, tính kit theo số trạm và trao đổi gói cấu hình cục bộ. Chưa có tài khoản lớp hoặc cộng đồng trực tuyến.',
+    id: 'classroom', title: 'Lớp học và bộ kit', summary: 'Khách có thể lập kế hoạch kit và xuất gói cục bộ. Lớp học trực tuyến tùy chọn cần đăng nhập để tạo/tham gia lớp và chia sẻ bài nộp.',
     state: 'limited', publicRoute: R.appClassroomKit, appRoute: R.appClassroomKit, publicLabel: 'Lớp học & kit', appLabel: 'Lớp học & kit', icon: '▤',
   },
   calculators: {

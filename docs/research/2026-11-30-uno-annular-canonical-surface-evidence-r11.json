@@ -1,0 +1,4018 @@
+{
+  "status": "research-not-configuration-approval",
+  "method": "Eagle package/net and imported KiCad pad cross-check; 16 exact existing original-GLB bottom-copper plane samples per canonical site. No contact or geometry created.",
+  "sources": [
+    {
+      "path": "assets/boards/arduino-reference/arduino-uno-r3-official-import.kicad_pcb",
+      "sha256": "c723c23f2eb1755d04072fc1adf7d90c620d1b55af7312a050603fa0c1fd519e"
+    },
+    {
+      "path": "assets/boards/arduino-reference/upstream-cad/UNO-TH_Rev3e.brd",
+      "sha256": "a115d48c855c442eb0d030765d64db444b462bae3a3c9433b1d4fec420d6d9b1"
+    },
+    {
+      "path": "public/models/arduino-uno-r3.glb",
+      "sha256": "53330cd2b0d2fac39206f2774e71e8961316634ea3f027331583379a43965ff6"
+    },
+    {
+      "path": "src/data/arduino-header-pins.json",
+      "sha256": "4a70d5ace17d471953e5f5686fd39046e294bb780e20b3dede9d538d63756f92"
+    },
+    {
+      "path": "src/data/benchBoardAuxPinsR2.json",
+      "sha256": "6b7016ae374110af580b2c39ee20525a518ae4998d28b79cb1d3905d49e9766e"
+    },
+    {
+      "path": "src/data/arduinoFlatContactsR8.json",
+      "sha256": "ae7d994d2d5ac83394c57947455fa76fc6ef3fc1a301671ed7bfcd3fe6214aa4"
+    },
+    {
+      "path": "docs/research/2026-11-30-uno-annular-contact-audit-r11.json",
+      "sha256": "a6b4cb011f9558ddab30978163a1f1554aa00010fbb9b34e3ca3b07fba54a236"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "aux-r11-x2-2",
+      "canonicalSource": {
+        "element": {
+          "name": "X2",
+          "library": "SmartPrj",
+          "package": "PN61729",
+          "value": "USB-B_TH",
+          "x": "3.81",
+          "y": "38.1",
+          "smashed": "yes",
+          "rot": "R270"
+        },
+        "pad": {
+          "name": "2",
+          "x": "-1.25",
+          "y": "4.71",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "D-",
+        "eagleAbsoluteXYmm": [
+          8.52,
+          39.35
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          122.7311,
+          92.3236
+        ],
+        "rawPadBlock": "(pad \"2\" thru_hole roundrect\r\n\t\t\t(at -1.25 -4.71 270)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 13 \"D-\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"82ba530d-6abc-489b-b5ea-f0c1c9f6244f\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            123.3877,
+            92.3236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            123.3377193010469,
+            92.57486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            123.19538631252709,
+            92.78788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            122.98236994169092,
+            92.9302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            122.7311,
+            92.9802
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            122.47983005830908,
+            92.9302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            122.2668136874729,
+            92.78788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            122.12448069895309,
+            92.57486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            122.0745,
+            92.3236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            122.12448069895309,
+            92.07233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            122.2668136874729,
+            91.8593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            122.47983005830908,
+            91.7169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            122.7311,
+            91.667
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            122.98236994169092,
+            91.7169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            123.19538631252709,
+            91.8593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            123.3377193010469,
+            92.07233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-x2-3",
+      "canonicalSource": {
+        "element": {
+          "name": "X2",
+          "library": "SmartPrj",
+          "package": "PN61729",
+          "value": "USB-B_TH",
+          "x": "3.81",
+          "y": "38.1",
+          "smashed": "yes",
+          "rot": "R270"
+        },
+        "pad": {
+          "name": "3",
+          "x": "-1.25",
+          "y": "2.71",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "D+",
+        "eagleAbsoluteXYmm": [
+          6.5200000000000005,
+          39.35
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          120.7311,
+          92.3236
+        ],
+        "rawPadBlock": "(pad \"3\" thru_hole roundrect\r\n\t\t\t(at -1.25 -2.71 270)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 14 \"D+\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"fdcde480-4de3-4063-a65d-fa0a3b1424f3\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            121.3877,
+            92.3236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            121.3377193010469,
+            92.57486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            121.19538631252709,
+            92.78788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            120.98236994169092,
+            92.9302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            120.7311,
+            92.9802
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            120.47983005830908,
+            92.9302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            120.2668136874729,
+            92.78788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            120.12448069895309,
+            92.57486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            120.0745,
+            92.3236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            120.12448069895309,
+            92.07233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            120.2668136874729,
+            91.8593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            120.47983005830908,
+            91.7169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            120.7311,
+            91.667
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            120.98236994169092,
+            91.7169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            121.19538631252709,
+            91.8593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            121.3377193010469,
+            92.07233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-y1-1",
+      "canonicalSource": {
+        "element": {
+          "name": "Y1",
+          "library": "SmartPrj",
+          "package": "QS",
+          "value": "16MHz",
+          "x": "18.923",
+          "y": "26.162",
+          "smashed": "yes",
+          "rot": "R180"
+        },
+        "pad": {
+          "name": "1",
+          "x": "-2.54",
+          "y": "0",
+          "drill": "0.85",
+          "diameter": "1.6764",
+          "shape": "octagon",
+          "rot": "R90"
+        },
+        "net": "XT2",
+        "eagleAbsoluteXYmm": [
+          21.462999999999997,
+          26.162
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          135.6741,
+          105.5116
+        ],
+        "rawPadBlock": "(pad \"1\" thru_hole roundrect\r\n\t\t\t(at -2.54 0 270)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.85)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 35 \"XT2\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"667b787a-bb12-40db-81cc-faf00ab7515d\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            136.3057,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            136.25762231273413,
+            105.7533028558818
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            136.12070864299744,
+            105.95820864299742
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            135.9158028558818,
+            106.09512231273413
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            135.6741,
+            106.14320000000001
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            135.43239714411823,
+            106.09512231273413
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            135.22749135700258,
+            105.95820864299742
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            135.0905776872659,
+            105.7533028558818
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            135.04250000000002,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            135.0905776872659,
+            105.2698971441182
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            135.22749135700258,
+            105.06499135700258
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            135.43239714411823,
+            104.92807768726587
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            135.6741,
+            104.88
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            135.9158028558818,
+            104.92807768726587
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            136.12070864299744,
+            105.06499135700258
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            136.25762231273413,
+            105.2698971441182
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-zu4-9",
+      "canonicalSource": {
+        "element": {
+          "name": "ZU4",
+          "library": "SmartPrj",
+          "package": "DIL28-3",
+          "value": "ATMEGA328P-PU",
+          "x": "46.355",
+          "y": "16.383",
+          "smashed": "yes",
+          "rot": "R180"
+        },
+        "pad": {
+          "name": "9",
+          "x": "3.81",
+          "y": "-3.81",
+          "drill": "0.85",
+          "diameter": "1.4224",
+          "shape": "long",
+          "rot": "R90"
+        },
+        "net": "XTAL1",
+        "eagleAbsoluteXYmm": [
+          42.544999999999995,
+          20.192999999999998
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          156.7561,
+          111.4806
+        ],
+        "rawPadBlock": "(pad \"9\" thru_hole oval\r\n\t\t\t(at 3.81 3.81 270)\r\n\t\t\t(size 2.1336 1.4224)\r\n\t\t\t(drill 0.85)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(net 24 \"XTAL1\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"114b2937-f8a5-4708-be5c-5d3222ff8299\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            157.3242,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            157.28095596241965,
+            111.6980024579266
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            157.15780736239208,
+            111.88230736239207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            156.9735024579266,
+            112.00545596241966
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            156.7561,
+            112.0487
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            156.5386975420734,
+            112.00545596241966
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            156.35439263760793,
+            111.88230736239207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            156.23124403758035,
+            111.6980024579266
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            156.18800000000002,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            156.23124403758035,
+            111.26319754207339
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            156.35439263760793,
+            111.07889263760792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            156.5386975420734,
+            110.95574403758033
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            156.7561,
+            110.9125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            156.9735024579266,
+            110.95574403758033
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            157.15780736239208,
+            111.07889263760792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            157.28095596241965,
+            111.26319754207339
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-zu4-10",
+      "canonicalSource": {
+        "element": {
+          "name": "ZU4",
+          "library": "SmartPrj",
+          "package": "DIL28-3",
+          "value": "ATMEGA328P-PU",
+          "x": "46.355",
+          "y": "16.383",
+          "smashed": "yes",
+          "rot": "R180"
+        },
+        "pad": {
+          "name": "10",
+          "x": "6.35",
+          "y": "-3.81",
+          "drill": "0.85",
+          "diameter": "1.4224",
+          "shape": "long",
+          "rot": "R90"
+        },
+        "net": "XTAL2",
+        "eagleAbsoluteXYmm": [
+          40.004999999999995,
+          20.192999999999998
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          154.2161,
+          111.4806
+        ],
+        "rawPadBlock": "(pad \"10\" thru_hole oval\r\n\t\t\t(at 6.35 3.81 270)\r\n\t\t\t(size 2.1336 1.4224)\r\n\t\t\t(drill 0.85)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(net 23 \"XTAL2\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"c947fd57-65ac-4d95-86b2-7b4ceed7eec4\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            154.7842,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            154.74095596241966,
+            111.6980024579266
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            154.61780736239209,
+            111.88230736239207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            154.4335024579266,
+            112.00545596241966
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            154.2161,
+            112.0487
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            153.99869754207342,
+            112.00545596241966
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            153.81439263760794,
+            111.88230736239207
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            153.69124403758036,
+            111.6980024579266
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            153.64800000000002,
+            111.4806
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            153.69124403758036,
+            111.26319754207339
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            153.81439263760794,
+            111.07889263760792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            153.99869754207342,
+            110.95574403758033
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            154.2161,
+            110.9125
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            154.4335024579266,
+            110.95574403758033
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            154.61780736239209,
+            111.07889263760792
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            154.74095596241966,
+            111.26319754207339
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-jp2-3",
+      "canonicalSource": {
+        "element": {
+          "name": "JP2",
+          "library": "SmartPrj",
+          "package": "2X02",
+          "value": "2x2 M - NM",
+          "x": "19.558",
+          "y": "41.148",
+          "smashed": "yes",
+          "rot": "R90"
+        },
+        "pad": {
+          "name": "3",
+          "x": "1.27",
+          "y": "-1.27",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "PB5",
+        "eagleAbsoluteXYmm": [
+          20.828,
+          42.418000000000006
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          135.0391,
+          89.2556
+        ],
+        "rawPadBlock": "(pad \"3\" thru_hole roundrect\r\n\t\t\t(at 1.27 1.27 90)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 58 \"PB5\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"4f039324-c453-4c89-8ea3-3ea1fcc89532\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            135.6957,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            135.6457193010469,
+            89.50686994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            135.50338631252708,
+            89.7198863125271
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            135.2903699416909,
+            89.8622193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            135.0391,
+            89.9122
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            134.78783005830908,
+            89.8622193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            134.5748136874729,
+            89.7198863125271
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            134.43248069895307,
+            89.50686994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            134.3825,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            134.43248069895307,
+            89.00433005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            134.5748136874729,
+            88.79131368747291
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            134.78783005830908,
+            88.6489806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            135.0391,
+            88.599
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            135.2903699416909,
+            88.6489806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            135.50338631252708,
+            88.79131368747291
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            135.6457193010469,
+            89.00433005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-jp2-4",
+      "canonicalSource": {
+        "element": {
+          "name": "JP2",
+          "library": "SmartPrj",
+          "package": "2X02",
+          "value": "2x2 M - NM",
+          "x": "19.558",
+          "y": "41.148",
+          "smashed": "yes",
+          "rot": "R90"
+        },
+        "pad": {
+          "name": "4",
+          "x": "1.27",
+          "y": "1.27",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "PB7",
+        "eagleAbsoluteXYmm": [
+          18.288,
+          42.418000000000006
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          132.4991,
+          89.2556
+        ],
+        "rawPadBlock": "(pad \"4\" thru_hole roundrect\r\n\t\t\t(at 1.27 -1.27 90)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 60 \"PB7\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"c49fc682-d792-42b8-a008-0ca37df96c8b\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            133.1557,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            133.10571930104692,
+            89.50686994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            132.9633863125271,
+            89.7198863125271
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            132.7503699416909,
+            89.8622193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            132.4991,
+            89.9122
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            132.2478300583091,
+            89.8622193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            132.0348136874729,
+            89.7198863125271
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            131.89248069895308,
+            89.50686994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            131.8425,
+            89.2556
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            131.89248069895308,
+            89.00433005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            132.0348136874729,
+            88.79131368747291
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            132.2478300583091,
+            88.6489806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            132.4991,
+            88.599
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            132.7503699416909,
+            88.6489806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            132.9633863125271,
+            88.79131368747291
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            133.10571930104692,
+            89.00433005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-x2-1",
+      "canonicalSource": {
+        "element": {
+          "name": "X2",
+          "library": "SmartPrj",
+          "package": "PN61729",
+          "value": "USB-B_TH",
+          "x": "3.81",
+          "y": "38.1",
+          "smashed": "yes",
+          "rot": "R270"
+        },
+        "pad": {
+          "name": "1",
+          "x": "1.25",
+          "y": "4.71",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "XUSB",
+        "eagleAbsoluteXYmm": [
+          8.52,
+          36.85
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          122.7311,
+          94.8236
+        ],
+        "rawPadBlock": "(pad \"1\" thru_hole roundrect\r\n\t\t\t(at 1.25 -4.71 270)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 34 \"XUSB\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"61e5b358-2cda-4cb7-bf83-2cd5efb1e205\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            123.3877,
+            94.8236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            123.3377193010469,
+            95.07486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            123.19538631252709,
+            95.28788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            122.98236994169092,
+            95.4302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            122.7311,
+            95.4802
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            122.47983005830908,
+            95.4302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            122.2668136874729,
+            95.28788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            122.12448069895309,
+            95.07486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            122.0745,
+            94.8236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            122.12448069895309,
+            94.57233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            122.2668136874729,
+            94.3593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            122.47983005830908,
+            94.2169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            122.7311,
+            94.167
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            122.98236994169092,
+            94.2169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            123.19538631252709,
+            94.3593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            123.3377193010469,
+            94.57233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-jp2-1",
+      "canonicalSource": {
+        "element": {
+          "name": "JP2",
+          "library": "SmartPrj",
+          "package": "2X02",
+          "value": "2x2 M - NM",
+          "x": "19.558",
+          "y": "41.148",
+          "smashed": "yes",
+          "rot": "R90"
+        },
+        "pad": {
+          "name": "1",
+          "x": "-1.27",
+          "y": "-1.27",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "PB4",
+        "eagleAbsoluteXYmm": [
+          20.828,
+          39.878
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          135.0391,
+          91.7956
+        ],
+        "rawPadBlock": "(pad \"1\" thru_hole roundrect\r\n\t\t\t(at -1.27 1.27 90)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 57 \"PB4\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"41a00d4f-9892-4cd0-8995-750cbd707333\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            135.6957,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            135.6457193010469,
+            92.04686994169091
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            135.50338631252708,
+            92.25988631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            135.2903699416909,
+            92.4022193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            135.0391,
+            92.45219999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            134.78783005830908,
+            92.4022193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            134.5748136874729,
+            92.25988631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            134.43248069895307,
+            92.04686994169091
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            134.3825,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            134.43248069895307,
+            91.54433005830907
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            134.5748136874729,
+            91.3313136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            134.78783005830908,
+            91.18898069895309
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            135.0391,
+            91.139
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            135.2903699416909,
+            91.18898069895309
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            135.50338631252708,
+            91.3313136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            135.6457193010469,
+            91.54433005830907
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-x2-4",
+      "canonicalSource": {
+        "element": {
+          "name": "X2",
+          "library": "SmartPrj",
+          "package": "PN61729",
+          "value": "USB-B_TH",
+          "x": "3.81",
+          "y": "38.1",
+          "smashed": "yes",
+          "rot": "R270"
+        },
+        "pad": {
+          "name": "4",
+          "x": "1.25",
+          "y": "2.71",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "UGND",
+        "eagleAbsoluteXYmm": [
+          6.52,
+          36.85
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          120.7311,
+          94.8236
+        ],
+        "rawPadBlock": "(pad \"4\" thru_hole roundrect\r\n\t\t\t(at 1.25 -2.71 270)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 33 \"UGND\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"fa75c7e8-f17d-4d69-9f7a-0c885bc9a11e\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            121.3877,
+            94.8236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            121.3377193010469,
+            95.07486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            121.19538631252709,
+            95.28788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            120.98236994169092,
+            95.4302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            120.7311,
+            95.4802
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            120.47983005830908,
+            95.4302193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            120.2668136874729,
+            95.28788631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            120.12448069895309,
+            95.07486994169092
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            120.0745,
+            94.8236
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            120.12448069895309,
+            94.57233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            120.2668136874729,
+            94.3593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            120.47983005830908,
+            94.2169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            120.7311,
+            94.167
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            120.98236994169092,
+            94.2169806989531
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            121.19538631252709,
+            94.3593136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            121.3377193010469,
+            94.57233005830908
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-jp2-2",
+      "canonicalSource": {
+        "element": {
+          "name": "JP2",
+          "library": "SmartPrj",
+          "package": "2X02",
+          "value": "2x2 M - NM",
+          "x": "19.558",
+          "y": "41.148",
+          "smashed": "yes",
+          "rot": "R90"
+        },
+        "pad": {
+          "name": "2",
+          "x": "-1.27",
+          "y": "1.27",
+          "drill": "0.95",
+          "diameter": "1.6764",
+          "shape": "octagon"
+        },
+        "net": "PB6",
+        "eagleAbsoluteXYmm": [
+          18.288,
+          39.878
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          132.4991,
+          91.7956
+        ],
+        "rawPadBlock": "(pad \"2\" thru_hole roundrect\r\n\t\t\t(at -1.27 -1.27 90)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.95)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 59 \"PB6\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"9d86f2cc-9ee0-465a-9814-df3d94c4f83a\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            133.1557,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            133.10571930104692,
+            92.04686994169091
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            132.9633863125271,
+            92.25988631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            132.7503699416909,
+            92.4022193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            132.4991,
+            92.45219999999999
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            132.2478300583091,
+            92.4022193010469
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            132.0348136874729,
+            92.25988631252709
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            131.89248069895308,
+            92.04686994169091
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            131.8425,
+            91.7956
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            131.89248069895308,
+            91.54433005830907
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            132.0348136874729,
+            91.3313136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            132.2478300583091,
+            91.18898069895309
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            132.4991,
+            91.139
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            132.7503699416909,
+            91.18898069895309
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            132.9633863125271,
+            91.3313136874729
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            133.10571930104692,
+            91.54433005830907
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-r11-y1-2",
+      "canonicalSource": {
+        "element": {
+          "name": "Y1",
+          "library": "SmartPrj",
+          "package": "QS",
+          "value": "16MHz",
+          "x": "18.923",
+          "y": "26.162",
+          "smashed": "yes",
+          "rot": "R180"
+        },
+        "pad": {
+          "name": "2",
+          "x": "2.54",
+          "y": "0",
+          "drill": "0.85",
+          "diameter": "1.6764",
+          "shape": "octagon",
+          "rot": "R90"
+        },
+        "net": "XT1",
+        "eagleAbsoluteXYmm": [
+          16.383,
+          26.162
+        ],
+        "eagleToModelOffset": {
+          "x": 114.2111,
+          "z": 131.6736
+        },
+        "kicadPadAbsoluteXzMm": [
+          130.5941,
+          105.5116
+        ],
+        "rawPadBlock": "(pad \"2\" thru_hole roundrect\r\n\t\t\t(at 2.54 0 270)\r\n\t\t\t(size 1.6764 1.6764)\r\n\t\t\t(drill 0.85)\r\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\r\n\t\t\t(remove_unused_layers no)\r\n\t\t\t(roundrect_rratio 0.25)\r\n\t\t\t(chamfer_ratio 0.2928932188)\r\n\t\t\t(chamfer top_left top_right bottom_left bottom_right)\r\n\t\t\t(net 36 \"XT1\")\r\n\t\t\t(solder_mask_margin 0.0508)\r\n\t\t\t(thermal_bridge_angle 0)\r\n\t\t\t(uuid \"7314f747-bcbc-452b-9df5-5773b3d8077c\")\r\n\t\t)"
+      },
+      "samples": [
+        {
+          "angleDeg": 0,
+          "sourceXzMm": [
+            131.2257,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 22.5,
+          "sourceXzMm": [
+            131.17762231273412,
+            105.7533028558818
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 45,
+          "sourceXzMm": [
+            131.04070864299743,
+            105.95820864299742
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 67.5,
+          "sourceXzMm": [
+            130.83580285588178,
+            106.09512231273413
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 90,
+          "sourceXzMm": [
+            130.5941,
+            106.14320000000001
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 112.5,
+          "sourceXzMm": [
+            130.3523971441182,
+            106.09512231273413
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 135,
+          "sourceXzMm": [
+            130.14749135700256,
+            105.95820864299742
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 157.5,
+          "sourceXzMm": [
+            130.01057768726588,
+            105.7533028558818
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 180,
+          "sourceXzMm": [
+            129.9625,
+            105.5116
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 202.5,
+          "sourceXzMm": [
+            130.01057768726588,
+            105.2698971441182
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 225,
+          "sourceXzMm": [
+            130.14749135700256,
+            105.06499135700258
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 247.5,
+          "sourceXzMm": [
+            130.3523971441182,
+            104.92807768726587
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 270,
+          "sourceXzMm": [
+            130.5941,
+            104.88
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 292.5,
+          "sourceXzMm": [
+            130.83580285588178,
+            104.92807768726587
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 315,
+          "sourceXzMm": [
+            131.04070864299743,
+            105.06499135700258
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "angleDeg": 337.5,
+          "sourceXzMm": [
+            131.17762231273412,
+            105.2698971441182
+          ],
+          "hits": [
+            {
+              "nodeName": "=>[0:1:1:16]",
+              "materialIndex": 17,
+              "normalY": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

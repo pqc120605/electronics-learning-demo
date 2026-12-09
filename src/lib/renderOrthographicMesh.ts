@@ -1,19 +1,31 @@
-import {parseBoardGlb} from '../components/board/glbParser'
+import {parseBoardGlb, type ParsedBoardGlb} from '../components/board/glbParser'
 import {compileShader} from '../components/board/sceneMath'
 
 /** Render an orthographic view of the local GLB, without a floor. */
-export async function renderOrthographicMesh(asset: string, options: { maxEdge?: number; front?: boolean } = {}) {
+type OrthographicOptions = {
+ maxEdge?: number
+ front?: boolean
+ frame?: { width: number; height: number; boundsMm: { minX: number; maxX: number; minZ: number; maxZ: number } }
+}
+
+export async function renderOrthographicMesh(asset: string, options: OrthographicOptions = {}) {
  const response=await fetch(asset)
  if(!response.ok)throw Error(`Asset HTTP ${response.status}`)
- const parsed=parseBoardGlb(await response.arrayBuffer())
+ return renderOrthographicGeometry(parseBoardGlb(await response.arrayBuffer()), options)
+}
+
+export function renderOrthographicGeometry(parsed: ParsedBoardGlb, options: OrthographicOptions = {}) {
  const xs=parsed.nodeBounds.flatMap(bound=>[bound.min[0],bound.max[0]]),ys=parsed.nodeBounds.flatMap(bound=>[bound.min[1],bound.max[1]]),zs=parsed.nodeBounds.flatMap(bound=>[bound.min[2],bound.max[2]])
  const rows = options.front ? ys.map(y => -y) : zs
  const depth = options.front ? zs : ys
- const bounds={minX:Math.min(...xs)-.0015,maxX:Math.max(...xs)+.0015,minZ:Math.min(...rows)-.0015,maxZ:Math.max(...rows)+.0015},minY=Math.min(...depth)-.001,maxY=Math.max(...depth)+.001
+ const frame=options.frame?.boundsMm
+ const bounds=frame?{minX:frame.minX/1000,maxX:frame.maxX/1000,minZ:frame.minZ/1000,maxZ:frame.maxZ/1000}
+  :{minX:Math.min(...xs)-.0015,maxX:Math.max(...xs)+.0015,minZ:Math.min(...rows)-.0015,maxZ:Math.max(...rows)+.0015}
+ const minY=Math.min(...depth)-.001,maxY=Math.max(...depth)+.001
  const dx=bounds.maxX-bounds.minX,dz=bounds.maxZ-bounds.minZ
  const canvas=document.createElement('canvas')
  const edge = options.maxEdge ?? 1600
- canvas.width=Math.ceil(edge*dx/Math.max(dx,dz));canvas.height=Math.ceil(edge*dz/Math.max(dx,dz))
+ canvas.width=options.frame?.width??Math.ceil(edge*dx/Math.max(dx,dz));canvas.height=options.frame?.height??Math.ceil(edge*dz/Math.max(dx,dz))
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true})
  if(!gl)throw Error('WebGL2 unavailable')
  const buffers:WebGLBuffer[]=[]

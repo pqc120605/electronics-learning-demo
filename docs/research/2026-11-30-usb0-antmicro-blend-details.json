@@ -1,0 +1,1448 @@
+{
+  "at": "2026-11-30T12:05:58.107Z",
+  "source": {
+    "path": "docs/research/downloads/2026-11-30-usb0-antmicro-models/USB-C_Receptacle_Mtconn_UBF31-0171.blend",
+    "sha256": "f1f331507aafac641d746ececc509a9067755b93780afe1976b6aa755c4c02f3"
+  },
+  "scope": "Read-only modifier/material/source-coordinate inspection, no new CAD or topology export",
+  "modifier": {
+    "schema": {
+      "name": "BevelModifierData",
+      "size": 248,
+      "calculatedSize": 248,
+      "fields": [
+        {
+          "name": "modifier",
+          "declaration": "modifier",
+          "type": "ModifierData",
+          "offset": 0,
+          "length": 120,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "value",
+          "declaration": "value",
+          "type": "float",
+          "offset": 120,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "res",
+          "declaration": "res",
+          "type": "int",
+          "offset": 124,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "flags",
+          "declaration": "flags",
+          "type": "short",
+          "offset": 128,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "val_flags",
+          "declaration": "val_flags",
+          "type": "short",
+          "offset": 130,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "profile_type",
+          "declaration": "profile_type",
+          "type": "short",
+          "offset": 132,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "lim_flags",
+          "declaration": "lim_flags",
+          "type": "short",
+          "offset": 134,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "e_flags",
+          "declaration": "e_flags",
+          "type": "short",
+          "offset": 136,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "mat",
+          "declaration": "mat",
+          "type": "short",
+          "offset": 138,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "edge_flags",
+          "declaration": "edge_flags",
+          "type": "short",
+          "offset": 140,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "face_str_mode",
+          "declaration": "face_str_mode",
+          "type": "short",
+          "offset": 142,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "miter_inner",
+          "declaration": "miter_inner",
+          "type": "short",
+          "offset": 144,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "miter_outer",
+          "declaration": "miter_outer",
+          "type": "short",
+          "offset": 146,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "vmesh_method",
+          "declaration": "vmesh_method",
+          "type": "short",
+          "offset": 148,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "affect_type",
+          "declaration": "affect_type",
+          "type": "char",
+          "offset": 150,
+          "length": 1,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "_pad",
+          "declaration": "_pad",
+          "type": "char",
+          "offset": 151,
+          "length": 1,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "profile",
+          "declaration": "profile",
+          "type": "float",
+          "offset": 152,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "bevel_angle",
+          "declaration": "bevel_angle",
+          "type": "float",
+          "offset": 156,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "spread",
+          "declaration": "spread",
+          "type": "float",
+          "offset": 160,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "defgrp_name",
+          "declaration": "defgrp_name[64]",
+          "type": "char",
+          "offset": 164,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "_pad1",
+          "declaration": "_pad1[4]",
+          "type": "char",
+          "offset": 228,
+          "length": 4,
+          "array": 4,
+          "pointer": false
+        },
+        {
+          "name": "custom_profile",
+          "declaration": "*custom_profile",
+          "type": "CurveProfile",
+          "offset": 232,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "_pad2",
+          "declaration": "*_pad2",
+          "type": "void",
+          "offset": 240,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        }
+      ]
+    },
+    "values": {
+      "modifier": {
+        "type": "ModifierData",
+        "offset": 0,
+        "length": 120
+      },
+      "value": [
+        0.004000000189989805
+      ],
+      "res": 4,
+      "flags": 0,
+      "val_flags": 0,
+      "profile_type": 0,
+      "lim_flags": 8,
+      "e_flags": 0,
+      "mat": -1,
+      "edge_flags": 0,
+      "face_str_mode": 0,
+      "miter_inner": 0,
+      "miter_outer": 0,
+      "vmesh_method": 0,
+      "affect_type": "\u0001",
+      "_pad": "",
+      "profile": [
+        0.5
+      ],
+      "bevel_angle": [
+        0.5235987901687622
+      ],
+      "spread": [
+        0.10000000149011612
+      ],
+      "defgrp_name": "",
+      "_pad1": "",
+      "custom_profile": "87264888",
+      "_pad2": "0"
+    }
+  },
+  "materialSlots": [
+    "MAmetal_connector",
+    "MAmetal_goldpins_1",
+    "MAplastic_matte_black"
+  ],
+  "materialBounds": [
+    {
+      "name": "MAmetal_connector",
+      "index": 0,
+      "faces": 5165,
+      "vertices": 2661,
+      "boundsInSerializedWorldUnits": {
+        "min": [
+          -4.7900000663441915,
+          -3.8549999461214024,
+          -0.8499990360989803
+        ],
+        "max": [
+          4.7900000663441915,
+          3.6750001087192534,
+          3.309999118510228
+        ],
+        "size": [
+          9.580000132688383,
+          7.530000054840656,
+          4.159998154609209
+        ]
+      }
+    },
+    {
+      "name": "MAmetal_goldpins_1",
+      "index": 1,
+      "faces": 1376,
+      "vertices": 768,
+      "boundsInSerializedWorldUnits": {
+        "min": [
+          -3.449999817055982,
+          -2.574999613556766,
+          -0.0000016725019510926108
+        ],
+        "max": [
+          3.449999817055982,
+          3.855000342646997,
+          2.079997151666991
+        ],
+        "size": [
+          6.899999634111964,
+          6.429999956203763,
+          2.079998824168942
+        ]
+      }
+    },
+    {
+      "name": "MAplastic_matte_black",
+      "index": 2,
+      "faces": 1476,
+      "vertices": 758,
+      "boundsInSerializedWorldUnits": {
+        "min": [
+          -4.1700000685031,
+          -3.074999966655539,
+          -0.5499998571296734
+        ],
+        "max": [
+          4.1700000685031,
+          3.545000182714068,
+          3.0100001722561256
+        ],
+        "size": [
+          8.3400001370062,
+          6.6200001493696075,
+          3.560000029385799
+        ]
+      }
+    }
+  ],
+  "nodeSchemas": [
+    {
+      "name": "bNodeTree",
+      "size": 520,
+      "calculatedSize": 520,
+      "fields": [
+        {
+          "name": "id",
+          "declaration": "id",
+          "type": "ID",
+          "offset": 0,
+          "length": 192,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "adt",
+          "declaration": "*adt",
+          "type": "AnimData",
+          "offset": 192,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "owner_id",
+          "declaration": "*owner_id",
+          "type": "ID",
+          "offset": 200,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "typeinfo",
+          "declaration": "*typeinfo",
+          "type": "bNodeTreeType",
+          "offset": 208,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "idname",
+          "declaration": "idname[64]",
+          "type": "char",
+          "offset": 216,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "gpd",
+          "declaration": "*gpd",
+          "type": "bGPdata",
+          "offset": 280,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "view_center",
+          "declaration": "view_center[2]",
+          "type": "float",
+          "offset": 288,
+          "length": 8,
+          "array": 2,
+          "pointer": false
+        },
+        {
+          "name": "nodes",
+          "declaration": "nodes",
+          "type": "ListBase",
+          "offset": 296,
+          "length": 16,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "links",
+          "declaration": "links",
+          "type": "ListBase",
+          "offset": 312,
+          "length": 16,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "type",
+          "declaration": "type",
+          "type": "int",
+          "offset": 328,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "cur_index",
+          "declaration": "cur_index",
+          "type": "int",
+          "offset": 332,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "flag",
+          "declaration": "flag",
+          "type": "int",
+          "offset": 336,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "edit_quality",
+          "declaration": "edit_quality",
+          "type": "short",
+          "offset": 340,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "render_quality",
+          "declaration": "render_quality",
+          "type": "short",
+          "offset": 342,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "chunksize",
+          "declaration": "chunksize",
+          "type": "int",
+          "offset": 344,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "execution_mode",
+          "declaration": "execution_mode",
+          "type": "int",
+          "offset": 348,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "precision",
+          "declaration": "precision",
+          "type": "int",
+          "offset": 352,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "_pad",
+          "declaration": "_pad[4]",
+          "type": "char",
+          "offset": 356,
+          "length": 4,
+          "array": 4,
+          "pointer": false
+        },
+        {
+          "name": "viewer_border",
+          "declaration": "viewer_border",
+          "type": "rctf",
+          "offset": 360,
+          "length": 16,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "inputs",
+          "declaration": "inputs",
+          "type": "ListBase",
+          "offset": 376,
+          "length": 16,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "outputs",
+          "declaration": "outputs",
+          "type": "ListBase",
+          "offset": 392,
+          "length": 16,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "tree_interface",
+          "declaration": "tree_interface",
+          "type": "bNodeTreeInterface",
+          "offset": 408,
+          "length": 64,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "previews",
+          "declaration": "*previews",
+          "type": "bNodeInstanceHash",
+          "offset": 472,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "active_viewer_key",
+          "declaration": "active_viewer_key",
+          "type": "bNodeInstanceKey",
+          "offset": 480,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "nested_node_refs_num",
+          "declaration": "nested_node_refs_num",
+          "type": "int",
+          "offset": 484,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "nested_node_refs",
+          "declaration": "*nested_node_refs",
+          "type": "bNestedNodeRef",
+          "offset": 488,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "geometry_node_asset_traits",
+          "declaration": "*geometry_node_asset_traits",
+          "type": "GeometryNodeAssetTraits",
+          "offset": 496,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "preview",
+          "declaration": "*preview",
+          "type": "PreviewImage",
+          "offset": 504,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "runtime",
+          "declaration": "*runtime",
+          "type": "bNodeTreeRuntimeHandle",
+          "offset": 512,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        }
+      ]
+    },
+    {
+      "name": "bNode",
+      "size": 360,
+      "calculatedSize": 360,
+      "fields": [
+        {
+          "name": "next",
+          "declaration": "*next",
+          "type": "bNode",
+          "offset": 0,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "prev",
+          "declaration": "*prev",
+          "type": "bNode",
+          "offset": 8,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "inputs",
+          "declaration": "inputs",
+          "type": "ListBase",
+          "offset": 16,
+          "length": 16,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "outputs",
+          "declaration": "outputs",
+          "type": "ListBase",
+          "offset": 32,
+          "length": 16,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "name",
+          "declaration": "name[64]",
+          "type": "char",
+          "offset": 48,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "identifier",
+          "declaration": "identifier",
+          "type": "int",
+          "offset": 112,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "flag",
+          "declaration": "flag",
+          "type": "int",
+          "offset": 116,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "idname",
+          "declaration": "idname[64]",
+          "type": "char",
+          "offset": 120,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "typeinfo",
+          "declaration": "*typeinfo",
+          "type": "bNodeType",
+          "offset": 184,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "type",
+          "declaration": "type",
+          "type": "short",
+          "offset": 192,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "ui_order",
+          "declaration": "ui_order",
+          "type": "short",
+          "offset": 194,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "custom1",
+          "declaration": "custom1",
+          "type": "short",
+          "offset": 196,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "custom2",
+          "declaration": "custom2",
+          "type": "short",
+          "offset": 198,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "custom3",
+          "declaration": "custom3",
+          "type": "float",
+          "offset": 200,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "custom4",
+          "declaration": "custom4",
+          "type": "float",
+          "offset": 204,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "id",
+          "declaration": "*id",
+          "type": "ID",
+          "offset": 208,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "storage",
+          "declaration": "*storage",
+          "type": "void",
+          "offset": 216,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "prop",
+          "declaration": "*prop",
+          "type": "IDProperty",
+          "offset": 224,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "parent",
+          "declaration": "*parent",
+          "type": "bNode",
+          "offset": 232,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "locx",
+          "declaration": "locx",
+          "type": "float",
+          "offset": 240,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "locy",
+          "declaration": "locy",
+          "type": "float",
+          "offset": 244,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "width",
+          "declaration": "width",
+          "type": "float",
+          "offset": 248,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "height",
+          "declaration": "height",
+          "type": "float",
+          "offset": 252,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "offsetx",
+          "declaration": "offsetx",
+          "type": "float",
+          "offset": 256,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "offsety",
+          "declaration": "offsety",
+          "type": "float",
+          "offset": 260,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "label",
+          "declaration": "label[64]",
+          "type": "char",
+          "offset": 264,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "color",
+          "declaration": "color[3]",
+          "type": "float",
+          "offset": 328,
+          "length": 12,
+          "array": 3,
+          "pointer": false
+        },
+        {
+          "name": "num_panel_states",
+          "declaration": "num_panel_states",
+          "type": "int",
+          "offset": 340,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "panel_states_array",
+          "declaration": "*panel_states_array",
+          "type": "bNodePanelState",
+          "offset": 344,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "runtime",
+          "declaration": "*runtime",
+          "type": "bNodeRuntimeHandle",
+          "offset": 352,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        }
+      ]
+    },
+    {
+      "name": "bNodeSocket",
+      "size": 528,
+      "calculatedSize": 528,
+      "fields": [
+        {
+          "name": "next",
+          "declaration": "*next",
+          "type": "bNodeSocket",
+          "offset": 0,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "prev",
+          "declaration": "*prev",
+          "type": "bNodeSocket",
+          "offset": 8,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "prop",
+          "declaration": "*prop",
+          "type": "IDProperty",
+          "offset": 16,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "identifier",
+          "declaration": "identifier[64]",
+          "type": "char",
+          "offset": 24,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "name",
+          "declaration": "name[64]",
+          "type": "char",
+          "offset": 88,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "storage",
+          "declaration": "*storage",
+          "type": "void",
+          "offset": 152,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "type",
+          "declaration": "type",
+          "type": "short",
+          "offset": 160,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "flag",
+          "declaration": "flag",
+          "type": "short",
+          "offset": 162,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "limit",
+          "declaration": "limit",
+          "type": "short",
+          "offset": 164,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "in_out",
+          "declaration": "in_out",
+          "type": "short",
+          "offset": 166,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "typeinfo",
+          "declaration": "*typeinfo",
+          "type": "bNodeSocketType",
+          "offset": 168,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "idname",
+          "declaration": "idname[64]",
+          "type": "char",
+          "offset": 176,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "default_value",
+          "declaration": "*default_value",
+          "type": "void",
+          "offset": 240,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "stack_index",
+          "declaration": "stack_index",
+          "type": "short",
+          "offset": 248,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "display_shape",
+          "declaration": "display_shape",
+          "type": "char",
+          "offset": 250,
+          "length": 1,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "attribute_domain",
+          "declaration": "attribute_domain",
+          "type": "char",
+          "offset": 251,
+          "length": 1,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "_pad",
+          "declaration": "_pad[4]",
+          "type": "char",
+          "offset": 252,
+          "length": 4,
+          "array": 4,
+          "pointer": false
+        },
+        {
+          "name": "label",
+          "declaration": "label[64]",
+          "type": "char",
+          "offset": 256,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "short_label",
+          "declaration": "short_label[64]",
+          "type": "char",
+          "offset": 320,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "description",
+          "declaration": "description[64]",
+          "type": "char",
+          "offset": 384,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "default_attribute_name",
+          "declaration": "*default_attribute_name",
+          "type": "char",
+          "offset": 448,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "own_index",
+          "declaration": "own_index",
+          "type": "int",
+          "offset": 456,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "to_index",
+          "declaration": "to_index",
+          "type": "int",
+          "offset": 460,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "link",
+          "declaration": "*link",
+          "type": "bNodeLink",
+          "offset": 464,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "ns",
+          "declaration": "ns",
+          "type": "bNodeStack",
+          "offset": 472,
+          "length": 48,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "runtime",
+          "declaration": "*runtime",
+          "type": "bNodeSocketRuntimeHandle",
+          "offset": 520,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        }
+      ]
+    },
+    {
+      "name": "bNodeLink",
+      "size": 56,
+      "calculatedSize": 56,
+      "fields": [
+        {
+          "name": "next",
+          "declaration": "*next",
+          "type": "bNodeLink",
+          "offset": 0,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "prev",
+          "declaration": "*prev",
+          "type": "bNodeLink",
+          "offset": 8,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "fromnode",
+          "declaration": "*fromnode",
+          "type": "bNode",
+          "offset": 16,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "tonode",
+          "declaration": "*tonode",
+          "type": "bNode",
+          "offset": 24,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "fromsock",
+          "declaration": "*fromsock",
+          "type": "bNodeSocket",
+          "offset": 32,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "tosock",
+          "declaration": "*tosock",
+          "type": "bNodeSocket",
+          "offset": 40,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "flag",
+          "declaration": "flag",
+          "type": "int",
+          "offset": 48,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "multi_input_socket_index",
+          "declaration": "multi_input_socket_index",
+          "type": "int",
+          "offset": 52,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        }
+      ]
+    },
+    {
+      "name": "bNodeSocketValueRGBA",
+      "size": 16,
+      "calculatedSize": 16,
+      "fields": [
+        {
+          "name": "value",
+          "declaration": "value[4]",
+          "type": "float",
+          "offset": 0,
+          "length": 16,
+          "array": 4,
+          "pointer": false
+        }
+      ]
+    },
+    {
+      "name": "bNodeSocketValueFloat",
+      "size": 16,
+      "calculatedSize": 16,
+      "fields": [
+        {
+          "name": "subtype",
+          "declaration": "subtype",
+          "type": "int",
+          "offset": 0,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "value",
+          "declaration": "value",
+          "type": "float",
+          "offset": 4,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "min",
+          "declaration": "min",
+          "type": "float",
+          "offset": 8,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "max",
+          "declaration": "max",
+          "type": "float",
+          "offset": 12,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        }
+      ]
+    },
+    {
+      "name": "WeightedNormalModifierData",
+      "size": 192,
+      "calculatedSize": 192,
+      "fields": [
+        {
+          "name": "modifier",
+          "declaration": "modifier",
+          "type": "ModifierData",
+          "offset": 0,
+          "length": 120,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "defgrp_name",
+          "declaration": "defgrp_name[64]",
+          "type": "char",
+          "offset": 120,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "mode",
+          "declaration": "mode",
+          "type": "char",
+          "offset": 184,
+          "length": 1,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "flag",
+          "declaration": "flag",
+          "type": "char",
+          "offset": 185,
+          "length": 1,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "weight",
+          "declaration": "weight",
+          "type": "short",
+          "offset": 186,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "thresh",
+          "declaration": "thresh",
+          "type": "float",
+          "offset": 188,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        }
+      ]
+    },
+    {
+      "name": "ModifierData",
+      "size": 120,
+      "calculatedSize": 120,
+      "fields": [
+        {
+          "name": "next",
+          "declaration": "*next",
+          "type": "ModifierData",
+          "offset": 0,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "prev",
+          "declaration": "*prev",
+          "type": "ModifierData",
+          "offset": 8,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "type",
+          "declaration": "type",
+          "type": "int",
+          "offset": 16,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "mode",
+          "declaration": "mode",
+          "type": "int",
+          "offset": 20,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "execution_time",
+          "declaration": "execution_time",
+          "type": "float",
+          "offset": 24,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "flag",
+          "declaration": "flag",
+          "type": "short",
+          "offset": 28,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "ui_expand_flag",
+          "declaration": "ui_expand_flag",
+          "type": "short",
+          "offset": 30,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "layout_panel_open_flag",
+          "declaration": "layout_panel_open_flag",
+          "type": "ushort",
+          "offset": 32,
+          "length": 2,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "_pad",
+          "declaration": "_pad[2]",
+          "type": "char",
+          "offset": 34,
+          "length": 2,
+          "array": 2,
+          "pointer": false
+        },
+        {
+          "name": "persistent_uid",
+          "declaration": "persistent_uid",
+          "type": "int",
+          "offset": 36,
+          "length": 4,
+          "array": 1,
+          "pointer": false
+        },
+        {
+          "name": "name",
+          "declaration": "name[64]",
+          "type": "char",
+          "offset": 40,
+          "length": 64,
+          "array": 64,
+          "pointer": false
+        },
+        {
+          "name": "error",
+          "declaration": "*error",
+          "type": "char",
+          "offset": 104,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        },
+        {
+          "name": "runtime",
+          "declaration": "*runtime",
+          "type": "void",
+          "offset": 112,
+          "length": 8,
+          "array": 1,
+          "pointer": true
+        }
+      ]
+    }
+  ]
+}

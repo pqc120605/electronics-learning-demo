@@ -1,0 +1,119 @@
+{
+  "id": "MM-ESP32-CLONE-CP2102-POWER-SOURCE-RESEARCH",
+  "at": "2026-12-01T07:26:18.128Z",
+  "method": "Read-only exact local schematic library pin names and normalized/upstream PCBpad nets,not recomputed schematicgraph or measuredphysicalvoltages. No circuitry,model or firmware generated.",
+  "schematic": {
+    "path": "assets/boards/esp32-devkit-v1-30pin/upstream/ESP32 Dev Kit.kicad_sch",
+    "sha256": "8066429b23c6f45bb5bd2436a408f78948276f76791c7eadfdce2b27af148b21",
+    "pinNames": [
+      {
+        "number": "8",
+        "name": "VBUS"
+      },
+      {
+        "number": "6",
+        "name": "VDD"
+      },
+      {
+        "number": "7",
+        "name": "REGIN"
+      }
+    ]
+  },
+  "boards": [
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/esp32-devkit-v1-30pin.kicad_pcb",
+      "sha256": "2e83000844ac05297de6e5b4839d8e5c05f2b5d108fc9338b79ca86ffaecc0ec",
+      "chipPowerPads": [
+        {
+          "number": "3",
+          "sourcePinName": "GND",
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "sourcePinName": "VDD",
+          "net": "/5v"
+        },
+        {
+          "number": "7",
+          "sourcePinName": "REGIN",
+          "net": "unconnected-(U3-REGIN-Pad7)"
+        },
+        {
+          "number": "8",
+          "sourcePinName": "VBUS",
+          "net": "/5v"
+        },
+        {
+          "number": "29",
+          "sourcePinName": "GND_PAD",
+          "net": "GND"
+        }
+      ],
+      "usbPower": [
+        {
+          "number": "1",
+          "net": "/5v"
+        }
+      ]
+    },
+    {
+      "path": "assets/boards/esp32-devkit-v1-30pin/upstream/ESP32 Dev Kit.kicad_pcb",
+      "sha256": "dbd0bce6a159279381d41f02485be3dea15053311b5955a090ac65f51e09845b",
+      "chipPowerPads": [
+        {
+          "number": "3",
+          "sourcePinName": "GND",
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "sourcePinName": "VDD",
+          "net": "/5v"
+        },
+        {
+          "number": "7",
+          "sourcePinName": "REGIN",
+          "net": "unconnected-(U3-REGIN-Pad7)"
+        },
+        {
+          "number": "8",
+          "sourcePinName": "VBUS",
+          "net": "/5v"
+        },
+        {
+          "number": "29",
+          "sourcePinName": "GND_PAD",
+          "net": "GND"
+        }
+      ],
+      "usbPower": [
+        {
+          "number": "1",
+          "net": "/5v"
+        }
+      ]
+    }
+  ],
+  "manufacturer": {
+    "url": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf",
+    "revision": "1.8,January2017",
+    "sourceKind": "OfficialPDF viewed through webtool;no localPDF bytehash claimed",
+    "pinDefinitionsPage": 11,
+    "pins": {
+      "6": "VDD,3.0-3.6Vsupplyinput/3.3Vregulatoroutput",
+      "7": "REGIN,5Vregulatorinput",
+      "8": "VBUS,USBbusdetectinput"
+    },
+    "absoluteMaximumVddV": 4.2,
+    "absoluteMaximumPage": 6
+  },
+  "finding": "PublishedsourcePCBtiesU3VDDpad6 directly to same/5v net as USBJ1pad1,whileREGINpad7isexplicitlyunconnected. If that net is supplied5V,sourceVDDconnection conflicts with manufacturerVDDlimits. VBUSpad8on/5v is distinct and not theVDDdefect. This needs independent review before productclaim/correction.",
+  "limits": [
+    "SpecificBrijModiclone source,not everymarketESP32DevKitV1.",
+    "Physicalsupplymeasurementandrealboardrevisionnotavailable.",
+    "Upstreamschematicsourcegraphnotfullyrecomputed;sourcepinlibraryandPCBnetsareverifiedseparately.",
+    "Noauto-correctionofsourceCAD/netlists/firmware;anyproposedmetadata caveat/electricalrevisionmustbespecifiedandapprovedasapplicable."
+  ]
+}

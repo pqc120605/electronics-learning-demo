@@ -5,6 +5,9 @@ import { LearningActivity } from '../components/LearningActivity'
 import { BoardViewer } from '../components/board/BoardViewer'
 import { BoardModelEvidencePanel } from '../components/board/BoardModelEvidencePanel'
 import { PinFlowExplorer } from '../components/board/PinFlowExplorer'
+import {BoardCadPadTable} from '../components/board/BoardCadPadTable'
+import type {BoardModelManifest} from '../components/board/boardSceneTypes'
+import {loadLessonBoardInspection} from '../lib/lessonBoardInspection'
 import { esp32DevkitModel } from '../data/esp32DevkitModel'
 import { arduinoBoardModels } from '../data/arduinoBoardModels'
 import { raspberryPiBoardModels } from '../data/raspberryPiBoardModels'
@@ -59,7 +62,12 @@ function SelectedEsp32LessonPage() {
   const [selectedPinId, setSelectedPinId] = useState('')
   const [selectedSceneId, setSelectedSceneId] = useState<'pcb' | 'assembly'>('assembly')
   const [selectedBoardId, setSelectedBoardId] = useState(initialBoardId)
-  const activeBoard = selectedBoardId === esp32DevkitModel.id ? esp32DevkitModel : availableBoards.find((board) => board.id === selectedBoardId) ?? esp32DevkitModel
+  const rawBoard = selectedBoardId === esp32DevkitModel.id ? esp32DevkitModel : availableBoards.find((board) => board.id === selectedBoardId) ?? esp32DevkitModel
+  const [boardInspection,setBoardInspection]=useState<{source:BoardModelManifest;model?:BoardModelManifest;failed?:boolean}>()
+  const [inspectionRetry,setInspectionRetry]=useState(0)
+  const inspectionReady=boardInspection?.source===rawBoard&&Boolean(boardInspection.model)
+  const inspectionFailed=boardInspection?.source===rawBoard&&boardInspection.failed
+  const activeBoard=inspectionReady?boardInspection!.model!:rawBoard
   const isEsp32Board = activeBoard.id === esp32DevkitModel.id
   const requestedWithoutModel = requestedBoardId && requestedBoardId !== 'esp32-devkit' && requestedBoardId !== esp32DevkitModel.id && !availableBoards.some((board) => board.id === requestedBoardId)
   const requestedBoardProfile = requestedWithoutModel ? boards.find((board) => board.id === requestedBoardId) : undefined
@@ -111,6 +119,15 @@ function SelectedEsp32LessonPage() {
     ...activeStep.focusParts.flatMap((partId) => partFeatureIds[partId] ?? []),
     ...(activeFlowId === 'led' ? ['external-resistor', 'external-led', 'jumper-wires'] : []),
   ]
+
+  useEffect(()=>{
+    const request=new AbortController()
+    setBoardInspection({source:rawBoard})
+    void loadLessonBoardInspection(rawBoard,request.signal).then(model=>{
+      if(!request.signal.aborted)setBoardInspection({source:rawBoard,model})
+    }).catch(()=>{if(!request.signal.aborted)setBoardInspection({source:rawBoard,failed:true})})
+    return()=>request.abort()
+  },[rawBoard,inspectionRetry])
 
   useEffect(() => {
     if (!simulationPlaying) {
@@ -169,7 +186,7 @@ function SelectedEsp32LessonPage() {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
       await navigator.clipboard.writeText(interactiveCode)
-      trackEvent('code_copy')
+      trackEvent('code_copy', undefined, { lessonId: 'blink' })
       setCopyStatus('copied')
       window.setTimeout(() => setCopyStatus('idle'), 2200)
     } catch {
@@ -186,7 +203,7 @@ function SelectedEsp32LessonPage() {
   function selectPart(partId: string) {
     setSelectedPinId('')
     setSelectedPartId(partId)
-    trackEvent('component_select', partId)
+    trackEvent('component_select', partId, { lessonId: 'blink' })
     if (!isEsp32Board) return
     const feature = esp32DevkitModel.features.find((item) => item.relatedLessonPartIds.includes(partId) && (!['led', 'resistor', 'breadboard', 'jumper'].includes(partId) || item.id === partFeatureIds[partId]?.[0]))
     setSelectedFeatureId(feature?.id ?? '')
@@ -203,6 +220,7 @@ function SelectedEsp32LessonPage() {
   }
 
   function selectPin(pinId: string) {
+    setHoveredFeatureId('')
     setSelectedPinId(pinId)
     setSelectedFeatureId('pin-headers')
   }
@@ -297,12 +315,13 @@ function SelectedEsp32LessonPage() {
               </div>}
               <div className="board-catalog-picker"><label htmlFor="board-model-select">BOARD ĐANG KHÁM PHÁ</label><select id="board-model-select" value={selectedBoardId} onChange={(event) => { const id = event.target.value; setSelectedBoardId(id); const next = new URLSearchParams(searchParams); next.set('referenceBoard', id); setSearchParams(next, { replace: true }); setSelectedSceneId('pcb'); setSelectedPinId(''); setHoveredFeatureId(''); setSelectedFeatureId(getDefaultBoardFeatureId(id)) }}><option value={esp32DevkitModel.id}>ESP32 DevKit V1 · 30 chân</option>{arduinoBoardModels.map((board) => <option key={board.id} value={board.id}>{board.id === 'arduino-uno-r3' ? 'Arduino Uno R3' : board.id === 'arduino-nano-classic' ? 'Arduino Nano classic' : 'Arduino Mega 2560 R3'}</option>)}{raspberryPiBoardModels.map((board) => <option key={board.id} value={board.id}>{board.id === 'raspberry-pi-pico-w' ? 'Raspberry Pi Pico W' : board.id === 'raspberry-pi-pico-2-h' ? 'Raspberry Pi Pico 2 H' : board.id === 'raspberry-pi-pico-2' ? 'Raspberry Pi Pico 2' : 'Raspberry Pi Pico'}</option>)}{adafruitBoardModels.map((board) => <option key={board.id} value={board.id}>{board.id === 'adafruit-qtpy-esp32-c3-5405' ? 'Adafruit QT Py ESP32-C3 · #5405' : board.id === 'adafruit-feather-esp32-s3-tft-5483' ? 'Adafruit Feather ESP32-S3 TFT · #5483' : 'Adafruit Feather ESP32-S3 · #5323'}</option>)}{seeedBoardModels.map((board) => <option key={board.id} value={board.id}>{board.id === 'seeed-xiao-esp32c3' ? 'Seeed Studio XIAO ESP32-C3 · v1.3' : 'Seeed Studio XIAO ESP32-S3 · bản thường'}</option>)}{espressifBoardModels.map((board) => <option key={board.id} value={board.id}>Espressif ESP32-S3-DevKitC-1 · V1.1</option>)}</select><span>Board tham chiếu để khám phá linh kiện; bài LED và code bên dưới vẫn dành cho ESP32.</span></div>
               {!isEsp32Board && <p className="board-reference-warning">Bạn đang xem {activeBoard.id.startsWith('raspberry-pi-') ? 'mô hình CAD Raspberry Pi' : activeBoard.id.startsWith('stm32-') ? 'mô hình CAD STM32' : activeBoard.id.startsWith('adafruit-') ? 'mô hình CAD Adafruit' : activeBoard.id.startsWith('seeed-') ? 'mô hình CAD Seeed Studio' : activeBoard.id === 'esp32-s3-devkitc-1' ? 'mô hình CAD tham chiếu Espressif' : 'mô hình CAD Arduino'} ở chế độ tham khảo. Board, sơ đồ đấu nối, mô phỏng LED và code của bài học bên dưới không tự chuyển theo board này.</p>}
-              {lessonTab === 'board' && <div className="interactive-circuit">
+              {!inspectionReady&&<p role={inspectionFailed?'alert':'status'}>{inspectionFailed?<>Chưa tải được dữ liệu đúng phiên bản board. Bài LED, code và bản nháp vẫn được giữ. <button type="button" onClick={()=>setInspectionRetry(value=>value+1)}>Thử lại dữ liệu board</button></>:'Đang tải chân và thông tin của đúng phiên bản board…'}</p>}
+              {lessonTab === 'board' && inspectionReady && <div className="interactive-circuit">
                 <BoardViewer manifest={activeBoard} selectedSceneId={isEsp32Board ? selectedSceneId : 'pcb'} onSelectScene={setSelectedSceneId} selectedFeatureId={selectedFeatureId} highlightedFeatureIds={isEsp32Board ? [...highlightedFeatureIds, ...(activeProgramActions[programFlowIndex]?.featureIds ?? [])] : []} onSelectFeature={selectFeature} onHoverFeature={setHoveredFeatureId} selectedPinId={selectedPinId} onSelectPin={selectPin} />
-                <ComponentDetails part={selectedPin ?? hoveredFeature ?? selectedFeature ?? (isEsp32Board ? selectedPart : activeBoard.features[0])} referenceBoard={!isEsp32Board} />
+                <div style={{minWidth:0}}><ComponentDetails part={hoveredFeature ?? selectedPin ?? selectedFeature ?? (isEsp32Board ? selectedPart : activeBoard.features[0])} referenceBoard={!isEsp32Board} /><BoardCadPadTable feature={hoveredFeature??(!selectedPin?selectedFeature:undefined)} boardId={activeBoard.id}/></div>
               </div>}
               <BoardModelEvidencePanel evidence={getBoardModelEvidence(activeBoard.id)} />
-              {activeBoard.pins.length > 0 && <PinFlowExplorer manifest={activeBoard} selectedPinId={selectedPinId} onSelectPin={setSelectedPinId} activeFlowId={activeFlowId} onSelectFlow={selectFlow} />}
+              {inspectionReady && activeBoard.pins.length > 0 && <PinFlowExplorer manifest={activeBoard} selectedPinId={selectedPinId} onSelectPin={selectPin} activeFlowId={activeFlowId} onSelectFlow={selectFlow} />}
               <div className="board-assumption"><span>BOARD TRONG BÀI</span><p>{lesson.boardAssumption}</p></div>
             </section>
 

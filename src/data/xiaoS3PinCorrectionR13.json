@@ -1,0 +1,449 @@
+{
+  "revision": "MM-XIAO-S3-HEADER-REGISTRATION-R13",
+  "approvalSha256": "ED1AEBAB88E901BD517AF65558F639AA7481E6093A0F94718BF683B0959CD8D0",
+  "boardId": "seeed-xiao-esp32-s3",
+  "assignments": [
+    {
+      "pinId": "xiao-s3-d0",
+      "sourceHeader": "J2",
+      "mainPad": "1",
+      "sameNetCastellation": "13",
+      "sourceNet": "D0/A0",
+      "oldFreeAnchorMm": [
+        7.647,
+        0.625,
+        -8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        7.647,
+        0.625,
+        -7.62
+      ],
+      "newAnchorMm": [
+        7.5565,
+        0.625,
+        -7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        7.556500146165505,
+        -7.620000047609223
+      ],
+      "maxRegistrationErrorMm": 1.5372375589970222e-7,
+      "columnOffset": 0,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "xiao-s3-d1",
+      "sourceHeader": "J2",
+      "mainPad": "2",
+      "sameNetCastellation": "14",
+      "sourceNet": "D1/A1",
+      "oldFreeAnchorMm": [
+        5.107,
+        0.625,
+        -8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        5.107,
+        0.625,
+        -7.62
+      ],
+      "newAnchorMm": [
+        5.0165,
+        0.625,
+        -7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        5.016503337348035,
+        -7.619999163590521
+      ],
+      "maxRegistrationErrorMm": 0.000003440562850141111,
+      "columnOffset": 1,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "xiao-s3-d2",
+      "sourceHeader": "J2",
+      "mainPad": "3",
+      "sameNetCastellation": "15",
+      "sourceNet": "D2/A2",
+      "oldFreeAnchorMm": [
+        2.5669999999999997,
+        0.625,
+        -8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        2.567,
+        0.625,
+        -7.62
+      ],
+      "newAnchorMm": [
+        2.4765,
+        0.625,
+        -7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        2.4765039953749786,
+        -7.6199990698168145
+      ],
+      "maxRegistrationErrorMm": 0.000004102226465823608,
+      "columnOffset": 2,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "xiao-s3-d3",
+      "sourceHeader": "J2",
+      "mainPad": "4",
+      "sameNetCastellation": "16",
+      "sourceNet": "D3/A3",
+      "oldFreeAnchorMm": [
+        0.027,
+        0.625,
+        -8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        0.027,
+        0.625,
+        -7.62
+      ],
+      "newAnchorMm": [
+        -0.0635,
+        0.625,
+        -7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -0.06349970998526744,
+        -7.6200000007163196
+      ],
+      "maxRegistrationErrorMm": 2.900156171946522e-7,
+      "columnOffset": 3,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "xiao-s3-d4",
+      "sourceHeader": "J2",
+      "mainPad": "5",
+      "sameNetCastellation": "17",
+      "sourceNet": "D4/I2C_SDA",
+      "oldFreeAnchorMm": [
+        -2.513,
+        0.625,
+        -8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        -2.513,
+        0.625,
+        -7.62
+      ],
+      "newAnchorMm": [
+        -2.6035,
+        0.625,
+        -7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -2.6034960363649033,
+        -7.6199990698169
+      ],
+      "maxRegistrationErrorMm": 0.0000040713196606240465,
+      "columnOffset": 4,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "xiao-s3-d5",
+      "sourceHeader": "J2",
+      "mainPad": "6",
+      "sameNetCastellation": "18",
+      "sourceNet": "D5/I2C_SCL",
+      "oldFreeAnchorMm": [
+        -5.053,
+        0.625,
+        -8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        -5.053,
+        0.625,
+        -7.62
+      ],
+      "newAnchorMm": [
+        -5.1435,
+        0.625,
+        -7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -5.1435036059144,
+        -7.6200009316342445
+      ],
+      "maxRegistrationErrorMm": 0.000003724320209813449,
+      "columnOffset": 5,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "xiao-s3-d6",
+      "sourceHeader": "J2",
+      "mainPad": "7",
+      "sameNetCastellation": "19",
+      "sourceNet": "D6/TX",
+      "oldFreeAnchorMm": [
+        -7.593,
+        0.625,
+        -8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        -7.593,
+        0.625,
+        -7.62
+      ],
+      "newAnchorMm": [
+        -7.6835,
+        0.625,
+        -7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -7.683503388953303,
+        -7.6200009316342445
+      ],
+      "maxRegistrationErrorMm": 0.0000035146759245243603,
+      "columnOffset": 6,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "xiao-s3-5v",
+      "sourceHeader": "J1",
+      "mainPad": "7",
+      "sameNetCastellation": "19",
+      "sourceNet": "VBUS",
+      "oldFreeAnchorMm": [
+        7.647,
+        0.625,
+        8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        7.647,
+        0.625,
+        7.62
+      ],
+      "newAnchorMm": [
+        7.5565,
+        0.625,
+        7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        7.556504253143527,
+        7.620002025728461
+      ],
+      "maxRegistrationErrorMm": 0.000004710924076897554,
+      "columnOffset": 0,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "xiao-s3-gnd",
+      "sourceHeader": "J1",
+      "mainPad": "6",
+      "sameNetCastellation": "18",
+      "sourceNet": "GND",
+      "oldFreeAnchorMm": [
+        5.107,
+        0.625,
+        8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        5.107,
+        0.625,
+        7.62
+      ],
+      "newAnchorMm": [
+        5.0165,
+        0.625,
+        7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        5.016496457582047,
+        7.619999163590549
+      ],
+      "maxRegistrationErrorMm": 0.0000036398222101841,
+      "columnOffset": 1,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "xiao-s3-3v3",
+      "sourceHeader": "J1",
+      "mainPad": "5",
+      "sameNetCastellation": "17",
+      "sourceNet": "VCC_3V3",
+      "oldFreeAnchorMm": [
+        2.5669999999999997,
+        0.625,
+        8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        2.567,
+        0.625,
+        7.62
+      ],
+      "newAnchorMm": [
+        2.4765,
+        0.625,
+        7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        2.4765039953544994,
+        7.620001025394175
+      ],
+      "maxRegistrationErrorMm": 0.0000041248382742283444,
+      "columnOffset": 2,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "xiao-s3-d10",
+      "sourceHeader": "J1",
+      "mainPad": "4",
+      "sameNetCastellation": "16",
+      "sourceNet": "D10/A10/MOSI",
+      "oldFreeAnchorMm": [
+        0.027,
+        0.625,
+        8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        0.027,
+        0.625,
+        7.62
+      ],
+      "newAnchorMm": [
+        -0.0635,
+        0.625,
+        7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -0.06349970998609089,
+        7.620000094501751
+      ],
+      "maxRegistrationErrorMm": 3.0502237373431885e-7,
+      "columnOffset": 3,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "xiao-s3-d9",
+      "sourceHeader": "J1",
+      "mainPad": "3",
+      "sameNetCastellation": "15",
+      "sourceNet": "D9/A9/MISO",
+      "oldFreeAnchorMm": [
+        -2.513,
+        0.625,
+        8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        -2.513,
+        0.625,
+        7.62
+      ],
+      "newAnchorMm": [
+        -2.6035,
+        0.625,
+        7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -2.6034960363851747,
+        7.620001025393873
+      ],
+      "maxRegistrationErrorMm": 0.000004094102475208003,
+      "columnOffset": 4,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "xiao-s3-d8",
+      "sourceHeader": "J1",
+      "mainPad": "2",
+      "sameNetCastellation": "14",
+      "sourceNet": "D8/A8/SCK",
+      "oldFreeAnchorMm": [
+        -5.053,
+        0.625,
+        8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        -5.053,
+        0.625,
+        7.62
+      ],
+      "newAnchorMm": [
+        -5.1435,
+        0.625,
+        7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -5.143503605896847,
+        7.619999163590521
+      ],
+      "maxRegistrationErrorMm": 0.000003701631111786808,
+      "columnOffset": 5,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "xiao-s3-d7",
+      "sourceHeader": "J1",
+      "mainPad": "1",
+      "sameNetCastellation": "13",
+      "sourceNet": "D7/RX",
+      "oldFreeAnchorMm": [
+        -7.593,
+        0.625,
+        8.255
+      ],
+      "oldC49LocalAnchorMm": [
+        -7.593,
+        0.625,
+        7.62
+      ],
+      "newAnchorMm": [
+        -7.6835,
+        0.625,
+        7.62
+      ],
+      "sourceCylinderCenterXzMm": [
+        -7.683499716222284,
+        7.619999814778279
+      ],
+      "maxRegistrationErrorMm": 3.388759046012948e-7,
+      "columnOffset": 6,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    }
+  ],
+  "seating": {
+    "newProfileId": "MM-XIAO-S3-HEADER-REGISTRATION-R13",
+    "oldProfileId": "MM-C49-DIRECT-BOARD-MOUNT-R2",
+    "rotationDeg": 180,
+    "oldTranslationRelativeFirstColumnMm": [
+      7.647,
+      11.125,
+      1.27
+    ],
+    "newTranslationRelativeFirstColumnMm": [
+      7.5565,
+      11.125,
+      1.27
+    ],
+    "change": "Move board pose X by-0.0905mm and each local contact X by-0.0905mm. Under180degree rotation, world contact and breadboard hole positions stay unchanged. Preserve default/allowed columns, row assignments, LED/GND acceptance aliases and pinMap.",
+    "bodyBoundsRule": "New profile bodyXFromColumnMm shifts-0.0905mm; original R2 remains immutable for old drafts. Other board seating profiles unchanged."
+  },
+  "limits": [
+    "OPL vs STEP exact manufactured revision, board thickness1.6mm vs1.25mm and drill0.85mm vs0.75mm. This proposal aligns existing reference geometry only.",
+    "Official wiki download named regularS3v1.4 contains Sensev1.5 archive; do not substitute it for this regular STEP v2 configuration.",
+    "Additional underside/USB/debug contacts, castellation-as-separate-physical-target expansion, firmware/SWD execution, physical solder/header fit."
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "MM-XIAO-C3-USB0-VISIBLE-REFERENCE-R34",
+  "revision": "R34",
+  "date": "2026-12-08",
+  "status": "proposal-awaiting-user-approval",
+  "boardId": "seeed-xiao-esp32c3",
+  "boardRevision": "Seeed XIAO ESP32-C3 v1.3 KiCad 2026-01-16",
+  "capabilityIds": [
+    "CAT-02",
+    "WRK-07"
+  ],
+  "part": {
+    "reference": "USB0",
+    "partNumber": "UBF31-0171",
+    "featureId": "cad-usb0",
+    "side": "front",
+    "intendedFunction": "USB-C power and native USB data on the source board"
+  },
+  "sources": [
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+      "sha256": "a761393935ff261a58fee3e3d7ecfb65152eaba8620de64ff7758fb0c043d1db"
+    },
+    {
+      "path": "public/models/seeed-xiao-esp32-c3.glb",
+      "sha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.pin-anchors.json",
+      "sha256": "e5674f3001bf4f5272ce70f2a56cd99677e712549f8341c16818a18bcb8fe3bb"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.inventory.json",
+      "sha256": "65f1391b48e3a646f8b06a4ed4685b1967149c4207103d5b0a064311c8de5447"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-c3-four-body-source-properties.json",
+      "sha256": "9b62b7c8c5f9c844731fabf2b43d2452f31a8e58d92ac68c6849da458aa9ed8f"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-c3-seeed-step-2023-inspection.json",
+      "sha256": "f63f9beb15c723cf36f56232d28bbf41a2329f5dab21edc9c5ed72ddaec835c6"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-c3-usb0-front-sections.json",
+      "sha256": "b13182c103cc8cf5a33129c8cbd98d7f63820e7a5efec916aea8c2dc993bd258"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-c3-usb0-beagleplay-step-vertices.json",
+      "sha256": "fbf05bff55993a0c46df15d81bb2710fb4834141c7f7a783e1f81143795a2b3a"
+    },
+    {
+      "path": "docs/research/downloads/2026-12-06-xiao-c3-mechanical-links/seeed-studio-xiao-esp32c3-2023.step",
+      "sha256": "4ce66a3c34ca435b382f5982e9694b62ba76316168079d48a32b685a10fe227f"
+    }
+  ],
+  "publicSources": {
+    "pcb": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_KiCad_260116.zip",
+    "schematic": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf",
+    "seeedOlderStep": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/seeed-studio-xiao-esp32c3-3d-model.zip",
+    "beaglePlay": "https://github.com/beagleboard/beagleplay/blob/main/Design/beagleplayv10_a2_board_3D_20221219.stp",
+    "beaglePlayBom": "https://github.com/beagleboard/beagleplay/blob/main/BeaglePlay_bom.csv"
+  },
+  "geometry": {
+    "axes": "Scene X/Z equals KiCad X/Y. Y points upward from the front of the PCB. USB mouth faces +X.",
+    "datum": "Source outline registration aligns legacy STEP to v1.3, verified against official silk. The 1.595 mm seating level is the existing v1.3 GLB mounting convention, 0.045 mm above the visible copper plane. Not a solder-height measurement.",
+    "boundsMm": {
+      "min": [
+        153.1866,
+        1.595,
+        100.5336
+      ],
+      "max": [
+        160.4866,
+        4.805,
+        109.4736
+      ]
+    },
+    "crossSectionCenterYzMm": [
+      3.2,
+      105.0036
+    ],
+    "outsideBoardEdgeMm": 1.508,
+    "shell": {
+      "type": "Rounded rectangular tube, independently constructed from numeric dimensions",
+      "minXmm": 153.1866,
+      "maxXmm": 160.4866,
+      "outerWidthMm": 8.94,
+      "outerHeightMm": 3.21,
+      "outerCornerRadiusMm": 1.25,
+      "cavityWidthMm": 8.34,
+      "cavityHeightMm": 2.61,
+      "cavityCornerRadiusMm": 0.95,
+      "openingBevel": {
+        "axialDepthMm": 0.259808,
+        "radialChangeMm": 0.15
+      },
+      "axisSamples": [
+        "rear",
+        "bevel-start",
+        "front"
+      ],
+      "segmentsPerCorner": 12,
+      "colorSrgb": [
+        0.64,
+        0.66,
+        0.69
+      ],
+      "metallic": 0.35,
+      "roughness": 0.42
+    },
+    "tongue": {
+      "shape": "rectangular insulating tongue, independent nominal bounding form",
+      "minMm": [
+        155.1866,
+        2.85,
+        101.6536
+      ],
+      "maxMm": [
+        159.7866,
+        3.55,
+        108.3536
+      ],
+      "colorSrgb": [
+        0.13,
+        0.15,
+        0.17
+      ],
+      "metallic": 0,
+      "roughness": 0.65
+    },
+    "rearCarrier": {
+      "shape": "simplified dark insert in the rear of the shell, inside the cavity",
+      "minXmm": 153.1866,
+      "maxXmm": 155.1866,
+      "widthMm": 8.28,
+      "heightMm": 2.55,
+      "cornerRadiusMm": 0.95,
+      "colorSrgb": [
+        0.13,
+        0.15,
+        0.17
+      ],
+      "metallic": 0,
+      "roughness": 0.65
+    },
+    "evidenceLimits": {
+      "largestInteriorRoundRectangleRadialErrorMm": [
+        0.004082,
+        0.002965
+      ],
+      "largestBevelDimensionResidualMm": 0.000072,
+      "closestExistingGlbBodyAabb": {
+        "node": "CHG0",
+        "distanceMm": 0.745
+      },
+      "closestMainHeaderCenter": {
+        "id": "j1-6",
+        "gapMm": 3.15
+      },
+      "physicalLimit": "Visible form is anchored in the older Seeed assembly and backed by the BeaglePlay connector dimensions. The confirmed v1.3 source does not establish its fitted solder feet, pegs, spring cut-outs, seams, cable mating tolerance or internal contact geometry.",
+      "unresolvedShellFeet": [
+        {
+          "hole": "S3",
+          "a": [
+            4.17,
+            0.3,
+            2.595
+          ],
+          "b": [
+            4.47,
+            0.75,
+            2.595
+          ],
+          "planarPointDistanceMm": 0.540833,
+          "pcbHoleDiameterMm": 0.508,
+          "excessMm": 0.032833,
+          "distanceBelowTopCopperMm": 0.99
+        },
+        {
+          "hole": "S4",
+          "a": [
+            -4.17,
+            0.3,
+            2.595
+          ],
+          "b": [
+            -4.47,
+            0.75,
+            2.595
+          ],
+          "planarPointDistanceMm": 0.540833,
+          "pcbHoleDiameterMm": 0.508,
+          "excessMm": 0.032833,
+          "distanceBelowTopCopperMm": 0.99
+        }
+      ]
+    },
+    "creation": "Independent primitives only. No triangles copied from either STEP. The reference shell excludes all metal and plastic below the seating plane. No extra terminal."
+  },
+  "application": {
+    "nodeName": "REFERENCE_R34_USB0",
+    "activation": "Independent hash-verified optional layer for the exact local board asset. Availability and missing-geometry recovery uses the same R12/R33 inspection control. The original CAD pad/net lookup remains accessible if R34 is absent.",
+    "views": "Top-side source-aligned outline in 2D. Select and inspect the actual reference shell via pointer and touch in 3D. Same stable ID in both, focus/Enter in the list, no selectable hit through the PCB.",
+    "preserve": [
+      "original base GLB and contacts",
+      "BOOT/RESET R33 and Q1 R12.1",
+      "USB0 pad and net records",
+      "wires and previous drafts",
+      "R5/R6 seating and pin use",
+      "firmware/simulation behaviors"
+    ],
+    "scope": "Local only. Visual reference. No USB pin selection, electrical simulation, power, firmware or device interaction changes."
+  },
+  "verification": [
+    "Reproduce assets, verify approved SHA and source hashes, exact envelope, cavity dimensions, near-mouth bevel and placement; reject geometry below the approved seating plane.",
+    "Local Chrome 2D and 3D in Bàn lắp and Thư viện at 375/1440 pixels. Check keyboard focus, hover, actual 3D body ray, phone tap, and source text.",
+    "Fault injection: if only R34 is unavailable R12.1, R33 and USB0 pad lookup still work; test retry and no changes in serialized draft.",
+    "Run regression R5/R6/R12.1/R33, TypeScript and local build. Track USB solder-foot registration and actual v1.3 board validation separately."
+  ]
+}

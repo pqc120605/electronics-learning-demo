@@ -1,23 +1,42 @@
-import { componentRegistry } from '../data/componentRegistry'
-import { getBreadboardGrid } from '../data/componentModels'
+import {isJ5R21Pin,isJ5R21Endpoint} from './j5MeasurementContactsR21'
+import {nanoEveryR26Contact} from './nanoEveryUsbTestpointsR26'
+import { XIAO_C3_R5, isR5Mapping } from './xiaoC3PinRevision'
+import { componentRegistry, getComponentDefinition } from '../data/componentRegistry'
+import { getBreadboardGrid, getComponentMesh } from '../data/componentModels'
+import { getApprovedRemainingPart } from '../data/approvedRemainingParts'
 import { getInputAlias, type BuilderLessonId } from '../data/builderLessons'
 import { getSimulationTarget } from '../data/simulationTargets'
 import type { CircuitDocV2, CircuitEndpointV2 } from './circuitDocV2'
 import { getR2cBreadboard, LEGACY_BREADBOARD, type BreadboardSpec } from '../data/catalogR2cBoards'
 import { allBreadboardHoles, breadboardCounts, breadboardRowsInView, formatHole, holeNet, holeToMm, parseHole } from './breadboardGrid'
 import { footprintHoles, resolvePartGeometry } from './mountResolve'
+import { boardPartPins,boardProfileIssue } from './boardCircuitPins'
+import {j5WireSurfacePoint,type J5ContactFace} from './freestyle/j5WireContactFaces'
+import type {J5WireGeometryBinding} from './freestyle/j5VerifiedWireEditR21'
+import {getJ5R21GeometryState} from './j5GeometryR21'
+import {j5TopArtwork} from './j5TopViewR21'
 import { routeWires, type RouterWire } from './wireRouter'
 import {projectTopViewPoint,type BoardDiagramPresentation} from './boardTopView'
 import { boardC49SeatOf, c49BodyBounds, c49Contacts, c49HoleCovered, c49Pose, c49Position, getC49Fit } from './c49BoardMount'
-import { rotateXZ } from './assemblyLayout'
+import { rotateXZ,localToWorld } from './assemblyLayout'
+import { formatEngineering } from './engineeringFormat'
+import type { FreestyleWireLayout } from './freestyle/freestyleWireLayout'
 
 export type DiagramPoint = { x: number; y: number }
+
+export function wireEndpointLabel(endpoint: CircuitEndpointV2, doc: CircuitDocV2): string {
+  if (endpoint.kind === 'hole') return `Lỗ ${endpoint.holeId}`
+  const part = doc.parts.find(item => item.id === endpoint.partId)
+  const pin = part && boardPartPins(part).find(item => item.id === endpoint.pinId)
+  return `${part?.id ?? endpoint.partId} · ${pin?.label ?? endpoint.pinId}`
+}
 export type DiagramHole = DiagramPoint & { id: string; kind: 'grid' | 'rail'; net: string | null; covered?: boolean }
-export type DiagramPin = DiagramPoint & { partId: string; pinId: string; key: string; label: string; holeId?: string; exposedHoleId?: string; side?: 'left' | 'right' | 'top' | 'bottom' }
-export type DiagramPart = { id: string; type: string; label: string; value: string; resistance?: number; mount: 'breadboard' | 'bench'; pins: DiagramPin[]; center: DiagramPoint; rotation: number; width: number; height: number }
-export type DiagramWire = { id: string; role: 'signal' | 'power' | 'ground'; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint; points: DiagramPoint[]; path: string }
+export type DiagramPin = DiagramPoint & { partId: string; pinId: string; key: string; label: string; holeId?: string; exposedHoleId?: string; side?: 'left' | 'right' | 'top' | 'bottom'; physicalPad?: number }
+export type DiagramUnconnectedPad = DiagramPoint & { partId: string; physicalPad: number }
+export type DiagramPart = { id: string; type: string; label: string; value: string; resistance?: number; mount: 'breadboard' | 'bench'; pins: DiagramPin[]; unconnectedPads?: DiagramUnconnectedPad[]; center: DiagramPoint; rotation: number; width: number; height: number }
+export type DiagramWire = { id: string; role: 'signal' | 'power' | 'ground'; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint; points: DiagramPoint[]; path: string;fromContactFace?:J5ContactFace;toContactFace?:J5ContactFace }
 type DiagramBox = DiagramPoint & { width: number; height: number }
-export type BreadboardDiagram = { width: number; height: number; board: DiagramBox; breadboard: DiagramBox; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; diagnostics: string[]; railVerified: boolean; boardSeated: boolean; boardRotation: number; seatPreview?: { box: DiagramBox; contacts: DiagramHole[] } }
+export type BreadboardDiagram = { width: number; height: number; board: DiagramBox; breadboard: DiagramBox; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; diagnostics: string[]; diagnosticWireIds: ReadonlyMap<string, string>; railVerified: boolean; boardSeated: boolean; boardRotation: number; seatPreview?: { box: DiagramBox; contacts: DiagramHole[] } }
 
 const SCALE = 9.2
 const BREADBOARD_BOUNDS = { minX: -41.5, minZ: -27.5, width: 83, depth: 55 }
@@ -25,7 +44,28 @@ const BOARD_BOX = { x: 30, y: 190, width: 238, height: 218 }
 const BREADBOARD_BOX = { x: 322, y: 34, width: 83 * SCALE, height: 55 * SCALE }
 const endpointKey = (endpoint: CircuitEndpointV2) => endpoint.kind === 'hole' ? endpoint.holeId : `${endpoint.partId}:${endpoint.pinId}`
 const diagramResistance = (part: CircuitDocV2['parts'][number]) => part.type === 'resistor' ? part.value?.ohm ?? 220 : undefined
-const valueText = (part: CircuitDocV2['parts'][number]) => part.value?.label ?? (diagramResistance(part) !== undefined ? `${diagramResistance(part)} Ω` : part.value?.ohm !== undefined ? `${part.value.ohm} Ω` : part.value?.farad !== undefined ? `${part.value.farad} F` : '')
+
+export function circuitPartLabel(type: string, catalogLabel?: string): string {
+  if (type === 'resistor') return 'Điện trở'
+  if (type === 'capacitor') return 'Tụ điện'
+  return catalogLabel ?? getComponentDefinition(type)?.label ?? type
+}
+
+export function circuitPartValueText(part: CircuitDocV2['parts'][number]): string {
+  const value = part.value
+  if (value?.label?.trim()) return value.label
+
+  const ohm = diagramResistance(part) ?? value?.ohm
+  const farad = value?.farad
+  const henry = value?.henry
+  const ampere = value?.amp
+  return [
+    ohm !== undefined ? `${ohm} Ω` : '',
+    farad !== undefined ? `${farad} F` : '',
+    Number.isFinite(henry) ? formatEngineering(henry, 'H') : '',
+    Number.isFinite(ampere) ? formatEngineering(ampere, 'A') : '',
+  ].filter(Boolean).join(' · ')
+}
 
 /** Returns the adjacent physical hole for arrow-key navigation; no wrapping across board edges. */
 export function adjacentBreadboardHole(holeId: string, key: string, spec: BreadboardSpec = LEGACY_BREADBOARD): string | null {
@@ -63,9 +103,23 @@ function wireColor(role: DiagramWire['role']) {
   return role === 'power' ? '#d94b3d' : role === 'ground' ? '#26333a' : '#2579b8'
 }
 
+export const breadboardWireRoleOptions = {
+  signal: 'Tín hiệu · xanh dương',
+  power: 'Nguồn dương · đỏ',
+  ground: 'GND · đen',
+} satisfies Record<DiagramWire['role'], string>
+
 /** Top-down teaching diagram geometry. Electrical identity always comes from CircuitDocV2. */
-export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDiagramPresentation, previewColumn?: number): BreadboardDiagram {
+export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDiagramPresentation, previewColumn?: number, options?: {
+  wireContactFaces?: unknown; j5Geometry?: J5WireGeometryBinding; nanoBottomVisible?: boolean; wireLayout?: FreestyleWireLayout
+}): BreadboardDiagram {
   const diagnostics: string[] = []
+  const diagnosticWireIds = new Map<string, string>()
+  const reportWireIssue = (wireId: string, reason: string) => {
+    const message = `${wireId}: ${reason}`
+    diagnostics.push(message)
+    diagnosticWireIds.set(message, wireId)
+  }
   const art=presentation?.topView
   const detachedBox=art?{x:30,y:34,width:(art.boundsMm.maxX-art.boundsMm.minX)*SCALE,height:(art.boundsMm.maxZ-art.boundsMm.minZ)*SCALE}:BOARD_BOX
   const boardPart = doc.parts.find(part => part.type === 'board')
@@ -121,7 +175,7 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     const segmentPin = segment ? target.sevenSegmentPins?.[Number(segment[1])] : undefined
     return segmentPin === undefined ? fallback : `GPIO ${segmentPin}`
   }
-  const boardPinDefinitions = boardDefinition?.pins ?? []
+  const boardPinDefinitions = (boardPart?.boardProfile ? boardPartPins(boardPart).filter(pin => !Object.hasOwn(boardPart.boardProfile!.aliases, pin.id)) : boardDefinition?.pins ?? []).filter(pin=>!isJ5R21Pin(boardPart?.boardProfile?.boardId??presentation?.model?.id,pin.id,boardPart?.boardProfile))
   const missingBoardPins:string[]=[]
   const leftPinCount = Math.ceil(boardPinDefinitions.length / 2)
   const boardPins: DiagramPin[] = boardPart && mounted ? c49Contacts(mounted).flatMap(({id,holeId,exposedHoleId,fallbackLabel}) => {
@@ -137,7 +191,9 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       const anchor=presentation.pinAnchors[pin.id]
       const projected=art&&anchor?projectTopViewPoint(art.boundsMm,boardBox,anchor):null
       if(!projected){missingBoardPins.push(pin.id);return []}
-      position=projected
+      position=options?.nanoBottomVisible&&nanoEveryR26Contact(boardPart.boardProfile?.boardId,pin.id,boardPart.boardProfile)
+        ? {...projected,x:boardBox.x+boardBox.width-(projected.x-boardBox.x)}
+        : projected
       const edges:Array<[NonNullable<DiagramPin['side']>,number]>=[['left',position.x-boardBox.x],['right',boardBox.x+boardBox.width-position.x],['top',position.y-boardBox.y],['bottom',boardBox.y+boardBox.height-position.y]]
       side=edges.sort((a,b)=>a[1]-b[1])[0][0]
     }
@@ -147,8 +203,22 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     }]
   }) : []
   if(missingBoardPins.length)diagnostics.push(`${boardPart?.id}: chưa có tọa độ chân đủ nguồn cho ${missingBoardPins.join(', ')}; các chân này chỉ có trong danh sách logic, không đặt ước lượng lên ảnh.`)
+  if(boardPart?.boardProfile&&pose)for(const pin of boardPinDefinitions){
+    if(boardPins.some(point=>point.pinId===pin.id))continue
+    const anchor=presentation?.pinAnchors[pin.id]
+    if(!anchor){missingBoardPins.push(pin.id);continue}
+    const [x,z]=rotateXZ(anchor[0],anchor[2],pose.rotationDeg)
+    boardPins.push({...onBreadboard(pose.positionMm[0]+x,pose.positionMm[2]+z),partId:boardPart.id,pinId:pin.id,key:`${boardPart.id}:${pin.id}`,label:boardPinLabel(pin.id,pin.label)})
+  }
   const pinPoints = new Map<string, DiagramPoint>(boardPins.map(pin => [pin.key, pin]))
   const pinByKey = new Map<string, DiagramPin>(boardPins.map(pin => [pin.key, pin]))
+  // Old logical endpoints keep the same displayed pad without duplicate hit targets.
+  if (boardPart?.boardProfile) for (const [alias, id] of Object.entries(boardPart.boardProfile.aliases)) {
+    const point = pinPoints.get(`${boardPart.id}:${id}`)
+    const pin = pinByKey.get(`${boardPart.id}:${id}`)
+    if (point) pinPoints.set(`${boardPart.id}:${alias}`, point)
+    if (pin) pinByKey.set(`${boardPart.id}:${alias}`, pin)
+  }
   const diagramParts: DiagramPart[] = []
 
   for (const part of doc.parts) {
@@ -177,21 +247,59 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     const first = pins[0], last = pins[pins.length - 1]
     const rotation = Math.atan2(last.y - first.y, last.x - first.x) * 180 / Math.PI
     const span = Math.hypot(last.x - first.x, last.y - first.y)
-    diagramParts.push({ id: part.id, type: part.type, label: part.type === 'resistor' ? 'Điện trở' : def.label, value: valueText(part), resistance: diagramResistance(part), mount: 'breadboard', pins, center, rotation, width: Math.max(24, span * 0.68), height: 28 })
+    diagramParts.push({ id: part.id, type: part.type, label: circuitPartLabel(part.type, def.label), value: circuitPartValueText(part), resistance: diagramResistance(part), mount: 'breadboard', pins, center, rotation, width: Math.max(24, span * 0.68), height: 28 })
   }
 
   const benchParts = doc.parts.filter(part => part.type !== 'board' && part.type !== 'breadboard' && part.mount.kind === 'bench')
     .sort((a, b) => a.mount.kind === 'bench' && b.mount.kind === 'bench' ? a.mount.order - b.mount.order || a.id.localeCompare(b.id) : a.id.localeCompare(b.id))
-  benchParts.forEach((part, index) => {
+  const firstBenchCenter = Math.max(482, boardBox.y + boardBox.height + 50)
+  let nextBenchTop = firstBenchCenter - 34
+  for (const part of benchParts) {
     const def = componentRegistry.find(item => item.id === part.type)
+    const approved = getApprovedRemainingPart(part.type)
+    const mesh = getComponentMesh(approved?.id)
+    if (def && approved && mesh && approved.pins.every(pin => mesh.pinsMm[pin.id])) {
+      const pads = approved.pins.map(pin => ({ ...pin, point: mesh.pinsMm[pin.id] }))
+      const xs = pads.map(({ point }) => point[0]), zs = pads.map(({ point }) => point[2])
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs)
+      const singleRow = minZ === maxZ
+      // Give a single row a front-view illustration. The two-row display uses
+      // the approved footprint orientation and spacing directly.
+      const height = singleRow ? (part.type === 'keypad-4x4' ? 60 : 52) : (maxZ - minZ) * SCALE - 20
+      const topRoom = singleRow ? height / 2 : (maxZ - minZ) * SCALE / 2
+      const bottomRoom = singleRow ? height / 2 + 12 : topRoom
+      const center = { x: boardBox.x + boardBox.width / 2, y: nextBenchTop + topRoom + 13 }
+      nextBenchTop = center.y + bottomRoom + 13
+      const pins: DiagramPin[] = [], unconnectedPads: DiagramUnconnectedPad[] = []
+      for (const pad of pads) {
+        const x = center.x + (pad.point[0] - (minX + maxX) / 2) * SCALE
+        const y = center.y + (singleRow ? bottomRoom : (pad.point[2] - (minZ + maxZ) / 2) * SCALE)
+        if (pad.label === 'NC') {
+          unconnectedPads.push({ x, y, partId: part.id, physicalPad: pad.pad })
+          continue
+        }
+        const pin = def.pins.find(candidate => candidate.id === pad.id)
+        if (!pin) continue
+        const value: DiagramPin = { x, y, partId: part.id, pinId: pin.id, key: `${part.id}:${pin.id}`, label: pin.label,
+          physicalPad: pad.pad, side: y < center.y ? 'top' : 'bottom' }
+        pins.push(value)
+        pinPoints.set(value.key, value)
+        pinByKey.set(value.key, value)
+      }
+      const width = Math.max(part.type === 'keypad-4x4' ? 86 : 66, (maxX - minX) * SCALE + 20)
+      diagramParts.push({ id: part.id, type: part.type, label: def.label, value: circuitPartValueText(part), mount: 'bench', pins,
+        unconnectedPads, center, rotation: 0, width, height })
+      continue
+    }
+    const center = { x: boardBox.x + boardBox.width / 2, y: nextBenchTop + 34 }
+    nextBenchTop += 68
     const geometry = resolvePartGeometry(part.type, doc.lessonId)
     const definitions = def?.pins ?? []
     const coordinates = definitions.map(pin => geometry?.pinsMm[pin.id]).filter((point): point is number[] => Array.isArray(point) && point.length >= 3 && point.every(Number.isFinite))
     if (!def || !geometry || coordinates.length !== definitions.length || !definitions.length) {
       diagnostics.push(`${part.id}: chưa có tọa độ chân bench đủ để vẽ đầu nối.`)
-      return
+      continue
     }
-    const center = { x: boardBox.x + boardBox.width / 2, y: Math.max(482,boardBox.y+boardBox.height+50) + index * 68 }
     const minX = Math.min(...coordinates.map(point => point[0])), maxX = Math.max(...coordinates.map(point => point[0]))
     const minZ = Math.min(...coordinates.map(point => point[2])), maxZ = Math.max(...coordinates.map(point => point[2]))
     const midpointX = (minX + maxX) / 2, midpointZ = (minZ + maxZ) / 2
@@ -207,19 +315,32 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       return [value]
     })
     const span = pins.length > 1 ? Math.hypot(pins.at(-1)!.x - pins[0].x, pins.at(-1)!.y - pins[0].y) : 0
-    diagramParts.push({ id: part.id, type: part.type, label: part.type === 'resistor' ? 'Điện trở' : def.label, value: valueText(part), resistance: diagramResistance(part), mount: 'bench', pins, center, rotation: 0, width: Math.max(58, span + 18), height: 54 })
-  })
+    diagramParts.push({ id: part.id, type: part.type, label: circuitPartLabel(part.type, def.label), value: circuitPartValueText(part), resistance: diagramResistance(part), mount: 'bench', pins, center, rotation: 0, width: Math.max(58, span + 18), height: 54 })
+  }
 
-  const wireCandidates: Array<{ wire: CircuitDocV2['wires'][number]; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint }> = []
+  const wirePoint=(wireId:string,end:'from'|'to',endpoint:CircuitEndpointV2):{point:DiagramPoint|null|undefined;face?:J5ContactFace}=>{
+    if(endpoint.kind==='hole')return {point:pointOf(endpoint.holeId)}
+    const profile=boardPart?.boardProfile
+    if(endpoint.partId===boardPart?.id&&nanoEveryR26Contact(profile?.boardId,endpoint.pinId,profile)){
+      return {point:options?.nanoBottomVisible&&!seat?pinPoints.get(endpointKey(endpoint)):undefined}
+    }
+    if(!isJ5R21Endpoint(doc,endpoint))return {point:pinPoints.get(endpointKey(endpoint))}
+    const binding=options?.j5Geometry,state=binding&&getJ5R21GeometryState(binding.geometry)
+    if(!art||!presentation?.model||!profile||boardProfileIssue(profile)||endpoint.partId!==boardPart?.id||binding?.partId!==boardPart.id||binding.boardId!==profile.boardId||art.id!==profile.boardId||presentation.model.id!==profile.boardId||binding.assetUrl!==presentation.model.assetUrl||state?.state!=='ready'||state.boardId!==profile.boardId)return {point:undefined}
+    const surface=j5WireSurfacePoint(doc,options?.wireContactFaces,wireId,end),artwork=j5TopArtwork(art,binding.assetUrl,boardBox)
+    if(!surface||!artwork?.contacts.some(c=>c.pinId===endpoint.pinId))return {point:undefined}
+    if(pose){const [x,,z]=localToWorld(pose,surface.pointMm);return {point:onBreadboard(x,z),face:surface.face}}
+    return {point:projectTopViewPoint(art.boundsMm,boardBox,surface.pointMm),face:surface.face}
+  }
+  const wireCandidates: Array<{ wire: CircuitDocV2['wires'][number]; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint;fromContactFace?:J5ContactFace;toContactFace?:J5ContactFace }> = []
   doc.wires.forEach(wire => {
     const fromKey = endpointKey(wire.from), toKey = endpointKey(wire.to)
-    const from = wire.from.kind === 'hole' ? pointOf(wire.from.holeId) : pinPoints.get(fromKey)
-    const to = wire.to.kind === 'hole' ? pointOf(wire.to.holeId) : pinPoints.get(toKey)
+    const a=wirePoint(wire.id,'from',wire.from),b=wirePoint(wire.id,'to',wire.to),from=a.point,to=b.point
     if (!from || !to) {
-      diagnostics.push(`${wire.id}: không vẽ dây vì thiếu vị trí của endpoint ${!from ? fromKey : toKey}.`)
+      reportWireIssue(wire.id, `không vẽ dây vì thiếu vị trí của endpoint ${!from ? fromKey : toKey}.`)
       return
     }
-    wireCandidates.push({ wire, fromKey, toKey, from, to })
+    wireCandidates.push({ wire, fromKey, toKey, from, to,...(a.face?{fromContactFace:a.face}:{}),...(b.face?{toContactFace:b.face}:{}) })
   })
 
   const obstacleBoxes: Array<{ id: string; x: number; y: number; width: number; height: number }> = [
@@ -243,34 +364,51 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     const bottom = pcbBox.y + pcbBox.height
     if (point.y >= bottom && point.y <= bottom + gap) return 'S'
   }
-  const routerWires: RouterWire[] = wireCandidates.map(({ wire, fromKey, toKey, from, to }) => {
+  const boardExit=(p:DiagramPoint):RouterWire['fromExit']=>{
+    const choices:Array<[NonNullable<RouterWire['fromExit']>,number]>=[['W',p.x-boardBox.x],['E',boardBox.x+boardBox.width-p.x],['N',p.y-boardBox.y],['S',boardBox.y+boardBox.height-p.y]]
+    // Leave perpendicular to the two-pad row: running along that row would
+    // overlay the escape of the other, electrically distinct J5 terminal.
+    const contacts = art && options?.j5Geometry && j5TopArtwork(art,options.j5Geometry.assetUrl,boardBox)?.contacts
+    if(contacts?.length===2){
+      const a=contacts[0].surfacePoints.top,b=contacts[1].surfacePoints.top
+      const [dx,dy]=rotateXZ(b.x-a.x,b.y-a.y,pose?.rotationDeg??0)
+      const perpendicular=choices.filter(([edge])=>Math.abs(dx)>=Math.abs(dy)?edge==='N'||edge==='S':edge==='W'||edge==='E')
+      return perpendicular.sort((a,b)=>a[1]-b[1])[0][0]
+    }
+    return choices.sort((a,b)=>a[1]-b[1])[0][0]
+  }
+  const manualBends = new Map(Object.entries(options?.wireLayout ?? {}))
+  const routerWires: RouterWire[] = wireCandidates.map(({ wire, fromKey, toKey, from, to,fromContactFace,toContactFace }) => {
     const fromPin = pinByKey.get(fromKey), toPin = pinByKey.get(toKey)
     const fromEdge = nearSeatedEdge(fromKey, from), toEdge = nearSeatedEdge(toKey, to)
     return {
       id: wire.id,
+      fromEndpointKey: fromKey,
+      toEndpointKey: toKey,
       from: toRouterPoint(from),
       to: toRouterPoint(to),
-      fromExit: fromEdge ?? sideToExit(fromPin?.side),
-      toExit: toEdge ?? sideToExit(toPin?.side),
-      fromObstacleId: fromEdge ? boardPart?.id : fromPin?.partId ?? obstacleAt(from),
-      toObstacleId: toEdge ? boardPart?.id : toPin?.partId ?? obstacleAt(to),
+      fromExit: fromEdge ?? (fromContactFace?boardExit(from):sideToExit(fromPin?.side)),
+      toExit: toEdge ?? (toContactFace?boardExit(to):sideToExit(toPin?.side)),
+      fromObstacleId: fromEdge||fromContactFace ? boardPart?.id : fromPin?.partId ?? obstacleAt(from),
+      toObstacleId: toEdge||toContactFace ? boardPart?.id : toPin?.partId ?? obstacleAt(to),
       role: wire.role,
     }
   })
   const routed = routeWires(routerWires, obstacleBoxes.map(box => ({ id: box.id, x: box.x / SCALE, y: box.y / SCALE, width: box.width / SCALE, height: box.height / SCALE })), { clearanceMm: 0.6 })
-  routed.errors.forEach(error => diagnostics.push(`${error.wireId}: không thể định tuyến dây vuông góc: ${error.reason}`))
+  routed.errors.filter(error => !manualBends.has(error.wireId)).forEach(error => reportWireIssue(error.wireId, `không thể định tuyến dây vuông góc: ${error.reason}`))
   const routesById = new Map(routed.routes.map(route => [route.id, route]))
-  const wires: DiagramWire[] = wireCandidates.flatMap(({ wire, fromKey, toKey, from, to }) => {
+  const wires: DiagramWire[] = wireCandidates.flatMap(({ wire, fromKey, toKey, from, to,fromContactFace,toContactFace }) => {
+    const bend = manualBends.get(wire.id)
     const route = routesById.get(wire.id)
-    if (!route) return []
-    const points = route.points.map(([x, y]) => ({ x: x * SCALE, y: y * SCALE }))
+    const points = bend ? [from, bend, to] : route?.points.map(([x, y]) => ({ x: x * SCALE, y: y * SCALE }))
+    if (!points) return []
     const path = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ')
-    return [{ id: wire.id, role: wire.role ?? 'signal', fromKey, toKey, from, to, points, path }]
+    return [{ id: wire.id, role: wire.role ?? 'signal', fromKey, toKey, from, to, points, path,...(fromContactFace?{fromContactFace}:{}),...(toContactFace?{toContactFace}:{}) }]
   })
 
-  const height = Math.max(570,boardBox.y+boardBox.height+60)+(benchParts.length?Math.max(1,benchParts.length)*68:0)
+  const height = Math.max(570, boardBox.y + boardBox.height + 60) + nextBenchTop - (firstBenchCenter - 34)
   const preview = previewColumn !== undefined && presentation && getC49Fit(presentation.id)
-    ? { boardId: presentation.id, column: previewColumn } : undefined
+    ? { boardId: presentation.id, column: previewColumn, profile: isR5Mapping(boardPart?.boardProfile) ? XIAO_C3_R5 : undefined } : undefined
   const seatPreview = preview ? {
     box: projectBox(c49BodyBounds(preview)),
     contacts: c49Contacts(preview).flatMap(({holeId}) => {
@@ -278,7 +416,7 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       return hole ? [hole] : []
     }),
   } : undefined
-  return { width: doc.breadboards.length ? breadboardBox.x+breadboardBox.width+34 : Math.max(330,boardBox.x+boardBox.width+30), height, board:boardBox, breadboard:breadboardBox, holes, boardPins, parts: diagramParts, wires, diagnostics, railVerified: Boolean(profile?.railHoles), boardSeated: Boolean(seat), boardRotation: pose ? pose.rotationDeg : 0, seatPreview }
+  return { width: doc.breadboards.length ? breadboardBox.x+breadboardBox.width+34 : Math.max(330,boardBox.x+boardBox.width+30), height, board:boardBox, breadboard:breadboardBox, holes, boardPins, parts: diagramParts, wires, diagnostics, diagnosticWireIds, railVerified: Boolean(profile?.railHoles), boardSeated: Boolean(seat), boardRotation: pose ? pose.rotationDeg : 0, seatPreview }
 }
 
 export { wireColor as breadboardDiagramWireColor }

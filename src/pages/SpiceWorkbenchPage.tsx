@@ -15,6 +15,7 @@ import { SpiceGuidedPractice } from '../components/spice/SpiceGuidedPractice'
 import { findSpicePractice, spicePractices } from '../simulation/spicePractice'
 import { formatAxisDeltaSymbol, measureAnalogCursors } from '../lib/waveformMeasure'
 import { signalWindow } from '../lib/signalWindow'
+import { spiceLedReferenceR1 } from '../simulation/spiceLedReferenceR1'
 import './SpiceWorkbenchPage.css'
 
 type SpiceSeries = { name: string; type: string; values: number[] }
@@ -51,8 +52,8 @@ C1 OUT 0 10u
   },
   {
     id: 'led',
-    name: 'LED và điện trở · điểm làm việc',
-    description: 'Ước lượng với mô hình diode đơn giản. SPICE tính điện áp thuận tại dòng đang chạy qua diode. Máy tính LED dùng điện áp thuận do bạn nhập.',
+    name: 'Diode chung và điện trở · ví dụ cũ',
+    description: 'Ví dụ dùng diode lý tưởng hóa, chưa phải model của một mã LED đã đo. Điện áp thuận tính được có thể khác LED thật; không dùng kết quả để chọn linh kiện. Máy tính LED dùng điện áp thuận do bạn nhập từ datasheet.',
     netlist: `LED with series resistor · idealized model
 V1 VIN 0 DC 5
 R1 VIN ANODE 330
@@ -61,11 +62,12 @@ D1 ANODE 0 DLED
 .op
 .end`,
   },
+  spiceLedReferenceR1,
 ] as const
 
 function compact(value: number, digits = 4): string {
   if (!Number.isFinite(value)) return '—'
-  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: digits }).format(value)
+  return new Intl.NumberFormat('vi-VN', { useGrouping: false, maximumFractionDigits: digits }).format(value)
 }
 
 function DividerPractice({ result, running, prediction, run }: { result?: SpiceResult; running: boolean; prediction: number | null; run: (prediction: number) => void }) {
@@ -166,6 +168,7 @@ function Results({ result, onDownload }: { result: SpiceResult; onDownload: () =
   const indices = [...new Set([0, Math.floor((result.displayedPoints - 1) / 2), Math.max(0, result.displayedPoints - 1)])]
   const topology = useMemo(() => result.netlist ? parseSpiceTopology(result.netlist) : undefined, [result.netlist])
   const lastIndex = Math.max(0, result.displayedPoints - 1)
+  const largeIdealCurrent = result.series.some(series => series.type === 'current' && series.values.some(value => Number.isFinite(value) && Math.abs(value) > 10))
   const [cursorIndex, setCursorIndex] = useState(lastIndex)
   const cursorX = x?.values[Math.min(cursorIndex, lastIndex)]
   const selectedUnit = selected?.type === 'current' ? 'A' : selected?.type === 'voltage' ? 'V' : ''
@@ -179,6 +182,7 @@ function Results({ result, onDownload }: { result: SpiceResult; onDownload: () =
   return <section className="spice-results" aria-labelledby="spice-results-heading">
     <div className="spice-results-heading"><div><p>KẾT QUẢ · NGSPICE WASM</p><h2 id="spice-results-heading">Mô phỏng hoàn tất</h2></div><button type="button" onClick={onDownload}>Tải CSV</button></div>
     <p className="spice-result-meta">Phân tích {result.analysis.toUpperCase()} · {result.numPoints.toLocaleString('vi-VN')} điểm solver · hiển thị {result.displayedPoints.toLocaleString('vi-VN')} điểm để giữ giao diện nhẹ.</p>
+    {largeIdealCurrent && <p className="spice-netlist-help" role="note">Mô hình cho dòng lớn hơn 10 A. Nguồn và linh kiện lý tưởng có thể cho dòng rất lớn khi điện trở gần bằng 0; kết quả không mô tả giới hạn dòng, nhiệt hoặc khả năng chịu tải của phần cứng thật. Kiểm tra lại đơn vị và model trước khi áp dụng.</p>}
     {result.warnings.length > 0 && <details className="spice-warnings"><summary>{result.warnings.length} thông báo từ engine</summary><ul>{result.warnings.map((warning, index) => <li key={`${warning}-${index}`}>{warning}</li>)}</ul></details>}
     {topology && topology.elements.length > 0 && <SpiceProbeMap topology={topology} series={result.series} index={Math.min(cursorIndex, lastIndex)} magnitudeOnly={result.dataType === 'complex'} selectedProbe={selected?.name ?? ''} onSelectProbe={name => { if (candidates.some(item => item.name === name)) setSelectedSeriesName(name) }} />}
     {x && lastIndex > 0 && <label className="spice-probe-cursor"><span>Thời điểm đo</span><input type="range" min={0} max={lastIndex} value={Math.min(cursorIndex, lastIndex)} onChange={event => setCursorIndex(Number(event.target.value))} aria-label={`Chọn điểm dữ liệu theo ${x.name}`} /><output>{formatEngineering(cursorX, x.type === 'time' ? 's' : x.type === 'frequency' ? 'Hz' : '')}</output></label>}
@@ -487,6 +491,7 @@ export function SpiceWorkbenchPage() {
           <option value="custom">Netlist tùy chỉnh</option>
         </select>
         {variantIndex < 0 && <p className="spice-example-description">{examples.find(item => item.id === selectedExample)?.description ?? (handoff ? 'Netlist được tạo từ các trị số bạn vừa tính.' : workspaceHandoff ? 'Netlist tương đương được tạo từ các dây nối của mạch.' : 'Đang chỉnh netlist tùy chỉnh.')}</p>}
+        {selectedExample === spiceLedReferenceR1.id && <p className="spice-example-description"><a href={spiceLedReferenceR1.sourceUrl} target="_blank" rel="noreferrer">Datasheet WP7113ID · Kingbright V.14A, trang 2</a></p>}
         {selectedExample === 'divider' && netlist === examples[0].netlist && <DividerPractice result={result} running={runState === 'running'} prediction={practicePrediction} run={runSimulation} />}
         {practice && variantIndex >= 0 && <SpiceGuidedPractice key={practice.id} practice={practice} variantIndex={variantIndex} prediction={practicePrediction}
           result={result} running={runState === 'running'} run={runSimulation} changeVariant={index => {

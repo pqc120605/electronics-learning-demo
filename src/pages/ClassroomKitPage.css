@@ -86,3 +86,14 @@
   .classroom-kit-table-wrap tbody th small { color:#52616b !important; }
   .classroom-kit-card .eyebrow, .classroom-kit-next .eyebrow { color:#11655e !important; }
 }
+
+.classroom-kit-preset { margin-block: 15px; overflow-wrap: anywhere; }
+.classroom-kit-preset p { color: var(--ink-soft); font-size: var(--mm-text-sm); line-height: 1.65; }
+.classroom-kit-hash { font-family: Consolas, monospace; }
+.classroom-kit-upgrade { margin-block: 16px; padding-block: 12px; border-block: 1px solid var(--line); }
+.classroom-kit-upgrade .classroom-kit-field { margin-top: 14px; }
+.classroom-kit-upgrade .classroom-kit-actions { margin-top: 12px; }
+.classroom-kit-upgrade caption { text-align: left; padding-block: 10px; }
+.classroom-kit-preset details { margin-top: 14px; }
+.classroom-kit-preset summary { cursor: pointer; margin-bottom: 10px; }
+.classroom-kit-actions button:disabled { opacity: .5; cursor: not-allowed; }

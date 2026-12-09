@@ -1,4 +1,5 @@
 import { getComponentDefinition, type ComponentId } from './componentRegistry'
+import { LESSON_PRESET_REVISION, assertLessonPresetRevision, approvedResistorPlacements } from './lessonPresetRevision'
 import type { BuilderLessonId } from './builderLessons'
 import type { CircuitConnection, CircuitPart } from '../types/circuitTopology'
 
@@ -13,7 +14,7 @@ export function legacyEndpoint(value:string,placed:PlacedPart[]=[]):{partId:stri
 function connection(id:string,a:string,b:string,placed:PlacedPart[]=[]):Wire { const from=legacyEndpoint(a,placed),to=legacyEndpoint(b,placed);return {id,from:from??{partId:'',pinId:''},to:to??{partId:'',pinId:''}} }
 export const defaults: PlacedPart[] = [{id:'board-1',type:'board',x:20,y:38},{id:'bread-1',type:'breadboard',x:47,y:55},{id:'led-1',type:'led',x:72,y:35},{id:'res-1',type:'resistor',x:60,y:72}]
 export const defaultWires:Wire[]=[connection('default-1','board-1:0','res-1:0'),connection('default-2','res-1:1','led-1:0'),connection('default-3','led-1:1','board-1:1')]
-export function circuitForLesson(id:BuilderLessonId):{placed:PlacedPart[];wires:Wire[]} {
+export function circuitForLessonLegacy(id:BuilderLessonId):{placed:PlacedPart[];wires:Wire[]} {
   if(id==='analog-potentiometer') {const placed=[{id:'board-1',type:'board' as const,x:17,y:52},{id:'bread-1',type:'breadboard' as const,x:49,y:54},{id:'led-1',type:'led' as const,x:78,y:38},{id:'res-1',type:'resistor' as const,x:70,y:57},{id:'pot-1',type:'potentiometer' as const,x:34,y:76}];return {placed,wires:[connection('pot-signal','board-1:3','pot-1:1',placed),connection('pot-vcc','board-1:2','pot-1:0',placed),connection('pot-gnd','board-1:1','pot-1:2',placed),connection('pot-led-input','board-1:0','res-1:0',placed),connection('pot-led-resistor','res-1:1','led-1:0',placed),connection('pot-led-return','led-1:1','board-1:1',placed)]}}
   if(id==='analog-ldr') {const placed=[{id:'board-1',type:'board' as const,x:16,y:52},{id:'bread-1',type:'breadboard' as const,x:49,y:54},{id:'led-1',type:'led' as const,x:81,y:38},{id:'res-1',type:'resistor' as const,x:72,y:61},{id:'ldr-1',type:'ldr' as const,x:32,y:38},{id:'resistor-ldr-1',type:'resistor' as const,x:42,y:72,value:'10 kΩ'}];return {placed,wires:[connection('ldr-vcc','board-1:2','ldr-1:0',placed),connection('ldr-mid','ldr-1:1','board-1:3',placed),connection('ldr-resistor-mid','resistor-ldr-1:0','board-1:3',placed),connection('ldr-gnd','resistor-ldr-1:1','board-1:1',placed),connection('ldr-led-input','board-1:0','res-1:0',placed),connection('ldr-led-resistor','res-1:1','led-1:0',placed),connection('ldr-led-return','led-1:1','board-1:1',placed)]}}
   // Battery → resistor → LED → battery (no MCU). Previous default: GPIO preset {placed:defaults,wires:defaultWires}.
@@ -26,4 +27,14 @@ export function circuitForLesson(id:BuilderLessonId):{placed:PlacedPart[];wires:
   if(id==='ultrasonic-distance') {const placed=[{...defaults[0],x:20,y:50},defaults[1],defaults[2],defaults[3],{id:'echo-res-top',type:'resistor' as const,x:24,y:92,value:'1 kΩ'},{id:'echo-res-bottom',type:'resistor' as const,x:82,y:86,value:'2 kΩ'},{id:'sonar-1',type:'ultrasonic' as const,x:34,y:75}];return {placed,wires:[...defaultWires,connection('sonar-wire-trig','board-1:4','sonar-1:0',placed),connection('sonar-wire-echo','sonar-1:1','echo-res-top:0',placed),connection('sonar-echo-divider','echo-res-top:1','board-1:5',placed),connection('sonar-echo-divider-low','echo-res-bottom:0','board-1:5',placed),connection('sonar-echo-divider-gnd','echo-res-bottom:1','board-1:1',placed),connection('sonar-wire-vcc','board-1:13','sonar-1:2',placed),connection('sonar-wire-gnd','board-1:1','sonar-1:3',placed)]}}
   if(id==='seven-segment-counter') { const resistors=Array.from({length:7},(_,i)=>({id:`seg-res-${i}`,type:'resistor' as const,x:39+(i%4)*11,y:24+Math.floor(i/4)*22}));const placed=[{id:'board-1',type:'board' as const,x:15,y:51},{id:'bread-1',type:'breadboard' as const,x:49,y:54},{id:'display-1',type:'seven-segment' as const,x:77,y:38},...resistors];const wires:Wire[]=resistors.flatMap((part,i)=>[connection(`seg-board-${i}`,`board-1:${i+6}`,`${part.id}:0`,placed),connection(`seg-display-${i}`,`${part.id}:1`,`display-1:${i}`,placed)]);wires.push(connection('seg-common-1','display-1:8','board-1:1',placed),connection('seg-common-2','display-1:9','board-1:1',placed));return {placed,wires} }
   return {placed:defaults,wires:defaultWires}
+}
+
+/** Fresh educational presets only. Saved/imported workspaces must retain their own values. */
+export function circuitForLesson(id: BuilderLessonId, revision = LESSON_PRESET_REVISION): { placed: PlacedPart[]; wires: Wire[] } {
+  assertLessonPresetRevision(revision)
+  const legacy = circuitForLessonLegacy(id)
+  return {
+    placed: legacy.placed.map(part => approvedResistorPlacements[id]?.includes(part.id) ? { ...part, value: '220 Ω' } : { ...part }),
+    wires: legacy.wires.map(wire => ({ ...wire, from: { ...wire.from }, to: { ...wire.to } })),
+  }
 }

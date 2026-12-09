@@ -1,0 +1,702 @@
+{
+  "id": "MM-XIAO-C3-PIN-SEAT-CORRECTION-R5",
+  "status": "proposal-for-user-approval",
+  "date": "2026-11-30",
+  "purpose": "Correct the verified source-coordinate defect in all 14 existing XIAO ESP32-C3 pin markers and their Adafruit #239 seating contacts. Preserve their logical net/GPIO meanings; no new firmware.",
+  "target": {
+    "boardId": "seeed-xiao-esp32c3",
+    "revision": "XIAO ESP32-C3 · schematic v1.3 · 2026-01-15",
+    "modelSha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab",
+    "units": "mm",
+    "mainHeaderContacts": 14,
+    "electricalTerminals": 14,
+    "geometry": "Reuse the exact existing source GLB/PCB. No regenerated board body."
+  },
+  "parents": [
+    {
+      "id": "MM-BENCH-FULL-PIN-INSPECT-R1",
+      "path": "docs/research/2026-11-29-bench-full-pin-inspection-r1-proposal.json",
+      "sha256": "39188D078174C39247B80673F2AD4CA17EAB3648623AB7133AF006C352591433"
+    },
+    {
+      "id": "MM-C49-DIRECT-BOARD-MOUNT-R2",
+      "path": "docs/research/2026-11-29-c49-direct-board-mount-r2-proposal.json",
+      "sha256": "845120E99D0A922625B9C2AD0DCBDF4B8FE4AB3181906EF2073C90A2C7191234"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+      "sha256": "A761393935FF261A58FEE3E3D7ECFB65152EABA8620DE64FF7758FB0C043D1DB"
+    },
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/02 XIAO ESP32-C3.kicad_sch",
+      "sha256": "F2D4A788FDA969994542680A6BE022F7AC8E0BB94338607480E1D97F6C5C0C89"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.inventory.json",
+      "sha256": "65F1391B48E3A646F8B06A4ED4685B1967149C4207103D5B0A064311C8DE5447"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.pin-anchors.json",
+      "sha256": "306A4B92E21914057122BA205BCE22DF72D845F9365BF23F3254E0B9AE2FB050"
+    },
+    {
+      "path": "public/models/seeed-xiao-esp32-c3.glb",
+      "sha256": "1C9DDCC5D43AB72AF3BF44808CDE942365C5E863A3C63C566E6DF0C3AC42E9AB"
+    },
+    {
+      "path": "src/data/benchBoardPins.json",
+      "sha256": "DE6B58741E03CEEEEA6B78AC33C40672E41FDC0E1B4F9CFC5AC66595C4776404"
+    },
+    {
+      "path": "scripts/kicadPadCoordinates.mjs",
+      "sha256": "2CDB91B566964CC5C1E280FBCC0B6F89A2B2F46D6B271002E1FD3749209889C7"
+    },
+    {
+      "path": "scripts/export-seeed-xiao-esp32c3-pin-anchors.mjs",
+      "sha256": "6CD6AFD261B56826F722D53807F4CD9AC0548D2E3ACFE3FF31E6F49735E34B01"
+    }
+  ],
+  "verifiedBasis": [
+    "All 47 named designator mesh centers align PCB X/Y to existing GLB X/Z without offset, reflection or axis swap; maximum numerical error is about 2.85e-14 mm. Asymmetric ANT0/U4/U2 confirm this independently of old pin markers.",
+    "Negative KiCad footprint placement rotation matches absolute source tracks exactly: J2.1 D0 at (156.0576,97.3836); J2.13 D0 at (156.0576,96.1136); U4.6 D0 at (145.3653,108.1412); U2.5 VCC_3V3 at (147.1836,101.5086). The positive-rotation helper places U4.6 and U2.5 respectively 4.509 and 2.337 mm from the nearest same-net endpoint.",
+    "The local child schematic connects J2.1/13 D0 to U4.6 GPIO2 and J2.2/14 D1 to U4.8 GPIO3; J1.6/18 connects to GND. No generic clone pinout is used.",
+    "Both objects in each source pad pair are through-hole. Main PTH hole centers define header/seating contacts. Their row gap is 15.24 mm. Pair averages have a 16.51 mm row gap and do not describe actual header-hole centers.",
+    "The existing GLB copper-plane median Y=1.5500000445 mm agrees with the locked 1.55 mm anchor height. Source/model geometry does not validate a physical sample or assembly."
+  ],
+  "extraction": {
+    "correctKiCadRotation": "Use negative placement rotation; retain shape/type/layers separately for each individual pad object, including duplicate pad numbers.",
+    "primaryContact": "Use main pad 1..7 PTH centers. Companion pad 13..19 remains provenance for the same electrical terminal, not a second GPIO.",
+    "helperChange": "Correct the shared KiCad transform with independent absolute-track regression. Recheck every consumer; do not regenerate other board data outside its approved configuration."
+  },
+  "assignments": [
+    {
+      "pinId": "j2-1",
+      "logicalLabel": "D0",
+      "sourceNet": "D0",
+      "header": "J2",
+      "mainPadNumber": "1",
+      "companionCastellationPadNumber": "13",
+      "oldAnchorMm": [
+        140.8176,
+        1.55,
+        98.01859999999999
+      ],
+      "newMainPthAnchorMm": [
+        156.0576,
+        1.55,
+        97.3836
+      ],
+      "companionCastellationAnchorMm": [
+        156.0576,
+        1.55,
+        96.1136
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 6,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "j2-2",
+      "logicalLabel": "D1",
+      "sourceNet": "D1",
+      "header": "J2",
+      "mainPadNumber": "2",
+      "companionCastellationPadNumber": "14",
+      "oldAnchorMm": [
+        143.3576,
+        1.55,
+        98.01859999999999
+      ],
+      "newMainPthAnchorMm": [
+        153.5176,
+        1.55,
+        97.3836
+      ],
+      "companionCastellationAnchorMm": [
+        153.5176,
+        1.55,
+        96.1136
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 5,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "j2-3",
+      "logicalLabel": "D2",
+      "sourceNet": "D2",
+      "header": "J2",
+      "mainPadNumber": "3",
+      "companionCastellationPadNumber": "15",
+      "oldAnchorMm": [
+        145.89759999999998,
+        1.55,
+        98.01859999999999
+      ],
+      "newMainPthAnchorMm": [
+        150.9776,
+        1.55,
+        97.3836
+      ],
+      "companionCastellationAnchorMm": [
+        150.9776,
+        1.55,
+        96.1136
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 4,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "j2-4",
+      "logicalLabel": "D3",
+      "sourceNet": "D3",
+      "header": "J2",
+      "mainPadNumber": "4",
+      "companionCastellationPadNumber": "16",
+      "oldAnchorMm": [
+        148.4376,
+        1.55,
+        98.01859999999999
+      ],
+      "newMainPthAnchorMm": [
+        148.4376,
+        1.55,
+        97.3836
+      ],
+      "companionCastellationAnchorMm": [
+        148.4376,
+        1.55,
+        96.1136
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 3,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "j2-5",
+      "logicalLabel": "D4",
+      "sourceNet": "D4",
+      "header": "J2",
+      "mainPadNumber": "5",
+      "companionCastellationPadNumber": "17",
+      "oldAnchorMm": [
+        150.9776,
+        1.55,
+        98.01859999999999
+      ],
+      "newMainPthAnchorMm": [
+        145.8976,
+        1.55,
+        97.3836
+      ],
+      "companionCastellationAnchorMm": [
+        145.8976,
+        1.55,
+        96.1136
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 2,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "j2-6",
+      "logicalLabel": "D5",
+      "sourceNet": "D5",
+      "header": "J2",
+      "mainPadNumber": "6",
+      "companionCastellationPadNumber": "18",
+      "oldAnchorMm": [
+        153.51760000000002,
+        1.55,
+        98.01859999999999
+      ],
+      "newMainPthAnchorMm": [
+        143.3576,
+        1.55,
+        97.3836
+      ],
+      "companionCastellationAnchorMm": [
+        143.3576,
+        1.55,
+        96.1136
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 1,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "j2-7",
+      "logicalLabel": "D6",
+      "sourceNet": "TX_D6",
+      "header": "J2",
+      "mainPadNumber": "7",
+      "companionCastellationPadNumber": "19",
+      "oldAnchorMm": [
+        156.05759999999998,
+        1.55,
+        98.01859999999999
+      ],
+      "newMainPthAnchorMm": [
+        140.8176,
+        1.55,
+        97.3836
+      ],
+      "companionCastellationAnchorMm": [
+        140.8176,
+        1.55,
+        96.1136
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 0,
+      "occupiedRow": "g",
+      "freeSameStripRow": "h"
+    },
+    {
+      "pinId": "j1-1",
+      "logicalLabel": "D7",
+      "sourceNet": "RX_D7",
+      "header": "J1",
+      "mainPadNumber": "1",
+      "companionCastellationPadNumber": "13",
+      "oldAnchorMm": [
+        156.05759999999998,
+        1.55,
+        111.98859999999999
+      ],
+      "newMainPthAnchorMm": [
+        140.8176,
+        1.55,
+        112.6236
+      ],
+      "companionCastellationAnchorMm": [
+        140.8176,
+        1.55,
+        113.8936
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 0,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "j1-2",
+      "logicalLabel": "D8",
+      "sourceNet": "D8",
+      "header": "J1",
+      "mainPadNumber": "2",
+      "companionCastellationPadNumber": "14",
+      "oldAnchorMm": [
+        153.51760000000002,
+        1.55,
+        111.98859999999999
+      ],
+      "newMainPthAnchorMm": [
+        143.3576,
+        1.55,
+        112.6236
+      ],
+      "companionCastellationAnchorMm": [
+        143.3576,
+        1.55,
+        113.8936
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 1,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "j1-3",
+      "logicalLabel": "D9",
+      "sourceNet": "D9",
+      "header": "J1",
+      "mainPadNumber": "3",
+      "companionCastellationPadNumber": "15",
+      "oldAnchorMm": [
+        150.9776,
+        1.55,
+        111.98859999999999
+      ],
+      "newMainPthAnchorMm": [
+        145.8976,
+        1.55,
+        112.6236
+      ],
+      "companionCastellationAnchorMm": [
+        145.8976,
+        1.55,
+        113.8936
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 2,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "j1-4",
+      "logicalLabel": "D10",
+      "sourceNet": "D10",
+      "header": "J1",
+      "mainPadNumber": "4",
+      "companionCastellationPadNumber": "16",
+      "oldAnchorMm": [
+        148.4376,
+        1.55,
+        111.98859999999999
+      ],
+      "newMainPthAnchorMm": [
+        148.4376,
+        1.55,
+        112.6236
+      ],
+      "companionCastellationAnchorMm": [
+        148.4376,
+        1.55,
+        113.8936
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 3,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "j1-5",
+      "logicalLabel": "3V3",
+      "sourceNet": "VCC_3V3",
+      "header": "J1",
+      "mainPadNumber": "5",
+      "companionCastellationPadNumber": "17",
+      "oldAnchorMm": [
+        145.89759999999998,
+        1.55,
+        111.98859999999999
+      ],
+      "newMainPthAnchorMm": [
+        150.9776,
+        1.55,
+        112.6236
+      ],
+      "companionCastellationAnchorMm": [
+        150.9776,
+        1.55,
+        113.8936
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 4,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "j1-6",
+      "logicalLabel": "GND",
+      "sourceNet": "GND",
+      "header": "J1",
+      "mainPadNumber": "6",
+      "companionCastellationPadNumber": "18",
+      "oldAnchorMm": [
+        143.3576,
+        1.55,
+        111.98859999999999
+      ],
+      "newMainPthAnchorMm": [
+        153.5176,
+        1.55,
+        112.6236
+      ],
+      "companionCastellationAnchorMm": [
+        153.5176,
+        1.55,
+        113.8936
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 5,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    },
+    {
+      "pinId": "j1-7",
+      "logicalLabel": "5V",
+      "sourceNet": "VUSB",
+      "header": "J1",
+      "mainPadNumber": "7",
+      "companionCastellationPadNumber": "19",
+      "oldAnchorMm": [
+        140.8176,
+        1.55,
+        111.98859999999999
+      ],
+      "newMainPthAnchorMm": [
+        156.0576,
+        1.55,
+        112.6236
+      ],
+      "companionCastellationAnchorMm": [
+        156.0576,
+        1.55,
+        113.8936
+      ],
+      "sourceMainShape": "roundrect1.5x1.5mm;drill0.85mm",
+      "sourceCompanionShape": "circle1.27mm;drill0.7mm",
+      "columnOffset": 6,
+      "occupiedRow": "c",
+      "freeSameStripRow": "b"
+    }
+  ],
+  "seating": {
+    "rotationDeg": 0,
+    "translationRelativeToFirstColumnMm": [
+      -140.8176,
+      10.575,
+      -103.7336
+    ],
+    "defaultColumn": 8,
+    "allowedFirstColumnsInclusive": [
+      1,
+      57
+    ],
+    "terminalRows": [
+      "c",
+      "g"
+    ],
+    "contactsPerRow": [
+      7,
+      7
+    ],
+    "measuredRowDistanceMm": 15.24,
+    "maxRadialErrorMm": 0,
+    "exposedRows": [
+      "b",
+      "h"
+    ],
+    "bodyXFromColumnMm": [
+      -2.947,
+      18.160996
+    ],
+    "bodyZMm": [
+      -8.254998,
+      10.794996
+    ],
+    "header": {
+      "mode": "add-male",
+      "sourceNodes": [],
+      "tipWorldYmm": 2,
+      "nonHeaderMinimumWorldYmm": 10.5
+    },
+    "contacts": [
+      {
+        "pinId": "j2-1",
+        "columnOffset": 6,
+        "occupiedRow": "g",
+        "freeSameStripRow": "h",
+        "localPthMm": [
+          156.0576,
+          1.55,
+          97.3836
+        ]
+      },
+      {
+        "pinId": "j2-2",
+        "columnOffset": 5,
+        "occupiedRow": "g",
+        "freeSameStripRow": "h",
+        "localPthMm": [
+          153.5176,
+          1.55,
+          97.3836
+        ]
+      },
+      {
+        "pinId": "j2-3",
+        "columnOffset": 4,
+        "occupiedRow": "g",
+        "freeSameStripRow": "h",
+        "localPthMm": [
+          150.9776,
+          1.55,
+          97.3836
+        ]
+      },
+      {
+        "pinId": "j2-4",
+        "columnOffset": 3,
+        "occupiedRow": "g",
+        "freeSameStripRow": "h",
+        "localPthMm": [
+          148.4376,
+          1.55,
+          97.3836
+        ]
+      },
+      {
+        "pinId": "j2-5",
+        "columnOffset": 2,
+        "occupiedRow": "g",
+        "freeSameStripRow": "h",
+        "localPthMm": [
+          145.8976,
+          1.55,
+          97.3836
+        ]
+      },
+      {
+        "pinId": "j2-6",
+        "columnOffset": 1,
+        "occupiedRow": "g",
+        "freeSameStripRow": "h",
+        "localPthMm": [
+          143.3576,
+          1.55,
+          97.3836
+        ]
+      },
+      {
+        "pinId": "j2-7",
+        "columnOffset": 0,
+        "occupiedRow": "g",
+        "freeSameStripRow": "h",
+        "localPthMm": [
+          140.8176,
+          1.55,
+          97.3836
+        ]
+      },
+      {
+        "pinId": "j1-1",
+        "columnOffset": 0,
+        "occupiedRow": "c",
+        "freeSameStripRow": "b",
+        "localPthMm": [
+          140.8176,
+          1.55,
+          112.6236
+        ]
+      },
+      {
+        "pinId": "j1-2",
+        "columnOffset": 1,
+        "occupiedRow": "c",
+        "freeSameStripRow": "b",
+        "localPthMm": [
+          143.3576,
+          1.55,
+          112.6236
+        ]
+      },
+      {
+        "pinId": "j1-3",
+        "columnOffset": 2,
+        "occupiedRow": "c",
+        "freeSameStripRow": "b",
+        "localPthMm": [
+          145.8976,
+          1.55,
+          112.6236
+        ]
+      },
+      {
+        "pinId": "j1-4",
+        "columnOffset": 3,
+        "occupiedRow": "c",
+        "freeSameStripRow": "b",
+        "localPthMm": [
+          148.4376,
+          1.55,
+          112.6236
+        ]
+      },
+      {
+        "pinId": "j1-5",
+        "columnOffset": 4,
+        "occupiedRow": "c",
+        "freeSameStripRow": "b",
+        "localPthMm": [
+          150.9776,
+          1.55,
+          112.6236
+        ]
+      },
+      {
+        "pinId": "j1-6",
+        "columnOffset": 5,
+        "occupiedRow": "c",
+        "freeSameStripRow": "b",
+        "localPthMm": [
+          153.5176,
+          1.55,
+          112.6236
+        ]
+      },
+      {
+        "pinId": "j1-7",
+        "columnOffset": 6,
+        "occupiedRow": "c",
+        "freeSameStripRow": "b",
+        "localPthMm": [
+          156.0576,
+          1.55,
+          112.6236
+        ]
+      }
+    ],
+    "acceptanceCircuit": {
+      "outputPinId": "j1-4",
+      "outputLabel": "D10",
+      "sketchPin": 10,
+      "simulationPin": 10,
+      "gpioHighVolts": 3.3,
+      "seriesOhms": 220,
+      "groundPinId": "j1-6",
+      "physicalCommonGroundPads": [
+        "j1-6"
+      ],
+      "defaultOutputHole": "bb1:11b",
+      "defaultReturnHole": "bb1:13b",
+      "existingFirmwareFixture": "a3-xiao-c3-button-led"
+    },
+    "changedGround": "At default first column 8, old 9b was labelled GND; the correct 9b contact is D8 and GND is 13b. D10 output remains 11b."
+  },
+  "versioningAndMigration": {
+    "new": "Record the exact R5 mapping revision/hash explicitly on corrected C3 board profiles and seating. Preserve board hardware revision, all 14 pin IDs, part IDs, logical net/GPIO meanings. Fresh selections use R5; other boards keep current approved profiles.",
+    "legacy": "Read existing R1/R2 documents without rewriting them. Absence of an R5 marker means legacy C3, never implicit R5. Clearly warn that the historical physical mapping is incorrect. Block running, adding wires or seating legacy C3 under either mapping until an explicitly reviewed R5 updated copy is adopted. Inspection, original-data export and recovery remain available. Keep raw originals and historical interpretation for recovery only, never as a physical correctness claim.",
+    "directPinWires": "Keep stable logical endpoints in an explicitly updated copy; move each marker to its correct PTH center. Never replace pin IDs by coordinate order or reinterpret GPIO identities.",
+    "seatedHoleWires": "Never silently apply the corrected contact map to old hole-address wires. Show before/after contact tables and affected hole/component nets. Require an explicitly updated copy with verified net preservation or user reconnection review. Block automatic conversion of ambiguous/custom layouts. Never blindly move every 9b wire to 13b.",
+    "pristineFixture": "Only an exact, unchanged generated C3 LED fixture may offer the specific 9b-to-13b return-wire relocation. Require verified legacy fixture identity/topology, a preview, new copy identity and explicit acceptance. Never apply this automatic repair to custom parts/wiring.",
+    "durability": "Retain raw originals before and after successful adoption. Cancellation, failures and quota errors must not overwrite them. No hidden rewrite on open. Reject unsupported future or mixed pin/seat mapping revisions with recovery, never autosave fallback defaults."
+  },
+  "acceptance": [
+    "All 14 stable IDs select the correct source main PTH center in 2D/3D. Show both source pad numbers and net provenance; do not use a point between two holes. Independently verify asymmetric D0/D1/GND/3V3/VUSB against source tracks and schematic.",
+    "Every C49 pin ID meets its matching hole: row gap 15.24 mm, column pitch 2.54 mm, unchanged pose/body clearance. Default D10 output is 11b and GND is 13b. 9b is D8 and must not be joined to GND.",
+    "The corrected existing GPIO10 interpreter/firmware fixture drives the LED through 220 ohm with expected simulated/interpreter levels. The old wrong return must not falsely pass. Do not change firmware bytes or approved logical pin assignments. No physical measurement is claimed.",
+    "Load old unseated/seated drafts without changing raw data. Explicit copies cannot reinterpret hole wires. Test pristine conversion, custom-layout rejection/review, cancellation, storage failure, future/mixed revisions, export/import and undo/recovery.",
+    "At 375/1440 px in Chrome, test pin selection/hover, seating/moving/wiring/running/save/reopen in 2D/3D. Inspect every one of the 14 positions and correct GND.",
+    "Regress all 28 boards under R1/R2/R3/R4, all 19 C49 boards, identity/alias/import invariants and shared-transform consumers. Run local typecheck/build with the ngspice gate. No public push/deploy."
+  ],
+  "blockingUnknowns": [],
+  "excluded": [
+    "No other board coordinates change under this proposal.",
+    "Additional testpoint candidates from the wider audit are separate research and are not included.",
+    "No Blue Pill unknown signal binding, physical validation, new firmware, PCB/GLB body build, SWD execution, device, purchase or deployment action."
+  ]
+}

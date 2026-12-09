@@ -5,6 +5,7 @@ import { isBreadboardSpec, LEGACY_BREADBOARD } from '../data/catalogR2cBoards'
 import { allBreadboardHoles, formatHole, holeNet, parseHole, snapNearest } from './breadboardGrid'
 import type { CircuitDocV2, CircuitEndpointV2 } from './circuitDocV2'
 import { c49AliasPads, c49Contacts, boardC49SeatOf, c49Position } from './c49BoardMount'
+import { boardPartPins, boardPinNetJoins } from './boardCircuitPins'
 
 export type CircuitNetV2 = {
   key: string
@@ -59,7 +60,8 @@ export function createNetIndexV2(doc: CircuitDocV2, registry: readonly CircuitRe
   // Keep every declared pin in the index, including pins that intentionally remain open.
   for (const part of parts) {
     const definition = registry.find(item => item.id === part.type)
-    for (const pin of definition?.pins ?? []) add(`${part.id}:${pin.id}`)
+    for (const pin of part.boardProfile ? boardPartPins(part) : definition?.pins ?? []) add(`${part.id}:${pin.id}`)
+    for (const [a,b] of boardPinNetJoins(part)) union(`${part.id}:${a}`, `${part.id}:${b}`)
   }
 
   // Materialize the logical holes only when this document includes its breadboard.

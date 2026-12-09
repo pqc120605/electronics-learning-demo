@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "approval": {
+    "path": "docs/software/2026-12-01-c6-h2-j5-solder-contacts-r21-proposal.json",
+    "sha256": "67dd2fbde5d67e4a81351cc724712caea0981157acec81bf614f6aab57b2c83c"
+  },
+  "historicalR14": {
+    "path": "docs/software/2026-12-01-named-pin-inspection-roles-r14-1-proposal.json",
+    "sha256": "d830006055fff61587e7cec6033777f428efff84f8d5b4ea5fd736cb0ab0c573"
+  },
+  "baseline": {
+    "originalPath": "src/lib/boardCircuitPins.ts",
+    "archivePath": "docs/software/evidence/2026-12-02-board-circuit-pins-r14-baseline.ts.txt",
+    "sha256": "a473478a20f1cd3628f8551f2a57b47f908f64b1ee994a460279f579df04d174"
+  },
+  "extension": {
+    "path": "src/lib/boardCircuitPins.ts",
+    "sha256": "e700a02ec32ce8df491b3b6db82f25245292b02e106193d49ff6bf47d5c6bae1",
+    "scope": "Approved R21 explicit per-document scope only: two passive J5 contacts on each exact C6/H2 target; no source-net joining or aliases for these contacts. Historical profile arrays/default getters unchanged. R14 original hash remains pinned to archived original bytes; no historical proposal edit."
+  },
+  "validation": "Run named-pin-inspection-r14 baseline/current semantic regression plus J5 R21 scope, wire faces, workspace and runtime cases. This source-extension record is not final integration QA or an expanded hardware configuration."
+}

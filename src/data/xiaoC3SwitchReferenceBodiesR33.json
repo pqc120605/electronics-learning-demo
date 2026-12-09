@@ -1,0 +1,103 @@
+{
+  "boardId": "seeed-xiao-esp32c3",
+  "approvalSha256": "abf21d1b3730b6d56a87d270e63e894389f0a25be393909d6579a35fcbfcd982",
+  "basePath": "/models/seeed-xiao-esp32-c3.glb",
+  "baseSha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab",
+  "path": "/models/seeed-xiao-esp32-c3-switch-reference-r33.glb",
+  "sha256": "cf37221122347a8f06200d1777a4448789d9dacdd96d076410b9fa5a59aceb5d",
+  "source": "https://atta.szlcsc.com/upload/public/pdf/source/20220901/EF5320EBD3927591276314AE389CDD0A.pdf",
+  "parts": [
+    {
+      "reference": "BOOT0",
+      "featureId": "cad-boot0",
+      "nodeName": "REFERENCE_R33_BOOT0",
+      "boundsMm": {
+        "min": [
+          138.2976,
+          1.595,
+          99.0586
+        ],
+        "max": [
+          140.7976,
+          3.295,
+          102.0586
+        ]
+      },
+      "primitives": [
+        {
+          "center": [
+            139.5476,
+            2.195,
+            100.5586
+          ],
+          "size": [
+            2.5,
+            1.2,
+            3
+          ],
+          "color": "rgb(87,92,97)"
+        },
+        {
+          "center": [
+            139.5476,
+            3.045,
+            100.5586
+          ],
+          "size": [
+            1.5,
+            0.5,
+            1.5
+          ],
+          "color": "rgb(41,43,46)",
+          "shape": "ellipse"
+        }
+      ]
+    },
+    {
+      "reference": "RST0",
+      "featureId": "cad-rst0",
+      "nodeName": "REFERENCE_R33_RST0",
+      "boundsMm": {
+        "min": [
+          138.2976,
+          1.595,
+          107.9486
+        ],
+        "max": [
+          140.7976,
+          3.295,
+          110.9486
+        ]
+      },
+      "primitives": [
+        {
+          "center": [
+            139.5476,
+            2.195,
+            109.4486
+          ],
+          "size": [
+            2.5,
+            1.2,
+            3
+          ],
+          "color": "rgb(87,92,97)"
+        },
+        {
+          "center": [
+            139.5476,
+            3.045,
+            109.4486
+          ],
+          "size": [
+            1.5,
+            0.5,
+            1.5
+          ],
+          "color": "rgb(41,43,46)",
+          "shape": "ellipse"
+        }
+      ]
+    }
+  ]
+}

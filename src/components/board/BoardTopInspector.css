@@ -31,8 +31,12 @@
 }
 .top-board-viewport svg { display: block; height: auto; max-width: none; cursor: pointer; }
 .top-board-viewport svg:focus-visible { outline: 2px solid #075956; outline-offset: -3px; }
-.top-board-part rect { fill: #21433d22; stroke: #ffc660; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.top-board-part:hover rect, .top-board-part-selected rect { fill: #ffc66070; stroke-width: 2; }
+.top-board-part > rect { fill: #21433d22; stroke: #ffc660; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.top-board-part:hover > rect, .top-board-part:focus-visible > rect, .top-board-part-selected > rect { fill: #ffc66070; stroke-width: 2; }
+.top-board-part:focus-visible { outline: none; }
+.top-board-part:focus-visible > rect { stroke: #083e73; stroke-width: 3; }
+.top-board-feature rect { fill: #21433d0a; }
+.top-board-feature-mode { font-size: 0.85em; color: var(--mm-ink-muted, #526571); }
 .top-board-part circle { fill: #ffc660; pointer-events: none; }
 .top-board-pad circle { fill: #fff7e0; stroke: #084947; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .top-board-pad[data-active="true"] circle { fill: #ffb83e; stroke: #17323b; stroke-width: 3; }
@@ -45,7 +49,7 @@
   paint-order: stroke;
   pointer-events: none;
 }
-.top-board-part:not(:hover):not(.top-board-part-selected) text { visibility: hidden; }
+.top-board-part:not(:hover):not(:focus-visible):not(.top-board-part-selected) text { visibility: hidden; }
 .top-board-hint { margin: 8px 0; }
 .top-board-inspector {
   display: grid;
