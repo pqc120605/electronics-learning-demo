@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => {
     const url = new URL(route.request().url())
     if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || !['GET', 'HEAD'].includes(route.request().method())) return route.abort()
-    return route.continue()
+    return route.fallback()
   })
 })
 

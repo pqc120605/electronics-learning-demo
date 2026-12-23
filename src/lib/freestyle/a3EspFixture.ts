@@ -59,7 +59,9 @@ export function validateA3Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
     if(installed!.boardProfile!.boardId!==boardId)return ['J5 R21: cấu hình nguồn không thuộc đúng board A3.']
     const errors=validateCircuitDoc(doc).filter(issue=>issue.severity==='error')
     if(errors.length)return errors.map(issue=>issue.message)
-    const expected=withBoardPinProfile(doc,boardId,freestylePresentation(boardId,pinMap,doc).pinAnchors,installed!.boardProfile).parts.find(p=>p.id===installed!.id)?.boardProfile?.aliases
+    // Reconstruct fixture roles before comparing against the imported board profile.
+    const basis = { ...doc, parts: doc.parts.map(part => part.id === installed!.id ? { ...part, boardProfile: undefined } : part) }
+    const expected=withBoardPinProfile(basis,boardId,freestylePresentation(boardId,pinMap,basis).pinAnchors,installed!.boardProfile).parts.find(p=>p.id===installed!.id)?.boardProfile?.aliases
     const aliases=installed!.boardProfile!.aliases
     if(!expected||Object.keys(aliases).length!==Object.keys(expected).length||Object.entries(expected).some(([key,id])=>aliases[key]!==id))return ['Alias chân R21 không khớp GPIO của mạch firmware A3.']
     // Equivalent declared role/physical aliases are one fixture terminal. This

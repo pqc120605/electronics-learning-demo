@@ -125,3 +125,13 @@
 /docs/software/2026-11-30-pico2h-swd-binding-r4-proposal.json text eol=lf
 /src/lib/boardHeaderPins.ts text eol=lf
 /src/data/xiaoC3SwitchReferenceBodiesR33.json text eol=lf
+/docs/software/2026-11-30-xiao-c3-bottom-contacts-r6-proposal.json text eol=lf
+/src/data/adafruitSourceInspectionR24.json text eol=lf
+/src/data/arduinoPcbLookupR28.json text eol=lf
+/src/data/arduinoSourceInspectionR23.json text eol=lf
+/src/data/arduinoUsbProtectionBodiesR7.json text eol=lf
+/src/data/nanoEverySot363ReferenceR32.json text eol=lf
+/src/data/nanoSmpReferenceBodyR10.json text eol=lf
+/src/data/unoAnnularContactsR11.json text eol=lf
+/src/data/xiaoS3SourceInspectionR27.json text eol=lf
+/src/lib/boardInspection.ts text eol=lf

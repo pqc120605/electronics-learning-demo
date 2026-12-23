@@ -132,7 +132,7 @@ export function freestylePresentation(boardId: string, pinMap: PinMap, doc?: Cir
   if (exactAsset && view.boardProfile?.boardId === id) {
     for (const [role, pad] of Object.entries(view.boardProfile.aliases)) {
       const source = physicalProfile!.pins.find(item => item.id === pad && canWireBoardPin(item))
-      if (!source) continue
+      if (!source || !matchesSignalMap(id, pinMap, role, source.label)) continue
       // Current source label matches the physical endpoint, not an interpreter alias.
       view.pinLabels[role] = source.label
       view.pinAnchors[role] = source.anchorMm as Vec3
@@ -174,6 +174,13 @@ export function freshSampleRoleAnchors(view: FreestylePresentation, pinMap: PinM
   return anchors
 }
 
+// A saved Uno alias belongs to its original GPIO. If a draft remaps
+// the signal, both the label and 3D endpoint must use the new pin map.
+function matchesSignalMap(boardId: string, map: PinMap, role: string, label: string) {
+  if (boardId !== 'arduino-uno-r3' || !SIGNAL_PINS.includes(role as SignalPin)) return true
+  return label.split('/')[0] === pinDisplayName(boardId, map[role as SignalPin])
+}
+
 /** Registered pad centers; provenance stays CAD or educational reference, never a physical-kit observation. */
 export function freestylePinAnchor(view: FreestylePresentation, pinMap: PinMap, role: string): Vec3 | undefined {
   if(hasJ5R21(view.canonicalId,view.boardProfile)&&getJ5R21Target(view.canonicalId)?.contacts.some(c=>c.id===role))return undefined
@@ -187,7 +194,7 @@ export function freestylePinAnchor(view: FreestylePresentation, pinMap: PinMap, 
   const alias = view.boardProfile?.aliases[role]
   if (alias && view.fullPinContext && view.boardProfile?.boardId === view.canonicalId && profile?.assetPath === sourcePath) {
     const bound = profile.pins.find(pin => pin.id === alias && canWireBoardPin(pin))
-    if (bound) return bound.anchorMm as Vec3
+    if (bound && matchesSignalMap(view.canonicalId, pinMap, role, bound.label)) return bound.anchorMm as Vec3
   }
   if(view.canonicalId===XIAO_S3&&view.fullPinContext&&profile){
     const net=role==='gnd'?'GND':role==='vcc'?'VCC_3V3':role==='v5'?'VBUS':undefined

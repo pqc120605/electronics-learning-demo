@@ -69,7 +69,7 @@ test('a new Uno breadboard places LED outside the resistor legs and draws every 
  wired = fs.addFreestyleWire(wired, pin(ledId, 'cathode'), pin('board', 'gnd'))
  const reopened = fs.parseFreestyleWorkspace(JSON.stringify({ ...workspace, doc: wired }))
  assert.deepEqual(reopened?.doc.wires, wired.wires)
- const view = presentation.freestylePresentation(workspace.boardId, workspace.pinMap)
+ const view = presentation.freestylePresentation(reopened.boardId, reopened.pinMap, reopened.doc)
  const layout = diagram.buildBreadboardDiagram(reopened.doc, view)
  assert.deepEqual(layout.diagnostics, [])
  assert.deepEqual(layout.wires.map(wire => [wire.fromKey, wire.toKey]), [

@@ -871,7 +871,11 @@ export function workspaceWithFreestyleBoard(current: FreestyleWorkspace, nextId:
   const language=fromSample ? sampleLanguage(fromSample,next.languages[0]) : next.languages[0]
   const boardDoc=current.doc.parts.some(p=>p.type==='board')?current.doc:{...current.doc,parts:[...current.doc.parts,{id:'board',type:'board',mount:{kind:'bench' as const,lane:'left' as const,order:0}}],expect:{...current.doc.expect,partCount:current.doc.parts.length+1}}
   // A pristine sonar example changes the Echo divider when the board logic voltage changes.
-  const pristineSonar=fromSample==='ultrasonic'&&!current.wireLayout && JSON.stringify(current.doc)===JSON.stringify(buildSampleCircuit(fromSample,current.boardId).doc)
+  const pristineSonar = fromSample === 'ultrasonic' && !current.wireLayout && (
+    JSON.stringify(current.doc) === JSON.stringify(buildSampleCircuit(fromSample, current.boardId).doc)
+    || JSON.stringify(current.doc) === JSON.stringify(defaultFreestyleWorkspace(current.boardId, fromSample).doc)
+    || JSON.stringify(current.doc) === JSON.stringify(freshFreestyleSampleWorkspace(current.boardId, fromSample).doc)
+  )
   const doc=hasSeat && next.id !== current.boardId
     ? withExpect({ ...boardDoc, parts: boardDoc.parts.map(part => part.type === 'board' ? { ...part, boardSeat: undefined } : part) })
     : pristineSonar&&replacement?replacement.doc:boardDoc
