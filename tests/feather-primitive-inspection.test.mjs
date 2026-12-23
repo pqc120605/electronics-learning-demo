@@ -121,6 +121,34 @@ test('all six stable information features now have distinct2D3D boxes and keep u
  assert.equal(optional.cadFootprint.has3dBody,false)
 })
 
+test('Feather stock U4 is a footprint, not a shipped sensor or a claim about a specific lot',async()=>{
+ const {adafruitFeatherEsp32S3BoardModel:plain}=await import('../src/data/adafruitFeatherEsp32S3Models.ts')
+ const {adafruitFeatherEsp32S3TftBoardModel:tft}=await import('../src/data/adafruitFeatherEsp32S3TftModels.ts')
+ const {withFeatherOnboardPadLookupR17,getFeatherPadLookupR17}=await import('../src/lib/featherOnboardPadLookupR17.ts')
+ const load=async()=>JSON.parse(readFileSync('src/data/featherOnboardPadLookupR17.json','utf8'))
+ for(const [model,pid,slug] of [[tft,'5483','adafruit-esp32-s3-tft-feather'],[plain,'5323','adafruit-esp32-s3-feather']]){
+  const enriched=await withFeatherOnboardPadLookupR17(model,load)
+  const u4=enriched.features.find(f=>f.designator==='U4')
+  assert.equal(u4.id,'cad-u4')
+  assert.match(u4.plainDescription,new RegExp('#'+pid+'.*không lắp sẵn.*BME280'))
+  assert.match(u4.technicalRole,/lô sản xuất/)
+  assert.ok(model.audit.sourceRefs.some(s=>s.url==='https://learn.adafruit.com/'+slug+'/pinouts'&&s.role.includes('BME280')))
+  assert.equal(u4.cadFootprint.has3dBody,false)
+  assert.deepEqual(model.scenes[0].hotspots.find(h=>h.featureId===u4.id).nodeNames,[])
+  assert.equal(getFeatherPadLookupR17(u4,model.id).pads.length,8)
+  assert.deepEqual(enriched.pins,model.pins)
+  const ic2=enriched.features.find(f=>f.designator==='IC2')
+  if(model===plain){assert.equal(ic2,undefined);continue}
+  assert.equal(ic2.id,'cad-ic2')
+  assert.equal(ic2.cadFootprint.value,'BME680')
+  assert.match(ic2.plainDescription,/U4/)
+  assert.match(ic2.technicalRole,/chưa xác nhận/i)
+  assert.equal(ic2.cadFootprint.has3dBody,false)
+  assert.equal(getFeatherPadLookupR17(ic2,model.id).pads.length,8)
+  for(const key of ['x','y','side'])assert.equal(ic2.cadFootprint[key],u4.cadFootprint[key])
+ }
+})
+
 test('six body assignments reference actual STEP entity IDs and the exact GLB primitive/material ranges',async()=>{
  const {getBoardPrimitiveMapping}=await import('../src/lib/boardPrimitiveParts.ts')
  for(const asset of assets){

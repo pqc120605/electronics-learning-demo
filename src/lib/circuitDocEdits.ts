@@ -2,6 +2,7 @@ import { createNetIndexV2 } from './circuitNetsV2'
 import { validateCircuitDoc, type CircuitDocDiagnostic, type CircuitDocV2, type CircuitPartV2 } from './circuitDocV2'
 import type { CircuitEndpointV2 } from './circuitDocV2'
 import { mandatoryOpenEndpointReason } from './mandatoryOpenContactsR29'
+import { physicalWireEndpoint } from './physicalWireEndpoint'
 
 export type LayoutPoint = { x: number; y: number }
 export type CircuitDocEditResult = { doc: CircuitDocV2; issues: CircuitDocDiagnostic[] }
@@ -50,11 +51,30 @@ export function removePart(doc: CircuitDocV2, partId: string): CircuitDocEditRes
   return validateEdit(doc, withCounts(doc, doc.parts.filter(item => item.id !== partId)))
 }
 
+function wirePairIssue(doc: CircuitDocV2, wire: CircuitDocV2['wires'][number], replacing?: string): CircuitDocDiagnostic | undefined {
+  // Only new edits are gated. A saved document with historical duplicate
+  // jumpers keeps its contents and can still be opened, edited or cleaned.
+  if (doc.lessonId !== 'freestyle') return
+  const key = (endpoint: CircuitEndpointV2) => physicalWireEndpoint(doc,endpoint)
+  const from = key(wire.from), to = key(wire.to)
+  const samePair = (other: CircuitDocV2['wires'][number]) => {
+    const a = key(other.from), b = key(other.to)
+    return from===a && to===b || from===b && to===a
+  }
+  const original = replacing && doc.wires.find(other=>other.id===replacing)
+  if (original && samePair(original)) return
+  const existing = doc.wires.find(other=>other.id!==replacing && samePair(other))
+  if (from===to || existing) return { code:'G3',severity:'error',path:`wires.${wire.id}`,
+    message:existing ? `Hai điểm này đã được nối bằng dây ${existing.id}.` : 'Hai đầu dây cùng một chân hoặc một lỗ.' }
+}
+
 export function addWire(doc: CircuitDocV2, wire: CircuitDocV2['wires'][number]): CircuitDocEditResult {
   for (const end of ['from', 'to'] as const) {
     const issue = mandatoryOpenEndpointReason(doc.parts, wire[end])
     if (issue) return { doc, issues: [{ code: 'G3', severity: 'error', message: issue, path: `wires.${wire.id}.${end}` }] }
   }
+  const duplicate = wirePairIssue(doc,wire)
+  if (duplicate) return { doc,issues:[duplicate] }
   return validateEdit(doc, withCounts(doc, doc.parts, [...doc.wires, structuredClone(wire)]))
 }
 
@@ -78,7 +98,10 @@ export function editWireEndpoint(doc: CircuitDocV2, wireId: string, end: 'from' 
   const samePin = previous.kind === 'pin' && endpoint.kind === 'pin' && previous.partId === endpoint.partId && previous.pinId === endpoint.pinId
   const issue = samePin ? undefined : mandatoryOpenEndpointReason(doc.parts, endpoint)
   if (issue) return { doc, issues: [{ code: 'G3', severity: 'error', message: issue, path: `wires.${wireId}.${end}` }] }
-  const wires = doc.wires.map(item => item.id === wireId ? { ...item, [end]: structuredClone(endpoint) } : item)
+  const replacement = { ...wire, [end]: structuredClone(endpoint) }
+  const duplicate = wirePairIssue(doc,replacement,wireId)
+  if (duplicate) return { doc,issues:[duplicate] }
+  const wires = doc.wires.map(item => item.id === wireId ? replacement : item)
   return validateEdit(doc, withCounts(doc, doc.parts, wires))
 }
 

@@ -52,6 +52,7 @@ export function CatalogBreadboardExplorer({ profile }: { profile: R2cBreadboard 
   const [selected,setSelected] = useState('bb1:1a')
   const [failed,setFailed] = useState(false)
   const [jumper,setJumper] = useState(false)
+  const [wideMap,setWideMap]=useState(false)
   const mesh = getComponentMesh(profile.catalogId)!
   const spec = profile.spec
   const { grid, sizeMm:[length,height,width] } = profile
@@ -82,7 +83,9 @@ export function CatalogBreadboardExplorer({ profile }: { profile: R2cBreadboard 
       <button type="button" aria-pressed={view==='footprint'} onClick={()=>setView('footprint')}>Footprint</button>
       <button type="button" aria-pressed={view==='3d'} onClick={()=>setView('3d')}>Mô hình 3D</button>
     </div>
-    {view!=='3d' && <div className="r2c-map-scroll" role="region" tabIndex={0} aria-label="Bản đồ lỗ breadboard có thể cuộn">
+    {view!=='3d' && <>
+      {profile.railHoles > 0 && <button type="button" className="button-secondary r2c-map-zoom" aria-pressed={wideMap} onClick={()=>setWideMap(value=>!value)}>{wideMap ? 'Vừa khung' : 'Phóng to lỗ'}</button>}
+      <div className={`r2c-map-scroll${wideMap ? ' is-map-zoomed' : ''}`} role="region" tabIndex={0} aria-label="Bản đồ lỗ breadboard có thể cuộn">
       <svg className={'r2c-map r2c-map--'+profile.pid} viewBox={[-length/2-1,-width/2-4,length+2,width+5].join(' ')}
         role="group" aria-label={view==='2d'?'Sơ đồ lỗ':'Footprint cơ khí'}>
         <rect x={-length/2} y={-width/2} width={length} height={width} rx="0.8" className="r2c-body" />
@@ -105,7 +108,7 @@ export function CatalogBreadboardExplorer({ profile }: { profile: R2cBreadboard 
           </g>
         })}
       </svg>
-    </div>}
+    </div></>}
     {view==='footprint' && <p>
       <a href={'/models/components/catalog-r2c/'+profile.footprintFile} download>Tải footprint cơ khí KiCad ↧</a>
       <br /><span className="part-r1-caption">Đường bao và lỗ tham chiếu trên Dwgs.User.</span>

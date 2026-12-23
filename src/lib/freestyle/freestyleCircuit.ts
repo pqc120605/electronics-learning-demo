@@ -11,6 +11,7 @@ import { C49_SPEC, c49Position, createC49Seat, getC49Fit, getC49R2Profile, isC49
 import { getCatalogPart } from '../../data/catalogParts'
 import { getR4PartByType } from '../../data/catalogR4Parts'
 import { canMount, footprintHoles, occupancy, resolvePartGeometry } from '../mountResolve'
+import { reseatBreadboardParts, translateBreadboardParts } from '../breadboardMove'
 import { LEGACY_BREADBOARD, type BreadboardSpec } from '../../data/catalogR2cBoards'
 import { breadboardCounts, formatHole, holeNet, parseHole, type GridHole } from '../breadboardGrid'
 import { sketchBoards } from '../sketchInterpreter'
@@ -19,8 +20,9 @@ import type { LivePinState } from '../avrLiveMachine'
 import { readWireLayout, type FreestyleWireLayout } from './freestyleWireLayout'
 import { freestyleSamples, sampleLanguage, type FreestyleSampleId } from './freestyleSampleLibrary'
 import { sketchBoardFor, pinCodeName, SIGNAL_PINS, freestyleBoards, getFreestyleBoard, type FreestyleLanguage, type PinMap, type SignalPin } from './freestyleBoards'
-import { boardProfileIssue, getBenchBoardProfile, withBoardPinProfile, installFreshXiaoC3Profile } from '../boardCircuitPins'
-import { freestylePresentation } from './freestylePresentation'
+import { boardProfileIssue, getBenchBoardProfile, withBoardPinProfile, installFreshXiaoC3Profile, c49RoleBindingIssue } from '../boardCircuitPins'
+import { freestylePresentation, freshSampleRoleAnchors } from './freestylePresentation'
+import { matchesTemplate, templateAnchors, templateBlocked, templateFor } from './freestyleTemplateContacts'
 import { getA3Board } from './a3EspProfiles'
 import { getA11Board } from './a11EspRuntime'
 import { getA12Board } from './a12Profiles'
@@ -181,18 +183,18 @@ function overlapsMountedFootprint(doc: CircuitDocV2, part: CircuitPartV2): boole
 export function movePart(doc: CircuitDocV2, partId: string, at: { col: number; row: number }): { doc: CircuitDocV2; error?: string } {
   const part = doc.parts.find(item => item.id === partId)
   if (!part || part.mount.kind !== 'breadboard') return { doc, error: 'Chỉ di chuyển được linh kiện cắm breadboard.' }
-  const rest = { ...doc, parts: doc.parts.filter(item => item.id !== partId) }
-  const moved: CircuitPartV2 = { ...part, mount: { ...part.mount, col: at.col, row: at.row } }
-  const result = canMount(moved, moved.mount, rest)
-  if (!result.ok) return { doc, error: result.reason }
-  return { doc: { ...doc, parts: doc.parts.map(item => item.id === partId ? moved : item) } }
+  return translateBreadboardParts(doc,[partId],at.col - part.mount.col,at.row - part.mount.row)
 }
 
 export function rotatePart(doc: CircuitDocV2, partId: string): { doc: CircuitDocV2; error?: string } {
   const part = doc.parts.find(item => item.id === partId)
   if (!part || part.mount.kind !== 'breadboard') return { doc, error: 'Chỉ xoay được linh kiện cắm breadboard.' }
-  const rest = { ...doc, parts: doc.parts.filter(item => item.id !== partId) }
-  const rotation = ((part.mount.rotation + 180) % 360) as 0 | 180
+  return reseatBreadboardParts(doc, [rotatedBreadboardPart(doc,part)])
+}
+
+export function rotatedBreadboardPart(doc: CircuitDocV2, part: CircuitPartV2): CircuitPartV2 {
+  if (part.mount.kind !== 'breadboard') return part
+  const rotation = ((part.mount.rotation + 180) % 360) as 0 | 90 | 180 | 270
   const spec = doc.breadboards[0]?.spec
   const mount = { ...part.mount, rotation }
   if (spec && spec !== LEGACY_BREADBOARD && getCatalogPart(part.type)?.packageKey.startsWith('dip')) {
@@ -202,10 +204,7 @@ export function rotatePart(doc: CircuitDocV2, partId: string): { doc: CircuitDoc
       mount.row = part.mount.row === 4 ? 5 : 4
     }
   }
-  const rotated: CircuitPartV2 = { ...part, mount }
-  const result = canMount(rotated, rotated.mount, rest)
-  if (!result.ok) return { doc, error: result.reason }
-  return { doc: { ...doc, parts: doc.parts.map(item => item.id === partId ? rotated : item) } }
+  return { ...part, mount }
 }
 
 export function removePartAndWires(doc: CircuitDocV2, partId: string): CircuitDocV2 {
@@ -273,6 +272,12 @@ export function buildSampleCircuit(sampleId: FreestyleSampleId, boardId: string)
     pinMap.input = 19
   }
   if (sampleId === 'pot-dimmer' || sampleId === 'night-light') Object.assign(pinMap, analogDimmerPins(boardId))
+  return { doc: installFreshC3Profile(sampleTopology(sampleId, board.logic === '5 V'), board.id, pinMap), pinMap }
+}
+
+/** Topology recipe only. Callers add board identity and signed contacts separately.
+ * The standalone logic exercise uses the independent ideal supply + divider branch. */
+export function sampleTopology(sampleId: FreestyleSampleId, fiveVolt: boolean): CircuitDocV2 {
   let doc = createEmptyFreestyleDoc()
   doc = link(doc, { part: 'board', pin: 'gnd' }, { rail: 'B-' }, 'ground')
   const connect = (from: Spec, to: Spec, role?: 'power' | 'ground' | 'signal') => { doc = link(doc, from, to, role) }
@@ -360,7 +365,7 @@ export function buildSampleCircuit(sampleId: FreestyleSampleId, boardId: string)
   }
   if (sampleId === 'ultrasonic') {
     const sonar = at('ultrasonic', 7)
-    if (board.logic === '5 V') connect({ part: 'board', pin: 'vcc' }, { part: sonar, pin: 'vcc' }, 'power')
+    if (fiveVolt) connect({ part: 'board', pin: 'vcc' }, { part: sonar, pin: 'vcc' }, 'power')
     else {
       const supply = bench('battery')
       doc = { ...doc, parts: doc.parts.map(part => part.id === supply ? { ...part, value: { label: 'Nguồn 5 V lý tưởng' } } : part) }
@@ -369,7 +374,7 @@ export function buildSampleCircuit(sampleId: FreestyleSampleId, boardId: string)
     }
     connect({ rail: 'B-' }, { part: sonar, pin: 'gnd' }, 'ground')
     connect({ part: 'board', pin: 'trig' }, { part: sonar, pin: 'trig' })
-    if (board.logic === '5 V') connect({ part: sonar, pin: 'echo' }, { part: 'board', pin: 'echo' })
+    if (fiveVolt) connect({ part: sonar, pin: 'echo' }, { part: 'board', pin: 'echo' })
     else {
       const top = resistor(16, 7, 2200), bottom = resistor(23, 7, 3300)
       connect({ part: sonar, pin: 'echo' }, { part: top, pin: 'a' })
@@ -400,7 +405,7 @@ export function buildSampleCircuit(sampleId: FreestyleSampleId, boardId: string)
       led(4, 12, { part: output, pin: 'no' })
     }
   }
-  return { doc: installFreshC3Profile(withExpect(doc), board.id, pinMap), pinMap }
+  return withExpect(doc)
 }
 
 function installFreshC3Profile(doc:CircuitDocV2,boardId:string,pinMap:PinMap) {
@@ -447,7 +452,13 @@ function analogDimmerPins(boardId: string): Partial<PinMap> {
 }
 
 export function sampleCode(sampleId: FreestyleSampleId, boardId: string, language: FreestyleLanguage, pinMap: PinMap): string {
-  const out = language === 'micropython' ? String(pinMap.ledOut) : pinCodeName(boardId, pinMap.ledOut)
+  const template = language === 'cpp' ? templateFor(boardId, sampleId) : undefined
+  const boardPin = (pin: SignalPin) => {
+    const role = template?.roles.find(role => role === pin)
+    return template && role && matchesTemplate(template, pinMap)
+      ? template.source.roles[role].sourceToken : pinCodeName(boardId, pinMap[pin])
+  }
+  const out = language === 'micropython' ? String(pinMap.ledOut) : boardPin('ledOut')
   const input = language === 'micropython' ? String(pinMap.input) : pinCodeName(boardId, pinMap.input)
   const adcMax = sketchBoardFor(boardId).adcBits === 12 ? 4095 : 1023
   if (language === 'micropython') {
@@ -466,8 +477,12 @@ export function sampleCode(sampleId: FreestyleSampleId, boardId: string, languag
       case 'relay-led': return `from machine import Pin\nimport time\n\nrelay = Pin(${out}, Pin.OUT, value=0)\nwhile True:\n    relay.on()\n    time.sleep_ms(1200)\n    relay.off()\n    time.sleep_ms(800)\n`
     }
   }
-  const serial = boardId.startsWith('esp32') ? 115200 : 9600
-  const boardPin = (pin: SignalPin) => pinCodeName(boardId, pinMap[pin])
+  return sampleCppProgram(sampleId, boardPin, adcMax, boardId.startsWith('esp32') ? 115200 : 9600)
+}
+
+/** Pure C++ recipe; the isolated exercise passes only symbolic channel names. */
+export function sampleCppProgram(sampleId: FreestyleSampleId, boardPin: (signal: SignalPin) => string, adcMax: number, serial: number): string {
+  const out = boardPin('ledOut'), input = boardPin('input')
   switch (sampleId) {
     case 'blink': return `const int LED = ${out};   // chân GPIO LED trên bàn lắp mạch\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  Serial.begin(${serial});\n  Serial.println("Bat dau nhay LED");\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  Serial.println("LED: BAT");\n  delay(500);\n  digitalWrite(LED, LOW);\n  Serial.println("LED: TAT");\n  delay(500);\n}\n`
     case 'button-led': return `const int LED = ${out};\nconst int NUT = ${input};   // nút nối xuống GND\nint truoc = HIGH;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  pinMode(NUT, INPUT_PULLUP);\n  Serial.begin(${serial});\n}\n\nvoid loop() {\n  int trangThai = digitalRead(NUT);\n  digitalWrite(LED, trangThai == LOW ? HIGH : LOW);\n  if (trangThai != truoc) {\n    Serial.println(trangThai == LOW ? "Nhan" : "Nha");\n    truoc = trangThai;\n  }\n  delay(20);\n}\n`
@@ -813,6 +828,31 @@ export function defaultFreestyleWorkspace(boardId = 'arduino-uno-r3', sampleId: 
   return { version: 1, boardId: board.id, doc:freshDoc, pinMap, language, code: sampleCode(sampleId, board.id, language, pinMap), sampleId, updatedAt: new Date(0).toISOString() }
 }
 
+/** New interactive examples may bind already-approved role pads. Historical
+ *  factories/loaded documents must keep their original contact scopes.
+ */
+export function freshFreestyleSampleWorkspace(boardId: string, sampleId: FreestyleSampleId): FreestyleWorkspace {
+  const workspace = defaultFreestyleWorkspace(boardId, sampleId)
+  const { doc } = workspace
+  if (workspace.boardId !== getFreestyleBoard(boardId).id) return workspace
+  const template = templateFor(boardId, sampleId)
+  const pinMap = { ...workspace.pinMap }
+  if (template) for (const role of template.roles) pinMap[role] = template.source.roles[role].pinMapValue
+  const scope = workspace.boardId === nanoEveryR26Target.boardId ? nanoEveryR26Scope
+    : getJ5R21Target(workspace.boardId) ? { measurementContactsRevision: j5R21Revision, measurementContactsSha256: j5R21ApprovalSha256 }
+    : testPadScopeForBoard(workspace.boardId)
+  const presentation = freestylePresentation(workspace.boardId, pinMap, doc)
+  const anchors = freshSampleRoleAnchors(presentation, pinMap)
+  if (template) Object.assign(anchors, templateAnchors(template, presentation, pinMap))
+  const bound = withBoardPinProfile(doc, workspace.boardId, anchors, { ...doc.parts.find(part => part.type === 'board')?.boardProfile, ...scope })
+  if (template) {
+    const profile = bound.parts.find(part => part.type === 'board')?.boardProfile
+    if (!profile || !matchesTemplate(template, pinMap, profile)) throw new Error(templateBlocked)
+    return { ...workspace, pinMap, doc: withExpect(bound), code: sampleCode(sampleId, boardId, workspace.language, pinMap) }
+  }
+  return bound === doc ? workspace : { ...workspace, doc: withExpect(bound) }
+}
+
 /** A new bench is a choice, not an implicit Uno/Blink example. Version 1 drafts remain readable. */
 export function blankFreestyleWorkspace(): FreestyleWorkspace {
   return { version: 1, boardId: '', doc: { schema: 2, lessonId: 'freestyle', breadboards: [], parts: [], wires: [], expect: { partCount: 0, wireCount: 0, netCount: 0 } }, pinMap: { ...freestyleBoards[2].defaultPins }, language: 'cpp', code: '', updatedAt: new Date(0).toISOString() }
@@ -859,6 +899,15 @@ export function changeEsp32C49Seat(workspace: FreestyleWorkspace, column: number
     : { doc: workspace.doc, error: 'Cấu hình R1 dùng ESP32 DevKit V1 30 chân.' }
 }
 
+// Compute expected endpoints without feeding the saved aliases back into the projection.
+// Retain the board revision and all seat/contact metadata used to select the correct model.
+function independentBoardView(boardId: string, pinMap: PinMap, doc: CircuitDocV2) {
+  const parts = doc.parts.map(part => part.boardProfile
+    ? { ...part, boardProfile: { ...part.boardProfile, aliases: {} } }
+    : part)
+  return freestylePresentation(boardId, pinMap, { ...doc, parts })
+}
+
 export function changeC49BoardSeat(workspace: FreestyleWorkspace, column: number | null): { doc: CircuitDocV2; pinMap?: PinMap; code?: string; error?: string } {
   const { doc, boardId, pinMap } = workspace
   const legacy = xiaoC3DocIssue(doc, boardId)??xiaoS3DocIssue(doc,boardId)
@@ -866,7 +915,7 @@ export function changeC49BoardSeat(workspace: FreestyleWorkspace, column: number
   const board = doc.parts.find(part => part.type === 'board')
   const fit = getC49Fit(boardId)
   if (!board || !fit || doc.breadboards[0]?.spec !== C49_SPEC) return { doc, error: 'Cần board có cấu hình cắm và mẫu Adafruit #239.' }
-  if (column === null && !board.boardSeat || column !== null && board.boardSeat?.column === column) return { doc }
+  if (column === null && !board.boardSeat) return { doc }
   const output = getC49R2Profile(boardId)?.acceptanceCircuit.simulationPin
   const mapped = column !== null && output !== undefined && output !== pinMap.ledOut ? { ...pinMap, ledOut: output } : pinMap
   const boardSeat = column === null ? undefined : createC49Seat({ boardId, column }, mapped)
@@ -888,9 +937,11 @@ export function changeC49BoardSeat(workspace: FreestyleWorkspace, column: number
   if (refreshSample && companion && mapped[companion] === mapped.ledOut) {
     return { doc, error: `Mạch mẫu đang dùng hai tín hiệu khác nhau nhưng cấu hình cắm sẽ làm trùng tại chân ${pinCodeName(boardId, mapped.ledOut)}. Giữ nguyên mạch và code; hãy mở bàn LED đơn riêng để dùng cấu hình cắm này.` }
   }
-  const seatedDoc = withExpect({ ...doc, parts: doc.parts.map(part => part.id === board.id ? selected : part) })
-  const profiledDoc = board.boardProfile ? withBoardPinProfile(seatedDoc, boardId, freestylePresentation(boardId, mapped, seatedDoc).pinAnchors) : seatedDoc
-  return { doc: profiledDoc,
+  const seatedDoc = { ...doc, parts: doc.parts.map(part => part.id === board.id ? selected : part) }
+  const profiledDoc = board.boardProfile ? withBoardPinProfile(seatedDoc, boardId, independentBoardView(boardId, mapped, seatedDoc).pinAnchors, undefined, { refreshSeatedAliases: true }) : seatedDoc
+  const confirmedDoc = withExpect(profiledDoc)
+  if (column !== null && board.boardSeat?.column === column && JSON.stringify(confirmedDoc) === JSON.stringify(doc)) return { doc }
+  return { doc: confirmedDoc,
     ...(mapped === pinMap ? {} : { pinMap: mapped }),
     ...(refreshSample ? { code: sampleCode(workspace.sampleId!, boardId, workspace.language, mapped) } : {}) }
 }
@@ -944,11 +995,27 @@ export function parseFreestyleWorkspace(raw: string | null): FreestyleWorkspace 
     for (const signal of SIGNAL_PINS) if (Number.isInteger(value.pinMap?.[signal])) pinMap[signal] = Number(value.pinMap![signal])
     if (restoredDoc.parts.some(part=>part.boardProfile)) {
       const basis={...restoredDoc,parts:restoredDoc.parts.map(part=>part.boardProfile?{...part,boardProfile:undefined}:part)}
-      const expected=withBoardPinProfile(basis,value.boardId,freestylePresentation(value.boardId,pinMap,restoredDoc).pinAnchors,
-        restoredDoc.parts.find(part=>part.boardProfile)?.boardProfile)
+      const view = independentBoardView(value.boardId, pinMap, restoredDoc)
+      const scope = restoredDoc.parts.find(part=>part.boardProfile)?.boardProfile
+      const candidates = [withBoardPinProfile(basis, value.boardId, view.pinAnchors, scope)]
+      // Samples may use the exact pad mapping of their approved firmware fixture.
+      if (value.sampleId && !view.seatProfile) {
+        const anchors = freshSampleRoleAnchors(view, pinMap)
+        const template = templateFor(value.boardId, value.sampleId)
+        if (template && matchesTemplate(template, pinMap)) Object.assign(anchors, templateAnchors(template, view, pinMap))
+        candidates.push(withBoardPinProfile(basis, value.boardId, anchors, scope))
+      }
       for (const part of restoredDoc.parts.filter(part=>part.boardProfile)) {
-        const aliases=expected.parts.find(candidate=>candidate.id===part.id)?.boardProfile?.aliases
-        if (!aliases || Object.keys(aliases).length!==Object.keys(part.boardProfile!.aliases).length || Object.entries(aliases).some(([key,id])=>part.boardProfile!.aliases[key]!==id)) return null
+        const actual = part.boardProfile!.aliases
+        const matches = candidates.some(candidate => {
+          const aliases = candidate.parts.find(item=>item.id===part.id)?.boardProfile?.aliases
+          return aliases && Object.keys(aliases).length === Object.keys(actual).length
+            && Object.entries(aliases).every(([key,id]) => actual[key] === id)
+        })
+        if (!matches) {
+          const recoverableEmptySeat = Object.keys(part.boardProfile!.aliases).length === 0 && Boolean(c49RoleBindingIssue(restoredDoc, value.boardId))
+          if (!recoverableEmptySeat) return null
+        }
       }
     }
     if (restoredDoc.parts.some(part => part.boardSeat && (value.boardId !== c49Position(part.boardSeat).boardId

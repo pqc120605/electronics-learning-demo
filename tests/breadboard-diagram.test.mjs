@@ -132,3 +132,91 @@ test('occupied holes retain keyboard endpoints without covering component termin
   assert.match(hole, /chân linh kiện/)
   assert.match(html, /data-circuit-endpoint="res-1:a"/)
 })
+
+// Check geometry independently of the router's occupancy and collision code.
+const endpointKey = end => end.kind === 'hole' ? end.holeId : end.partId + ':' + end.pinId
+const same = (a, b) => Math.abs(a - b) < 1e-7
+const overlaps = (a, b, lo, hi) => Math.max(Math.min(a, b), lo) < Math.min(Math.max(a, b), hi) - 1e-7
+function paddedIntersects(a, b, box, pad) {
+  const left = box.x - pad, right = box.x + box.width + pad
+  const top = box.y - pad, bottom = box.y + box.height + pad
+  return same(a.y, b.y)
+    ? a.y > top && a.y < bottom && overlaps(a.x, b.x, left, right)
+    : a.x > left && a.x < right && overlaps(a.y, b.y, top, bottom)
+}
+function verifyGeometry(doc, diagram) {
+  assert.deepEqual(diagram.diagnostics, [])
+  assert.deepEqual(diagram.unroutedWires, [])
+  assert.equal(diagram.wires.length, doc.wires.length)
+  const points = new Map([...diagram.boardPins, ...diagram.parts.flatMap(part => part.pins)].map(pin => [pin.key, pin]))
+  for (const hole of diagram.holes) points.set(hole.id, hole)
+  const obstacles = [
+    { id: 'board', ...diagram.board },
+    ...diagram.parts.map(p => {
+      const r = p.rotation * Math.PI / 180
+      const width = Math.abs(Math.cos(r) * p.width) + Math.abs(Math.sin(r) * p.height)
+      const height = Math.abs(Math.sin(r) * p.width) + Math.abs(Math.cos(r) * p.height)
+      return { id: p.id, x: p.center.x - width / 2, y: p.center.y - height / 2, width, height }
+    }),
+  ]
+  const segs = []
+  for (const w of doc.wires) {
+    const route = diagram.wires.find(r => r.id === w.id)
+    assert.ok(route)
+    assert.deepEqual([route.fromKey, route.toKey], [endpointKey(w.from), endpointKey(w.to)])
+    const ends = [points.get(route.fromKey), points.get(route.toKey)]
+    assert.ok(ends.every(p => p && Number.isFinite(p.x) && Number.isFinite(p.y)))
+    for (const [actual, point] of [[route.points[0], ends[0]], [route.points.at(-1), ends[1]]])
+      assert.ok(same(actual.x, point.x) && same(actual.y, point.y))
+    assert.ok(route.points.length >= 2)
+    for (const [i, b] of route.points.slice(1).entries()) {
+      const a = route.points[i]
+      assert.notEqual(same(a.x, b.x), same(a.y, b.y), w.id + ' has an orthogonal, non-zero segment')
+      for (const o of obstacles) {
+        if ([w.from.partId, w.to.partId].includes(o.id)) continue
+        assert.equal(paddedIntersects(a, b, o, 0.6 * 9.2), false, w.id + ' crosses ' + o.id)
+      }
+      for (const prev of segs) if (prev.id !== w.id) {
+        const p = prev.a, q = prev.b
+        assert.equal(
+          (same(a.y, b.y) && same(p.y, q.y) && same(a.y, p.y) && overlaps(a.x, b.x, Math.min(p.x, q.x), Math.max(p.x, q.x))) ||
+          (same(a.x, b.x) && same(p.x, q.x) && same(a.x, p.x) && overlaps(a.y, b.y, Math.min(p.y, q.y), Math.max(p.y, q.y))),
+          false, w.id + ' overlaps ' + prev.id,
+        )
+      }
+      segs.push({ id: w.id, a, b })
+    }
+  }
+}
+
+test('servo three-terminal row escapes perpendicular and renders all five persisted wires', async () => {
+  const { buildSampleCircuit } = await server.ssrLoadModule('/src/lib/freestyle/freestyleCircuit.ts')
+  const { freestylePresentation } = await server.ssrLoadModule('/src/lib/freestyle/freestylePresentation.ts')
+  const board = 'esp32-devkit'
+  const { doc, pinMap } = buildSampleCircuit('servo-pulse', board)
+  const before = structuredClone(doc)
+  const diagram = buildBreadboardDiagram(doc, freestylePresentation(board, pinMap, doc))
+  assert.equal(doc.wires.length, 5)
+  assert.deepEqual(diagram.parts.find(p => p.type === 'servo').pins.map(p => p.side), ['bottom', 'bottom', 'bottom'])
+  verifyGeometry(doc, diagram)
+  assert.deepEqual(doc, before)
+})
+
+for (const [type, pinId] of [['relay', 'in'], ['buck-converter', 'inPlus'], ['boost-converter', 'inPlus']]) {
+  test(type + ' terminal clears the board footprint and routes to breadboard hole 1a', async () => {
+    const { addFreestyleWire, createEmptyFreestyleDoc, placePart } = await server.ssrLoadModule('/src/lib/freestyle/freestyleCircuit.ts')
+    const { freestylePresentation } = await server.ssrLoadModule('/src/lib/freestyle/freestylePresentation.ts')
+    const { getFreestyleBoard } = await server.ssrLoadModule('/src/lib/freestyle/freestyleBoards.ts')
+    const board = 'esp32-devkit'
+    const placed = placePart(createEmptyFreestyleDoc(), type)
+    assert.ok(placed.partId)
+    const doc = addFreestyleWire(placed.doc, { kind: 'pin', partId: placed.partId, pinId }, { kind: 'hole', holeId: 'bb1:1a' })
+    const before = structuredClone(doc)
+    const diagram = buildBreadboardDiagram(doc, freestylePresentation(board, getFreestyleBoard(board).defaultPins, doc))
+    assert.equal(doc.wires.length, 1)
+    const part = diagram.parts.find(p => p.id === placed.partId)
+    assert.ok(part && part.pins.every(pin => pin.y > diagram.board.y + diagram.board.height + 0.6 * 9.2))
+    verifyGeometry(doc, diagram)
+    assert.deepEqual(doc, before)
+  })
+}

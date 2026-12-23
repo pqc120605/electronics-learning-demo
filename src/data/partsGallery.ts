@@ -12,6 +12,9 @@ import { freestyleSamples } from '../lib/freestyle/freestyleSampleLibrary'
 import { digitalLabLessons } from '../data/digitalLabLessons'
 import { spicePractices } from '../simulation/spicePractice'
 import { getBoardForComponent } from '../lib/boardCatalogMedia'
+import { motionModels } from './motionSignalModels'
+import { conceptParts } from '../lib/catalogEvidence'
+import a1FixtureApproval from '../../docs/research/2026-11-26-board-pin-electrical-firmware-a-proposal.json'
 
 export const catalogGroups: readonly ComponentCategory[] = [
   'Nguồn', 'Board & dây nối', 'MCU', 'Linh kiện cơ bản', 'Đầu vào', 'Cảm biến',
@@ -39,6 +42,8 @@ const expansion = new Map(expandedCatalog.map((item) => [item.part.id, item]))
 const sampleParts = new Set<string>(freestyleSamples.flatMap(({ parts }) => [...parts]))
 const analogParts = new Set<string>(spicePractices.flatMap(({ parts }) => [...parts]))
 const digitalParts = new Set<string>(digitalLabLessons.flatMap(({ parts }) => [...parts]))
+const motionParts = new Set<string>(motionModels.flatMap(m => [...conceptParts(m)]))
+const unoFirmwareParts = new Set<string>(a1FixtureApproval.fixtures.map(fixture => fixture.id))
 
 export const partsGallery = components.map((part) => {
   const { id } = part
@@ -56,6 +61,10 @@ export const partsGallery = components.map((part) => {
     isNewReference: expansion.has(id) && !breadboard && variant?.revision !== 'R4' && variant?.revision !== 'R5' && variant?.revision !== 'IC-1' && variant?.revision !== 'KIT-1',
     productSource: getComponentSourceLevel(id) !== 'general',
     canBuild: Boolean(breadboard || getFreestylePartId(id)),
-    hasPractice: Boolean(variant && variant.simulation !== 'reference' || breadboard) || sampleParts.has(id) || analogParts.has(id) || digitalParts.has(id) || getLessonsUsingComponent(id).length > 0,
+    hasUnoFirmware: variant?.revision === 'KIT-1' && unoFirmwareParts.has(id),
+    hasMotion: motionParts.has(id),
+    hasPractice: Boolean(variant && variant.revision !== 'IC-1' && variant.revision !== 'KIT-1' || breadboard)
+      || (variant?.revision === 'KIT-1' && unoFirmwareParts.has(id))
+      || motionParts.has(id) || sampleParts.has(id) || analogParts.has(id) || digitalParts.has(id) || getLessonsUsingComponent(id).length > 0,
   }
 })

@@ -1,5 +1,8 @@
+import { guidedEsp32AssemblyPins } from './guidedEsp32V5Pins'
+import { guidedBoardPinScope, guidedPinRestriction, guidedSTM32Binding, type GuidedInputBinding } from './guidedBoardPinScope'
 import { componentRegistry } from '../data/componentRegistry'
 import { mandatoryOpenPinReason, mandatoryOpenWireMessage } from './mandatoryOpenContactsR29'
+import { validBenchPosition, type BenchPositionMm } from './benchPlacement'
 import { canMount, occupancy, resolveCircuitPartGeometry, type CircuitRegistryEntry, type GeometrySource } from './mountResolve'
 import { boardPartPins, boardProfileIssue, getBenchBoardProfile, canWireBoardPin, type BoardCircuitProfile } from './boardCircuitPins'
 import { LEGACY_BREADBOARD, isBreadboardSpec, type BreadboardConfig, type BreadboardSpec } from '../data/catalogR2cBoards'
@@ -10,7 +13,7 @@ import {XIAO_S3,XIAO_S3_R13,isR13Mapping} from './xiaoS3PinRevision'
 
 export type CircuitMountV2 =
   | { kind: 'breadboard'; board: 'bb1'; col: number; row: number; rotation: 0 | 90 | 180 | 270 }
-  | { kind: 'bench'; lane: 'left' | 'right' | 'bottom'; order: number }
+  | { kind: 'bench'; lane: 'left' | 'right' | 'bottom'; order: number; positionMm?: BenchPositionMm }
 
 export type CircuitPartV2 = {
   id: string
@@ -34,6 +37,7 @@ export function circuitEndpointId(endpoint: CircuitEndpointV2): string {
 export type CircuitDocV2 = {
   schema: 2
   lessonId: string
+  guidedInput?: GuidedInputBinding
   breadboards: BreadboardConfig[]
   parts: CircuitPartV2[]
   wires: Array<{ id: string; from: CircuitEndpointV2; to: CircuitEndpointV2; role?: 'power' | 'ground' | 'signal' }>
@@ -51,6 +55,7 @@ const validId = (value: unknown): value is string => typeof value === 'string' &
 function validMount(mount: unknown, spec: BreadboardSpec): mount is CircuitMountV2 {
   if (!isRecord(mount)) return false
   if (mount.kind === 'bench') return ['left', 'right', 'bottom'].includes(String(mount.lane)) && Number.isInteger(mount.order) && Number(mount.order) >= 0
+    && (mount.positionMm===undefined || validBenchPosition(mount.positionMm))
   if (mount.kind === 'breadboard') return mount.board === 'bb1'
     && Number.isInteger(mount.col) && Number(mount.col) >= 1 && Number(mount.col) <= breadboardCounts(spec).columns
     && Number.isInteger(mount.row) && Number(mount.row) >= 0 && Number(mount.row) < 10
@@ -77,6 +82,10 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
       issues.push(makeIssue('G1', 'error', 'Breadboard cần id bb1, biến thể hỗ trợ và cấu hình rail đúng biến thể.', `breadboards[${index}]`))
     }
   }
+  if (doc.guidedInput!==undefined && (!isRecord(doc.guidedInput) || typeof doc.guidedInput.boardId!=='string'
+    || !guidedSTM32Binding(doc,doc.guidedInput.boardId))) {
+    issues.push(makeIssue('G1','error','Bản học không khớp ánh xạ nút nhấn STM32 R1 được duyệt.','guidedInput'))
+  }
   const activeBoard = Array.isArray(doc.breadboards) ? doc.breadboards[0] : undefined
   const spec = isBreadboardSpec(activeBoard?.spec) ? activeBoard.spec : LEGACY_BREADBOARD
   if (!Array.isArray(doc.parts)) issues.push(makeIssue('G1', 'error', 'parts phải là mảng.', 'parts'))
@@ -91,6 +100,9 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
   }
   if (!Array.isArray(doc.parts) || !Array.isArray(doc.wires) || !isRecord(doc.expect)) return issues
 
+  const profileBoardId = doc.parts.find(part=>part?.type==='board')?.boardProfile?.boardId
+  if (profileBoardId && doc.guidedInput && doc.guidedInput.boardId!==profileBoardId) issues.push(makeIssue('G1','error','Board và ánh xạ nút nhấn không khớp.','guidedInput'))
+  const guided = profileBoardId && guidedBoardPinScope(doc,profileBoardId)
   const ids = new Set<string>()
   for (const board of Array.isArray(doc.breadboards) ? doc.breadboards : []) {
     if (isRecord(board) && validId(board.id)) ids.add(board.id)
@@ -112,8 +124,14 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
     if (part.intentionalShort !== undefined && typeof part.intentionalShort !== 'boolean') issues.push(makeIssue('G1', 'error', 'intentionalShort nếu có phải là boolean.', `${path}.intentionalShort`))
     if (part.geometrySource !== undefined && !['cad', 'parametric', 'unknown'].includes(String(part.geometrySource))) issues.push(makeIssue('G1', 'error', 'geometrySource phải là cad, parametric hoặc unknown.', `${path}.geometrySource`))
     if (part.boardProfile !== undefined) {
-      const issue = part.type !== 'board' || doc.lessonId !== 'freestyle' ? 'Cấu hình chân chỉ thuộc board trên bàn lắp tự do.' : boardProfileIssue(part.boardProfile)
+      const exactGuidedEsp32 = part.type === 'board' && doc.lessonId === 'blink'
+        && guidedEsp32AssemblyPins(doc)?.partId === part.id
+      const issue = part.type !== 'board' || (doc.lessonId !== 'freestyle' && !exactGuidedEsp32 && (!guided || guided.part.id!==part.id))
+        ? 'Cấu hình chân phải khớp chính xác board và bài thực hành.' : boardProfileIssue(part.boardProfile)
       if (issue) issues.push(makeIssue('G1', 'error', issue, `${path}.boardProfile`))
+    }
+    if (part.mount.kind==='bench' && part.mount.positionMm && (part.type==='board' || part.type==='breadboard')) {
+      issues.push(makeIssue('G4','error','Tọa độ bàn 3D chỉ áp dụng cho linh kiện rời. Không di chuyển board hoặc breadboard.',`${path}.mount`))
     }
     if (part.boardSeat !== undefined && (part.type !== 'board' || part.mount.kind !== 'bench'
       || doc.lessonId !== 'freestyle' || spec !== C49_SPEC || !isC49Seat(part.boardSeat))) {
@@ -165,7 +183,10 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
         const definition = part && registry.find(item => item.id === part.type)
         const pins = part?.boardProfile ? boardPartPins(part) : definition?.pins
         const physical = part?.boardProfile && getBenchBoardProfile(part.boardProfile.boardId,part.boardProfile)?.pins.find(pin => pin.id === endpoint.pinId)
-        if (!part || !definition || !pins?.some(pin => pin.id === endpoint.pinId)) issues.push(makeIssue('G3', 'error', `Endpoint pin ${endpoint.partId}:${endpoint.pinId} không tồn tại trong part/registry.`, `${path}.${end}`))
+        const guidedPin = guided && part?.id===guided.part.id ? guided.pins.find(pin=>pin.id===(guided.profile.aliases[endpoint.pinId] ?? endpoint.pinId)) : undefined
+        const restricted = guidedPin && profileBoardId && guidedPinRestriction(profileBoardId,guidedPin)
+        if (restricted) issues.push(makeIssue('G3','error',restricted,path + '.' + end))
+        else if (!part || !definition || !pins?.some(pin => pin.id === endpoint.pinId)) issues.push(makeIssue('G3', 'error', `Endpoint pin ${endpoint.partId}:${endpoint.pinId} không tồn tại trong part/registry.`, `${path}.${end}`))
         else if (physical && !canWireBoardPin(physical)) issues.push(makeIssue('G3', 'error', `Chân ${physical.label} là NC/reserved hoặc chưa xác định; không cho nối dây.`, `${path}.${end}`))
         else if (!resolveCircuitPartGeometry(part, doc.lessonId, registry)?.pinsMm[endpoint.pinId]) issues.push(makeIssue('G2', 'error', `G2a: pin endpoint ${endpoint.partId}:${endpoint.pinId} thiếu tọa độ pinsMm.`, `${path}.${end}`))
         else {
@@ -204,7 +225,8 @@ export function validateCircuitDoc(value: unknown, registry: readonly CircuitReg
     }
     const part = doc.parts.find(item => item.id === open.partId)
     const definition = part && registry.find(item => item.id === part.type)
-    if (!part || !(part.boardProfile ? boardPartPins(part) : definition?.pins)?.some(pin => pin.id === open.pinId)) issues.push(makeIssue('G3', 'error', `openPins trỏ tới chân không tồn tại ${String(open.partId)}:${String(open.pinId)}.`, `openPins[${index}]`))
+    const logicalOpen = guided && part?.id===guided.part.id && definition?.pins.some(pin=>pin.id===open.pinId)
+    if (!logicalOpen && (!part || !(part.boardProfile ? boardPartPins(part) : definition?.pins)?.some(pin => pin.id === open.pinId))) issues.push(makeIssue('G3', 'error', `openPins trỏ tới chân không tồn tại ${String(open.partId)}:${String(open.pinId)}.`, `openPins[${index}]`))
   }
 
   if (doc.expect.partCount !== doc.parts.length) issues.push(makeIssue('G1', 'error', 'expect.partCount không khớp parts.length.', 'expect.partCount'))

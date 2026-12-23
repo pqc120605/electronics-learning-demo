@@ -32,7 +32,7 @@ export function PrivacyPage() {
     <p className="eyebrow">MẠCH MỞ · QUYỀN RIÊNG TƯ</p>
     <h1>Quyền riêng tư</h1>
     <h2>Dữ liệu lưu trên thiết bị</h2>
-    <p>Workspace, bản nháp, project, bài vừa mở trong lộ trình và checklist tự xác nhận được lưu trong bộ nhớ trình duyệt trên thiết bị bạn đang dùng. Dữ liệu học này không được đồng bộ tài khoản và checklist không xác minh bạn đã chạy mạch thật. Xóa dữ liệu trang web của trình duyệt có thể xóa các mục này; hãy xuất project để giữ bản sao project.</p>
+    <p>Workspace, bản nháp, project, bài vừa mở trong lộ trình và checklist tự xác nhận được lưu trong bộ nhớ trình duyệt trên thiết bị bạn đang dùng. Dữ liệu học này không được đồng bộ tài khoản và checklist không xác minh bạn đã chạy mạch thật. Xóa dữ liệu trang web của trình duyệt có thể xóa các mục này; hãy xuất tệp nếu định dạng dự án hỗ trợ. Project V5 hiện chỉ lưu trên trình duyệt, chưa hỗ trợ xuất tệp.</p>
     <p>Sau lần mở có mạng, trình duyệt có thể dùng lại các phần đã tải như khung ứng dụng, mô hình 3D và bộ giải SPICE khi ngoại tuyến. Tính năng tài khoản, cộng đồng online và nhà cung cấp AI từ xa cần kết nối mạng.</p>
     {selfHostedOAuthEnabled && <AccountPrivacy />}
     {selfHostedAnalyticsEnabled && <p>Khi bạn xác minh quyền xem dashboard, Mạch Mở dùng email đã xác minh từ Google hoặc email chính đã xác minh từ GitHub để đối chiếu danh sách được cấp quyền. Phiên quản trị chỉ lưu mã xác minh trong tối đa 8 giờ. Ứng dụng không lưu email gốc trong cơ sở dữ liệu tài khoản.</p>}

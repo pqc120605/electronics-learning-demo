@@ -1,4 +1,5 @@
-import { movePart, placePart, removePartAndWires, rotatePart, type FreestyleWorkspace } from './freestyleCircuit'
+import { placePart, removePartAndWires, rotatedBreadboardPart, type FreestyleWorkspace } from './freestyleCircuit'
+import { reseatBreadboardParts, translateBreadboardParts } from '../breadboardMove'
 import type { CircuitDocV2 } from '../circuitDocV2'
 
 type Snapshot = Pick<FreestyleWorkspace, 'doc' | 'wireLayout' | 'wireContactFaces' | 'sampleId'> & Partial<Pick<FreestyleWorkspace, 'pinMap'>>
@@ -42,18 +43,9 @@ export function editParts(doc: CircuitDocV2, ids: readonly string[], action: Sel
     return {doc:next,ids:copies}
   }
 
-  // Check each destination against fixed parts and the group's final placements.
-  // The selected parts' old holes are vacated together for this edit.
-  const selectedIds = new Set(selection)
-  next = { ...doc, parts: doc.parts.filter(part => !selectedIds.has(part.id)) }
-  for (const part of selected) {
-    if (part.mount.kind!=='breadboard') return {doc,ids:selection,error:'Chọn linh kiện đang cắm breadboard để xoay hoặc di chuyển theo lỗ.'}
-    const current = { ...next, parts: [...next.parts, part] }
-    const result = action === 'rotate' ? rotatePart(current, part.id)
-      : movePart(current, part.id, { col: part.mount.col + action.column, row: part.mount.row + action.row })
-    if (result.error) return {doc,ids:selection,error:result.error}
-    next=result.doc
-  }
-  const finalParts = new Map(next.parts.map(part => [part.id, part]))
-  return { doc: { ...next, parts: doc.parts.map(part => finalParts.get(part.id) ?? part) }, ids: selection }
+  if (selected.some(part => part.mount.kind !== 'breadboard')) return {doc,ids:selection,error:'Chọn linh kiện đang cắm breadboard để xoay hoặc di chuyển theo lỗ.'}
+  const result = action === 'rotate'
+    ? reseatBreadboardParts(doc,selected.map(part => rotatedBreadboardPart(doc,part)))
+    : translateBreadboardParts(doc,selection,action.column,action.row)
+  return {...result, ids:selection}
 }

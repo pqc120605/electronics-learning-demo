@@ -232,12 +232,12 @@ test('seated C49 boards retain every source terminal, including auxiliary pads, 
   }
 })
 
-test('all19 profiled C49 boards retain approved LED and ground aliases and actually light the protected path', async () => {
+test('all19 profiled C49 boards retain approved LED and ground aliases and actually light the protected path from historical and current selection', async () => {
   const [fs, view, seats, edits] = await Promise.all(['freestyle/freestyleCircuit', 'freestyle/freestylePresentation', 'c49BoardMount', 'circuitDocEdits'].map(path => server.ssrLoadModule('/src/lib/' + path + '.ts')))
   const { compileSketch } = await server.ssrLoadModule('/src/lib/sketchInterpreter.ts')
-  for (const seat of seats.c49R2Profiles) {
+  for (const factory of [fs.workspaceWithFreestyleBoard, fs.workspaceWithLatestFreestyleBoard]) for (const seat of seats.c49R2Profiles) {
     const id = seat.workspaceBoardId, expected = id === 'seeed-xiao-esp32c3' ? JSON.parse(readFileSync('src/data/xiaoC3PinCorrectionR5.json')).seating.acceptanceCircuit : seat.acceptanceCircuit
-    let state = fs.workspaceWithFreestyleBoard(fs.blankFreestyleWorkspace(), id)
+    let state = factory(fs.blankFreestyleWorkspace(), id)
     state.doc = fs.withFreestyleBreadboard(state.doc, seats.C49_SPEC)
     const upgrade = () => { state.doc = pins.withBoardPinProfile(state.doc, id, view.freestylePresentation(id, state.pinMap, state.doc).pinAnchors) }
     upgrade()
@@ -265,6 +265,79 @@ test('all19 profiled C49 boards retain approved LED and ground aliases and actua
     }
     assert.ok(fs.parseFreestyleWorkspace(JSON.stringify(state)), id + ' profiled seat must reopen')
   }
+})
+
+test('R39 aliases stay frozen until an approved C49 seat is explicitly confirmed', async () => {
+  const fs = await server.ssrLoadModule('/src/lib/freestyle/freestyleCircuit.ts')
+  const seats = await server.ssrLoadModule('/src/lib/c49BoardMount.ts')
+  for (const id of ['adafruit-qtpy-esp32-c3-5405', 'adafruit-feather-esp32-s3-5323', 'adafruit-feather-esp32-s3-tft-5483']) {
+    let state = fs.workspaceWithLatestFreestyleBoard(fs.blankFreestyleWorkspace(), id)
+    state.doc = fs.withFreestyleBreadboard(state.doc, seats.C49_SPEC)
+    const before = structuredClone(state.doc.parts.find(part => part.type === 'board').boardProfile)
+    const circuit = seats.getC49R2Profile(id).acceptanceCircuit
+    const physical = pins.getBenchBoardProfile(id, before)
+    const anchors = { gnd: physical.pins.find(pin => pin.id === circuit.groundPinId).anchorMm,
+      ledOut: physical.pins.find(pin => pin.id === circuit.outputPinId).anchorMm }
+    for (const options of [undefined, { refreshSeatedAliases: true }]) {
+      const untouched = pins.withBoardPinProfile(state.doc, id, anchors, undefined, options)
+      assert.deepEqual(untouched.parts.find(part => part.type === 'board').boardProfile, before, id + ' no implicit alias upgrade')
+    }
+    const mounted = fs.changeC49BoardSeat(state, seats.getC49Fit(id).defaultColumn)
+    assert.equal(mounted.error, undefined, id)
+    const profile = mounted.doc.parts.find(part => part.type === 'board').boardProfile
+    assert.equal(profile.aliases.gnd, circuit.groundPinId, id)
+    assert.equal(profile.aliases.ledOut, circuit.outputPinId, id)
+    assert.equal(profile.adafruitTestPadRevision, before.adafruitTestPadRevision)
+    assert.equal(profile.adafruitTestPadSha256, before.adafruitTestPadSha256)
+    const stable = pins.withBoardPinProfile(mounted.doc, id, {})
+    assert.deepEqual(stable.parts.find(part => part.type === 'board').boardProfile, profile, id + ' later inspection cannot rebind')
+  }
+})
+
+test('an old mounted R39 draft changes aliases only after explicit same-column confirmation', async () => {
+  const fs = await server.ssrLoadModule('/src/lib/freestyle/freestyleCircuit.ts')
+  const seats = await server.ssrLoadModule('/src/lib/c49BoardMount.ts')
+  const id = 'adafruit-feather-esp32-s3-5323'
+  let state = fs.workspaceWithLatestFreestyleBoard(fs.blankFreestyleWorkspace(), id)
+  state.doc = fs.withFreestyleBreadboard(state.doc, seats.C49_SPEC)
+  const column = seats.getC49Fit(id).defaultColumn
+  state = { ...state, ...fs.changeC49BoardSeat(state, column) }
+  // This is the valid saved shape produced by the old R39 seating defect.
+  state.doc.parts.find(part => part.type === 'board').boardProfile.aliases = {}
+  state.doc.expect.netCount = nets.createNetIndexV2(state.doc).netsList().filter(net => net.endpoints.size > 1 || net.wireIds.size > 0).length
+  assert.deepEqual(circuit.validateCircuitDoc(state.doc).filter(issue => issue.severity === 'error'), [], 'old fixture is structurally valid')
+  const raw = JSON.stringify(state), restored = fs.parseFreestyleWorkspace(raw)
+  assert.ok(restored)
+  assert.deepEqual(restored.doc, state.doc, 'reading must preserve the broken draft for recovery')
+  assert.match(pins.c49RoleBindingIssue(restored.doc, id), /xác nhận lại vị trí cắm/)
+  const before = structuredClone(restored.doc), acceptance = seats.getC49R2Profile(id).acceptanceCircuit
+  const confirmed = fs.changeC49BoardSeat(restored, column)
+  assert.equal(confirmed.error, undefined)
+  assert.deepEqual(restored.doc, before, 'confirmation does not mutate its input')
+  const profile = confirmed.doc.parts.find(part => part.type === 'board').boardProfile
+  assert.equal(profile.aliases.gnd, acceptance.groundPinId)
+  assert.equal(profile.aliases.ledOut, acceptance.outputPinId)
+  assert.equal(pins.c49RoleBindingIssue(confirmed.doc, id), undefined)
+  assert.deepEqual(confirmed.doc.wires, before.wires)
+  assert.deepEqual(confirmed.doc.parts.find(part => part.type === 'board').boardSeat, before.parts.find(part => part.type === 'board').boardSeat)
+  const repeat = fs.changeC49BoardSeat({ ...restored, ...confirmed }, column)
+  assert.equal(repeat.doc, confirmed.doc, 'unchanged confirmation remains a no-op')
+  assert.ok(fs.parseFreestyleWorkspace(JSON.stringify({ ...restored, ...confirmed })), 'repaired draft reopens')
+})
+
+test('R39 recovery never accepts a nonempty alias mapping to a different signal', async () => {
+  const fs = await server.ssrLoadModule('/src/lib/freestyle/freestyleCircuit.ts')
+  const seats = await server.ssrLoadModule('/src/lib/c49BoardMount.ts')
+  const id = 'adafruit-feather-esp32-s3-5323'
+  let state = fs.workspaceWithLatestFreestyleBoard(fs.blankFreestyleWorkspace(), id)
+  state.doc = fs.withFreestyleBreadboard(state.doc, seats.C49_SPEC)
+  state = { ...state, ...fs.changeC49BoardSeat(state, seats.getC49Fit(id).defaultColumn) }
+  const part = state.doc.parts.find(part => part.type === 'board')
+  const other = pins.getBenchBoardProfile(id, part.boardProfile).pins.find(pin => pin.role === 'signal' && pin.id !== part.boardProfile.aliases.ledOut && pins.canWireBoardPin(pin))
+  assert.ok(other)
+  part.boardProfile.aliases.ledOut = other.id
+  state.doc.expect.netCount = nets.createNetIndexV2(state.doc).netsList().filter(net => net.endpoints.size > 1 || net.wireIds.size > 0).length
+  assert.equal(fs.parseFreestyleWorkspace(JSON.stringify(state)), null)
 })
 
 test('seating remaps only untouched generated code and preserves edited code byte for byte', async () => {

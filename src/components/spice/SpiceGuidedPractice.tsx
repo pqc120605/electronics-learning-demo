@@ -9,12 +9,19 @@ type Props = {
   run: (prediction: number) => void
   running: boolean
   prediction: number | null
-  result?: { analysis: string; dataType: string; netlist?: string; series: SpiceSeriesLike[] }
+  showResults: () => void
+  result?: { analysis: string; dataType: string; netlist?: string; guide?: { id: string; caseIndex: number }; series: SpiceSeriesLike[] }
 }
 
 const numberText = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 })
+const smallVoltageText = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 6 })
 
-export function SpiceGuidedPractice({ practice, variantIndex, changeVariant, run, running, prediction, result }: Props) {
+function readingText(value: number, unit: 'V' | 'mA' | 'nA') {
+  // Keep the same unit as the prediction, with enough digits for millivolt readings.
+  return (unit === 'V' && Math.abs(value) < .01 ? smallVoltageText : numberText).format(value)
+}
+
+export function SpiceGuidedPractice({ practice, variantIndex, changeVariant, run, running, prediction, result, showResults }: Props) {
   const [guess, setGuess] = useState('')
   const [observations, setObservations] = useState<Record<number, number>>({})
   const titleId = useId()
@@ -23,7 +30,8 @@ export function SpiceGuidedPractice({ practice, variantIndex, changeVariant, run
   const raw = guess.trim()
   const expected = /^-?\d+(?:[.,]\d+)?$/.test(raw) ? Number(raw.replace(',', '.')) : Number.NaN
   const canRun = Number.isFinite(expected) && expected >= min && expected <= max && !running
-  const matchesRun = result?.netlist === variant.netlist && result.analysis === practice.analysis && result.dataType === 'real'
+  const matchesRun = result?.guide?.id === practice.id && result.guide.caseIndex === variantIndex
+    && result.netlist === variant.netlist && result.analysis === practice.analysis && result.dataType === 'real'
   const measured = matchesRun ? practiceValue(practice, variant, result.series) : undefined
 
   useEffect(() => {
@@ -36,7 +44,6 @@ export function SpiceGuidedPractice({ practice, variantIndex, changeVariant, run
 
   return <section className="spice-divider-practice spice-guided-practice" aria-labelledby={titleId}>
     <h3 id={titleId}>{practice.name}</h3>
-    <p>{practice.description}</p>
     <label className="spice-practice-case">Điều kiện thử
       <select value={variantIndex} onChange={event => {
         setGuess('')
@@ -59,21 +66,22 @@ export function SpiceGuidedPractice({ practice, variantIndex, changeVariant, run
       {running && prediction !== null && <p>Đang tính bằng ngspice…</p>}
       {matchesRun && measured === undefined && <p>Kết quả hiện tại thiếu kênh hoặc thời điểm cần đo cho bài này.</p>}
       {measured !== undefined && <>
-        <p><strong>Ngspice · {signal.toUpperCase()} = {numberText.format(measured)} {unit}</strong>{variant.sampleTime !== undefined && ` tại ${numberText.format(variant.sampleTime * 1000)} ms`}</p>
-        {prediction !== null && <p>Dự đoán {numberText.format(prediction)} {unit} · Chênh lệch {numberText.format(Math.abs(prediction - measured))} {unit}.</p>}
-        <p>{variant.explanation}</p>
-        <p><a href="#spice-results-heading">Mở sơ đồ và số đo</a></p>
+        <p><strong>Ngspice · {signal.toUpperCase()} = {readingText(measured, unit)} {unit}</strong>{variant.sampleTime !== undefined && ` tại ${numberText.format(variant.sampleTime * 1000)} ms`}</p>
+        {prediction !== null && <p>Dự đoán {numberText.format(prediction)} {unit} · Chênh lệch {readingText(Math.abs(prediction - measured), unit)} {unit}.</p>}
+        <p><a href="#spice-results-heading" onClick={event => { event.preventDefault(); showResults() }}>Mở sơ đồ và số đo</a></p>
       </>}
     </div>
     {Object.keys(observations).length > 1 && <dl className="spice-practice-comparison" aria-label="So sánh số đo trong phiên này">
       {practice.variants.map((item, index) => observations[index] === undefined ? null : <div key={item.label}>
         <dt>{item.label}</dt>
-        <dd>{numberText.format(observations[index])} {item.measure?.unit ?? practice.measure.unit}</dd>
+        <dd>{readingText(observations[index], item.measure?.unit ?? practice.measure.unit)} {item.measure?.unit ?? practice.measure.unit}</dd>
       </div>)}
     </dl>}
-    <details>
-      <summary>Model dùng trong bài</summary>
+    <details className="tw-note">
+      <summary>Mô hình dùng trong bài</summary>
+      <p>{practice.description}</p>
       <p>{practice.model}</p>
+      {measured !== undefined && <p>{variant.explanation}</p>}
     </details>
   </section>
 }

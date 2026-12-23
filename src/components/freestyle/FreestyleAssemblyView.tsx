@@ -1,3 +1,4 @@
+import { AssemblyWirePreview, AssemblyWireToolbar, assemblyWireHoleAt, assemblyWirePoint, useAssemblyStageFit, useAssemblyWireTool } from '../builder/AssemblyWireTool'
 import {getJ5R21Target,isJ5R21Endpoint,isJ5R21Pin} from '../../lib/j5MeasurementContactsR21'
 import {localToWorld} from '../../lib/assemblyLayout'
 import type {J5ContactChoiceR21,J5ContactFace} from '../../lib/freestyle/j5WireContactFaces'
@@ -12,6 +13,7 @@ import {r8Contact,matchesR8ContactHit,hasR8Contacts,r8SourceNote} from '../../li
 import {r11Contact,matchesR11SourceHit,hasR11Contacts,r11SourceNote} from '../../lib/unoAnnularContactsR11'
 import { useEffect,useId,useMemo,useRef,useState } from 'react'
 import { AssemblyScene, type ScenePick, type SceneWireStyle, type ScreenPoint } from '../builder/AssemblyScene'
+import { assemblyMoveStatusStyle, useAssemblyPartDrag, type CommitAssemblyMove } from '../builder/useAssemblyPartDrag'
 import { freestyleAssembly } from '../../lib/freestyle/freestyleAssembly'
 import { freestylePresentation } from '../../lib/freestyle/freestylePresentation'
 import type { CircuitDocV2, CircuitEndpointV2, CircuitPartV2 } from '../../lib/circuitDocV2'
@@ -29,7 +31,7 @@ import { boardFeatureAtNode, boardFeatureById, boardFeatureNodeNames, loadBoardP
 import { isFeatherTftBottomConnector } from '../../lib/boardAuxConnectors'
 import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureInspectionFace, findBoardInspectionFeatures } from '../../lib/boardInspectionPresentation'
 import type { BoardFeature, BoardFeatureSelection, BoardPin, BoardModelManifest } from '../board/boardSceneTypes'
-import { CircuitPartInspector, CircuitPartPinPreview, CircuitPartPreview, loosePartPin } from '../builder/CircuitPartInspector'
+import { CircuitPartInspector, CircuitPartPinPreview, CircuitPartPreview, loosePartPin, useInspectionListHover } from '../builder/CircuitPartInspector'
 import { breadboardDiagramWireColor, breadboardWireRoleOptions, circuitPartLabel, wireEndpointLabel, type DiagramWire } from '../../lib/breadboardDiagram'
 
 type Props = {
@@ -40,6 +42,8 @@ type Props = {
  inspectedPartId: string | null
  onInspectPart: (partId: string | null) => void
  onChangePartValue?: (id: string, value: CircuitPartV2['value']) => boolean
+ moveSelection?: ReadonlySet<string>
+ onDropParts?: CommitAssemblyMove
  movePartControls?: { partId: string | null; begin: (id: string) => void; place: (holeId: string) => void; cancel: () => void }
  boardFeatureSelection: BoardFeatureSelection | null
  onSelectBoardFeature: (selection: BoardFeatureSelection | null) => void
@@ -51,6 +55,7 @@ type Props = {
  onSetWireRole?: (id: string, role: DiagramWire['role']) => void
  onEditWireEndpoint?: (id: string, end: 'from' | 'to', key: string, choice?: J5ContactChoiceR21) => boolean
  onConnectEndpoint?:(key:string,choice?:J5ContactChoiceR21)=>void
+ wireNotice?: string
  pendingEndpoint: CircuitEndpointV2 | null
  onCancelPending: () => void
 }
@@ -85,8 +90,10 @@ function visibleModelAt(renderer: AssemblyScene, x: number, y: number) {
   return surface?.kind === 'part' ? surface.hit : undefined
 }
 
-export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,registerNanoScene,onJ5GeometryChange,doc,highlightedNet,boardId,pinMap,selectedPartId,selectedEndpointKey,inspectedPartId,onInspectPart,onChangePartValue,movePartControls,boardFeatureSelection,onSelectBoardFeature,litPartIds,onSelectPart,onInspectEndpoint,wireSignals,selectedWireId,onSelectWire,onRemoveWire,onSetWireRole,onEditWireEndpoint,onConnectEndpoint,pendingEndpoint,onCancelPending}:Props){
+export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,registerNanoScene,onJ5GeometryChange,doc,highlightedNet,boardId,pinMap,selectedPartId,selectedEndpointKey,inspectedPartId,onInspectPart,onChangePartValue,movePartControls,onDropParts,moveSelection,boardFeatureSelection,onSelectBoardFeature,litPartIds,onSelectPart,onInspectEndpoint,wireSignals,selectedWireId,onSelectWire,onRemoveWire,onSetWireRole,onEditWireEndpoint,onConnectEndpoint,wireNotice,pendingEndpoint,onCancelPending}:Props){
  const canvas=useRef<HTMLCanvasElement>(null),scene=useRef<AssemblyScene|null>(null)
+ const stageRef=useRef<HTMLDivElement>(null)
+ const fittedHeight=useAssemblyStageFit(stageRef)
  const [sceneFailure, setSceneFailure] = useState<{ kind: 'startup' | 'context-lost'; message: string }>()
  const error = sceneFailure?.message
  const [loading,setLoading]=useState(0)
@@ -124,10 +131,21 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    cancelAnimationFrame(hoverFrame.current)
  }, [])
  const basePlan=useMemo(()=>freestyleAssembly(doc,boardId,pinMap,{wireContactFaces}),[doc,boardId,pinMap,wireContactFaces])
+ const selectedWire = doc.wires.find(wire => wire.id === selectedWireId)
+ const selectedWireSignal = selectedWire && wireSignals.get(selectedWire.id)
+ const [wireEdit, setWireEdit] = useState<{ wire: CircuitDocV2['wires'][number]; end: 'from' | 'to' }>()
+ const editingEnd = onEditWireEndpoint && wireEdit?.wire === selectedWire ? wireEdit?.end : undefined
+ const partDrag = useAssemblyPartDrag({
+   doc, grid: basePlan.grid, plan:basePlan, renderer: scene, commit: onDropParts, selection: moveSelection,
+   blocked: Boolean(error || loading || failed || movePartControls?.partId || pendingEndpoint || editingEnd),
+ })
+ const renderPlan = useMemo(() => partDrag.previewDoc
+   ? freestyleAssembly(partDrag.previewDoc,boardId,pinMap,{wireContactFaces}) : basePlan,
+   [partDrag.previewDoc,boardId,pinMap,wireContactFaces,basePlan])
  const padBoardId = basePlan.arduinoTestPadsR38?.boardId
  const r39Geometry = useAdafruitTestPadGeometry(padBoardId && arduinoTestPadTarget(padBoardId)?.revision === 'R39' ? padBoardId : undefined)
- const plan = useMemo(() => r39Geometry.geometry ? { ...basePlan, adafruitTestPadGeometry: r39Geometry.geometry } : basePlan,
-   [basePlan, r39Geometry.geometry])
+ const plan = useMemo(() => r39Geometry.geometry ? { ...renderPlan, adafruitTestPadGeometry: r39Geometry.geometry } : renderPlan,
+   [renderPlan, r39Geometry.geometry])
  const presentation=useMemo(()=>boardId?freestylePresentation(boardId,pinMap,doc):undefined,[boardId,pinMap,doc])
  const [loadedInspection,setLoadedInspection]=useState<BoardModelManifest>()
  const [inspectionAttempt, setInspectionAttempt] = useState(0)
@@ -167,10 +185,16 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
  const selectedLoosePin = loosePartPin(looseParts, selectedEndpointKey)
  const [selectedLooseSurface, setSelectedLooseSurface] = useState<{ key: string; anchor: Vec3; pointMm: Vec3 }>()
  const hoveredPart = looseParts.find(part => part.id === hoveredPartId)
- const focusedPart = looseParts.find(part => part.id === focusedPartId)
+ const listPartHover = useInspectionListHover(looseParts)
+ const focusedPart = looseParts.find(part => part.id === (listPartHover.id ?? focusedPartId))
  const selectedLoosePart = looseParts.find(part => part.id === selectedPartId)
  const movingPart = looseParts.find(part => part.id === movePartControls?.partId && part.mount.kind === 'breadboard')
  const looseFocusTarget = selectedLoosePart && plan.placements.find(part => part.partId === selectedLoosePart.id)
+ const pending3DKey=pendingEndpoint?.kind==='pin' ? pendingEndpoint.partId+':'+pendingEndpoint.pinId : pendingEndpoint?.holeId ?? null
+ const wire=useAssemblyWireTool({enabled:Boolean(onConnectEndpoint)&&!movingPart&&!error,pendingKey:pending3DKey,renderer:scene,canvas,
+   terminalPoint:key=>assemblyWirePoint(key,plan),cancel:onCancelPending})
+ const latestWire=useRef(wire);latestWire.current=wire
+ const [wireIssue,setWireIssue]=useState('')
  const canFocusLoosePart = !error && Boolean(looseFocusTarget?.assetUrl && scene.current?.hasSourceModel(looseFocusTarget.partId, looseFocusTarget.assetUrl))
  const unconnectedKitPin = hoveredNc ?? (!hoveredPart && !hoveredPin && !hoveredFeature && !selectedEndpointKey && !focusedPart && selectedNc?.partId === selectedLoosePart?.id ? selectedNc : undefined)
  const unconnectedKitPart = unconnectedKitPin && looseParts.find(part => part.id === unconnectedKitPin.partId)
@@ -294,6 +318,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
 
    function onContextLost(event: Event) {
      event.preventDefault()
+     partDrag.cancel()
      const pointer = drag.current
      drag.current = null
      if (pointer && element?.hasPointerCapture(pointer.pointerId)) element.releasePointerCapture(pointer.pointerId)
@@ -320,6 +345,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
        // A pointer hit belongs to the camera pose that produced it.
        clearInspectionHover()
        refreshMarker.current()
+       latestWire.current.refresh()
        setUnderside(renderer?.isUnderneath() ?? false)
      }
      renderer.onAssets = state => {
@@ -327,6 +353,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
        setFailed(state.failedUrls.length > 0)
        setNanoUnavailable(Boolean(state.nanoUnavailable))
        refreshMarker.current()
+       latestWire.current.refresh()
        j5Change.current?.()
      }
      renderer.update(planRef.current)
@@ -369,10 +396,6 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    }
    scene.current?.setWireStyles(styles, false)
  }, [doc.wires, wireSignals, selectedWireId, highlightedNet, sceneGeneration])
- const selectedWire = doc.wires.find(wire => wire.id === selectedWireId)
- const selectedWireSignal = selectedWire && wireSignals.get(selectedWire.id)
- const [wireEdit, setWireEdit] = useState<{ wire: CircuitDocV2['wires'][number]; end: 'from' | 'to' }>()
- const editingEnd = onEditWireEndpoint && wireEdit?.wire === selectedWire ? wireEdit?.end : undefined
  function inspectContact(partId: string, key: string) {
    if (!editingEnd) onSelectPart(partId)
    onInspectEndpoint(key)
@@ -390,6 +413,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
  }
  const drag = useRef<{ pointerId: number; x: number; y: number; moved: boolean } | null>(null)
  function moveCanvasPointer(event: React.PointerEvent<HTMLCanvasElement>) {
+   if (partDrag.move(event)) return
    const pointer = drag.current
    if (!pointer) {
      if (!movingPart && event.pointerType !== 'touch' && !event.buttons) queueHover(event.clientX, event.clientY)
@@ -441,6 +465,25 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    }
    return match ? { key: match } : undefined
  }
+ function chooseWireContact(key:string, choice?:J5ContactChoiceR21) {
+   if (!wire.active || !onConnectEndpoint) return
+   const partId=key.startsWith('bb1:') ? 'bb1' : key.slice(0,key.lastIndexOf(':'))
+   const pinId=key.slice(partId.length+1),part=doc.parts.find(p=>p.id===partId)
+   const point=assemblyWirePoint(key,plan), placement=plan.placements.find(p=>p.partId===partId)
+   const seated=boardSeat && part?.type==='board' && contacts.find(p=>p.id===pinId)
+   const issue=(partId==='bb1' ? undefined : boardPinConnectionIssue(part,pinId)) ??
+     (seated ? seated.exposedHoleId ? 'Chân đã cắm vào breadboard. Chọn lỗ '+seated.exposedHoleId.slice(4)+' thay vì chân này.' : 'Chân đã cắm và chưa có lỗ jumper trống ở hàng này.' : undefined) ??
+     (!point || !placement?.assetUrl || !scene.current?.hasSourceModel(partId,placement.assetUrl) ? 'Điểm này chưa có vị trí 3D khả dụng. Hãy dùng bàn 2D.' : undefined)
+   setWireIssue(issue??'')
+   if(!issue){inspectContact(partId,key);onConnectEndpoint(key,choice)}
+ }
+ function wireHit(x:number,y:number,hover:boolean,key?:string,choice?:J5ContactChoiceR21) {
+   if(!wire.active) return false
+   if(hover){wire.hover(key,key ? terminalLabel(key,loosePartPin(looseParts,key)?.label) : undefined,x,y);return true}
+   if(key)chooseWireContact(key,choice)
+   else setWireIssue('Không thấy chân hoặc lỗ hợp lệ ở đây. Xoay hoặc phóng gần mạch rồi chọn lại.')
+   return true
+ }
  function inspectAt(x:number,y:number,hover=false) {
    const renderer=scene.current, rect=canvas.current?.getBoundingClientRect()
    if(!renderer||!rect)return
@@ -457,17 +500,20 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    const j5=renderer.pickJ5Contact(x,y)
    if(j5){
      const key=j5.partId+':'+j5.pinId
+     if(wireHit(x,y,hover,key,{endpoint:{kind:'pin',partId:j5.partId,pinId:j5.pinId},face:j5.face}))return
      if(hover){setHoveredPin(key);setHoveredFeature(undefined);setHoveredPartId(undefined);return}
      setJ5Face(j5.face);inspectContact(j5.partId,key);return
    }
    const nano=renderer.pickNanoContact(x,y)
    if(nano){
      const key=nano.partId+':'+nano.pinId
+     if(wireHit(x,y,hover,key))return
      if(hover){setHoveredPin(key);setHoveredFeature(undefined);setHoveredPartId(undefined);return}
      inspectContact(nano.partId,key);return
    }
    const surface=renderer.pickSurface(x,y)
    if(surface?.kind==='jumper'){
+     if(wireHit(x,y,hover))return
      if (hover) clearInspectionHover()
      else selectSceneWire(surface.wireId)
      return
@@ -476,6 +522,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    const testPad = renderer.pickArduinoTestPad(surfacePick)
    if (testPad && surfacePick) {
      const key = surfacePick.partId + ':' + testPad
+     if(wireHit(x,y,hover,key))return
      if (hover) {
        setHoveredPin(key)
        setHoveredFeature(undefined)
@@ -494,6 +541,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    if (loosePart && surfacePick?.pointMm) {
      const terminal = looseContactAtSurface(renderer, loosePart, surfacePick)
      if (terminal?.ncPad !== undefined) {
+       if(wireHit(x,y,hover))return
        const contact = { partId: loosePart.id, pad: terminal.ncPad }
        if (hover) {
          setHoveredNc(contact)
@@ -509,6 +557,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      }
      const endpoint = terminal?.key
      if (endpoint) {
+       if(wireHit(x,y,hover,endpoint))return
        if (hover) {
          setHoveredPin(endpoint)
          setHoveredFeature(undefined)
@@ -546,11 +595,13 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      }).sort((a,b)=>a.distance-b.distance)
      const first=candidates[0]
      if(first && (!candidates[1] || candidates[1].distance-first.distance>1)) {
+       if(wireHit(x,y,hover,first.key))return
        if(hover){setHoveredPin(first.key);setHoveredFeature(undefined);setHoveredPartId(undefined);return}
        inspectContact(boardPart.id, first.key)
        return
      }
    }
+   if(wire.active){wireHit(x,y,hover,assemblyWireHoleAt(renderer,plan,x,y)??undefined);return}
    const pick=surfacePick
    if(hover){setHoveredPin('');setHoveredFeature(previous=>previous?.id===boardFeature?.id?previous:boardFeature);setHoveredPartId(loosePart?.id);return}
    setSelectedFeature(boardFeature?.id??'')
@@ -595,6 +646,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    }
  }
  function clearInspectionHover() {
+   wire.clear()
    hoverPointer.current = null
    window.clearTimeout(hoverTimer.current)
    hoverTimer.current = 0
@@ -606,6 +658,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    setHoveredFeature(undefined)
  }
  function cancelCanvasGesture(event: React.PointerEvent<HTMLCanvasElement>) {
+   if (partDrag.abort(event)) return
    if (drag.current?.pointerId !== event.pointerId) return
    drag.current = null
    scene.current?.finishRotation()
@@ -619,11 +672,34 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      movePartControls?.place(key)
      return
    }
+   if(wire.active){
+     const endpoint={kind:'pin' as const,partId:key.slice(0,key.lastIndexOf(':')),pinId:key.slice(key.lastIndexOf(':')+1)}
+     const choice=isJ5R21Endpoint(doc,endpoint) ? {endpoint,face:j5Face} : undefined
+     chooseWireContact(key,choice)
+     return
+   }
    const face = boardContactInspectionFace(boardPart, key)
    if (face) scene.current?.setPreset(face)
    inspectContact(key.startsWith('bb1:') ? 'bb1' : key.slice(0, key.lastIndexOf(':')), key)
  }
- const pinKey = hoveredPin || focusedPin || selectedEndpointKey
+ const allPinChoices = useMemo(() => doc.parts.flatMap(part => boardPartPins(part)
+   .filter(pin => !part.boardProfile || !Object.hasOwn(part.boardProfile.aliases, pin.id))
+   .map(pin => ({ key: `${part.id}:${pin.id}`, label: `${part.id} · ${pin.label}` }))), [doc.parts])
+ const pinChoices = useMemo(() => {
+   const query = filter.trim()
+   if (!query) return movingPart ? [] : allPinChoices
+   const matches = createCircuitPinSearch(query)
+   const choices = movingPart ? [] : allPinChoices.filter(pin => matches(`${pin.label} ${pin.key}`))
+   const code = query.replace(/^bb1:/i, '')
+   const holeId = `bb1:${code.includes(':') ? code.toUpperCase() : code.toLowerCase()}`
+   const hole = plan.grid && parseHole(holeId, plan.grid.spec)
+   if (hole && (!movingPart || hole.kind === 'grid')) {
+     choices.unshift({ key: holeId, label: `Lỗ ${holeId.slice(4)}` })
+   }
+   return choices
+ }, [allPinChoices, filter, movingPart, plan.grid])
+ const listPinHover = useInspectionListHover(pinChoices)
+ const pinKey = listPinHover.id || hoveredPin || focusedPin || selectedEndpointKey
  const inspectedLoosePin = pinKey === selectedEndpointKey ? selectedLoosePin : loosePartPin(looseParts, pinKey)
  function terminalLabel(key: string, looseLabel?: string) {
    if (key.startsWith('bb1:')) return `Lỗ ${key.slice(4)}`
@@ -656,22 +732,6 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
  const scopedJ5Detail=pinInfo&&isJ5R21Pin(boardPart?.boardProfile?.boardId,pinInfo.id,boardPart?.boardProfile)?presentation?.model.pins.find(pin=>pin.id===pinInfo.id):undefined
  const scopedNanoDetail=pinInfo&&nanoEveryR26Contact(boardId,pinInfo.id,boardPart?.boardProfile)?presentation?.model.pins.find(pin=>pin.id===pinInfo.id):undefined
  const pinDetail=scopedNanoDetail??scopedJ5Detail??(pinDetails?.identity===pinIdentity?pinDetails?.pin:undefined)
- const allPinChoices = useMemo(() => doc.parts.flatMap(part => boardPartPins(part)
-   .filter(pin => !part.boardProfile || !Object.hasOwn(part.boardProfile.aliases, pin.id))
-   .map(pin => ({ key: `${part.id}:${pin.id}`, label: `${part.id} · ${pin.label}` }))), [doc.parts])
- const pinChoices = useMemo(() => {
-   const query = filter.trim()
-   if (!query) return movingPart ? [] : allPinChoices
-   const matches = createCircuitPinSearch(query)
-   const choices = movingPart ? [] : allPinChoices.filter(pin => matches(`${pin.label} ${pin.key}`))
-   const code = query.replace(/^bb1:/i, '')
-   const holeId = `bb1:${code.includes(':') ? code.toUpperCase() : code.toLowerCase()}`
-   const hole = plan.grid && parseHole(holeId, plan.grid.spec)
-   if (hole && (!movingPart || hole.kind === 'grid')) {
-     choices.unshift({ key: holeId, label: `Lỗ ${holeId.slice(4)}` })
-   }
-   return choices
- }, [allPinChoices, filter, movingPart, plan.grid])
  const selectedFeatureInfo=inspectionModel?.features.find(feature=>feature.id===selectedFeature)
  const inspectedFeature=hoveredFeature??selectedFeatureInfo
  const [cadSearch, setCadSearch] = useState('')
@@ -688,8 +748,10 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
  const hasFeatureMesh = (feature: BoardFeature) => Boolean(mappedNodes && inspectionModel &&
    boardFeatureNodeNames(inspectionModel, feature.id).some(name => mappedNodes.has(name)))
  const canFocusFeature = selectedFeatureInfo && hasFeatureMesh(selectedFeatureInfo)
- return <section className="freestyle-assembly" aria-label="Lắp mạch 3D" onPointerLeave={()=>setHoveredFeature(undefined)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHoveredFeature(undefined)}} onKeyDown={event => {
+ return <section className="freestyle-assembly" data-assembly-wiring={wire.active || undefined} aria-label="Lắp mạch 3D" onPointerLeave={()=>setHoveredFeature(undefined)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHoveredFeature(undefined)}} onKeyDownCapture={() => {listPinHover.clear();listPartHover.clear()}} onKeyDown={event => {
    if (event.key !== 'Escape' || event.defaultPrevented) return
+   if (wire.active) {event.preventDefault();wire.stop();setWireIssue('');return}
+   if (partDrag.cancel()) { event.preventDefault(); return }
    if (movingPart) {
      event.preventDefault()
      movePartControls?.cancel()
@@ -717,33 +779,55 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      {presentation?.model.audit?.status==='educational-reconstruction'&&<span>Tái dựng giáo dục; bố trí linh kiện phụ còn ước lượng, chưa xác nhận board thật.</span>}
      {boardSeat && <span className="freestyle-assembly-seat" data-board-seat-3d={boardSeat.column}>Đã cắm {contacts.length} chân lên Adafruit #239 tại cột {boardSeat.column}.</span>}
    </div>
-   <div className="freestyle-assembly-stage">
-     <canvas ref={canvas} tabIndex={-1} style={movingPart ? { cursor: 'crosshair' } : undefined} aria-label="Mô hình mạch 3D, kéo để xoay; dùng các nút bên dưới để điều khiển bằng bàn phím"
+   {onConnectEndpoint && <AssemblyWireToolbar tool={wire} pendingLabel={pendingLabel}
+     notice={wireIssue || wireNotice} disabled={Boolean(loading || error || movingPart)}
+     beforeStart={()=>{clearInspectionHover();setWireEdit(undefined);setSelectedFeature('');setWireIssue('')}}/>}
+   <div className="freestyle-assembly-stage" ref={stageRef} data-fit-assembly={fittedHeight ? true : undefined} style={fittedHeight ? {height:fittedHeight} : undefined}>
+     <div className="freestyle-view-controls assembly-wire-camera" aria-label="Điều khiển cảnh 3D">
+      <button ref={rotateLeftButton} disabled={Boolean(error)} onClick={()=>scene.current?.rotate(-Math.PI/9,0)} aria-label="Xoay trái 3D">↶</button><button disabled={Boolean(error)} onClick={()=>scene.current?.rotate(Math.PI/9,0)} aria-label="Xoay phải 3D">↷</button><button disabled={Boolean(error)} onClick={()=>scene.current?.zoom(-1)} aria-label="Thu nhỏ 3D">−</button><button disabled={Boolean(error)} onClick={()=>scene.current?.zoom(1)} aria-label="Phóng to 3D">+</button><button disabled={Boolean(error)} onClick={()=>scene.current?.setPreset('top')}>Nhìn từ trên</button><button disabled={Boolean(error)} onClick={()=>scene.current?.setPreset('bottom')}>Nhìn từ dưới</button><button disabled={Boolean(error)} onClick={()=>scene.current?.resetView()}>Vừa mạch</button>
+     </div>
+     <canvas ref={canvas} tabIndex={-1} style={movingPart ? { cursor: 'crosshair' } : partDrag.previewKind ? { cursor: 'grabbing' } : undefined} aria-label="Mô hình mạch 3D. Kéo nền để xoay; kéo thân linh kiện để di chuyển. Có thể dùng các nút camera."
        onPointerDown={event => {
          if (!scene.current || drag.current || !event.isPrimary || event.button !== 0) return
-         if (movingPart) event.currentTarget.focus({ preventScroll: true })
+         if (movingPart || wire.active) event.currentTarget.focus({ preventScroll: true })
          clearInspectionHover()
          const { clientX: x, clientY: y, pointerId } = event
+         const renderer = scene.current
+         if (onDropParts && !wire.active && !movingPart && !pendingEndpoint && !editingEnd && !error && !loading && !failed && !renderer.isUnderneath()) {
+           const surface = renderer.pickSurface(x, y)
+           const hit = surface?.kind === 'part' ? surface.hit : undefined
+           const part = hit && looseParts.find(item => item.id === hit.partId)
+           if (hit && part && partDrag.canStart(part.id) && !looseContactAtSurface(renderer, part, hit)
+             && partDrag.start(event, part.id)) return
+         }
          drag.current = { pointerId, x, y, moved: false }
          event.currentTarget.setPointerCapture(event.pointerId)
        }}
        onPointerMove={moveCanvasPointer} onPointerLeave={clearInspectionHover}
        onPointerCancel={cancelCanvasGesture} onLostPointerCapture={cancelCanvasGesture}
        onPointerUp={event => {
+         const moved = partDrag.finish(event)
+         if (moved) {
+           if (moved === 'click') inspectAt(event.clientX, event.clientY)
+           return
+         }
          const pointer = drag.current
          if (pointer?.pointerId !== event.pointerId) return
          drag.current = null
          scene.current?.finishRotation()
          if (!pointer.moved && event.button === 0) inspectAt(event.clientX, event.clientY)
        }} />
-     {marker?.visible && !error && <span className="freestyle-assembly-pin" data-pin-key={selectedEndpointKey} style={{left:marker.x,top:marker.y}}>{selectedPinLabel}</span>}
+     <AssemblyWirePreview tool={wire}/>
+     {partDrag.message && <div role="status" data-assembly-move-preview={partDrag.previewKind}
+       style={{ ...assemblyMoveStatusStyle, background: partDrag.invalid ? '#9f3127' : assemblyMoveStatusStyle.background }}>{partDrag.message}</div>}
+     {!wire.active && marker?.visible && !error && <span className="freestyle-assembly-pin" data-pin-key={selectedEndpointKey} style={{left:marker.x,top:marker.y}}>{selectedPinLabel}</span>}
      {unconnectedKitPin && unconnectedKitPart ? <aside className="freestyle-part-preview-overlay" role="status" aria-label="Chân không kết nối" data-loose-nc-pad={unconnectedKitPin.pad}>
        <strong>{circuitPartLabel(unconnectedKitPart.type)} · Chân {unconnectedKitPin.pad} (NC)</strong>
        <p>Chân này để hở, chỉ dùng để tra cứu.</p>
      </aside> : hoveredPart ? <CircuitPartPreview part={hoveredPart} overlay />
        : selectedLoosePart && !focusedPart && !showPartDetails && <CircuitPartPreview part={selectedLoosePart} selected overlay />}
    </div>
-   {selectedLoosePart && <div className="freestyle-feature-actions">
+   {selectedLoosePart && !wire.active && <div className="freestyle-feature-actions">
      <button ref={partDetailsButton} type="button" aria-expanded={showPartDetails}
        onClick={() => showPartDetails ? closePartDetails() : onInspectPart(selectedLoosePart.id)}>Xem chi tiết linh kiện đã chọn</button>
      <button type="button" disabled={!canFocusLoosePart} title={canFocusLoosePart ? 'Giữ góc đang nhìn' : 'Cần có mô hình 3D đã tải để phóng gần'}
@@ -760,6 +844,12 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
        movePartControls.begin(selectedLoosePart.id)
        pinPicker.current?.focus({ preventScroll: true })
      }}>Di chuyển trong 3D</button>}
+     {partDrag.loose(selectedLoosePart.id) && partDrag.canStart(selectedLoosePart.id) &&
+       <details><summary>Dời linh kiện rời</summary><div role="group" aria-label="Dời linh kiện rời 5 mm">
+         {([['trái',-1,0,'←'],['phải',1,0,'→'],['lên',0,-1,'↑'],['xuống',0,1,'↓']] as const).map(([name,x,z,label])=>
+           <button key={name} type="button" aria-label={'Dịch '+name+' 5 mm'}
+             onClick={()=>partDrag.nudge(selectedLoosePart.id,x,z)}>{label}</button>)}
+       </div></details>}
      {movingPart && <button type="button" onClick={() => {
        movePartControls?.cancel()
        pinPicker.current?.focus({ preventScroll: true })
@@ -791,12 +881,13 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
     }}>Đóng thông tin linh kiện3D</button>
    </div>}
    {getJ5R21Target(boardId)&&boardPart?.boardProfile?.measurementContactsRevision&&<label>Mặt tiếp xúc J5<select aria-label="Mặt tiếp xúc J5 3D" value={j5Face} onChange={e=>setJ5Face(e.target.value as J5ContactFace)}><option value="top">Mặt trên</option><option value="bottom">Mặt dưới</option></select></label>}
-   <details className="freestyle-pin-list"><summary ref={pinPicker}>{movingPart ? 'Chọn lỗ để đặt linh kiện' : `Chọn chân trong 3D (${pinChoices.length})`}</summary>
+   <details className="freestyle-pin-list"><summary ref={pinPicker}>{movingPart ? 'Chọn lỗ để đặt linh kiện' : wire.active ? 'Chọn chân / lỗ theo tên' : `Chọn chân trong 3D (${pinChoices.length})`}</summary>
      <p>Dùng Tab để xem thông tin chân. Nhấn Enter hoặc phím cách để chọn.</p>
      {plan.grid && <p>Nhập mã lỗ breadboard như 12c{plan.grid.rails.length > 0 ? ' hoặc T+:2' : ''} để chọn lỗ.</p>}
      <label className="freestyle-filter">{movingPart ? 'Tìm lỗ trên breadboard' : 'Tìm chân 3D'}<input type="search" placeholder={movingPart ? 'Ví dụ 9c' : undefined} value={filter} onFocus={clearInspectionHover} onChange={event=>setFilter(event.target.value)}/></label>
      <div role="group" aria-label="Tất cả chân trong 3D" {...inspectionListPointerHandlers}>
        {pinChoices.map(pin => <button type="button" key={pin.key} data-pin-key={pin.key} aria-pressed={selectedEndpointKey === pin.key}
+         {...listPinHover.handlers(pin.key)}
          aria-describedby={pinInfo && pin.key === pinKey ? pinDescriptionId : undefined}
          onFocus={() => {
            // A preview can move the list between pointer down and the native click.
@@ -809,14 +900,14 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      </div>
      {filter.trim() && !pinChoices.length && <p role="status">{movingPart ? 'Không tìm thấy lỗ cắm phù hợp.' : 'Không tìm thấy chân phù hợp.'}</p>}
    </details>
-   {selectedEndpointKey && (onConnectEndpoint || editingEnd) && <button type="button" className="freestyle-button" disabled={Boolean(selectedConnectionIssue)} title={selectedConnectionIssue} onClick={() => {
+   {!wire.active && selectedEndpointKey && (onConnectEndpoint || editingEnd) && <button type="button" className="freestyle-button" disabled={Boolean(selectedConnectionIssue)} title={selectedConnectionIssue} onClick={() => {
       const endpoint = { kind: 'pin' as const, partId: selectedEndpointKey.slice(0, selectedPinSeparator), pinId: selectedEndpointKey.slice(selectedPinSeparator + 1) }
       const choice = isJ5R21Endpoint(doc, endpoint) ? { endpoint, face: j5Face } : undefined
       if (editingEnd && selectedWire) {
         if (onEditWireEndpoint?.(selectedWire.id, editingEnd, selectedEndpointKey, choice)) setWireEdit(undefined)
       } else onConnectEndpoint?.(selectedEndpointKey, choice)
     }}>{editingEnd ? 'Chuyển đầu dây tới' : 'Nối dây tại'} {selectedPinLabel}</button>}
-   {pendingLabel && onConnectEndpoint && <div className="freestyle-wire-actions">
+   {!wire.active && pendingLabel && onConnectEndpoint && <div className="freestyle-wire-actions">
      <span role="status">Đang nối từ {pendingLabel}</span>
      <button type="button" className="freestyle-button" aria-keyshortcuts="Escape" onClick={() => {
        onCancelPending()
@@ -842,6 +933,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    {looseParts.length > 0 && <details className="freestyle-pin-list">
      <summary>Tra cứu linh kiện rời ({looseParts.length})</summary>
      <div role="group" aria-label="Linh kiện rời trong 3D" {...inspectionListPointerHandlers}>{looseParts.map(part => <button key={part.id} type="button"
+       {...listPartHover.handlers(part.id)}
        aria-pressed={selectedPartId === part.id} onFocus={() => {
          if (pointerInspectionActivation.current) return
          clearInspectionHover()
@@ -899,9 +991,6 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      }}>Thử tải lại mô hình</button>
    </>}
    {only2D.length>0&&<p role="note">{only2D.map(part=>part.id).join(', ')} chỉ có minh họa 2D và sơ đồ nguyên lý.</p>}
-   <div className="freestyle-view-controls" aria-label="Điều khiển cảnh 3D">
-    <button ref={rotateLeftButton} disabled={Boolean(error)} onClick={()=>scene.current?.rotate(-Math.PI/9,0)} aria-label="Xoay trái 3D">↶</button><button disabled={Boolean(error)} onClick={()=>scene.current?.rotate(Math.PI/9,0)} aria-label="Xoay phải 3D">↷</button><button disabled={Boolean(error)} onClick={()=>scene.current?.zoom(-1)} aria-label="Thu nhỏ 3D">−</button><button disabled={Boolean(error)} onClick={()=>scene.current?.zoom(1)} aria-label="Phóng to 3D">+</button><button disabled={Boolean(error)} onClick={()=>scene.current?.setPreset('top')}>Nhìn từ trên</button><button disabled={Boolean(error)} onClick={()=>scene.current?.setPreset('bottom')}>Nhìn từ dưới</button><button disabled={Boolean(error)} onClick={()=>scene.current?.resetView()}>Vừa mạch</button>
-   </div>
    {selectedWire && <section className="freestyle-inspection-info" aria-label="Dây đang chọn">
      <p role={highlightedNet ? undefined : 'status'}>{selectedWire.id} · {wireEndpointLabel(selectedWire.from, doc)} ↔ {wireEndpointLabel(selectedWire.to, doc)}</p>
      {selectedWireSignal && <p>Mức mô phỏng · {selectedWireSignal.text}</p>}

@@ -1,0 +1,99 @@
+{
+  "id": "MM-XIAO-S3-STEP-SWITCH-ROLES-R37",
+  "revision": "R37",
+  "date": "2026-12-08",
+  "scope": "Local catalog and bench inspection labels for two existing R27 bodies of the Seeed XIAO ESP32-S3 manufacturer STEP v2 asset.",
+  "capabilityIds": [
+    "CAT-02",
+    "WRK-07"
+  ],
+  "boardId": "seeed-xiao-esp32-s3",
+  "assetSha256": "866ADB2F4068574976BD1B5F7763A07E1D800BBC2E489A3EFDFE473DBF5424D2",
+  "lockedSources": [
+    {
+      "path": ".tmp/agent-checks/xiao-s3-switch-source/xiao-s3-switch-functions-audit.json",
+      "sha256": "093FE2A676E89F96C0296CD964D054D606BEE1BF62AC08C74EBD13C00CDDCA4A"
+    },
+    {
+      "path": "src/data/xiaoS3SourceInspectionR27.json",
+      "sha256": "306D209410E5E6EF4A112FEE67C5972CC9077FC6C2120B1E859A1E249D7D1D0E"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-s3-switch-source/seeed-regular-v11.zip",
+      "sha256": "0110D0BAA6E27B9D895D79A1E966312C35343F56B4A22F186E95C33C195BF694"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-s3-switch-source/seeed-regular-v11.brd",
+      "sha256": "5ACE97E59502B77AA471B8258D19E29C2A73746C77A21A23A6AB82D7808B1831"
+    },
+    {
+      "path": ".tmp/agent-checks/xiao-s3-switch-source/seeed-regular-v11.sch",
+      "sha256": "A432AE9223E740E2CD9695BC5EC6962EF77109D145FE93B806906F678CEBA6A3"
+    },
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32s3/official-step.zip",
+      "sha256": "0D552ED2CC7359EA132601F4F7FE2C9D816E2DFE4F58F6463E83F84A901D3650"
+    },
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32s3/source/Top view.jpg",
+      "sha256": "1EE52EAA4B3B20D573D3E1DFD64EB0D16E28BB458A0FF00AF6D2E9343C7F276B"
+    },
+    {
+      "path": ".tmp/xiao-s3-step-connector-inspection-r27-proposal.json",
+      "sha256": "8EB20B0CCBEF079359AE1047472E99D096B2DA755CCBD80F3FC39A0CFFE5F3BA"
+    },
+    {
+      "path": "docs/research/2026-11-30-xiao-s3-hole-registration.json",
+      "sha256": "326DEE33EE4D1F1523A2C79332A6FDD30E6B546CEB1A4543A1C7914A9815AFEA"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32-s3.mesh-inventory.json",
+      "sha256": "524BA7618CD40D30666F70A8354009D57F097D7326F41AA4D96B60413EF0CD39"
+    },
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32s3/source/XIAO-ESP32S3 v2.step",
+      "sha256": "870AD45C7AF5D92324CEC4C6AE65FBF86E3B049D5A97AB9FFD9039EBD73455DD"
+    },
+    {
+      "path": "public/models/seeed-xiao-esp32-s3.glb",
+      "sha256": "866ADB2F4068574976BD1B5F7763A07E1D800BBC2E489A3EFDFE473DBF5424D2"
+    }
+  ],
+  "sourceLinks": [
+    "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+    "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip",
+    "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_SCH%26PCB_230327.zip"
+  ],
+  "entries": [
+    {
+      "featureId": "source-switch-step-149",
+      "nodeName": "source-switch-step-149",
+      "occurrence": 149,
+      "eagleReference": "K1",
+      "markOnSourceArt": "R",
+      "label": "Nút RESET · SKTAAAE010",
+      "role": "Nút R đặt lại board. Hồ sơ Eagle v1.1 ghi K1 nối EN xuống GND khi nhấn.",
+      "matchDistanceMm": 0.12071470266435011
+    },
+    {
+      "featureId": "source-switch-step-150",
+      "nodeName": "source-switch-step-150",
+      "occurrence": 150,
+      "eagleReference": "K2",
+      "markOnSourceArt": "B",
+      "label": "Nút BOOT · SKTAAAE010",
+      "role": "Nút B chọn chế độ nạp khi giữ trong lúc khởi động hoặc reset. Hồ sơ Eagle v1.1 ghi K2 nối GPIO0 xuống GND khi nhấn.",
+      "matchDistanceMm": 0.10180645751083087
+    }
+  ],
+  "limits": [
+    "The R/B placements are verified against the top art in the same STEP archive. EN and GPIO0 are scoped to the matching K1/K2 switches in the Eagle v1.1 source.",
+    "There is no pad-to-STEP registration or exact retail revision claim. Do not add pad rows to the model as if they were verified STEP contacts.",
+    "No new geometry, pin, GPIO binding, board profile, wire, firmware, boot/reset behavior, URL, stored draft or production change."
+  ],
+  "acceptance": [
+    "For the exact R27 model, each unchanged mesh/feature ID resolves to the matching R/B title and role in 2D and 3D, in the catalog and bench.",
+    "Check actual hover and pointer selection on both existing bodies, equivalent keyboard/list and touch operations, and switching views with context preserved.",
+    "Test asset failure/retry and matching original feature IDs, aggregate membership, pin inventory, references and saved draft bytes."
+  ]
+}

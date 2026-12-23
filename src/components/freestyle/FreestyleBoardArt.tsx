@@ -1,12 +1,13 @@
 import type { BoardDiagramPresentation } from '../../lib/boardTopView'
 import { projectTopViewPoint } from '../../lib/boardTopView'
-import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type PointerEvent, type Ref } from 'react'
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type PointerEvent, type Ref, type SVGProps } from 'react'
 import {j5TopArtwork} from '../../lib/j5TopViewR21'
+import {picoContrastArtwork,picoContrastSourceSha256} from '../../lib/picoReferenceContrast'
 import {getJ5R21GeometryState} from '../../lib/j5GeometryR21'
 import type {J5BoardGeometryBinding} from '../board/BoardScene'
 import type {J5ContactFace} from '../../lib/freestyle/j5WireContactFaces'
 import { boardInspectionFeatures, boardInspectionModel, prioritizePicoSourceChildrenR16, type BoardInspectionFeature } from '../../lib/boardInspection'
-import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureInspectionFace } from '../../lib/boardInspectionPresentation'
+import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureInspectionFace, resolveBoardInspectionPreference } from '../../lib/boardInspectionPresentation'
 import { prioritizeEsp32SourceChildrenR19 } from '../../lib/esp32IndividualInspectionR19'
 import {getReferenceBodiesR7} from '../../lib/boardBodyOverlayR7'
 import {ReferenceBodyProjection} from '../board/ReferenceBodyProjection'
@@ -22,20 +23,24 @@ import { inspectionDisplayGeometry } from '../../lib/sourcePrimitiveInspection'
 import { prioritizeIndividualSourceInspection } from '../../lib/sourceBoardInspection'
 import { BoardReferenceBodyProjection } from '../board/NanoEveryC190ProjectionR30'
 import { nanoEveryTopArtworkR32 } from '../../lib/nanoEverySot363ReferenceR32'
+import { useInspectionPointerMotion } from '../../lib/useInspectionPointerMotion'
 
 type InspectionPoint = { clientX: number; clientY: number; currentTarget: SVGRectElement }
 type BoardArtAsset = { boardId: string; assetUrl: string }
 export type BoardArtInspection = BoardArtAsset & { features: BoardFeature[]; geometryUnavailable?: boolean; catalogUnavailable?: boolean; hasBottomFeatures?: boolean }
 export type BoardArtTouchInspection = (target: SVGRectElement, point: DOMPointReadOnly) => void
 /** Straight source-model top view. Connectors are projected separately with identical bounds. */
-export function FreestyleBoardArt({view,x,y,width,height,seated=false,rotation=0,onInspect,touchInspectionRef,onInspectionReady,inspectionAttempt,onSelectBoard,bottomOverlay=false,j5Geometry,j5PartId,onStartJ5ContactDrag,onSelectJ5Contact}:{view:BoardDiagramPresentation;x:number;y:number;width:number;height:number;seated?:boolean;rotation?:number;onInspect?:(features:BoardInspectionFeature[],pinned?:boolean)=>void;touchInspectionRef?:Ref<BoardArtTouchInspection>;onInspectionReady?:(inspection:BoardArtInspection)=>void;inspectionAttempt?:number;onSelectBoard?:()=>void;bottomOverlay?:boolean;j5Geometry?:J5BoardGeometryBinding;j5PartId?:string;onStartJ5ContactDrag?:(event:PointerEvent<SVGPathElement>,pinId:string,face:J5ContactFace,binding:J5BoardGeometryBinding)=>void;onSelectJ5Contact?:(pinId:string,face:J5ContactFace,binding:J5BoardGeometryBinding,detail?:number)=>void}) {
+export type PinInspectionHandlers = Pick<SVGProps<SVGElement>, 'aria-describedby' | 'onPointerEnter' | 'onPointerMove' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'onKeyDownCapture'>
+
+export function FreestyleBoardArt({view,x,y,width,height,seated=false,rotation=0,onInspect,touchInspectionRef,onInspectionReady,inspectionAttempt,onSelectBoard,bottomOverlay=false,j5Geometry,j5PartId,j5PinInspection,j5IndicatedKey,onStartJ5ContactDrag,onSelectJ5Contact}:{view:BoardDiagramPresentation;x:number;y:number;width:number;height:number;seated?:boolean;rotation?:number;onInspect?:(features:BoardInspectionFeature[],pinned?:boolean,targetId?:string)=>void;touchInspectionRef?:Ref<BoardArtTouchInspection>;onInspectionReady?:(inspection:BoardArtInspection)=>void;inspectionAttempt?:number;onSelectBoard?:()=>void;bottomOverlay?:boolean;j5Geometry?:J5BoardGeometryBinding;j5PartId?:string;j5PinInspection?:(key:string)=>PinInspectionHandlers;j5IndicatedKey?:string|null;onStartJ5ContactDrag?:(event:PointerEvent<SVGPathElement>,pinId:string,face:J5ContactFace,binding:J5BoardGeometryBinding)=>void;onSelectJ5Contact?:(pinId:string,face:J5ContactFace,binding:J5BoardGeometryBinding,detail?:number)=>void}) {
   const j5MaskId='j5-bores-'+useId().replace(/[^a-zA-Z0-9_-]/g,'')
   const [inspection,setInspection] = useState<BoardArtAsset & { features: BoardInspectionFeature[] }>()
   const [hovered,setHovered] = useState('')
-  const focusedFeature = useRef<{ feature: BoardInspectionFeature; target: SVGRectElement } | undefined>(undefined)
+  const focusedFeature = useRef<{ feature: BoardInspectionFeature; target: SVGRectElement; inspection?: { features: BoardInspectionFeature[]; preferredId?: string } } | undefined>(undefined)
   const lastHover = useRef<string | undefined>(undefined)
   const hoverFrame = useRef<number | null>(null)
   const queuedHover = useRef<InspectionPoint | undefined>(undefined)
+  const lastMousePoint = useInspectionPointerMotion()
   const structural=(id:string)=>/(?:^|[-_])(pcb|board|soldermask|silkscreen|dielectric)(?:[-_]|$)/i.test(id)
   useEffect(()=>{
     const abort = new AbortController()
@@ -109,27 +114,34 @@ export function FreestyleBoardArt({view,x,y,width,height,seated=false,rotation=0
     const b = projectTopViewPoint(view.topView.boundsMm, frame, box.max, edgeRounding)
     return a&&b?[{feature,x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),width:Math.max(2,Math.abs(b.x-a.x)),height:Math.max(2,Math.abs(b.y-a.y))}]:[]
   }).flat()).sort((a,b)=>b.width*b.height-a.width*a.height)
-  const inspectPoint = (point: DOMPointReadOnly, pinned = false) => {
+  const inspectPoint = (point: DOMPointReadOnly, pinned = false, targetId?: string) => {
     const matches=boxes.filter(box=>point.x>=box.x&&point.x<=box.x+box.width&&point.y>=box.y&&point.y<=box.y+box.height).map(box=>box.feature)
     const unique=matches.filter((feature,index)=>matches.findIndex(other=>other.id===feature.id)===index)
     const parts=unique.filter(feature=>!structural(feature.id))
-    const candidates = prioritizeIndividualSourceInspection(prioritizeEsp32SourceChildrenR19(prioritizePicoSourceChildrenR16(parts.length ? parts : unique)))
-    const signature = candidates.map(feature => feature.id).join('\0')
+    // A broad pad/header box can span the whole PCB. Keep the actual SVG layer
+    // hit and its alternatives, but don't crowd a component hit with PCB layers.
+    const hitLayer = targetId && structural(targetId) && unique.some(feature => feature.id === targetId)
+    const regions = hitLayer || !parts.length ? unique : parts
+    const candidates = prioritizeIndividualSourceInspection(prioritizeEsp32SourceChildrenR19(prioritizePicoSourceChildrenR16(regions)))
+    const { preferredId, signature } = resolveBoardInspectionPreference(candidates, targetId)
+    if (pinned && focusedFeature.current && focusedFeature.current.feature.id === targetId) {
+      focusedFeature.current.inspection = { features: candidates, preferredId }
+    }
     if (!pinned && lastHover.current === signature) return
     lastHover.current = signature
-    onInspect?.(candidates, pinned)
+    onInspect?.(candidates, pinned, preferredId)
   }
 
   const inspectAt = (event: InspectionPoint, pinned = false) => {
     const matrix = event.currentTarget.getScreenCTM()
-    if (matrix) inspectPoint(new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()), pinned)
+    if (matrix) inspectPoint(new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()), pinned, event.currentTarget.getAttribute('data-board-feature-2d') ?? undefined)
   }
 
   useImperativeHandle(touchInspectionRef, () => (target, point) => {
     target.focus({ preventScroll: true })
     cancelHover()
-    setHovered(target.dataset.boardFeature2d ?? '')
-    inspectPoint(point, true)
+    setHovered(target.getAttribute('data-board-feature-2d') ?? '')
+    inspectPoint(point, true, target.getAttribute('data-board-feature-2d') ?? undefined)
   })
 
   function cancelHover() {
@@ -153,7 +165,7 @@ export function FreestyleBoardArt({view,x,y,width,height,seated=false,rotation=0
     {j5&&<defs><mask id={j5MaskId} maskUnits="userSpaceOnUse" x={frame.x} y={frame.y} width={frame.width} height={frame.height} style={{maskType:'luminance'}}><rect {...frame} fill="white"/>{j5.contacts.map(c=><path key={c.pinId} d={c.borePath} fill="black"/>)}</mask></defs>}
     <g transform={angle?`rotate(${angle} ${cx} ${cy})`:undefined}>
       <g mask={j5?`url(#${j5MaskId})`:undefined} data-j5-bore-mask={j5?j5MaskId:undefined}>
-        {view.topView&&!bottomOverlay&&<image className="diagram-board-body-control" role="button" tabIndex={0} aria-label={`Thông tin ${view.name}`} onClick={onSelectBoard} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelectBoard?.()}}} href={view.topView.image} {...frame} preserveAspectRatio="none"/>}
+        {view.topView&&!bottomOverlay&&<image className="diagram-board-body-control" role="button" tabIndex={0} aria-label={`Thông tin ${view.name}`} onClick={onSelectBoard} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelectBoard?.()}}} href={view.topView.assetSha256 === picoContrastSourceSha256 ? picoContrastArtwork : view.topView.image} {...frame} preserveAspectRatio="none"/>}
         {!bottomOverlay && nanoEveryTopR32 && <image href={nanoEveryTopR32} {...frame} preserveAspectRatio="none" pointerEvents="none"/>}
         {bottomOverlay&&<rect {...frame} fill="#eef4ed" stroke="#466a60" strokeDasharray="6 4"/>}
       </g>
@@ -174,22 +186,22 @@ export function FreestyleBoardArt({view,x,y,width,height,seated=false,rotation=0
       const showOutline = bottomOverlay && !hasNanoProjection(feature)
       return <rect key={feature.id+':'+index} data-board-feature-2d={feature.id} x={box.x} y={box.y} width={box.width} height={box.height}
         fill={active?'#087f9b22':showOutline?'#466a6022':'transparent'} stroke={active?'#087f9b':showOutline?'#466a60':'none'} role="button" tabIndex={0} aria-label={`Xem ${feature.name}`}
-        onPointerEnter={event=>{
-          // Focusing a small component can scroll/reframe it under a stationary
-          // pointer. A background PCB enter must not replace that focused part.
-          // Other component hovers and an explicit background click still work.
-          if(event.pointerType==='touch'||(structural(feature.id)&&focusedFeature.current&&!structural(focusedFeature.current.feature.id)))return
-          setHovered(feature.id);inspectAt(event)
-        }} onPointerMove={event => {
-          if (event.pointerType === 'touch' || event.buttons || (!event.movementX && !event.movementY)) return
+        onPointerMove={event => {
+          if (event.pointerType === 'touch' || event.buttons || !lastMousePoint.current?.moved) return
           if (structural(feature.id) && focusedFeature.current && !structural(focusedFeature.current.feature.id)) return
+          // Layout/scroll can enter or leave a region under a stationary cursor.
+          // Only actual motion expresses a new hover-inspection intent.
+          setHovered(feature.id)
           scheduleHover(event)
-        }} onPointerLeave={() => {
+        }} onPointerLeave={event => {
           cancelHover()
           lastHover.current = undefined
           setHovered('')
           const focused = focusedFeature.current
-          onInspect?.(focused && focused.target.ownerDocument.activeElement === focused.target ? [focused.feature] : [])
+          if (event.relatedTarget instanceof Element && event.relatedTarget.closest('[data-board-feature-info]')) return
+          if (event.pointerType !== 'touch' && lastMousePoint.current?.x === event.clientX && lastMousePoint.current.y === event.clientY) return
+          const active = focused && focused.target.ownerDocument.activeElement === focused.target
+          onInspect?.(active ? focused.inspection?.features ?? [focused.feature] : [], undefined, active ? focused.inspection?.preferredId : undefined)
         }} onFocus={event => {
           cancelHover()
           lastHover.current = undefined
@@ -199,11 +211,22 @@ export function FreestyleBoardArt({view,x,y,width,height,seated=false,rotation=0
         }} onBlur={event => {
           if (focusedFeature.current?.target === event.currentTarget) focusedFeature.current = undefined
           setHovered('')
-          onInspect?.([])
+          if (!(event.relatedTarget instanceof Element && event.relatedTarget.closest('[data-board-feature-info]'))) onInspect?.([])
         }} onClick={event=>{event.stopPropagation();cancelHover();setHovered(feature.id);inspectAt(event,true)}} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();cancelHover();onInspect?.([feature],true)}}}><title>{boardFeatureDescription(feature)}</title></rect>
     })}</g>
     <g transform={angle?`rotate(${angle} ${cx} ${cy})`:undefined}>
-      {j5?.contacts.map(c=><path key={c.pinId} data-j5-copper={c.pinId} data-j5-face={bottomOverlay?'bottom':'top'} data-circuit-endpoint={j5Interactive&&j5PartId?j5PartId+':'+c.pinId:undefined} style={j5Interactive?{touchAction:'none',cursor:'crosshair'}:undefined} d={c.path} fill="#c28c38" fillRule="evenodd" stroke="none" pointerEvents={j5Interactive?'visiblePainted':'none'} role={j5Interactive?'button':undefined} tabIndex={j5Interactive?0:undefined} aria-label={`J5.${c.pad} · ${c.net} · ${bottomOverlay?'Mặt dưới':'Mặt trên'}`} onPointerDown={event=>{if(j5Interactive&&onStartJ5ContactDrag){event.stopPropagation();onStartJ5ContactDrag(event,c.pinId,bottomOverlay?'bottom':'top',j5Geometry!)}}} onClick={event=>{if(j5Interactive){event.stopPropagation();onSelectJ5Contact?.(c.pinId,bottomOverlay?'bottom':'top',j5Geometry!,event.detail)}}} onKeyDown={event=>{if(j5Interactive&&(event.key==='Enter'||event.key===' ')){event.preventDefault();onSelectJ5Contact?.(c.pinId,bottomOverlay?'bottom':'top',j5Geometry!)}}}><title>{`J5.${c.pad} · ${c.net} · Tiếp điểm hàn thụ động; chưa mô phỏng nguồn nội bộ.`}</title></path>)}
+      {j5?.contacts.map(c => {
+        const key = j5Interactive && j5PartId ? j5PartId + ':' + c.pinId : undefined
+        return <path key={c.pinId} data-j5-copper={c.pinId} data-j5-face={bottomOverlay?'bottom':'top'}
+          data-circuit-endpoint={key} {...(key ? j5PinInspection?.(key) : undefined)}
+          style={j5Interactive?{touchAction:'none',cursor:'crosshair'}:undefined} d={c.path} fill={key && key === j5IndicatedKey ? '#ffb83e' : '#c28c38'} fillRule="evenodd" stroke="none" pointerEvents={j5Interactive?'visiblePainted':'none'} role={j5Interactive?'button':undefined} tabIndex={j5Interactive?0:undefined}
+          aria-label={`J5.${c.pad} · ${c.net} · ${bottomOverlay?'Mặt dưới':'Mặt trên'}`}
+          onPointerDown={event=>{if(j5Interactive&&onStartJ5ContactDrag){event.stopPropagation();onStartJ5ContactDrag(event,c.pinId,bottomOverlay?'bottom':'top',j5Geometry!)}}}
+          onClick={event=>{if(j5Interactive){event.stopPropagation();onSelectJ5Contact?.(c.pinId,bottomOverlay?'bottom':'top',j5Geometry!,event.detail)}}}
+          onKeyDown={event=>{if(j5Interactive&&(event.key==='Enter'||event.key===' ')){event.preventDefault();onSelectJ5Contact?.(c.pinId,bottomOverlay?'bottom':'top',j5Geometry!)}}}>
+          <title>{`J5.${c.pad} · ${c.net} · Tiếp điểm hàn thụ động; chưa mô phỏng nguồn nội bộ.`}</title>
+        </path>
+      })}
     </g>
     {!view.topView&&<text className="diagram-board-body-control" role="button" tabIndex={0} aria-label={`Thông tin ${view.name}`} onClick={onSelectBoard} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelectBoard?.()}}} x={x} y={y+30} style={{fill:'#203b43',fontSize:13}}>Chưa có hình top-down đủ nguồn cho board này</text>}
     {!seated && <text x={x} y={y+height+22} onClick={onSelectBoard} style={{fill:'#203b43',fontSize:14,fontWeight:700,cursor:'pointer',textDecoration:'underline'}}>{view.name}</text>}

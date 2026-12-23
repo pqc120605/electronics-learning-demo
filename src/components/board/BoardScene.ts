@@ -1,5 +1,6 @@
 import type { GpuBatch, NodeBounds, ParsedBoardGlb } from './glbParser'
 import { inspectionDisplayGeometry } from '../../lib/sourcePrimitiveInspection'
+import { isReviewedPicoContrastSource, picoReferenceContrast } from '../../lib/picoReferenceContrast'
 import {getJ5R21GeometryRequest,getJ5R21GeometryState} from '../../lib/j5GeometryR21'
 import {getNanoEveryR26GeometryRequest,getNanoEveryR26GeometryState,pickNanoEveryR26Contact} from '../../lib/nanoEveryGeometryR26'
 import {nanoEveryR26Contacts} from '../../lib/nanoEveryUsbTestpointsR26'
@@ -87,7 +88,8 @@ export class BoardScene {
     signal?.throwIfAborted()
     if(this.disposed)throw new DOMException('Disposed scene','AbortError')
     const sourceGeometry = await loadBoardGeometry(scene.assetUrl,signal)
-    const parsed = inspectionDisplayGeometry(sourceGeometry)
+    const display = inspectionDisplayGeometry(sourceGeometry)
+    const parsed = isReviewedPicoContrastSource(scene.assetUrl) ? picoReferenceContrast(display) : display
     signal?.throwIfAborted()
     if(this.disposed||epoch!==this.loadEpoch)throw new DOMException('Superseded scene load','AbortError')
     const gl = this.gl
@@ -95,8 +97,10 @@ export class BoardScene {
     this.visibilityFrame='';this.visibilityByPin.clear()
     this.featureVisibilityFrame='';this.featureVisibilityByNode.clear()
     this.featureNodes.clear()
+    const previousUpright = this.usesEsp32UprightHome()
     this.modelId = manifest.id
     this.sceneId = scene.id
+    if (previousUpright !== this.usesEsp32UprightHome()) { this.azimuth = this.initialAzimuth(); this.elevation = 1.02 }
     this.manifestPinPicking = manifest.pinPicking !== false
     this.pins = scene.id === 'assembly' ? manifest.pins.map((pin) => pin.anchor ? ({ ...pin, anchor: [0.0510577 - pin.anchor[2], pin.anchor[1], pin.anchor[0] - 0.1501492] as Vec3 }) : pin) : manifest.pins
     for (const hotspot of scene.hotspots) this.featureNodes.set(hotspot.featureId, [...(this.featureNodes.get(hotspot.featureId) ?? []), ...hotspot.nodeNames])
@@ -145,7 +149,9 @@ export class BoardScene {
   setSelection(featureId: string): void { this.selectedFeatureId = featureId; this.render() }
   setHover(featureId: string): void { if (this.hoveredFeatureId === featureId) return; this.hoveredFeatureId = featureId; this.render() }
   setHighlights(featureIds: string[]): void { this.highlightedFeatureIds = featureIds; this.render() }
-  resetView(): void { this.azimuth = 0.48; this.elevation = 1.02; this.target = [...this.homeTarget]; this.distance = this.fitDistance; this.minDistance = this.fitDistance * 0.45; this.render() }
+  private usesEsp32UprightHome(): boolean { return this.modelId === 'esp32-devkit-v1-30pin' && this.sceneId === 'pcb' }
+  private initialAzimuth(): number { return 0.48 + (this.usesEsp32UprightHome() ? Math.PI : 0) }
+  resetView(): void { this.azimuth = this.initialAzimuth(); this.elevation = 1.02; this.target = [...this.homeTarget]; this.distance = this.fitDistance; this.minDistance = this.fitDistance * 0.45; this.render() }
   focusFeature(featureId: string): boolean {
     const focus = getFeatureFocusBounds(this.bounds, this.featureNodes.get(featureId) ?? [])
     if (!focus) return false

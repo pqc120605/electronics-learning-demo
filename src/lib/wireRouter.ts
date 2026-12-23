@@ -1,6 +1,6 @@
 export type RouterPoint = readonly [x: number, y: number]
 export type RouterObstacle = { id: string; x: number; y: number; width: number; height: number }
-export type RouterWire = { id: string; from: RouterPoint; to: RouterPoint; fromExit?: 'N' | 'E' | 'S' | 'W'; toExit?: 'N' | 'E' | 'S' | 'W'; fromObstacleId?: string; toObstacleId?: string; fromEndpointKey?: string; toEndpointKey?: string; role?: 'power' | 'ground' | 'signal' }
+export type RouterWire = { id: string; from: RouterPoint; to: RouterPoint; fromExit?: 'N' | 'E' | 'S' | 'W'; toExit?: 'N' | 'E' | 'S' | 'W'; fromObstacleId?: string; toObstacleId?: string; fromEndpointKey?: string; toEndpointKey?: string; fromPhysicalKey?: string; toPhysicalKey?: string; role?: 'power' | 'ground' | 'signal' }
 export type RoutedWire = { id: string; points: RouterPoint[]; bends: number; warning?: string }
 export type WireRouteResult = { routes: RoutedWire[]; errors: Array<{ wireId: string; reason: string }>; elapsedMs: number }
 export type WireRouterOptions = { pitchMm?: number; clearanceMm?: number; maxExpandedNodes?: number }
@@ -256,8 +256,8 @@ export function routeWires(wires: readonly RouterWire[], obstacles: readonly Rou
     const from = exitCell(fromGridPoint, wire.fromExit, wire.fromObstacleId, obstacles, padding, pitch)
     const to = exitCell(toGridPoint, wire.toExit, wire.toObstacleId, obstacles, padding, pitch)
     if (!from || !to) { errors.push({ wireId: wire.id, reason: 'Không thoát được khỏi footprint theo một đoạn vuông góc.' }); continue }
-    const fromIdentity = terminalIdentity(wire.fromEndpointKey, wire.from, wire.fromObstacleId)
-    const toIdentity = terminalIdentity(wire.toEndpointKey, wire.to, wire.toObstacleId)
+    const fromIdentity = terminalIdentity(wire.fromPhysicalKey ?? wire.fromEndpointKey, wire.from, wire.fromObstacleId)
+    const toIdentity = terminalIdentity(wire.toPhysicalKey ?? wire.toEndpointKey, wire.to, wire.toObstacleId)
     const fromEdges = leadEdgeKeys(fromGridPoint, from, pitch), toEdges = leadEdgeKeys(toGridPoint, to, pitch)
     if (leadOverlaps(fromEdges, occupied, sharedLeads, fromIdentity) || leadOverlaps(toEdges, occupied, sharedLeads, toIdentity)) { errors.push({ wireId: wire.id, reason: 'Đoạn thoát của dây sẽ chồng lên dây đã định tuyến.' }); continue }
     const routeOccupied: OccupiedEdges = {

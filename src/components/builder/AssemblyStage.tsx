@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { AssemblyWirePreview, AssemblyWireToolbar, GuidedAssemblyWireChooser, assemblySameEndpoint, assemblyWireEndpoint, assemblyWirePoint, guidedAssemblyWirePins, pickGuidedAssemblyWireTarget, useAssemblyWireTool } from './AssemblyWireTool'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { arduinoBoardModels } from '../../data/arduinoBoardModels'
 import { getBoardModelEvidence } from '../../data/boardModelSources'
 import type { BuilderLessonId } from '../../data/builderLessons'
@@ -15,11 +16,13 @@ import { assemblyModelLabels, getFeatureInfo, getPartInfo } from '../../lib/part
 import type { AssemblyMount, CircuitConnection, CircuitEndpoint, CircuitPart } from '../../types/circuitTopology'
 import { Assembly3DView } from './Assembly3DView'
 import { AssemblyScene, type SceneWireStyle } from './AssemblyScene'
+import { assemblyGridPlace, assemblyMoveStatusStyle, useAssemblyPartDrag, type CommitAssemblyMove } from './useAssemblyPartDrag'
 import { PartInfoPanel } from './PartInfoPanel'
 import { getAssemblySceneProjection } from '../../lib/assemblySceneProjection'
 import './AssemblyStage.css'
 
 type Props = {
+  fitGuidedCanvas?: boolean
   parts: CircuitPart[]
   wires: CircuitConnection[]
   definitions: ComponentDefinition[]
@@ -50,12 +53,14 @@ type Props = {
   onRotate: (id: string) => void
   onDrop: (id: string, x: number, y: number) => void
   onAssemblyChange: (mounts: Record<string, AssemblyMount> | null) => void
+  wire3D?: {pending:CircuitEndpointV2|null;onStart:(endpoint:CircuitEndpointV2)=>void;onCommit:(from:CircuitEndpointV2,to:CircuitEndpointV2)=>boolean;cancel:()=>void;notice:string;restrictions?:ReadonlyMap<string,string>}
   circuitDocV2?: CircuitDocV2
   selectedEndpointKey?: string
   selectedWireId?: string | null
   highlightedNetKey?: string | null
   highlightedWireIds?: ReadonlySet<string>
   layoutReadOnly?: boolean
+  v2MoveControls?: { drop: CommitAssemblyMove; undo?: () => void; busy?: boolean }
 }
 
 type Overlay = { width: number; height: number; points: Record<string, { x: number; y: number; visible: boolean }>; chips: Array<{ id: string; label: string; x: number; y: number; signal: string }>; pin?: { x: number; y: number; label: string }; selectedPin?: { key: string; x: number; y: number; label: string } }
@@ -81,9 +86,36 @@ export function AssemblyStage(props: Props) {
   const sceneRef = useRef<AssemblyScene | null>(null)
   const dragRef = useRef<Drag | null>(null)
   const [graphics, setGraphics] = useState<'ready' | 'unsupported' | 'lost'>('ready')
+  const [guidedCanvasMax,setGuidedCanvasMax] = useState<number>()
+  useLayoutEffect(() => {
+    if (!props.fitGuidedCanvas) return
+    const canvas=canvasRef.current, pane=canvas?.closest('.builder-main')
+    if (!canvas || !pane) return
+    const actions=pane.closest('.builder-content')?.querySelector('.builder-step-actions')
+    const controls=canvas.parentElement?.querySelector('.assembly-stage-controls')
+    const measure=()=>{
+      if (!window.matchMedia('(min-width: 901px)').matches) { setGuidedCanvasMax(undefined); return }
+      if (!canvas.getClientRects().length) return
+      const top=canvas.getBoundingClientRect().top, footer=actions?.getBoundingClientRect()
+      const bottom=Math.min(window.innerHeight,pane.getBoundingClientRect().bottom,
+        footer && footer.height && footer.top>top+120 ? footer.top : window.innerHeight)
+      const controlStrip=controls && getComputedStyle(controls).position!=='absolute' ? controls.getBoundingClientRect().height : 0
+      const height=Math.max(150,Math.floor(bottom-top-controlStrip-12))
+      setGuidedCanvasMax(current=>current===height ? current : height)
+    }
+    measure()
+    const observer=new ResizeObserver(measure)
+    observer.observe(pane)
+    if (canvas.parentElement) observer.observe(canvas.parentElement)
+    if (actions) observer.observe(actions)
+    if (controls) observer.observe(controls)
+    window.addEventListener('resize',measure)
+    return ()=>{ observer.disconnect(); window.removeEventListener('resize',measure) }
+  },[props.fitGuidedCanvas,graphics])
   const [generation, setGeneration] = useState(0)
   const [assets, setAssets] = useState<{ loading: number; failedUrls: string[] }>({ loading: 0, failedUrls: [] })
   const [dragParts, setDragParts] = useState<CircuitPart[] | null>(null)
+  const [placePartId, setPlacePartId] = useState<string>()
   const [moveStatus, setMoveStatus] = useState('')
   const [featureId, setFeatureId] = useState('')
   const [query, setQuery] = useState('')
@@ -112,7 +144,37 @@ export function AssemblyStage(props: Props) {
   const basePlan = useMemo(() => circuitDocV2 ? getAssemblyPlanV2(circuitDocV2, baseOptions) : getAssemblyPlan(shownParts, wires, baseOptions), [circuitDocV2, shownParts, wires, baseOptions])
   const failedParts = useMemo(() => new Set(basePlan.placements.filter((item) => item.assetUrl && failedUrls.has(item.assetUrl)).map((item) => item.partId)), [basePlan, failedUrls])
   const options = useMemo(() => ({ ...baseOptions, failed: failedParts }), [baseOptions, failedParts])
-  const plan = useMemo(() => circuitDocV2 ? getAssemblyPlanV2(circuitDocV2, options) : getAssemblyPlan(shownParts, wires, options), [circuitDocV2, shownParts, wires, options])
+  const partDrag = useAssemblyPartDrag({
+    doc: circuitDocV2, grid: basePlan.grid, plan:basePlan, renderer: sceneRef, commit: props.v2MoveControls?.drop,
+    blocked: graphics!=='ready' || assets.loading>0 || failedParts.size>0 || Boolean(props.v2MoveControls?.busy),
+  })
+  const displayedDoc = partDrag.previewDoc ?? circuitDocV2
+  const plan = useMemo(() => displayedDoc ? getAssemblyPlanV2(displayedDoc, options) : getAssemblyPlan(shownParts, wires, options), [displayedDoc, shownParts, wires, options])
+  const placing = placePartId === sceneSelectedPartId && partDrag.canStart(sceneSelectedPartId)
+  useEffect(() => { if (!partDrag.canStart(sceneSelectedPartId)) setPlacePartId(undefined) }, [sceneSelectedPartId, props.v2MoveControls?.busy, Boolean(props.v2MoveControls), circuitDocV2, graphics])
+  const wireControls=props.wire3D
+  const pendingWire=wireControls?.pending
+  const pendingWireKey=pendingWire?.kind==='pin' ? pendingWire.partId+':'+pendingWire.pinId : pendingWire?.holeId ?? null
+  const wire=useAssemblyWireTool({enabled:Boolean(wireControls && circuitDocV2 && graphics==='ready'),pendingKey:pendingWireKey,
+    renderer:sceneRef,canvas:canvasRef,terminalPoint:key=>assemblyWirePoint(key,plan),cancel:()=>wireControls?.cancel()})
+  const wirePins=useMemo(()=>circuitDocV2 && wireControls ? guidedAssemblyWirePins(circuitDocV2,plan,target.boardId,wireControls.restrictions) : [],
+    [circuitDocV2,plan,target.boardId,wireControls?.restrictions,Boolean(wireControls)])
+  const [wireIssue,setWireIssue]=useState('')
+  const pendingWireLabel=pendingWireKey ? wirePins.find(pin=>pin.key===pendingWireKey)?.label ?? pendingWireKey : undefined
+  function chooseWire(pin: {key:string;disabled?:string}) {
+    if(!wire.active || !wireControls)return
+    const endpoint=assemblyWireEndpoint(pin.key)
+    if(!endpoint)return
+    setWireIssue(pin.disabled ?? '')
+    if(pin.disabled)return
+    if(!pendingWire){wireControls.onStart(endpoint);return}
+    if(assemblySameEndpoint(pendingWire,endpoint)){wireControls.cancel();return}
+    wireControls.onCommit(pendingWire,endpoint)
+  }
+  function wireTargetAt(x:number,y:number) {
+    const renderer=sceneRef.current,canvas=canvasRef.current
+    return renderer && canvas && circuitDocV2 ? pickGuidedAssemblyWireTarget(renderer,canvas,plan,circuitDocV2,wirePins,x,y) : undefined
+  }
   const planRef = useRef(plan)
   planRef.current = plan
   const features = useMemo(() => hotspots.filter((hotspot) => hotspot.nodeNames.some((name) => boardNodes.has(name))).flatMap((hotspot) => { const feature = manifest?.features.find((item) => item.id === hotspot.featureId); return feature ? [{ feature, nodeNames: hotspot.nodeNames.filter((name) => boardNodes.has(name)) }] : [] }), [hotspots, boardNodes, manifest])
@@ -122,6 +184,7 @@ export function AssemblyStage(props: Props) {
   flowsRef.current = flows
 
   function refreshOverlay() {
+    wire.refresh()
     const scene = sceneRef.current, canvas = canvasRef.current
     if (!scene || !canvas) return
     const points: Overlay['points'] = {}
@@ -152,7 +215,7 @@ export function AssemblyStage(props: Props) {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const lost = (event: Event) => { event.preventDefault(); setGraphics('lost') }
+    const lost = (event: Event) => { event.preventDefault(); partDrag.cancel(); setGraphics('lost') }
     const restored = () => { setGraphics('ready'); setAssets({ loading: 0, failedUrls: [] }); setGeneration((value) => value + 1) }
     canvas.addEventListener('webglcontextlost', lost)
     canvas.addEventListener('webglcontextrestored', restored)
@@ -167,7 +230,11 @@ export function AssemblyStage(props: Props) {
     sceneRef.current = scene
     scene.onViewChange = () => refreshRef.current()
     scene.onAssets = (status) => {
-      setAssets(status)
+      // The renderer reports a new array on every update. Keep the old
+      // state if asset status did not change, or planning triggers itself.
+      setAssets(previous => previous.loading === status.loading
+        && previous.failedUrls.length === status.failedUrls.length
+        && previous.failedUrls.every((url, index) => url === status.failedUrls[index]) ? previous : status)
       const board = planRef.current.placements.find((item) => item.type === 'board')
       setBoardNodes(board ? scene.nodeNames(board.partId) : new Set())
     }
@@ -212,6 +279,12 @@ export function AssemblyStage(props: Props) {
 
   function selectPart(id: string) { onSelect(id); setFeatureId('') }
   function selectFromScene(event: ReactPointerEvent<HTMLCanvasElement>) {
+    if(wire.active){
+      const contact=wireTargetAt(event.clientX,event.clientY)
+      if(contact)chooseWire(contact)
+      else setWireIssue('Không thấy chân hoặc lỗ hợp lệ ở đây. Xoay hoặc phóng gần mạch rồi chọn lại.')
+      return
+    }
     const hit = sceneRef.current?.pick(event.clientX, event.clientY)
     if (!hit) return
     onSelect(hit.partId)
@@ -219,14 +292,25 @@ export function AssemblyStage(props: Props) {
   }
   function pointerDown(event: ReactPointerEvent<HTMLCanvasElement>) {
     if (!event.isPrimary || event.button !== 0 || dragRef.current) return
+    if(wire.active){event.currentTarget.focus({preventScroll:true});wire.clear()}
+    const renderer = sceneRef.current
+    const picked = circuitDocV2 ? renderer?.pickSurface(event.clientX, event.clientY) : undefined
+    const hit = circuitDocV2 ? picked?.kind === 'part' ? picked.hit : undefined : renderer?.pick(event.clientX, event.clientY)
+    if (!wire.active && !placing && hit && partDrag.start(event, hit.partId)) { setFeatureId(''); return }
+    if (placing) event.currentTarget.focus({ preventScroll: true })
     try { event.currentTarget.setPointerCapture(event.pointerId) } catch { /* the pointer already ended */ }
-    const hit = sceneRef.current?.pick(event.clientX, event.clientY)
-    const placement = !layoutReadOnly && hit && hit.partId === selectedPartId ? plan.placements.find((item) => item.partId === hit.partId && item.type !== 'board' && item.type !== 'breadboard') : undefined
+    const placement = !wire.active && !layoutReadOnly && hit && hit.partId === selectedPartId ? plan.placements.find((item) => item.partId === hit.partId && item.type !== 'board' && item.type !== 'breadboard') : undefined
     const grab = placement && sceneRef.current?.planePoint(event.clientX, event.clientY, placement.positionMm[1])
     dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, moved: false, ...(placement && grab ? { partId: placement.partId, grabX: placement.positionMm[0] - grab[0], grabZ: placement.positionMm[2] - grab[1], heightMm: placement.positionMm[1], startParts: parts.map((part) => ({ ...part, assembly: freezeAssembly(plan, (id) => parts.find((item) => item.id === id)?.rotation ?? 0)[part.id] ?? part.assembly })) } : {}) }
   }
   function pointerMove(event: ReactPointerEvent<HTMLCanvasElement>) {
+    if (partDrag.move(event)) return
     const drag = dragRef.current
+    if(!drag && wire.active && event.pointerType!=='touch' && !event.buttons){
+      const target=wireTargetAt(event.clientX,event.clientY)
+      wire.hover(target?.key,target?.label,event.clientX,event.clientY)
+      return
+    }
     if (!drag || event.pointerId !== drag.pointerId) return
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y
     if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true
@@ -244,15 +328,32 @@ export function AssemblyStage(props: Props) {
     drag.y = event.clientY
   }
   function pointerUp(event: ReactPointerEvent<HTMLCanvasElement>) {
+    const movedV2 = partDrag.finish(event)
+    if (movedV2) {
+      if (movedV2 === 'click') selectFromScene(event)
+      return
+    }
     const drag = dragRef.current
     if (!drag || event.pointerId !== drag.pointerId) return
     dragRef.current = null
-    if (!drag.moved) { selectFromScene(event); return }
+    if (!drag.moved) {
+      if (placing) {
+        const grid=basePlan.grid, loose=partDrag.loose(sceneSelectedPartId)
+        const point=sceneRef.current?.planePoint(event.clientX,event.clientY,loose ? 0 : grid?.topY ?? 0)
+        if (point && loose && partDrag.placeOnBench(sceneSelectedPartId,...point)) setPlacePartId(undefined)
+        else if (point && grid && !loose) {
+          const place=assemblyGridPlace(grid,...point)
+          if (place && partDrag.place(sceneSelectedPartId,place.key)) setPlacePartId(undefined)
+        }
+      } else selectFromScene(event)
+      return
+    }
     const moved = dragParts?.find((part) => part.id === drag.partId)?.assembly
     if (drag.partId && moved) commitMount(drag.partId, moved)
     setDragParts(null)
   }
   function pointerCancel(event: ReactPointerEvent<HTMLCanvasElement>) {
+    if (partDrag.abort(event)) return
     if (dragRef.current?.pointerId !== event.pointerId) return
     dragRef.current = null
     setDragParts(null)
@@ -311,13 +412,29 @@ export function AssemblyStage(props: Props) {
   const displayedConnections = selectedPart && circuitProjection ? circuitProjection.connectionsFor(selectedPart.id) : connections
   const describeDisplayedEndpoint = describeSceneEndpoint
 
-  return <div className="assembly-stage">
+  return <div className="assembly-stage" data-assembly-wiring={wire.active || undefined} onKeyDown={event => {
+    if (event.key === 'Escape' && !event.defaultPrevented) {
+      if(wire.active){event.preventDefault();wire.stop();setWireIssue('');return}
+      const canceled = partDrag.cancel()
+      if (canceled || placing) { event.preventDefault(); setPlacePartId(undefined) }
+    }
+  }}>
     {graphics === 'lost' && <p className="assembly-stage-warning" role="alert">Trình duyệt vừa tạm mất kết nối đồ họa. Cảnh 3D sẽ tự dựng lại khi kết nối trở lại; mạch của bạn không bị ảnh hưởng.</p>}
+    {wireControls && <AssemblyWireToolbar tool={wire} pendingLabel={pendingWireLabel} notice={wireIssue || wireControls.notice}
+      disabled={assets.loading>0 || graphics!=='ready' || placing} beforeStart={()=>{setWireIssue('');setPlacePartId(undefined)}}/>}
     <div className="assembly-stage-view mm-keep-light">
-      <canvas ref={canvasRef} aria-label="Cảnh lắp mạch 3D. Dùng danh sách linh kiện bên dưới để chọn bằng bàn phím." role="img" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerCancel} />
+      <canvas ref={canvasRef} tabIndex={-1} onPointerLeave={wire.clear} style={{ maxHeight:props.fitGuidedCanvas ? guidedCanvasMax : undefined,
+        cursor:wire.active || placing ? 'crosshair' : partDrag.previewKind ? 'grabbing' : undefined }}
+        aria-label="Cảnh lắp mạch 3D. Kéo nền để xoay; kéo thân linh kiện để di chuyển."
+        role="img" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerCancel} onLostPointerCapture={pointerCancel} />
+      {partDrag.message && <span role="status" data-assembly-move-preview={partDrag.previewKind}
+        style={{ ...assemblyMoveStatusStyle, background:partDrag.invalid ? '#9f3127' : assemblyMoveStatusStyle.background }}>{partDrag.message}</span>}
+      <AssemblyWirePreview tool={wire}/>
       <div className="assembly-stage-overlay">
         <svg aria-hidden="true" width={overlay.width} height={overlay.height}>{callouts.map((item) => { const left = item.corner.endsWith('left'), top = item.corner.startsWith('top'); return <line key={item.id} x1={left ? 186 : overlay.width - 186} y1={top ? 34 : overlay.height - 88} x2={item.x} y2={item.y} className={item.id === sceneSelectedPartId ? 'assembly-leader assembly-leader-selected' : 'assembly-leader'} /> })}</svg>
-        {partDots.map((part) => { const point = overlay.points[part.id]; return <button key={part.id} type="button" aria-label={`Chọn ${nameFor(part)}`} title={nameFor(part)} aria-pressed={part.id === sceneSelectedPartId && !activeFeature} className="assembly-dot" style={{ left: point.x, top: point.y }} onClick={() => selectPart(part.id)}><i /></button> })}
+        {partDots.map((part) => { const point = overlay.points[part.id]; return <button key={part.id} type="button" aria-label={`Chọn ${nameFor(part)}`} title={nameFor(part)} aria-pressed={part.id === sceneSelectedPartId && !activeFeature} className="assembly-dot" style={{ left: point.x, top: point.y, touchAction:partDrag.canStart(part.id) ? 'none' : undefined }}
+          onPointerDown={event=>{if (!placing) partDrag.start(event, part.id)}}
+          onPointerMove={partDrag.move} onPointerUp={partDrag.finish} onPointerCancel={partDrag.abort} onLostPointerCapture={partDrag.abort} onClick={() => selectPart(part.id)}><i /></button> })}
         {featureDots.map(({ feature }) => { const point = overlay.points[`feature:${feature.id}`]; return <button key={feature.id} type="button" aria-label={`Chọn ${feature.name} trên board`} title={feature.name} aria-pressed={feature.id === featureId} className="assembly-dot assembly-dot-feature" style={{ left: point.x, top: point.y }} onClick={() => setFeatureId(feature.id)}><i /></button> })}
         {Object.entries(motorStates ?? {}).map(([partId, motor]) => { const point = overlay.points[partId]; if (!point?.visible) return null; return <span key={`motor-${partId}`} className={`assembly-motor-spin${motor.direction === 0 ? ' is-stopped' : motor.direction < 0 ? ' is-reverse' : ''}`} data-motor-direction={motor.direction} style={{ left: point.x, top: point.y, ['--motor-spin' as string]: `${(1.8 * 100 / Math.max(10, motor.pwm)).toFixed(2)}s` } as CSSProperties} role="img" aria-label={motor.direction === 0 ? 'Motor dừng · minh họa' : `Motor quay ${motor.direction > 0 ? 'thuận' : 'ngược'} · PWM ${motor.pwm}% · minh họa`}><b aria-hidden="true">{motor.direction < 0 ? '⟲' : '⟳'}</b><small>{motor.direction === 0 ? 'dừng' : `PWM ${motor.pwm}%`} · minh họa</small></span> })}{overlay.chips.map((chip) => <span key={chip.id} aria-hidden="true" className={`assembly-chip assembly-chip-${chip.signal}`} style={{ left: chip.x, top: chip.y }}>{chip.label}</span>)}
         {overlay.pin && <span aria-hidden="true" className="assembly-pin-marker" style={{ left: overlay.pin.x, top: overlay.pin.y }}>{overlay.pin.label}</span>}
@@ -339,8 +456,25 @@ export function AssemblyStage(props: Props) {
       {assets.loading > 0 && <p className="assembly-stage-loading" role="status">Đang tải {assets.loading} model…</p>}
     </div>
 
+    {wire.active && <GuidedAssemblyWireChooser pins={wirePins} grid={plan.grid} choose={chooseWire}/>}
     {failedParts.size > 0 && <p className="assembly-stage-warning" role="alert">Không tải được model của {[...failedParts].map((id) => { const part = sceneParts.find((entry) => entry.id === id); return part ? nameFor(part) : id }).join(', ')}. Mục này đang là khối thay thế và đầu dây của nó chỉ là minh họa.<button type="button" onClick={() => sceneRef.current?.retryFailed()}>Thử tải lại</button></p>}
 
+    {!wire.active && partDrag.canStart(sceneSelectedPartId) && <div className="assembly-move" role="group" aria-label="Di chuyển linh kiện trong 3D">
+      <button type="button" aria-pressed={placing} onClick={() => {
+        if (placing) { setPlacePartId(undefined); return }
+        sceneRef.current?.setPreset('top')
+        setPlacePartId(sceneSelectedPartId)
+      }}>{placing ? 'Hủy đặt' : 'Chọn vị trí trong 3D'}</button>
+      {placing && <><span>{partDrag.loose(sceneSelectedPartId) ? 'Bấm vị trí trống trên bàn hoặc dùng các nút mũi tên.' : 'Bấm lỗ trống hoặc dùng các nút mũi tên.'}</span>
+        <button type="button" aria-label={partDrag.loose(sceneSelectedPartId) ? 'Dịch trái 5 mm' : 'Dịch trái một cột'} onClick={() => partDrag.nudge(sceneSelectedPartId,-1,0)}>←</button>
+        <button type="button" aria-label={partDrag.loose(sceneSelectedPartId) ? 'Dịch phải 5 mm' : 'Dịch phải một cột'} onClick={() => partDrag.nudge(sceneSelectedPartId,1,0)}>→</button>
+        <button type="button" aria-label={partDrag.loose(sceneSelectedPartId) ? 'Dịch lên 5 mm' : 'Dịch lên một hàng'} onClick={() => partDrag.nudge(sceneSelectedPartId,0,-1)}>↑</button>
+        <button type="button" aria-label={partDrag.loose(sceneSelectedPartId) ? 'Dịch xuống 5 mm' : 'Dịch xuống một hàng'} onClick={() => partDrag.nudge(sceneSelectedPartId,0,1)}>↓</button>
+      </>}
+    </div>}
+    {props.v2MoveControls?.undo && <button type="button" className="assembly-v2-undo" onClick={() => {
+      partDrag.cancel(); setPlacePartId(undefined); props.v2MoveControls?.undo?.()
+    }}>Hoàn tác thay đổi mạch 3D</button>}
     {movable && !layoutReadOnly && <div className="assembly-move" role="group" aria-label={`Di chuyển ${selectedPart ? nameFor(selectedPart) : ''}`}>
       <strong>Di chuyển</strong>
       <button type="button" aria-label="Sang trái một lỗ" onClick={() => nudge(-1, 0)}>←</button>

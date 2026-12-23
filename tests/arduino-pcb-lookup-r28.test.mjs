@@ -15,11 +15,14 @@ test('R28 supplies every approved PCB row without creating a physical target', a
     const { loadBoardCatalogModel } = await vite.ssrLoadModule('/src/lib/boardCatalogModels.ts')
     const { boardInspectionFeatures } = await vite.ssrLoadModule('/src/lib/boardInspection.ts')
     const { getAdditionalSourcePadLookup, withSourceBoardInspection } = await vite.ssrLoadModule('/src/lib/sourceBoardInspection.ts')
+    const { withArduinoPcbLookupR28 } = await vite.ssrLoadModule('/src/lib/arduinoPcbLookupR28.ts')
+    const lockedR28 = JSON.parse(readFileSync('src/data/arduinoPcbLookupR28.json'))
     const { approvedArduinoBoardModels } = await vite.ssrLoadModule('/src/data/approvedArduinoBoardModels.ts')
-    let rows = 0, padRows = 0, dnp = 0
+    let rows = 0, padRows = 0, dnp = 0, literalR28Dnp = 0
     for (const target of proposal.targets) {
       const manifest = await loadBoardCatalogModel(target.boardId)
       const baseline = await withSourceBoardInspection(approvedArduinoBoardModels.find(model => model.id === target.boardId))
+      literalR28Dnp += withArduinoPcbLookupR28(baseline, lockedR28).features.filter(feature => feature.id.startsWith('cad-source-pcb-') && feature.name.endsWith('(DNP)')).length
       const actual = boardInspectionFeatures(manifest, [])
       const added = actual.filter(item => item.id.startsWith('cad-source-pcb-'))
       assert.equal(added.length, target.items.length, manifest.id)
@@ -46,6 +49,9 @@ test('R28 supplies every approved PCB row without creating a physical target', a
         dnp += Number(feature.name.endsWith('(DNP)'))
       }
     }
-    assert.deepEqual({ rows, padRows, dnp }, { rows: 97, padRows: 125, dnp: 2 })
+    // The immutable R28 projection still has two literal DNP values. Approved
+    // R36 adds assembly-variant status in the current catalog, without changing pad rows.
+    assert.equal(literalR28Dnp, 2)
+    assert.deepEqual({ rows, padRows, dnp }, { rows: 97, padRows: 125, dnp: 23 })
   } finally { await vite.close() }
 })

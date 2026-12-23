@@ -21,6 +21,25 @@ before(async () => {
 after(() => vite?.close())
 const load = name => vite.ssrLoadModule('/src/lib/' + name + '.ts')
 
+const sharedCatalogPath = 'src/data/remaining-catalog-board-assets.json'
+function assertApprovedBoardAsset(asset, boardId) {
+  const live = readFileSync(asset.path)
+  if (asset.path !== sharedCatalogPath) {
+    assert.equal(hash(live), asset.sha256, asset.path)
+    return
+  }
+  // A7/A9 approved an older shared catalog's exact bytes. Later boards can be
+  // updated without re-approving STM32, but each covered STM32 entry must match
+  // that immutable archive in full (not just a count or a few role pins).
+  const source = readFileSync(new URL('./a7-a9-approved-board-assets.json', import.meta.url))
+  assert.equal(hash(source), asset.sha256, 'approved A7/A9 catalog bytes')
+  if (asset.entry !== undefined) assert.equal(asset.entry, boardId)
+  const approvedEntry = JSON.parse(source).filter(entry => entry.id === boardId)
+  const liveEntry = JSON.parse(live).filter(entry => entry.id === boardId)
+  assert.equal(approvedEntry.length, 1, 'one approved catalog entry for ' + boardId)
+  assert.deepEqual(liveEntry, approvedEntry, 'active catalog drift for ' + boardId)
+}
+
 test('A9 locks the proposal and keeps the two STM32 register maps distinct', async () => {
   assert.equal(hash(proposalBytes), expectedSha)
   const { readA9Proposal, platformForA9 } = await import('../scripts/a9-stm32-profile.mjs')
@@ -68,7 +87,7 @@ for (const board of proposal.boards) {
     const view = freestylePresentation(boardId, pinMap, doc)
     const { boardEvidence, pins: expectedPins } = board
     for (const asset of [boardEvidence.model, boardEvidence.optimizedModel, boardEvidence.topView, boardEvidence.padSource].filter(Boolean)) {
-      assert.equal(hash(readFileSync(asset.path)), asset.sha256)
+      assertApprovedBoardAsset(asset, board.id)
     }
     assert.equal(view.topView.image, '/' + boardEvidence.topView.path.replace(/^public\//, ''))
     const pins = await getBoardHeaderPins(boardId)

@@ -104,7 +104,7 @@ export default function GuidePanel({ pathname, initialQuestion = '', questionRev
     }}
   >
     <header className="guide-header">
-      <div><h2 id={heading}>Mở — bạn đồng hành học điện tử</h2><p id={description}>Hướng dẫn, tra cứu và hỏi AI</p></div>
+      <div><h2 id={heading}>Mở — bạn đồng hành học điện tử</h2><p id={description}>Hướng dẫn · Tra cứu · AI</p></div>
       <button type="button" className="guide-close" aria-label="Thu gọn Mở" onClick={onClose}>×</button>
     </header>
     {visible && <MascotAvatar mood={mood} motion={motion} />}
@@ -116,15 +116,11 @@ export default function GuidePanel({ pathname, initialQuestion = '', questionRev
     </div>
     <div className="guide-body">
       {tab === 'guide' && <section aria-label="Hướng dẫn trang hiện tại">
-        <h3>{route.title}</h3><p>Mình là Mở. Cùng làm từng bước nhé!</p>
-        <ol className="guide-steps">{route.steps.map(step => <li key={step}>{step}</li>)}</ol>
+        <h3>{route.title}</h3>
+        {route.steps.length > 0 && <p><strong>Bước đầu:</strong> {route.steps[0]}</p>}
+        {route.steps.length > 1 && <details key={pathname}><summary>Các bước tiếp theo</summary><ol className="guide-steps" start={2}>{route.steps.slice(1).map(step => <li key={step}>{step}</li>)}</ol></details>}
         {tour && <button type="button" className="guide-primary" onClick={() => { onStartTour(); requestTour(tour) }}>Xem từng bước trên trang</button>}
         <Link className="guide-text-link" to={link(route.href)} onClick={onClose}>Mở khu vực thực hành</Link>
-        <div className="guide-try">
-          <strong>Đang băn khoăn?</strong>
-          <p>Thử hỏi “Vì sao LED cần điện trở?” hoặc xem mục Đang làm để đọc trạng thái ứng dụng.</p>
-          <button type="button" onClick={() => changeTab('ask')}>Hỏi Mở một câu</button>
-        </div>
       </section>}
       {tab === 'ask' && <section aria-label="Hỏi kiến thức điện tử">
         <form className="guide-question" onSubmit={ask}>
@@ -173,7 +169,7 @@ export default function GuidePanel({ pathname, initialQuestion = '', questionRev
         {snapshot?.issues?.length
           ? <p className="guide-context-limit">Đây là thông báo hiện tại của ứng dụng, chưa phải kết luận về mạch thật. Sửa từng vấn đề rồi quan sát lại.</p>
           : null}
-        <p className="guide-context-limit">Mở đọc board, linh kiện, một phần các đường nối và trạng thái mô phỏng được trang chia sẻ. Mở không tự chạy code hay sửa mạch.</p>
+        <p className="guide-context-limit">Mở đọc ngữ cảnh đã chia sẻ, không tự chạy code hay sửa mạch.</p>
         <button type="button" onClick={() => changeTab('ask')}>Hỏi thêm về khái niệm</button>
       </section>}
       {aiVisited && <div hidden={tab !== 'ai'}><GuideAiChat snapshot={snapshot} sourceLink={sourceLink} onLocal={text => {

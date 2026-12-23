@@ -1,0 +1,310 @@
+{
+  "id": "MM-UNO-R4-ASSEMBLY-VARIANT-DNP-R36",
+  "revision": "R36",
+  "date": "2026-12-08",
+  "scope": "Local source-backed assembly status in the existing R28 inspection list for Uno R4 Minima ABX00080 and Uno R4 WiFi ABX00087.",
+  "capabilities": [
+    "CAT-02",
+    "WRK-07"
+  ],
+  "sources": [
+    "https://docs.arduino.cc/hardware/uno-r4-minima/",
+    "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+    "https://www.altium.com/documentation/altium-designer/variants-in-design"
+  ],
+  "lockedAudit": {
+    "path": ".tmp/agent-checks/uno-r4-population-source/r28-uno-r4-population-audit.json",
+    "sha256": "7D8CFD7F6A104D13F723C06484F1C690CC2B5AACED0A7D969ED8B3D277D6A44D"
+  },
+  "lockedLookup": {
+    "path": "src/data/arduinoPcbLookupR28.json",
+    "sha256": "8C52A855179EB69EA93ED9848C304619624B37B011E554CAD47AA92BD73D0BFF"
+  },
+  "assemblyMeaning": "DNP for the named release variant. Each entry has Kind=1 in the matching variant, is absent from its assembly BOM, and has copper and paste flashes at the pad positions in the released Gerbers. PCB design files may retain lands for an unfitted item.",
+  "display": "Use the established DNP label and identify the exact Arduino assembly SKU in the explanatory line. Keep the existing list and literal pad/net lookup. Preserve all feature IDs, model, footprint, pad data, connection rules, pin IDs, board revision, drafts and historical R28 data.",
+  "scopeLimits": [
+    "No CAD creation, surface marker, camera focus, new pads, net assignment, firmware or runtime change. No Nano ESP32 changes. No assumption about a physically inspected unit or assembly variation outside these two packages.",
+    "Comparison concerns a published design and manufacturing package, not measurements of a physical assembly.",
+    "All 23 positions have copper and paste CAD data. The generic paste output is layout/manufacturing data, not a fitted component list for the assembly SKU.",
+    "The source BOM has a blank Fitted column for listed components. Matching named assembly variants, an explicit DNP control per SKU, and fitted Kind=0 controls establish the local interpretation of Kind=1."
+  ],
+  "acceptance": [
+    "The Minima assembly lists exactly 10 DNP entries and WiFi lists exactly 13 by the specified existing feature IDs. Both earlier literal DNP entries are included.",
+    "BOM-listed controls are excluded. All 97 inspection items and 125 original ordered pad/net rows remain available, including the Nano ESP32 list.",
+    "Catalog 2D/3D and Bench 2D/3D display the SKU-specific DNP reason on selection and omit any surface hit or zoom action for these rows. No changes to wires, saved drafts or simulation."
+  ],
+  "targets": [
+    {
+      "sku": "ABX00080",
+      "boardId": "arduino-uno-r4-minima",
+      "sourceFiles": [
+        {
+          "path": ".tmp/catalog-arduino-source/uno-r4-minima-cad.zip",
+          "sha256": "37D7BCAB7A6048619ABDECEE6D41582B825C3A1D045BB26821C1E36DCBD9CE26"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00080-Bill of Materials-UNO_R4_MINIMA(ABX00080).csv",
+          "sha256": "EA059631D2490C3780C0B29D1DBFB6149F472AE4E8C88768F108755F9F6E7EC4"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00080.PrjPcb",
+          "sha256": "B4CFEDA059D42E8DFCD2BEC64C14B0B1C0BF8A8E4B9F8E7D5B111470DE0F2A51"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00080-PCB.PcbDoc",
+          "sha256": "1CC9337CF9FE0DEE0B1498AFA3D76AE33742E00A2A7D698DCF01A8B261011D7F"
+        },
+        {
+          "path": ".tmp/approved-catalog/ABX00080.kicad_pcb",
+          "sha256": "69686E1C53D8B0035BB6723113A30BBB084007C8B16C25A1E92710946923088E"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00080-PCB.GTP",
+          "sha256": "3802B98101A16FC4600741F539DDA69B25B071EA85DA7E502FC3378BAD69E297"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00080-PCB.GTL",
+          "sha256": "7F68CF2C30439D506A024E292A75EB0FB5D25DDBD400F716C6436C244009A131"
+        }
+      ],
+      "sourceControls": {
+        "offset": [
+          -114.2111,
+          131.6736
+        ],
+        "controlPadCount": 14,
+        "fittedVariantControl": "R4"
+      },
+      "entries": [
+        {
+          "reference": "R1",
+          "sourceValue": "CR0603AFX-5101EAS",
+          "featureId": "cad-source-pcb-r1",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "JXYBKFFT",
+          "padCount": 2
+        },
+        {
+          "reference": "C1",
+          "sourceValue": "C0402C150J5GACTU",
+          "featureId": "cad-source-pcb-c1",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "KRYKLNGP",
+          "padCount": 2
+        },
+        {
+          "reference": "C3",
+          "sourceValue": "C0402C150J5GACTU",
+          "featureId": "cad-source-pcb-c3",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "MNVUUCEZ",
+          "padCount": 2
+        },
+        {
+          "reference": "C22",
+          "sourceValue": "GRM155R71H102KA01D",
+          "featureId": "cad-source-pcb-c22",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "ONGARBOT",
+          "padCount": 2
+        },
+        {
+          "reference": "C2",
+          "sourceValue": "DNP",
+          "featureId": "cad-source-pcb-c2",
+          "priorLiteralDnp": true,
+          "sourceVariantId": "WRXNDJOW",
+          "padCount": 2
+        },
+        {
+          "reference": "C23",
+          "sourceValue": "CC0402JRNPO9BN101",
+          "featureId": "cad-source-pcb-c23",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "AMLIDKNX",
+          "padCount": 2
+        },
+        {
+          "reference": "Y1",
+          "sourceValue": "FTX16.000M12SM3S-30/30",
+          "featureId": "cad-source-pcb-y1",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "QZLFGKDP",
+          "padCount": 4
+        },
+        {
+          "reference": "R2",
+          "sourceValue": "CR0603AFX-5101EAS",
+          "featureId": "cad-source-pcb-r2",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "BXAXWBRV",
+          "padCount": 2
+        },
+        {
+          "reference": "R12",
+          "sourceValue": "CRCW04020000Z0EDC",
+          "featureId": "cad-source-pcb-r12",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "KPSWQYMD",
+          "padCount": 2
+        },
+        {
+          "reference": "R19",
+          "sourceValue": "AC0402FR-07249KL",
+          "featureId": "cad-source-pcb-r19",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "YLVZAHJD",
+          "padCount": 2
+        }
+      ]
+    },
+    {
+      "sku": "ABX00087",
+      "boardId": "arduino-uno-r4-wifi",
+      "sourceFiles": [
+        {
+          "path": ".tmp/catalog-arduino-source/uno-r4-wifi-cad.zip",
+          "sha256": "F1CBF8FF9C6B469B43ABDB42467F4938EBC089BE70A7E387869801806AC2DF21"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00087-Bill of Materials-UNO R4 WiFi(ABX00087).csv",
+          "sha256": "71969C8D1E02BC6305BED4D5E7057BE872BB03A4B631B4E0DDED6B0ADC486380"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00087.PrjPcb",
+          "sha256": "DF7D54FC37C93F9932A653DF33B10EB6B075A0944411595EA5E70191EF0B1FE8"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00087-PCB.PcbDoc",
+          "sha256": "719D59A891BE3C5FC29B287C7B3F4187852B84C3CEC300FB8BDEFE4C14263DA9"
+        },
+        {
+          "path": ".tmp/approved-catalog/ABX00087.kicad_pcb",
+          "sha256": "ED292BA7EBB017DE0FFC12CBB0C9CC1A718B863D4F26C6D02EDB24E8C080BA97"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00087-PCB.GTP",
+          "sha256": "B4047911F57A16094037FB6AE837299BA6EC43EE5C70DA25A1333FAED91773B1"
+        },
+        {
+          "path": ".tmp\\agent-checks\\uno-r4-population-source\\ABX00087-PCB.GTL",
+          "sha256": "A8162017091790EBAE209442E5CDBFE9C0EF3147FB055609E8D04674B93A7EF1"
+        }
+      ],
+      "sourceControls": {
+        "offset": [
+          -114.211,
+          131.6736
+        ],
+        "controlPadCount": 16,
+        "fittedVariantControl": "R6"
+      },
+      "entries": [
+        {
+          "reference": "R5",
+          "sourceValue": "RC0402FR-075K1L",
+          "featureId": "cad-source-pcb-r5",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "BXAXWBRV",
+          "padCount": 2
+        },
+        {
+          "reference": "C1",
+          "sourceValue": "DNP",
+          "featureId": "cad-source-pcb-c1",
+          "priorLiteralDnp": true,
+          "sourceVariantId": "WRXNDJOW",
+          "padCount": 2
+        },
+        {
+          "reference": "R4",
+          "sourceValue": "RC0402FR-075K1L",
+          "featureId": "cad-source-pcb-r4",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "JXYBKFFT",
+          "padCount": 2
+        },
+        {
+          "reference": "R55",
+          "sourceValue": "CRCW04020000Z0EDC",
+          "featureId": "cad-source-pcb-r55",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "DRBATHIP",
+          "padCount": 2
+        },
+        {
+          "reference": "C22",
+          "sourceValue": "GRM155R71H102KA01D",
+          "featureId": "cad-source-pcb-c22",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "YCFPQWUA",
+          "padCount": 2
+        },
+        {
+          "reference": "R56",
+          "sourceValue": "CRCW0402100KFKEDC",
+          "featureId": "cad-source-pcb-r56",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "ACKQATFR",
+          "padCount": 2
+        },
+        {
+          "reference": "R8",
+          "sourceValue": "RC0402FR-075K1L",
+          "featureId": "cad-source-pcb-r8",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "CDFJSZNP",
+          "padCount": 2
+        },
+        {
+          "reference": "R21",
+          "sourceValue": "CRCW04020000Z0EDC",
+          "featureId": "cad-source-pcb-r21",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "GYNSYQIO",
+          "padCount": 2
+        },
+        {
+          "reference": "R37",
+          "sourceValue": "CRCW04020000Z0EDC",
+          "featureId": "cad-source-pcb-r37",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "FTJXIONH",
+          "padCount": 2
+        },
+        {
+          "reference": "R41",
+          "sourceValue": "AC0402FR-07249KL",
+          "featureId": "cad-source-pcb-r41",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "RTCIMFKX",
+          "padCount": 2
+        },
+        {
+          "reference": "C23",
+          "sourceValue": "CC0402JRNPO9BN101",
+          "featureId": "cad-source-pcb-c23",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "PXBGVDWU",
+          "padCount": 2
+        },
+        {
+          "reference": "R53",
+          "sourceValue": "CRCW04020000Z0EDC",
+          "featureId": "cad-source-pcb-r53",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "GLHGEEDA",
+          "padCount": 2
+        },
+        {
+          "reference": "R54",
+          "sourceValue": "CRCW04020000Z0EDC",
+          "featureId": "cad-source-pcb-r54",
+          "priorLiteralDnp": false,
+          "sourceVariantId": "LTVVSBJB",
+          "padCount": 2
+        }
+      ]
+    }
+  ]
+}

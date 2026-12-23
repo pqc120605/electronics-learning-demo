@@ -24,7 +24,7 @@ test('public guests load the workbench without requesting local tools or Supabas
   expect(requested.filter(path => /mascot-concept.*\.(?:webp|png)/.test(path))).toEqual([])
 })
 
-test('mobile help does not cover the workbench and the launcher compacts on scroll', async ({ page }) => {
+test('mobile help invitation stays in flow and the docked launcher stays reachable after scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/app/lab?lesson=blink&guided=1&board=arduino-nano-classic')
   const invitation = page.getByRole('complementary', { name: 'Hướng dẫn cho người mới' })
@@ -37,7 +37,22 @@ test('mobile help does not cover the workbench and the launcher compacts on scro
   const launcher = page.getByRole('button', { name: 'Hỏi Mở', exact: true })
   await expect(launcher).toBeVisible()
   await page.getByRole('link', { name: 'Mở bàn lắp mạch', exact: true }).click()
-  await expect.poll(async () => Math.round((await launcher.boundingBox()).width)).toBe(48)
+  await expect.poll(() => page.evaluate(() => Math.max(
+    window.scrollY, document.querySelector('[data-scroll-root]')?.scrollTop ?? 0,
+  ))).toBeGreaterThan(160)
+  await expect.poll(() => launcher.evaluate(node => {
+    const r = node.getBoundingClientRect()
+    return [Math.round(r.width), Math.round(r.height)]
+  })).toEqual([40, 40])
+  const headerHits = await page.locator('.site-header').evaluate(header => {
+    const controls = [...header.querySelectorAll('a, button, summary')].filter(node => node.checkVisibility())
+    controls.push(document.querySelector('.guide-launcher'))
+    return controls.filter(node => {
+      const r = node.getBoundingClientRect()
+      return !node.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+    }).map(node => node.getAttribute('aria-label') ?? node.textContent.trim())
+  })
+  expect(headerHits).toEqual([])
   await launcher.click()
   await expect(page.getByRole('dialog', { name: 'Mở — bạn đồng hành học điện tử' })).toBeVisible()
 })

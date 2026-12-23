@@ -9,8 +9,30 @@ import { calculateLedResistor } from '../../lib/electronicsCalculators'
 import { boardPinMatchesAnchor, type BoardDiagramPresentation } from '../../lib/boardTopView'
 import { boardPartPins } from '../../lib/boardCircuitPins'
 import { mandatoryOpenPinReason } from '../../lib/mandatoryOpenContactsR29'
+import { useInspectionPointerMotion } from '../../lib/useInspectionPointerMotion'
 
 const BoardTopInspector = lazy(() => import('../board/BoardTopInspector'))
+
+// A preview must never change focus, the selected terminal or a pending wire.
+// Use actual motion so scrolling a focused list under the mouse doesn't pick a neighbour.
+export function useInspectionListHover(items: readonly unknown[]) {
+  const pointerMotion = useInspectionPointerMotion()
+  const [preview, setPreview] = useState<{ items: readonly unknown[]; id: string }>()
+  const clear = () => setPreview(undefined)
+  return {
+    id: preview?.items === items ? preview.id : undefined,
+    clear,
+    handlers: (id: string) => ({
+      onPointerMoveCapture(event: React.PointerEvent<HTMLButtonElement>) {
+        if (event.pointerType === 'touch' || event.buttons || !pointerMotion.current?.moved) return
+        if (preview?.items !== items || preview.id !== id) setPreview({ items, id })
+      },
+      onPointerLeave: clear,
+      onPointerCancelCapture: clear,
+      onClickCapture: clear,
+    }),
+  }
+}
 
 const pinRoles: Record<ComponentPin['electricalType'], string> = {
   input: 'Tín hiệu vào', output: 'Tín hiệu ra', bidirectional: 'Tín hiệu hai chiều',

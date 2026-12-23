@@ -16,7 +16,7 @@ test('any missing/changed CAD, schematic, sourceGLB, R19data, R22config/dataset 
  const targets=[...proposal.evidence.map(f=>f.path),proposalPath,'src/data/esp32CloneSourceCaveatR22.json','assets/boards/esp32-devkit-v1-30pin/README.md','docs/software/evidence/2026-12-01-clone-readme-r22-append.md','docs/software/evidence/2026-12-01-clone-cp2102-power-source-research.json']
  for(const target of targets)for(const mutation of ['missing','changed'])assert.throws(()=>checkEsp32CloneSourceR22(root,p=>{
   const relative=path.relative(root,p).replaceAll('\\','/')
-  if(relative===target){if(mutation==='missing')throw Error('missing');return Buffer.concat([fs.readFileSync(p),Buffer.from('changed')])}return fs.readFileSync(p)
+  if(relative===target){if(mutation==='missing')throw Error('missing');return Buffer.concat([fs.existsSync(p) ? fs.readFileSync(p) : Buffer.alloc(0),Buffer.from('changed')])}return fs.readFileSync(p)
  }),/source|SHA|hash|missing|documentation|JSON/i,target+mutation)
 })
 test('build source verification remains valid when historical temporary research artifacts are absent',async()=>{

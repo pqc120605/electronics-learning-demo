@@ -1,11 +1,11 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import {
   prepareGuideAi, readGuideAiStatus, requestGuideAi, sendGuideAiFeedback, type GuideAiFeedback, type GuideAiStatus, type GuideAiTurn,
 } from '../../lib/guideAi'
 import type { GuideSnapshot, GuideSource } from '../../lib/guideKnowledge'
 import { selfHostedOAuthEnabled } from '../../lib/selfHostedAuth'
 
-type Turn = GuideAiTurn & { model: string; sources: GuideSource[]; followUps: string[]; feedback?: GuideAiFeedback; vote?: boolean }
+type Turn = GuideAiTurn & { contextScope: string | null; model: string; sources: GuideSource[]; followUps: string[]; feedback?: GuideAiFeedback; vote?: boolean }
 type Props = {
   snapshot?: GuideSnapshot
   sourceLink: (href: string, label: string) => ReactNode
@@ -25,11 +25,15 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
   const [status, setStatus] = useState<GuideAiStatus>()
   const [check, setCheck] = useState(0)
   const [question, setQuestion] = useState('')
-  const [contextAllowed, setContextAllowed] = useState(false)
+  // Consent belongs to the actual workbench/lesson and the structure being shared.
+  const scope = JSON.stringify([snapshot?.owner, snapshot?.board, snapshot?.lesson, snapshot?.circuit, snapshot?.part, snapshot?.beginner])
+  const [consentedScope, setConsentedScope] = useState<string | null>(null)
+  const contextAllowed = consentedScope === scope
   const [turns, setTurns] = useState<Turn[]>([])
   const [pending, setPending] = useState(false)
   const [notice, setNotice] = useState('')
   const requestRef = useRef<AbortController | null>(null)
+  const requestContextScope = useRef<string | null>(null)
   const latestTurn = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -40,7 +44,17 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
     return () => controller.abort()
   }, [check])
   useEffect(() => () => requestRef.current?.abort(), [])
-  useEffect(() => { setContextAllowed(false) }, [snapshot?.board?.id, snapshot?.lesson, snapshot?.owner])
+  useLayoutEffect(() => {
+    setConsentedScope(current => current === scope ? current : null)
+    const request = requestRef.current
+    if (request && requestContextScope.current !== null && requestContextScope.current !== scope) {
+      request.abort()
+      requestRef.current = null
+      requestContextScope.current = null
+      setPending(false)
+      setNotice('Đã dừng câu hỏi về mạch cũ vì ngữ cảnh thay đổi.')
+    }
+  }, [scope])
   useEffect(() => {
     if (turns.length) latestTurn.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [turns])
@@ -49,7 +63,10 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
     event.preventDefault()
     const text = question.trim()
     if (!text || requestRef.current || status?.state !== 'ready') return
-    const data = prepareGuideAi(text, turns.map(turn => turn.question), contextAllowed ? snapshot : undefined, status.provider)
+    const activeContextScope = contextAllowed ? scope : null
+    // Keep old messages visible, but don't reuse their scope in retrieval or outbound history.
+    const reusableTurns = turns.filter(turn => turn.contextScope === null || turn.contextScope === activeContextScope)
+    const data = prepareGuideAi(text, reusableTurns.map(turn => turn.question), contextAllowed ? snapshot : undefined, status.provider)
     if (data.kind === 'unknown') {
       setNotice(data.message)
       return
@@ -58,8 +75,9 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
     setNotice('')
     const controller = new AbortController()
     requestRef.current = controller
+    requestContextScope.current = activeContextScope
     try {
-      const reply = await requestGuideAi(text, data.evidence, turns, AbortSignal.any([controller.signal, AbortSignal.timeout(status.provider === 'ollama' ? 65_000 : 58_000)]))
+      const reply = await requestGuideAi(text, data.evidence, reusableTurns, AbortSignal.any([controller.signal, AbortSignal.timeout(status.provider === 'ollama' ? 65_000 : 58_000)]))
       if (controller.signal.aborted) return
       if (reply.status === 'insufficient') {
         setNotice('AI chưa có đủ nguồn để trả lời câu này. Có thể tra hồ sơ hoặc nêu rõ tên linh kiện, board và bài đang làm.')
@@ -67,7 +85,7 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
       }
       const sources = data.evidence.filter(source => reply.sourceIds.includes(source.id)).flatMap(source => source.sources)
       setTurns(current => [...current, {
-        question: text, model: reply.model, answer: reply.answer, followUps: reply.followUps ?? [], feedback: reply.feedback,
+        question: text, contextScope: activeContextScope, model: reply.model, answer: reply.answer, followUps: reply.followUps ?? [], feedback: reply.feedback,
         sources: sources.filter((source, index) => sources.findIndex(other => other.href === source.href) === index),
       }].slice(-6))
       setQuestion('')
@@ -79,6 +97,7 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
     } finally {
       if (requestRef.current === controller) {
         requestRef.current = null
+        requestContextScope.current = null
         setPending(false)
       }
     }
@@ -87,6 +106,7 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
   function cancel() {
     requestRef.current?.abort()
     requestRef.current = null
+    requestContextScope.current = null
     setPending(false)
     setNotice('Đã dừng lượt trả lời.')
   }
@@ -134,7 +154,7 @@ export function GuideAiChat({ snapshot, sourceLink, onLocal }: Props) {
       <textarea id={id} value={question} rows={2} maxLength={400} onChange={event => setQuestion(event.target.value)} placeholder="Ví dụ: Vì sao LED cần điện trở?" />
       {snapshot && <label className="guide-ai-context">
         <input type="checkbox" checked={contextAllowed} disabled={pending} onChange={event => {
-          setContextAllowed(event.target.checked)
+          setConsentedScope(event.target.checked ? scope : null)
           setTurns([])
           setNotice('')
         }} /> Dùng ngữ cảnh bài đang mở

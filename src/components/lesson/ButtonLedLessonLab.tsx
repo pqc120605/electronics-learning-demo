@@ -72,6 +72,7 @@ import {lessonBoardPresentation} from '../../lib/lessonBoardPresentation'
 export function ButtonLedLessonLab({ preflight, boardId, boardNotice, boardOptions, onBoardChange, position, total, stage, previous, next, progress, routeFor }: Props) {
   const { lesson, target } = preflight
   const [doc, setDoc] = useState(() => getLessonCircuitDoc('button-led')!)
+  const [lastMove,setLastMove] = useState<{before:typeof doc;after:typeof doc}>()
   const [code, setCode] = useState(() => sampleCode(target))
   const [pressed, setPressed] = useState(false)
   const [run, setRun] = useState<ButtonLedTraceContext | null>(() => ({ doc, code, pressed, boardId }))
@@ -278,6 +279,10 @@ export function ButtonLedLessonLab({ preflight, boardId, boardNotice, boardOptio
         <div className="button-lab-view-switch" role="group" aria-label="Chọn hình chiếu mạch">
           {stageViews.map(([id, label]) => <button key={id} type="button" aria-pressed={view === id} disabled={id === 'assembly' && Boolean(boardNotice)} onClick={() => chooseView(id)}>{label}</button>)}
         </div>
+        {lastMove?.after === doc && <button type="button" className="button-lab-text-button" onClick={() => {
+          setDoc(lastMove.before); setLastMove(undefined); invalidateRun()
+          setNotice({message:'Đã hoàn tác di chuyển.',error:false})
+        }}>Hoàn tác di chuyển</button>}
         <button type="button" className="button-lab-text-button" onClick={resetCircuit}>Khôi phục mạch</button>
       </div>
       <div className="button-lab-stage-scroll" tabIndex={0} aria-label="Vùng mạch cuộn được">
@@ -287,6 +292,12 @@ export function ButtonLedLessonLab({ preflight, boardId, boardNotice, boardOptio
             selectedWireIds={selectedWireId ? new Set([selectedWireId]) : selectedNet?.wireIds}>
             <BreadboardEditor presentation={lessonBoardPresentation(target,'button-led')} key={editorVersion} doc={doc} selectedWireId={selectedWireId} pendingEndpoint={null} activeWireIds={activeWireIds}
               onSelectEndpoint={selectEndpoint} onSelectPart={selectPart} onSelectWire={id => selectConnection('wire', id)}
+              onDropParts={(next,ids) => {
+                if (!updateCircuit({doc:next,issues:[]})) return false
+                setLastMove({before:doc,after:next})
+                selectPart(ids[0])
+                return true
+              }}
               onCommitWire={commitWire} onEditWireEndpoint={changeWireEndpoint}
               onSetWireRole={(id, role) => updateCircuit(setWireRole(doc, id, role))}
               onRemoveWire={id => updateCircuit(removeWire(doc, id))} notice={notice?.message}

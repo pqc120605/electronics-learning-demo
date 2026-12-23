@@ -14,6 +14,10 @@ import { holeToMm, parseHole } from './breadboardGrid'
 import type { AssemblyMount, CircuitConnection, CircuitPart } from '../types/circuitTopology'
 import { createNetIndex } from './circuitNets'
 import { breadboardPartRotation } from './mountResolve'
+import { guidedEsp32AssemblyPins } from './guidedEsp32V5Pins'
+import { guidedBoardPinScope } from './guidedBoardPinScope'
+import { BENCH_MM, validBenchPosition, type BenchPositionMm } from './benchPlacement'
+import type { MoveResult } from './breadboardMove'
 
 const assemblyKitModels = new Map(approvedRemainingParts.flatMap(part => {
   const profile = getKitPartProfile(part.catalogId)
@@ -85,7 +89,7 @@ export type Callout = { id: string; x: number; y: number; corner: CalloutCorner 
 type Part = CircuitPart
 type BoardAnchors = { boundsMm: Bounds; topYMm?: number; pins: Record<string, number[]> }
 
-export const BENCH_MM = { width: 280, depth: 190 }
+export { BENCH_MM } from './benchPlacement'
 export const boardPinAnchors = anchorsJson as unknown as Record<string, BoardAnchors>
 
 const BOARD_GAP_MM = 12
@@ -438,6 +442,37 @@ export function assemblyHolePoint(id: string, grid?: PlacedGrid): Vec3 | undefin
   return local ? [grid.originX+local[0],local[1],grid.originZ+local[2]] : undefined
 }
 
+/** Moves only loose objects on this virtual tabletop. No board, breadboard,
+ * mounted lead, pin identity or topology is ever rewritten here. */
+export function moveAssemblyBenchParts(doc: CircuitDocV2, plan: AssemblyPlan, ids: readonly string[], dx: number, dz: number): MoveResult {
+  if (![dx,dz].every(Number.isFinite) || !ids.length) return { doc,error:'Vị trí trên bàn không hợp lệ.' }
+  const requested = new Set(ids)
+  const placements = new Map(plan.placements.map(item=>[item.partId,item]))
+  const movable = doc.parts.filter(part=>requested.has(part.id))
+  if (movable.length!==requested.size || movable.some(part=>part.mount.kind!=='bench' || part.type==='board' || part.type==='breadboard'))
+    return { doc,error:'Không thể di chuyển chung linh kiện rời với board hoặc linh kiện đang cắm.' }
+  if (!dx && !dz) return { doc }
+  const stationary = plan.placements.filter(p=>!requested.has(p.partId)).map(footprintBox)
+  const nextPositions = new Map<string,BenchPositionMm>()
+  const edge = .8
+  for (const part of movable) {
+    const pose = placements.get(part.id)
+    if (!pose || pose.mount!=='bench' || !pose.assetUrl || pose.kind==='fallback-box') return { doc,error:'Linh kiện chưa có phần thân 3D phù hợp để di chuyển.' }
+    const x=pose.positionMm[0]+dx, z=pose.positionMm[2]+dz
+    const box = footprintBox({ ...pose,positionMm:[x,pose.positionMm[1],z] })
+    if (!validBenchPosition({x,z}) || box.minX < -BENCH_MM.width/2+edge || box.maxX > BENCH_MM.width/2-edge
+      || box.minZ < -BENCH_MM.depth/2+edge || box.maxZ > BENCH_MM.depth/2-edge)
+      return { doc,error:'Chọn vị trí đủ chỗ bên trong mặt bàn 3D.' }
+    if (stationary.some(b=>box.minX < b.maxX+edge && box.maxX > b.minX-edge && box.minZ < b.maxZ+edge && box.maxZ > b.minZ-edge))
+      return { doc,error:'Vị trí này trùng với board hoặc linh kiện khác. Chọn vùng trống trên bàn.' }
+    nextPositions.set(part.id,{x,z})
+  }
+  return { doc:{...doc,parts:doc.parts.map(part=>{
+    const positionMm=nextPositions.get(part.id)
+    return part.mount.kind==='bench' && positionMm ? {...part,mount:{...part.mount,positionMm}} : part
+  })} }
+}
+
 /** Projects CircuitDocV2 wires to the existing assembly. Exact hole IDs are kept; unresolved geometry is omitted, never guessed. */
 export function getAssemblyPlanV2(doc: CircuitDocV2, options: AssemblyOptions): AssemblyPlan {
   const spec = doc.breadboards[0]?.spec
@@ -447,7 +482,8 @@ export function getAssemblyPlanV2(doc: CircuitDocV2, options: AssemblyOptions): 
       ? { kind: 'breadboard', column: part.mount.col - 1, row: part.mount.row, rotation, partRotation: rotation }
       : part.type === 'board' || part.type === 'breadboard'
         ? undefined
-        : { kind: 'bench', x: part.mount.lane === 'left' ? -90 : part.mount.lane === 'right' ? 90 : 0, z: part.mount.lane === 'bottom' ? 82 + part.mount.order * 18 : part.mount.order * 18 }
+        : { kind: 'bench', x: part.mount.positionMm?.x ?? (part.mount.lane === 'left' ? -90 : part.mount.lane === 'right' ? 90 : 0),
+          z: part.mount.positionMm?.z ?? (part.mount.lane === 'bottom' ? 82 + part.mount.order * 18 : part.mount.order * 18) }
     const value = part.value?.label ?? (part.value?.ohm !== undefined ? `${part.value.ohm} Ω` : part.value?.farad !== undefined ? `${part.value.farad} F` : undefined)
     return { id: part.id, type: part.type, x: index * 10, y: 50, rotation, ...(value ? { value } : {}), ...(mount ? { assembly: mount } : {}) }
   })
@@ -458,6 +494,39 @@ export function getAssemblyPlanV2(doc: CircuitDocV2, options: AssemblyOptions): 
     parts.push({ id:'bb1', type:'breadboard', x:0, y:0, rotation:0 })
   }
   const plan = getAssemblyPlan(parts, legacyWires, {...options,breadboardSpec:spec}, true)
+  // Keep the lesson's existing role endpoints untouched. An explicitly
+  // source-bound LED copy may also carry exact physical pad IDs.
+  const signed = options.boardId === 'esp32-devkit' && options.lessonId === 'blink' ? guidedEsp32AssemblyPins(doc) : undefined
+  const signedPlacement = signed && plan.placements.find(part => part.partId === signed.partId && part.kind === 'board-cad'
+    && part.assetUrl?.split('?')[0] === signed.assetPath)
+  const exactBoardPoints: Record<string, Vec3> = {}
+  if (signed && signedPlacement) for (const pin of signed.pins) {
+    const key = `${signed.partId}:${pin.id}`
+    const point = localToWorld(signedPlacement, pin.anchorMm as Vec3)
+    exactBoardPoints[key] = point
+    plan.pinPoints[key] = point
+  }
+  const guided = guidedBoardPinScope(doc, options.boardId)
+  const guidedPlacement = guided && plan.placements.find(placement=>placement.partId===guided.part.id)
+  if (guided && guidedPlacement && !options.failed?.has(guided.part.id)) {
+    const bounds = guided.bounds
+    const breadboard = plan.placements.find(placement=>placement.type==='breadboard')
+    const width = bounds.max[0]-bounds.min[0]
+    Object.assign(guidedPlacement,{
+      kind:'board-cad',assetUrl:guided.view.model.assetUrl,boundsMm:bounds,rotationDeg:0,
+      originMm:[(bounds.min[0]+bounds.max[0])/2,bounds.min[1],(bounds.min[2]+bounds.max[2])/2],
+      positionMm:[breadboard?footprintBox(breadboard).minX-12-width/2:0,0,0],
+    })
+    for (const key of Object.keys(plan.pinPoints)) if (key.startsWith(guided.part.id+':')) delete plan.pinPoints[key]
+    for (const pin of guided.pins) {
+      const key=guided.part.id+':'+pin.id
+      exactBoardPoints[key]=plan.pinPoints[key]=localToWorld(guidedPlacement,pin.anchorMm as Vec3)
+    }
+    for (const [role,id] of Object.entries(guided.profile.aliases)) {
+      const key=guided.part.id+':'+role
+      exactBoardPoints[key]=plan.pinPoints[key]=exactBoardPoints[guided.part.id+':'+id]
+    }
+  }
   const wireEnds: AssemblyPlan['wireEnds'] = {}
   const wireEvidence: NonNullable<AssemblyPlan['wireEvidence']> = {}
   const diagnostics: NonNullable<AssemblyPlan['diagnostics']> = []
@@ -473,12 +542,13 @@ export function getAssemblyPlanV2(doc: CircuitDocV2, options: AssemblyOptions): 
     const part = docPartById.get(endpoint.partId)
     const placement = plan.placements.find(item => item.partId === endpoint.partId)
     if (!point || !part || !placement || placement.kind === 'fallback-box') return undefined
-    if (part.type === 'board' && !boardPinLocal(options.boardId, options.target, options.lessonId, endpoint.pinId)) return undefined
+    if (part.type === 'board' && !exactBoardPoints[`${endpoint.partId}:${endpoint.pinId}`]
+      && (guided || !boardPinLocal(options.boardId, options.target, options.lessonId, endpoint.pinId))) return undefined
     const mesh = meshByType.get(part.type)
     if (placement.mount === 'breadboard' && placement.legs?.some(leg => leg.pinId === endpoint.pinId)) {
       return { point, evidence: placement.kind === 'component-cad' ? 'cad' : 'parametric', sourceKey: `${endpoint.partId}:${endpoint.pinId}` }
     }
-    if (part.type === 'board') return { point, evidence: 'cad', sourceKey: `${endpoint.partId}:${endpoint.pinId}` }
+    if (part.type === 'board') return { point, evidence: guided?.source.geometrySource ?? 'cad', sourceKey: `${endpoint.partId}:${endpoint.pinId}` }
     if (!mesh?.pinsMm?.[endpoint.pinId]) return undefined
     return { point, evidence: placement.kind === 'component-cad' ? 'cad' : 'parametric', sourceKey: `${endpoint.partId}:${endpoint.pinId}` }
   }

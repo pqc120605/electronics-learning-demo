@@ -128,7 +128,8 @@ export function inspectSpiceNetlist(source: string): SpiceNetlistInspection {
   const meaningful = lines.map((line) => line.trim()).filter((line) => line && !line.startsWith('*'))
   if (meaningful.length < 2) errors.push('Thêm tiêu đề, linh kiện, một phép phân tích và dòng .end.')
 
-  const body = meaningful.slice(1)
+  // Match the engine: consume the physical title before discarding body comments.
+  const body = lines.slice(1).map(line => line.trim()).filter(line => line && !line.startsWith('*'))
   const analyses: Array<{ kind: 'op' | 'tran' | 'ac' | 'dc'; maxPoints: number }> = []
   let elementCount = 0
   let boundedDc = false

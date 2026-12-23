@@ -1,0 +1,326 @@
+{
+  "approvalSha256": "61a18e93d93aa8eb4a695d9a3179b4b34bbd242e1ca11df080c97c7c95836f25",
+  "boardId": "arduino-nano-every",
+  "baseAssetPath": "/models/board-catalog-remaining-1/arduino-nano-every.glb",
+  "baseSha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+  "overlayAssetPath": "/models/nanoevery-usb-reset-reference-r31.glb",
+  "overlaySha256": "9b76503e8f8447e4893c3a4262afc97075740129611619610ad6800c904efce4",
+  "source": "https://docs.arduino.cc/resources/schematics/ABX00028-schematics.pdf",
+  "parts": [
+    {
+      "reference": "D1",
+      "featureId": "model-d1",
+      "meshName": "REFERENCE_R31_D1",
+      "mpn": "PRTR5V0U2X,215",
+      "package": "SOT143B",
+      "role": "Cụm diode bảo vệ ESD cho USB_P và USB_N theo thiết kế nguồn. Giữ nguyên tên N$1 của pad 1 và VUSB của pad 4 trong IPC.",
+      "boundsMm": {
+        "min": [
+          -15.809999778866768,
+          1.5999999595806003,
+          -1.4600000577047467
+        ],
+        "max": [
+          -12.910000048577785,
+          2.6000000070780516,
+          0.8399999933317304
+        ]
+      },
+      "primitives": [
+        {
+          "center": [
+            -14.36,
+            2.146,
+            -0.31
+          ],
+          "size": [
+            2.9,
+            0.892,
+            1.3
+          ],
+          "color": "#302f31"
+        },
+        {
+          "center": [
+            -15.26,
+            2.596,
+            0.10999999999999999
+          ],
+          "size": [
+            0.19,
+            0.008,
+            0.19
+          ],
+          "color": "#c4c1bd",
+          "shape": "ellipse"
+        },
+        {
+          "center": [
+            -15.11,
+            1.6700000000000002,
+            0.54
+          ],
+          "size": [
+            0.83,
+            0.14,
+            0.6
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -13.41,
+            1.6700000000000002,
+            0.54
+          ],
+          "size": [
+            0.43,
+            0.14,
+            0.6
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -13.41,
+            1.6700000000000002,
+            -1.16
+          ],
+          "size": [
+            0.43,
+            0.14,
+            0.6
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -15.309999999999999,
+            1.6700000000000002,
+            -1.16
+          ],
+          "size": [
+            0.43,
+            0.14,
+            0.6
+          ],
+          "color": "#a7abb0"
+        }
+      ]
+    },
+    {
+      "reference": "D2",
+      "featureId": "model-d2",
+      "meshName": "REFERENCE_R31_D2",
+      "mpn": "PMEG6020AELRX",
+      "package": "SOD123W (CFP3)",
+      "role": "Diode Schottky trên nhánh USB cấp nguồn. IPC ghi anode A = VUSB, cathode C = +5V.",
+      "boundsMm": {
+        "min": [
+          -15.440000221133232,
+          1.5999999595806003,
+          -4.910000134259462
+        ],
+        "max": [
+          -11.939999647438526,
+          2.6000000070780516,
+          -3.2099999953061342
+        ]
+      },
+      "primitives": [
+        {
+          "center": [
+            -13.69,
+            2.156,
+            -4.06
+          ],
+          "size": [
+            2.6,
+            0.872,
+            1.7
+          ],
+          "color": "#373236"
+        },
+        {
+          "center": [
+            -12.75,
+            2.596,
+            -4.06
+          ],
+          "size": [
+            0.14,
+            0.008,
+            1.58
+          ],
+          "color": "#cac6c4"
+        },
+        {
+          "center": [
+            -15.139999999999999,
+            1.6800000000000002,
+            -4.06
+          ],
+          "size": [
+            0.6,
+            0.16,
+            0.9
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -12.24,
+            1.6800000000000002,
+            -4.06
+          ],
+          "size": [
+            0.6,
+            0.16,
+            0.9
+          ],
+          "color": "#a7abb0"
+        }
+      ]
+    },
+    {
+      "reference": "PB1",
+      "featureId": "model-pb1",
+      "meshName": "REFERENCE_R31_PB1",
+      "mpn": "PTS820 J25K SMTR LFS",
+      "package": "PTS820 J25K, no pegs",
+      "role": "Nút nhấn reset thường hở, cao danh định 2,50 mm từ PCB. Giữ nguyên sáu dòng IPC; pad 5 GND và pad 6 RESETN. Màu nút xanh theo bảng mã hãng.",
+      "boundsMm": {
+        "min": [
+          -12.024999596178532,
+          1.5999999595806003,
+          -2.2499999031424522
+        ],
+        "max": [
+          -8.975000120699406,
+          4.100000020116568,
+          2.2499999031424522
+        ]
+      },
+      "primitives": [
+        {
+          "center": [
+            -10.5,
+            1.7750000000000001,
+            0
+          ],
+          "size": [
+            2.9,
+            0.35,
+            3.9
+          ],
+          "color": "#343337"
+        },
+        {
+          "center": [
+            -10.5,
+            2.5250000000000004,
+            0
+          ],
+          "size": [
+            2.9,
+            1.15,
+            3.9
+          ],
+          "color": "#adb0b2"
+        },
+        {
+          "center": [
+            -10.5,
+            3.6,
+            0
+          ],
+          "size": [
+            2,
+            1,
+            2
+          ],
+          "color": "#3d71ba",
+          "shape": "ellipse"
+        },
+        {
+          "center": [
+            -11.875,
+            1.6700000000000002,
+            1.575
+          ],
+          "size": [
+            0.3,
+            0.14,
+            0.65
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -9.125,
+            1.6700000000000002,
+            1.575
+          ],
+          "size": [
+            0.3,
+            0.14,
+            0.65
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -11.875,
+            1.6700000000000002,
+            -1.575
+          ],
+          "size": [
+            0.3,
+            0.14,
+            0.65
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -9.125,
+            1.6700000000000002,
+            -1.575
+          ],
+          "size": [
+            0.3,
+            0.14,
+            0.65
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -10.5,
+            1.6700000000000002,
+            2.075
+          ],
+          "size": [
+            0.65,
+            0.14,
+            0.35
+          ],
+          "color": "#a7abb0"
+        },
+        {
+          "center": [
+            -10.5,
+            1.6700000000000002,
+            -2.075
+          ],
+          "size": [
+            0.65,
+            0.14,
+            0.35
+          ],
+          "color": "#a7abb0"
+        }
+      ]
+    }
+  ]
+}

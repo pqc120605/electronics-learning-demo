@@ -56,7 +56,32 @@ for (const board of proposal.boards) {
     assert.deepEqual(assembly.diagnostics, [])
     assert.equal(Object.keys(assembly.wireEnds).length, doc.wires.length)
     const connectors = getBoardAuxConnectors(board.id)
-    assert.deepEqual(new Set(connectors.map(group => group.id)), new Set(Object.keys(board.auxiliary)))
+    // The original A10 groups are still required. The additional passive pads
+    // must match the exact subsequently approved R8 source, not just be ignored.
+    const r8Bytes = readFileSync(new URL('../docs/software/2026-11-30-arduino-flat-contacts-r8-proposal.json', import.meta.url))
+    assert.equal(digest(r8Bytes), '0918afb49318c2e370c4810254f70b3a676661dc55f285d7e5693d19abe1eefe')
+    const r8 = JSON.parse(r8Bytes).targets.find(target => target.boardId === board.id)
+    assert.ok(r8)
+    const groups = new Map()
+    for (const expected of r8.contacts) {
+      const separator = expected.sourceReference.lastIndexOf('.')
+      assert.ok(separator > 0)
+      const id = expected.sourceReference.slice(0, separator)
+      const number = expected.sourceReference.slice(separator + 1)
+      groups.set(id, [...(groups.get(id) ?? []), expected.pinId])
+      const contact = connectors.find(group => group.id === id)?.pins.find(pin => pin.id === expected.pinId)
+      assert.ok(contact, expected.sourceReference)
+      assert.equal(contact.number, number)
+      assert.equal(contact.netName, expected.sourceNet)
+      assert.equal(contact.role, 'passive')
+      assert.deepEqual(contact.anchor, expected.anchorMm.map(mm => mm / 1000))
+    }
+    for (const [id, expected] of groups) {
+      const group = connectors.filter(group => group.id === id)
+      assert.equal(group.length, 1)
+      assert.deepEqual(group[0].pins.map(pin => pin.id).sort(), expected.sort())
+    }
+    assert.deepEqual(new Set(connectors.map(group => group.id)), new Set([...Object.keys(board.auxiliary), ...groups.keys()]))
     const simulation = describeBoardSimulation(board.id)
     assert.match(simulation, /mô hình hành vi bài học/)
     assert.match(simulation, /Bản local.*A10/)

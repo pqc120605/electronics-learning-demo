@@ -2,6 +2,9 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { getPageTitle, PRODUCT_ROUTES, publicCanonicalRoute } from '../data/productRoutes'
 import { selfHostedAnalyticsEnabled, trackPageView } from '../lib/analytics'
+import '../styles/lab-desk.css'
+import '../styles/workbench-layout.css'
+import { LabNavigator } from './LabNavigator'
 import { SiteNavigation } from './SiteNavigation'
 import { AppWorkspaceNavigation } from './AppWorkspaceNavigation'
 import { AuthMenu } from './AuthMenu'
@@ -36,7 +39,7 @@ export function SiteShell({ children, variant = 'public' }: SiteShellProps) {
   }, [pathname])
 
   return (
-    <GuideProvider><div className={`site-frame${variant === 'app' ? ' app-workspace-frame' : ''}`}>
+    <GuideProvider><div className={`site-frame lab-desk${variant === 'app' ? ' app-workspace-frame' : ''}`}>
       <link rel="canonical" href={`https://mach-mo.vercel.app${publicCanonicalRoute(pathname)}`} />
       <meta property="og:title" content={getPageTitle(pathname)} />
       <a className="skip-link" href="#main-content">Đi đến nội dung chính</a>
@@ -45,6 +48,7 @@ export function SiteShell({ children, variant = 'public' }: SiteShellProps) {
           <BrandLogo />
         </Link>
         <SiteNavigation />
+        <LabNavigator key={pathname} />
         <HelpMenu />
         <Link className="header-cta" to={PRODUCT_ROUTES.publicBasics}>
           Bắt đầu học <span aria-hidden="true">↗</span>

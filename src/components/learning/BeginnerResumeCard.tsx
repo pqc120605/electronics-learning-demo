@@ -48,8 +48,6 @@ export function BeginnerResumeCard() {
       <Link className="button-primary" to={beginnerResumeUrl(app ? '/app/learn/basics' : '/learn/basics', session?.repairs)}>
         {session ? `Tiếp tục: ${repair?.title ?? getBeginnerActivity(session.activityId).title}` : 'Học nhanh từ nền tảng'}
       </Link>
-      <Link to={app ? '/app/learn/esp32-led' : '/learn/esp32-led'}>Bài LED có hướng dẫn</Link>
-      <Link to={app ? '/app/lab/freestyle' : '/build/freestyle'}>Mở bàn trống</Link>
     </div>
   </section>
 }

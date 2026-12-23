@@ -22,30 +22,55 @@ export function safeSchematicFilename(_name: string, format: 'svg' | 'png') {
   return `mach-mo-so-do.${format}`
 }
 
+function copySchematicStyles(source: Element, target: Element) {
+  const computed = source.ownerDocument.defaultView?.getComputedStyle(source)
+  if (computed) {
+    const styles: string[] = []
+    for (let index = 0; index < computed.length; index += 1) {
+      const property = computed.item(index)
+      if (property.startsWith('--')) continue
+      const value = property === 'font-family' ? 'Arial, sans-serif' : computed.getPropertyValue(property).trim()
+      if (value && !/var\s*\(\s*--/i.test(value)) styles.push(`${property}:${value}`)
+    }
+    target.setAttribute('style', styles.join(';'))
+  }
+  const sourceChildren = [...source.children]
+  const targetChildren = [...target.children]
+  sourceChildren.forEach((child, index) => copySchematicStyles(child, targetChildren[index]))
+}
+
 export function serializeSchematicElement(element: HTMLElement) {
   const clone = element.cloneNode(true) as HTMLElement
-  const inline = (source: Element, target: Element) => {
-    const computed = source.ownerDocument.defaultView?.getComputedStyle(source)
-    if (computed) {
-      const styles: string[] = []
-      for (let index = 0; index < computed.length; index += 1) {
-        const property = computed.item(index)
-        if (property.startsWith('--')) continue
-        const value = property === 'font-family' ? 'Arial, sans-serif' : computed.getPropertyValue(property).trim()
-        if (value && !/var\s*\(\s*--/i.test(value)) styles.push(`${property}:${value}`)
-      }
-      target.setAttribute('style', styles.join(';'))
-    }
-    const sourceChildren = [...source.children]
-    const targetChildren = [...target.children]
-    sourceChildren.forEach((child, index) => inline(child, targetChildren[index]))
-  }
-  inline(element, clone)
+  copySchematicStyles(element, clone)
   clone.style.fontFamily = 'Arial, sans-serif'
   return clone.outerHTML
 }
 
+function nativeSheet(element: HTMLElement) {
+  const sheet=element.querySelector<SVGSVGElement>('svg[data-sheet-view-box]')
+  const [x,y,width,height]=(sheet?.getAttribute('data-sheet-view-box') ?? '').split(/\s+/).map(Number)
+  return sheet && [x,y,width,height].every(Number.isFinite) && width>0 && height>0 ? {sheet,x,y,width,height} : null
+}
+
+function fullNativeSchematicSvg(full: NonNullable<ReturnType<typeof nativeSheet>>, componentCount: number) {
+  const {sheet,x,y,width,height}=full
+  const copy=sheet.cloneNode(true) as SVGSVGElement
+  copySchematicStyles(sheet,copy)
+  copy.setAttribute('x','0')
+  copy.setAttribute('y','0')
+  copy.setAttribute('width',String(width))
+  copy.setAttribute('height',String(height))
+  copy.setAttribute('viewBox',[x,y,width,height].join(' '))
+  const printTitle=copy.querySelector<SVGGElement>('[data-schematic-sheet-title]')
+  printTitle?.removeAttribute('display')
+  if(printTitle)printTitle.style.display='inline'
+  copy.style.cssText='display:block;width:'+width+'px;height:'+height+'px;max-width:none;max-height:none;font-family:Arial,sans-serif'
+  return createStandaloneSchematicRasterSvg(copy.outerHTML,width,height,componentCount)
+}
+
 export function createSchematicSvg(element: HTMLElement, componentCount: number) {
+  const full=nativeSheet(element)
+  if (full) return fullNativeSchematicSvg(full,componentCount)
   const width = finiteDimension(element.clientWidth || element.getBoundingClientRect().width)
   const height = finiteDimension(element.clientHeight || element.getBoundingClientRect().height)
   return createStandaloneSchematicSvg(serializeSchematicElement(element), width, height, componentCount)
@@ -115,6 +140,8 @@ function escapeXml(value: string) {
 }
 
 export function createSchematicRasterSvg(element: HTMLElement, componentCount: number) {
+  const full=nativeSheet(element)
+  if (full) return fullNativeSchematicSvg(full,componentCount)
   const bounds = element.getBoundingClientRect()
   const width = finiteDimension(element.clientWidth || bounds.width)
   const height = finiteDimension(element.clientHeight || bounds.height)
@@ -122,7 +149,9 @@ export function createSchematicRasterSvg(element: HTMLElement, componentCount: n
 }
 
 export function downloadSchematic(element: HTMLElement, componentCount: number, format: 'svg' | 'png') {
-  const svg = format === 'svg' ? createSchematicSvg(element, componentCount) : createSchematicRasterSvg(element, componentCount)
+  const full=nativeSheet(element)
+  const svg = full ? fullNativeSchematicSvg(full,componentCount)
+    : format === 'svg' ? createSchematicSvg(element, componentCount) : createSchematicRasterSvg(element, componentCount)
   const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
   if (format === 'svg') {
     downloadBlob(svgBlob, safeSchematicFilename('mach-mo-so-do', 'svg'))
@@ -133,8 +162,11 @@ export function downloadSchematic(element: HTMLElement, componentCount: number, 
     const url = URL.createObjectURL(svgBlob)
     image.onload = () => {
       const canvas = document.createElement('canvas')
-      canvas.width = finiteDimension(element.clientWidth || element.getBoundingClientRect().width) * 2
-      canvas.height = finiteDimension(element.clientHeight || element.getBoundingClientRect().height) * 2
+      const width=finiteDimension(full?.width ?? (element.clientWidth || element.getBoundingClientRect().width))
+      const height=finiteDimension(full?.height ?? (element.clientHeight || element.getBoundingClientRect().height))
+      const pixelRatio=Math.min(2,4096/Math.max(width,height))
+      canvas.width = Math.max(1,Math.round(width*pixelRatio))
+      canvas.height = Math.max(1,Math.round(height*pixelRatio))
       const context = canvas.getContext('2d')
       if (!context) { URL.revokeObjectURL(url); reject(new Error('Canvas không khả dụng')); return }
       context.fillStyle = '#ffffff'

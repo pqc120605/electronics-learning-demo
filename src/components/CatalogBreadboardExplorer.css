@@ -1,6 +1,8 @@
 .r2c-map-scroll { overflow-x: auto; margin-block: 10px; background: var(--mm-signal-soft); border-radius: 8px; padding: 8px; }
 .r2c-map { display: block; width: 100%; overflow: visible; --board-shell: #fcf7e9; --socket-dark: #3a3933; }
-.r2c-map--239 { min-width: 680px; }
+.r2c-map--239 { min-width:0; }
+.r2c-map-scroll.is-map-zoomed .r2c-map--239 { min-width: 680px; }
+.r2c-map-zoom { margin-block-start: 6px; }
 .r2c-map--65 { min-width: 186px; max-width: 460px; }
 .r2c-map .r2c-body { fill: var(--board-shell); stroke: #927f62; stroke-width: .22; }
 .r2c-map .r2c-gap { fill: #dfd7c5; }

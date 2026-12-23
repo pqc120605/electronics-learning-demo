@@ -1,6 +1,12 @@
 import type { BoardFeature } from '../components/board/boardSceneTypes'
 import { normalizeCatalogText } from './catalogSearch'
 
+/** Prefer only the source region actually hit; preserve the existing candidate set. */
+export function resolveBoardInspectionPreference(features: readonly Pick<BoardFeature, 'id'>[], targetId?: string) {
+  const preferredId = features.some(feature => feature.id === targetId) ? targetId : undefined
+  return { preferredId, signature: JSON.stringify([features.map(feature => feature.id), preferredId ?? null]) }
+}
+
 export function findBoardInspectionFeatures<T extends BoardFeature>(features: readonly T[], query: string): readonly T[] {
   const normalized = normalizeCatalogText(query)
   if (!normalized) return features

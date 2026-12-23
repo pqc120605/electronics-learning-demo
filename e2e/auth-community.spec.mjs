@@ -12,6 +12,27 @@ test('login page shows a clear unconfigured state and never fakes a session', as
   expect(await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('sb-')))).toEqual([])
 })
 
+test('guest return follows the local lesson including query and hash, but never an unsafe next URL', async ({ page }) => {
+  const guest = page.getByRole('link', { name: 'Tiếp tục với chế độ khách' })
+  for (const [login, next, fallback] of [
+    ['/login', '', '/'],
+    ['/app/login', '', '/app'],
+    ['/login', 'https://example.invalid', '/'],
+    ['/login', '//example.invalid', '/'],
+    ['/app/login', '/\\example.invalid', '/app'],
+    ['/login', '/auth/callback', '/'],
+    ['/login', '/login?next=/learn', '/'],
+  ]) {
+    await page.goto(login + '?next=' + encodeURIComponent(next))
+    await expect(guest).toHaveAttribute('href', fallback)
+  }
+  const lesson = '/learn/basics?board=esp32-devkit#led'
+  await page.goto('/login?next=' + encodeURIComponent(lesson))
+  await expect(guest).toHaveAttribute('href', lesson)
+  await guest.click()
+  await expect(page).toHaveURL(new URL(lesson, page.url()).href)
+})
+
 test('header and workspace topbar expose login while keeping guest mode', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('banner').getByRole('link', { name: 'Đăng nhập' }).click()
@@ -30,13 +51,14 @@ test('header and workspace topbar expose login while keeping guest mode', async 
 test('community lists groups, filters by search, group and tag', async ({ page }) => {
   await page.goto('/community')
   await expect(page.getByRole('heading', { level: 1, name: /Cộng đồng điện tử/ })).toBeVisible()
-  await expect(page.getByRole('note')).toContainText('Bài viết chưa đồng bộ')
+  await expect(page.getByRole('note')).toContainText('Bài, bình luận và tệp chỉ lưu trên trình duyệt này')
+  await expect(page.getByRole('note')).toContainText('Chưa bật chia sẻ online')
   for (const label of ['Điện tử cơ bản', 'Vi điều khiển & nhúng', 'IoT', 'Dự án', 'Hỏi đáp lỗi']) await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'IoT', exact: true }).click()
   await expect(page).toHaveURL(/cat=iot/)
   await expect(page.locator('.community-post-card')).toHaveCount(2)
   await page.getByRole('button', { name: 'Tất cả nhóm' }).click()
-  await page.getByLabel('Tìm bài').fill('gpio 34')
+  await page.getByLabel('Tìm bài', { exact: true }).fill('gpio 34')
   await page.getByRole('button', { name: 'Tìm', exact: true }).click()
   await expect(page.locator('.community-post-card')).toHaveCount(1)
   await page.getByRole('link', { name: /GPIO 34/ }).click()

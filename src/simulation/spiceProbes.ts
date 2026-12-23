@@ -1,11 +1,11 @@
 /**
  * Probe dòng/áp cho SPICE workbench (2026-11-14, cải tiến #7).
  *
- * Ngspice chỉ trả dòng nhánh của nguồn áp. Để có dòng qua R/C/L/D mà không đoán số,
- * Mạch Mở chèn một nguồn 0 V nối tiếp mỗi phần tử hai cực (ammeter SPICE chuẩn):
+ * Dòng R/C/L/D được lấy từ ngspice. Khi dùng ammeter, nguồn 0 V mắc nối tiếp:
  *   R1 A B 1k  ->  R1 A __mmp_r1 1k  +  VMMP_R1 __mmp_r1 B DC 0
- * Nguồn 0 V không đổi điện áp/dòng của mạch. Dòng i(vmmp_r1) dương nghĩa là dòng
- * chạy qua R1 từ nút thứ nhất (A) sang nút thứ hai (B), theo quy ước nguồn của ngspice.
+ * Với quá độ, lưu dòng nội bộ bằng .save để giữ nguyên hệ phương trình và bước
+ * thời gian. Thêm nguồn 0 V có thể làm lệch kết quả số của mạch hồi tiếp phi tuyến.
+ * DC/AC giữ ammeter 0 V. Dòng dương đi từ nút thứ nhất sang nút thứ hai.
  * Chỉ chạy sau khi netlist đã qua inspectSpiceNetlist.
  */
 
@@ -34,8 +34,9 @@ function meaningfulLines(netlist: string): string[] {
 
 export function parseSpiceTopology(netlist: string): SpiceTopology {
   const elements: SpiceTopologyElement[] = []
-  const lines = meaningfulLines(netlist).map(line => line.trim()).filter(line => line && !line.startsWith('*'))
-  for (const line of lines.slice(1)) {
+  // ngspice reserves the first physical line for the title, even if blank or '*'.
+  const lines = meaningfulLines(netlist).slice(1).map(line => line.trim()).filter(line => line && !line.startsWith('*'))
+  for (const line of lines) {
     if (line.startsWith('.')) continue
     const tokens = line.split(/\s+/)
     const kind = tokens[0][0]?.toUpperCase() as SpiceElementKind
@@ -48,15 +49,29 @@ export function parseSpiceTopology(netlist: string): SpiceTopology {
   return { elements, nodes }
 }
 
-/** Thêm ammeter 0 V cho R/C/L/D. Trả netlist mới và tên series dòng theo phần tử. */
+/** Lưu dòng quá độ nội bộ; DC/AC dùng ammeter 0 V. Không sửa netlist được lưu của người dùng. */
 export function instrumentSpiceNetlist(netlist: string): { netlist: string; currentSeries: Record<string, string> } {
   const currentSeries: Record<string, string> = {}
   const lines = meaningfulLines(netlist)
-  let titleSeen = false
+  const transient = lines.slice(1).some(line => /^\s*\.tran\b/i.test(line))
+  if (transient) {
+    const vectors = parseSpiceTopology(netlist).elements.filter(element => TWO_TERMINAL_PROBED.has(element.kind)).flatMap(element => {
+      // .save all already includes the inductor branch current.
+      if (element.kind === 'L') {
+        currentSeries[element.name] = 'i(' + element.name + ')'
+        return []
+      }
+      const vector = '@' + element.name + '[' + (element.kind === 'D' ? 'id' : 'i') + ']'
+      currentSeries[element.name] = 'i(' + vector + ')'
+      return [vector]
+    })
+    const save = '.save all ' + vectors.join(' ')
+    return { netlist: vectors.length ? lines.map(line => /^\s*\.end\s*$/i.test(line) ? save + '\n' + line : line).join('\n') : netlist, currentSeries }
+  }
   const out: string[] = []
-  for (const raw of lines) {
+  for (const [index, raw] of lines.entries()) {
     const line = raw.trim()
-    if (!titleSeen) { out.push(raw); if (line) titleSeen = true; continue }
+    if (index === 0) { out.push(raw); continue }
     if (!line || line.startsWith('*') || line.startsWith('.')) { out.push(raw); continue }
     const tokens = line.split(/\s+/)
     const kind = tokens[0][0]?.toUpperCase() as SpiceElementKind
@@ -71,13 +86,15 @@ export function instrumentSpiceNetlist(netlist: string): { netlist: string; curr
   return { netlist: out.join('\n'), currentSeries }
 }
 
-/** Đổi i(vmmp_r1) -> i(r1) và bỏ điện áp nút phụ (bằng nút kế bên, không có ý nghĩa với người học). */
+/** Chuẩn hóa dòng nội bộ/ammeter thành i(tên phần tử) và bỏ điện áp nút phụ. */
 export function cleanProbeSeries<T extends SpiceSeriesLike>(series: T[]): T[] {
   return series
     .filter(item => !item.name.toLowerCase().startsWith(`v(${PROBE_NODE_PREFIX}`))
     .map(item => {
       const match = /^i\(vmmp_(.+)\)$/i.exec(item.name)
-      return match ? { ...item, name: `i(${match[1].toLowerCase()})`, type: 'current' } : item
+      const native = /^i\(@(.+)\[(?:i|id)\]\)$/i.exec(item.name)
+      const element = match?.[1] ?? native?.[1]
+      return element ? { ...item, name: `i(${element.toLowerCase()})`, type: 'current' } : item
     })
 }
 

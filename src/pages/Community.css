@@ -34,7 +34,7 @@
 .community-lead { margin: 0; max-width: 60ch; font-size: 14px; line-height: 1.5; }
 .community-new-button { min-height: 44px; font-size: 14px; }
 .community-preview-banner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 18px; padding: 10px 14px; border: 1px dashed var(--mm-signal); border-radius: var(--mm-radius-md); background: var(--mm-signal-soft); color: var(--mm-ink); font-size: 13px; line-height: 1.45; }
-.community-preview-banner strong { color: var(--mm-signal); font: 700 var(--mm-text-sm)/1.4 var(--mm-font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.community-preview-banner strong { color: var(--mm-ink); font: 700 var(--mm-text-sm)/1.4 var(--mm-font-mono); letter-spacing: .04em; text-transform: uppercase; }
 .community-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
 .community-aside { display: grid; gap: 16px; }
 .community-groups h2, .community-rules h2 { margin: 0 0 8px; color: var(--mm-muted); font: 700 var(--mm-text-sm)/1.3 var(--mm-font-display); letter-spacing: .08em; text-transform: uppercase; }
@@ -45,7 +45,8 @@
 .community-rules { padding: 12px 14px; border: 1px solid var(--mm-line); border-radius: var(--mm-radius-md); background: var(--mm-surface); }
 .community-rules ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
 .community-rules li + li { margin-top: 6px; }
-.community-rules-compact ol { font-size: var(--mm-text-sm); }
+.community-rules-compact summary { cursor: pointer; color: var(--mm-ink); font-size: var(--mm-text-sm); font-weight: 700; }
+.community-rules-compact ol { margin-top: 8px; font-size: var(--mm-text-sm); }
 
 /* ---------- Danh sách ---------- */
 .community-search { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -152,4 +153,3 @@
 .community-attachment img { max-width: min(100%, 280px); max-height: 200px; object-fit: contain; }
 .community-attachment span { min-width: 0; overflow-wrap: anywhere; }
 .community-attachment button { min-height: 44px; }
-

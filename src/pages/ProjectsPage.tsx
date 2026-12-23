@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type Ref } from 'react'
+import { createLedHandoff, listLedProjects, type SavedLedProject } from '../lib/lessonLedSession'
+import { matchesCatalogSearch } from '../lib/catalogSearch'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { curriculumLessons, referenceOnlyTopics } from '../data/curriculumSchema'
 import { CapabilityBadge, CapabilityLegend } from '../components/CapabilityBadge'
@@ -6,6 +8,7 @@ import { addSavedProject, duplicateSavedProject, MissingSavedProjectError, readS
 import { PROJECT_IMPORT_MAX_BYTES } from '../lib/projectLimits'
 import { filterSavedProjects, getProjectLessonLabel } from '../lib/projectLibrary'
 import { decodeProjectImport, type ProjectImportPreview } from '../lib/projectTransfer'
+import { decodeProjectV5, downloadProjectV5, listSavedProjectsV5, makeProjectBundleV5, openProjectV5Copy, removeProjectV5, renameProjectV5, saveProjectV5Copy, type ProjectBundleV5, type SavedProjectV5 } from '../lib/projectBundleV5'
 import { useProductRoute } from '../lib/useProductRoute'
 import { getBrowserStorage, listWorkspaceRecoveryEntries } from '../lib/workspaceStorage'
 import { getLessonPartsSummary } from '../lib/lessonPreflight'
@@ -39,10 +42,18 @@ export function createImportRequestToken() {
   return {begin:()=>++current,invalidate:()=>{current++},isCurrent:(token:number)=>token===current,runIfCurrent:(token:number,action:()=>void)=>{if(token!==current)return false;action();return true}}
 }
 
-export async function inspectProjectImportFile(file:File):Promise<{kind:'oversize';reason:string}|{kind:'problem';status:'unsupported'|'invalid';reason:string;rawBackup:string}|{kind:'valid';preview:ProjectImportPreview}> {
+type ProjectV5ImportPreview = { name: string; nativeV5: ProjectBundleV5 }
+type ImportPreview = ProjectImportPreview | ProjectV5ImportPreview
+export async function inspectProjectImportFile(file:File):Promise<{kind:'oversize';reason:string}|{kind:'problem';status:'unsupported'|'invalid';reason:string;rawBackup:string}|{kind:'valid';preview:ImportPreview}> {
   const sizeError=getProjectImportSizeError(file.size)
   if(sizeError)return {kind:'oversize',reason:sizeError}
-  const result=decodeProjectImport(await file.text())
+  let raw: string
+  try { raw = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer()) }
+  catch { return {kind:'problem',status:'invalid',reason:'Tệp project cần văn bản UTF-8 hợp lệ.',rawBackup:''} }
+  const native = decodeProjectV5(raw)
+  if(native?.status==='valid') return {kind:'valid',preview:{name:native.document.name,nativeV5:native.document}}
+  if(native) return {kind:'problem',status:native.status,reason:native.reason,rawBackup:raw}
+  const result=decodeProjectImport(raw)
   if(result.status!=='valid'||!result.document)return {kind:'problem',status:result.status==='valid'?'invalid':result.status,reason:result.issues[0]??'Project không hợp lệ.',rawBackup:result.rawBackup}
   const stem=file.name.replace(/\.machmo\.json$/i,'').replace(/\.json$/i,'')
   const name=stem.split(/[\\/]/).at(-1)?.replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'Project đã nhập'
@@ -57,18 +68,20 @@ type ProjectImportProblem = {status:'unsupported'|'invalid';reason:string;rawBac
 export function createImportReviewActions({canSave,onSave,onCancel}:{canSave:boolean;onSave?:()=>void;onCancel:()=>void}):{save?:()=>void;cancel:()=>void} {
   return { ...(canSave&&onSave?{save:onSave}:{}), cancel:onCancel }
 }
-export function ProjectImportReview({preview,problem,fileName,originalFile,importName='',importNameError='',onNameChange=()=>{},onSave,onCancel,onDownloadOriginal,headingRef,nameInputRef}:{preview?:ProjectImportPreview|null;problem?:ProjectImportProblem|null;fileName:string;originalFile?:File;importName?:string;importNameError?:string;onNameChange?:(name:string)=>void;onSave?:()=>void;onCancel:()=>void;onDownloadOriginal?:(file:File)=>void;headingRef?:Ref<HTMLElement>;nameInputRef?:Ref<HTMLInputElement>}) {
+export function ProjectImportReview({preview,problem,fileName,originalFile,importName='',importNameError='',onNameChange=()=>{},onSave,onCancel,onDownloadOriginal,headingRef,nameInputRef}:{preview?:ImportPreview|null;problem?:ProjectImportProblem|null;fileName:string;originalFile?:File;importName?:string;importNameError?:string;onNameChange?:(name:string)=>void;onSave?:()=>void;onCancel:()=>void;onDownloadOriginal?:(file:File)=>void;headingRef?:Ref<HTMLElement>;nameInputRef?:Ref<HTMLInputElement>}) {
   const actions=createImportReviewActions({canSave:!!preview,onSave,onCancel})
   if(problem)return <div className="saved-project-import-preview" role="alert"><strong>Tệp chưa thể nhập ({problem.status})</strong><p>{problem.reason}</p><p>Tệp này không được nạp vào workspace hoặc thư viện. Có thể tải bản gốc để giữ nguyên byte của tệp.</p><button type="button" aria-label={`Tải bản gốc ${fileName}`} onClick={()=>{if(originalFile)onDownloadOriginal?.(originalFile)}}>Tải bản gốc {fileName}</button><button type="button" onClick={actions.cancel}>Hủy</button></div>
   if(!preview)return null
+  const native = 'nativeV5' in preview ? preview.nativeV5 : null
   return <div className="saved-project-import-preview">
     <strong ref={headingRef} tabIndex={-1}>Xem trước trước khi lưu</strong>
     <label htmlFor="import-project-name">Tên project</label>
     <input ref={nameInputRef} id="import-project-name" value={importName} maxLength={80} onChange={event=>onNameChange(event.target.value)} aria-invalid={!!importNameError} aria-describedby={importNameError?'import-project-name-error':undefined}/>
     {importNameError&&<small id="import-project-name-error" role="alert">{importNameError}</small>}
-    <small>Bài: {getProjectLessonLabel(preview.bundle.workspace.lesson)} · Tệp đã qua kiểm tra định dạng. Nội dung sẽ nằm cục bộ trên thiết bị này.</small>
+    {native && <small>V5 · {native.board.revision} · {native.workspace.circuit.wires.length} dây · {native.workspace.circuit.parts.length} linh kiện</small>}
+    <small>Bài: {getProjectLessonLabel('bundle' in preview ? preview.bundle.workspace.lesson : preview.nativeV5.workspace.lessonId)} · Tệp đã qua kiểm tra định dạng. Nội dung sẽ nằm cục bộ trên thiết bị này.</small>
     <small>Chỉ thêm vào thư viện; bản nháp trong workspace không bị thay đổi.</small>
-    {preview.issues.map((issue,index)=><p key={`${issue.code}-${issue.lessonId}-${issue.boardId}-${index}`} role="status">{issue.code==='current-draft-conflict'?'Xung đột bản nháp':''}: {issue.lessonId} · {issue.boardId}. Bản hiện có được giữ nguyên; nội dung nhập được giữ riêng trong project thư viện.</p>)}
+    {'issues' in preview && preview.issues.map((issue,index)=><p key={`${issue.code}-${issue.lessonId}-${issue.boardId}-${index}`} role="status">{issue.code==='current-draft-conflict'?'Xung đột bản nháp':''}: {issue.lessonId} · {issue.boardId}. Bản hiện có được giữ nguyên; nội dung nhập được giữ riêng trong project thư viện.</p>)}
     <button type="button" onClick={actions.save}>Lưu vào thư viện</button>
     <button type="button" onClick={actions.cancel}>Hủy</button>
   </div>
@@ -78,9 +91,12 @@ export function ProjectsPage() {
   const productRoute=useProductRoute()
   const navigate=useNavigate()
   const [savedProjects,setSavedProjects]=useState<SavedProject[]>([])
+  const [ledProjects] = useState(listLedProjects)
+  const [savedV5,setSavedV5] = useState(listSavedProjectsV5)
+  const savedCount = savedProjects.length + ledProjects.length + savedV5.length
   const [projectError,setProjectError]=useState('')
   const [projectSearch,setProjectSearch]=useState('')
-  const [importPreview,setImportPreview]=useState<ProjectImportPreview|null>(null)
+  const [importPreview,setImportPreview]=useState<ImportPreview|null>(null)
   const [importDecodeProblem,setImportDecodeProblem]=useState<ProjectImportProblem|null>(null)
   const [selectedImportFile,setSelectedImportFile]=useState<File|null>(null)
   const [importName,setImportName]=useState('')
@@ -107,6 +123,10 @@ export function ProjectsPage() {
     const link=document.createElement('a');link.href=url;link.download='mach-mo-du-lieu-can-phuc-hoi.json';link.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   const visibleSavedProjects=filterSavedProjects(savedProjects,projectSearch)
+  const visibleLedProjects=ledProjects.filter(project => matchesCatalogSearch(project.name + ' ESP32 LED', projectSearch))
+  const visibleV5 = savedV5.filter(({bundle}) => matchesCatalogSearch(
+    [bundle.name, bundle.workspace.boardId, getProjectLessonLabel(bundle.workspace.lessonId), bundle.board.revision].join(' '), projectSearch))
+  const visibleCount=visibleSavedProjects.length + visibleLedProjects.length + visibleV5.length
   const [searchParams] = useSearchParams()
   const requestedProjectId = searchParams.get('saved')
   const requestedProjectRef = useRef<HTMLElement>(null)
@@ -120,6 +140,37 @@ export function ProjectsPage() {
     })
     return () => cancelAnimationFrame(frame)
   }, [locatedProjectId])
+  function openLedProject(project: SavedLedProject) {
+    const transfer = createLedHandoff(project.circuit, project.code)
+    if ('reason' in transfer) { setProjectError(transfer.reason); return }
+    navigate(productRoute('/build?lesson=blink&guided=1&board=esp32-devkit&ledHandoff=' + transfer.id))
+  }
+  function downloadV5(bundle: ProjectBundleV5) {
+    try { downloadProjectV5(bundle);setProjectError('');setProjectNotice('Đã xuất tệp V5 giữ nguyên dây, chân và code.') }
+    catch(error) { setProjectError(error instanceof Error ? error.message : 'Không thể xuất tệp V5.') }
+  }
+  function exportLedSnapshot(project: SavedLedProject) {
+    try { downloadV5(makeProjectBundleV5(project.name, project.workspace)) }
+    catch(error) { setProjectError(error instanceof Error ? error.message : 'Không thể xuất bản V5 cũ.') }
+  }
+  function openV5(project: SavedProjectV5) {
+    try {
+      const current = listSavedProjectsV5().find(item => item.id === project.id)
+      if (!current) throw new Error('Không tìm thấy bản đã lưu.')
+      navigate(productRoute(openProjectV5Copy(current.bundle)))
+    } catch(error) { setProjectError(error instanceof Error ? error.message : 'Không thể mở bản V5.') }
+  }
+  function renameV5(project: SavedProjectV5) {
+    const name = window.prompt('Tên mới cho project V5:',project.bundle.name)
+    if(name === null) return
+    try { renameProjectV5(project.id,name);setSavedV5(listSavedProjectsV5());setProjectError('') }
+    catch(error) { setProjectError(error instanceof Error ? error.message : 'Không thể đổi tên bản V5.') }
+  }
+  function removeV5(project: SavedProjectV5) {
+    if(!window.confirm('Xóa bản V5 “' + project.bundle.name + '” khỏi thiết bị này?')) return
+    try { removeProjectV5(project.id);setSavedV5(listSavedProjectsV5());setProjectError('') }
+    catch(error) { setProjectError(error instanceof Error ? error.message : 'Không thể xóa bản V5.') }
+  }
   function openSavedProject(project:SavedProject, revisionId?:string) {
     if(!window.confirm(`Mở “${project.name}” sẽ thay workspace đang lưu trong trình duyệt này. Tiếp tục?`))return
     try {
@@ -194,10 +245,13 @@ export function ProjectsPage() {
     setProjectError('')
     setImportNameError('')
     try {
-      const saved = saveImportedProjectToLibrary(importName, importPreview.bundle)
+      const name = 'nativeV5' in importPreview
+        ? saveProjectV5Copy(importName, importPreview.nativeV5).bundle.name
+        : saveImportedProjectToLibrary(importName, importPreview.bundle).name
       setSavedProjects(readSavedProjects())
+      setSavedV5(listSavedProjectsV5())
       setImportPreview(null)
-      setProjectNotice(`Đã nhập “${saved.name}” vào thư viện trong trình duyệt này.`)
+      setProjectNotice(`Đã nhập “${name}” vào thư viện trong trình duyệt này.`)
       importFile.current?.focus()
     } catch(error) {
       const message = error instanceof Error ? error.message : 'Không lưu được project đã nhập.'
@@ -213,32 +267,51 @@ export function ProjectsPage() {
     <section className="catalog-page-heading">
       <p className="eyebrow">LỘ TRÌNH · DỰ ÁN</p>
       <h1>Dự án thực hành</h1>
-      <p>Chọn một mục tiêu, xem những gì cần chuẩn bị rồi mở đúng công cụ để bắt đầu. Mỗi thẻ ghi rõ phần nào có thể chạy trong workspace và giới hạn mô phỏng.</p>
-      <div className="catalog-actions"><Link className="button-primary" to={productRoute('/learn/mini-project')}>Mở hoặc tiếp tục mini-project</Link><Link to={productRoute('/build')}>Mở bàn lắp mạch ↗</Link><a href="#saved-projects">Đến project đã lưu ↓</a></div>
+      <p>Mở mạch mẫu theo mục tiêu hoặc tiếp tục dự án đã lưu.</p>
+      <div className="catalog-actions lab-project-start">
+        <a className={savedCount ? 'button-primary' : 'button-secondary'} href="#saved-projects">Đến project đã lưu ↓</a>
+        <Link className={savedCount ? 'button-secondary' : 'button-primary'} to={productRoute('/learn/mini-project')}>Mở hoặc tiếp tục mini-project</Link>
+        <Link to={productRoute('/build')}>Mở bàn lắp mạch ↗</Link>
+        <a href="#lab-ideas">Chọn mạch mẫu ↓</a>
+        <a href="#lab-capstone">Bản mini-project ↓</a>
+      </div>
     </section>
     <section className="content-section project-page-section">
       <CapabilityLegend ids={['behavior-simulation', 'concept-illustration', 'electrical-simulation', 'firmware-execution']} title="Cách đọc nhãn mô phỏng" />
-      <LocalCapstoneLibrary />
       {selfHostedOAuthEnabled && <AccountProjectsPanel local={savedProjects} onCopy={project => setSavedProjects(current => [project, ...current])} />}
       <section id="saved-projects" className="saved-projects" aria-label="Project đã lưu trên thiết bị">
-        <div className="saved-projects-heading"><div><p className="eyebrow">WORKSPACE CỦA BẠN · LƯU CỤC BỘ</p><h2>Project đã lưu{savedProjects.length>0&&<span> · {savedProjects.length}</span>}</h2><p>Project nằm trong bộ nhớ trình duyệt này. Xuất tệp để chuyển sang máy khác.</p></div><Link className="button-secondary" to={productRoute('/build')}>Tạo hoặc lưu project ↗</Link></div>
+        <div className="saved-projects-heading"><div><p className="eyebrow">WORKSPACE CỦA BẠN · LƯU CỤC BỘ</p><h2>Project đã lưu{savedCount>0&&<span> · {savedCount}</span>}</h2><p>Lưu trong trình duyệt này. Tệp V5 giữ đầy đủ dây và lỗ breadboard; tệp V4 vẫn dùng định dạng cũ.</p></div><Link className="button-secondary" to={productRoute('/build')}>Tạo hoặc lưu project ↗</Link></div>
         {projectError&&<p className="builder-message" role="alert">{projectError}</p>}
         {projectNotice&&<p className="saved-project-notice" role="status">{projectNotice}</p>}
         {recoveryCount>0&&<p className="saved-project-notice" role="status">Có {recoveryCount} mục dữ liệu phiên bản này chưa đọc được. Dữ liệu vẫn được giữ trên thiết bị. <button type="button" onClick={downloadRecoveryData}>Tải bản sao để phục hồi</button></p>}
+        {savedCount > 0 && <div className="saved-project-tools"><label htmlFor="saved-project-search">Tìm project</label><input id="saved-project-search" type="search" value={projectSearch} onChange={event=>setProjectSearch(event.target.value)} placeholder="Tên, bài học hoặc nhãn…"/><span role="status">{visibleCount}/{savedCount}</span></div>}
+        {visibleV5.length > 0 && <div className="saved-project-list" aria-label="Project V5 giữ đầy đủ dây">
+          {visibleV5.map(project => <article className="saved-project-card" key={project.id}>
+            <div><strong>{project.bundle.name}</strong><small>{getProjectLessonLabel(project.bundle.workspace.lessonId)} · {project.bundle.board.revision} · {project.bundle.workspace.circuit.wires.length} dây · V5</small></div>
+            <div><button type="button" onClick={() => openV5(project)}>Mở bản sao</button><button type="button" onClick={() => downloadV5(project.bundle)}>Xuất tệp V5</button><button type="button" onClick={() => renameV5(project)}>Đổi tên</button><button type="button" className="saved-project-delete" onClick={() => removeV5(project)}>Xóa</button></div>
+          </article>)}
+        </div>}
+        {visibleLedProjects.length > 0 && <div className="saved-project-list" aria-label="Project LED giữ đầy đủ dây">
+          {visibleLedProjects.map(project => <article className="saved-project-card" key={project.id}>
+            <div><strong>{project.name}</strong><small>LED · ESP32 DevKit V1 · {project.circuit.wires.length} dây · Bản chụp v5<br />{new Date(project.savedAt).toLocaleString('vi-VN')}</small></div>
+            <div><button type="button" onClick={() => openLedProject(project)}>Mở bản sao</button><button type="button" onClick={() => exportLedSnapshot(project)}>Xuất tệp V5</button></div>
+          </article>)}
+        </div>}
         <div className="saved-project-import" onKeyDown={event=>{if(event.key==='Escape'&&(importPreview||importPending)){event.preventDefault();cancelImport()}}}>
           <label className="saved-project-file-label">Nhập project từ tệp
             <input ref={importFile} type="file" accept=".json,application/json" onChange={event=>{void inspectImportFile(event.currentTarget.files?.[0]);event.currentTarget.value=''}}/>
           </label>
-          <small>Tệp .machmo.json chỉ được đọc trong trình duyệt này; giới hạn 5 MiB.</small>
+          <small>Tệp .machmo-v5.json và .machmo.json được đọc tại đây, tối đa 5 MiB.</small>
           {importPending&&<div><span role="status">Đang đọc tệp…</span> <button type="button" onClick={cancelImport}>Hủy</button></div>}
           {importDecodeProblem&&selectedImportFile&&<ProjectImportReview problem={importDecodeProblem} originalFile={selectedImportFile} fileName={selectedImportFile.name} onDownloadOriginal={file=>void downloadOriginalImport(file)} onCancel={cancelImport}/>}
-          {importPreview&&<><ProjectImportReview preview={importPreview} fileName={selectedImportFile?.name??''} importName={importName} importNameError={importNameError} onNameChange={name=>{setImportName(name);setImportNameError('')}} onSave={saveImportedProject} onCancel={cancelImport} headingRef={previewHeading} nameInputRef={importNameInput}/>{typeof importPreview.bundle.workspace.projectId === 'string' && savedProjects.some(project=>project.bundle.workspace.projectId===importPreview.bundle.workspace.projectId)&&<small>Thư viện đã có bản cùng nguồn. Mục mới sẽ được lưu riêng.</small>}</>}
+          {importPreview&&<><ProjectImportReview preview={importPreview} fileName={selectedImportFile?.name??''} importName={importName} importNameError={importNameError} onNameChange={name=>{setImportName(name);setImportNameError('')}} onSave={saveImportedProject} onCancel={cancelImport} headingRef={previewHeading} nameInputRef={importNameInput}/>{'bundle' in importPreview && typeof importPreview.bundle.workspace.projectId === 'string' && savedProjects.some(project=>project.bundle.workspace.projectId===importPreview.bundle.workspace.projectId)&&<small>Thư viện đã có bản cùng nguồn. Mục mới sẽ được lưu riêng.</small>}</>}
         </div>
-        {savedProjects.length===0?<p className="saved-projects-empty">Chưa có project cá nhân. Mở bàn lắp mạch, nhập tên project rồi chọn “Lưu project”.</p>:<>
-          <div className="saved-project-tools"><label htmlFor="saved-project-search">Tìm project</label><input id="saved-project-search" type="search" value={projectSearch} onChange={event=>setProjectSearch(event.target.value)} placeholder="Tên, bài học hoặc nhãn…"/><span>{visibleSavedProjects.length}/{savedProjects.length}</span></div>
-          {visibleSavedProjects.length===0?<p className="saved-projects-empty" role="status">Không tìm thấy project phù hợp. Thử tên bài học hoặc một nhãn khác.</p>:<div className="saved-project-list">{visibleSavedProjects.map(project=><article className="saved-project-card" key={project.id} ref={locatedProjectId === project.id ? requestedProjectRef : undefined} tabIndex={locatedProjectId === project.id ? -1 : undefined}><div><strong>{project.name}</strong><small>{new Date(project.updatedAt).toLocaleString('vi-VN')} · {getProjectLessonLabel(project.bundle.workspace.lesson)} · {project.revisions.length} bản cũ</small>{project.tags.length>0&&<div className="saved-project-tags" aria-label="Nhãn project">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div>}</div><div><button type="button" onClick={()=>openSavedProject(project)}>Mở</button><button type="button" onClick={()=>exportSavedProject(project)}>Xuất tệp</button><button type="button" onClick={()=>duplicateProject(project)}>Tạo project độc lập</button><button type="button" onClick={()=>editProjectTags(project)}>Nhãn</button><button type="button" onClick={()=>renameProject(project)}>Đổi tên</button><button type="button" className="saved-project-delete" onClick={()=>deleteSavedProject(project)}>Xóa</button></div>{project.revisions.length>0&&<details className="saved-project-history"><summary>Lịch sử snapshot · giữ tối đa 10 bản</summary>{project.revisions.map((revision,index)=><div key={revision.id}><span>{new Date(revision.updatedAt).toLocaleString('vi-VN')} · Bản {project.revisions.length-index}</span><button type="button" onClick={()=>openSavedProject(project,revision.id)}>Khôi phục bản này</button></div>)}</details>}</article>)}</div>}
+        {savedCount===0?<p className="saved-projects-empty">Chưa có project cá nhân. Mở phòng lắp mạch theo bài, đặt tên rồi lưu vào thư viện. Bản nháp của bàn tự do nằm trong mục Bản nháp trên bàn đó.</p>:<>
+          {visibleCount===0?<p className="saved-projects-empty" role="status">Không tìm thấy project phù hợp. Thử tên dự án, bài học hoặc một nhãn khác.</p>:<div className="saved-project-list">{visibleSavedProjects.map(project=><article className="saved-project-card" key={project.id} ref={locatedProjectId === project.id ? requestedProjectRef : undefined} tabIndex={locatedProjectId === project.id ? -1 : undefined}><div><strong>{project.name}</strong><small>{new Date(project.updatedAt).toLocaleString('vi-VN')} · {getProjectLessonLabel(project.bundle.workspace.lesson)} · {project.revisions.length} bản cũ</small>{project.tags.length>0&&<div className="saved-project-tags" aria-label="Nhãn project">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div>}</div><div><button type="button" onClick={()=>openSavedProject(project)}>Mở</button><button type="button" onClick={()=>exportSavedProject(project)}>Xuất tệp</button><button type="button" onClick={()=>duplicateProject(project)}>Tạo project độc lập</button><button type="button" onClick={()=>editProjectTags(project)}>Nhãn</button><button type="button" onClick={()=>renameProject(project)}>Đổi tên</button><button type="button" className="saved-project-delete" onClick={()=>deleteSavedProject(project)}>Xóa</button></div>{project.revisions.length>0&&<details className="saved-project-history"><summary>Lịch sử snapshot · giữ tối đa 10 bản</summary>{project.revisions.map((revision,index)=><div key={revision.id}><span>{new Date(revision.updatedAt).toLocaleString('vi-VN')} · Bản {project.revisions.length-index}</span><button type="button" onClick={()=>openSavedProject(project,revision.id)}>Khôi phục bản này</button></div>)}</details>}</article>)}</div>}
         </>}
       </section>
+      <div id="lab-capstone"><LocalCapstoneLibrary /></div>
+      <h2 className="lab-title" id="lab-ideas">Mạch mẫu theo mục tiêu</h2>
       <div className="project-list">
         {(showAllIdeas ? projects : projects.slice(0, 3)).map(project => <article className={`project-card-ready ${project.ready ? 'project-card-featured' : ''}`} key={project.id}>
           <div className="project-card-index">{project.id}<span>{project.level}</span></div>
@@ -253,7 +326,7 @@ export function ProjectsPage() {
         </article>)}
       </div>
       {!showAllIdeas && projects.length > 3 && <button className="button-secondary" type="button" onClick={() => setShowAllIdeas(true)}>Xem thêm {projects.length - 3} bài thực hành</button>}
-      <section className="project-scope-note"><strong>Phạm vi mô phỏng · 11 bài</strong><p>8 bài dùng parser Arduino subset (6 mẫu cú pháp, gồm bài biến trở và LDR); 3 bài nguồn/motor/MOSFET dùng kịch bản khái niệm cố định. Biến trở nhận đầu vào ảo chuẩn hóa 0–100. Bài LDR tính Vout từ bộ chia áp giáo dục với điện trở giả định; không tính lux, đặc tuyến cảm biến thật hay số đếm ADC vật lý và không xác nhận mạch thật.</p><div className="project-reference-topics"><b>Chủ đề analog đang mô phỏng / còn tham khảo</b>{referenceOnlyTopics.map(topic=><span key={topic.id}>{topic.title}: {topic.status}</span>)}</div></section>
+      <details className="project-scope-note"><summary><strong>Phạm vi mô phỏng · 11 bài</strong></summary><p>8 bài dùng parser Arduino subset (6 mẫu cú pháp, gồm bài biến trở và LDR); 3 bài nguồn/motor/MOSFET dùng kịch bản khái niệm cố định. Biến trở nhận đầu vào ảo chuẩn hóa 0–100. Bài LDR tính Vout từ bộ chia áp giáo dục với điện trở giả định; không tính lux, đặc tuyến cảm biến thật hay số đếm ADC vật lý và không xác nhận mạch thật.</p><div className="project-reference-topics"><b>Chủ đề analog đang mô phỏng / còn tham khảo</b>{referenceOnlyTopics.map(topic=><span key={topic.id}>{topic.title}: {topic.status}</span>)}</div></details>
     </section>
   </div>
 }

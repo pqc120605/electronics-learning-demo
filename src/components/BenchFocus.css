@@ -1,0 +1,404 @@
+/* The same mounted editor remains active. Only secondary copy is optional:
+   never suppress faults, active selections, simulation limits, migration, or a save error. */
+.bench-guide-toggle { display:none }
+
+@media (min-width:1050px) {
+  .app-workspace-frame:has(.bench-guide-toggle):has(.tw-guided,.tw-freestyle,.tw-lesson) {
+    --bench-line:var(--mm-line-soft);
+    --bench-chrome:var(--mm-surface);
+    --bench-tint:var(--mm-surface-sunken);
+    --bench-active:#ffda5f;
+    --tw-border:var(--bench-line);
+  }
+  .app-workspace-frame:has(.tw-guided,.tw-freestyle,.tw-lesson) .bench-guide-toggle {
+    display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;
+    color:var(--mm-ink);background:transparent;font:600 13px/1.2 var(--mm-font-body);
+  }
+  .app-workspace-frame:has(.bench-guide-toggle) > .workspace-topbar {
+    padding-inline:14px;gap:16px;border-color:var(--mm-line-soft);
+  }
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-brand {flex-basis:auto}
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-current {
+    padding-inline-start:16px;border-inline-start:1px solid var(--mm-line);min-inline-size:0;
+  }
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-current strong {font-size:14px}
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-top-actions {gap:5px}
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-top-actions :is(.lab-widen,.lab-find,.bench-guide-toggle,.workspace-web-link) {
+    border:1px solid transparent;background:transparent;padding:5px 9px;min-height:34px;border-radius:5px;font-size:13px;
+  }
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-top-actions :is(.lab-widen,.lab-find,.bench-guide-toggle,.workspace-web-link):hover {
+    color:var(--mm-ink);background:var(--mm-surface-sunken);border-color:var(--mm-line);
+  }
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-top-actions :is(.lab-widen[aria-pressed=true],.bench-guide-toggle[aria-expanded=true]) {
+    background:var(--lab-yellow);color:var(--lab-ink);
+  }
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-brand-name small,
+  .app-workspace-frame:has(.bench-guide-toggle) .workspace-current > span {display:none}
+
+  /* Optional teaching copy is local to this page. Full-screen free build has its
+     own focus trap and no access to the app bar, so keep the hints available there. */
+  .lab-desk:has(.bench-guide-toggle[aria-expanded=false]) {
+    & .tw-freestyle:not(.is-expanded) {
+      & .freestyle-parts-step > .freestyle-hint:has(+ .freestyle-library),
+      & .freestyle-library .freestyle-part-name small,
+      & .freestyle-board-list label:not(.is-selected) .freestyle-engine-caption,
+      & .tw-free-overview > .eyebrow,
+      & .tw-editor-tools:has(.tw-editor-status[data-idle-hint]):not(:has(button,[title])) {display:none}
+    }
+    & .tw-guided .builder-content:not([data-step=choose]) {
+      & .builder-palette > p:has(~ .builder-search),
+      & .builder-palette > .builder-palette-note,
+      & .builder-code > .builder-code-note:has(+ .lesson-workspace),
+      & .builder-code .lesson-workspace > :is(.workspace-help,.workspace-help-reopen),
+      & .builder-code .block-toolbox > :is(.block-static,span) {display:none}
+    }
+    & :is(.tw-guided,.tw-lesson,.tw-freestyle:not(.is-expanded)) .breadboard-editor {
+      & .diagram-navigation-hint:not(:has(button)),
+      & .breadboard-editor-heading,
+      & .breadboard-editor-help {display:none}
+    }
+    & .tw-lesson .lesson-circuit-heading > div {display:none}
+  }
+
+  /* Soft divisions, no nested card outlines. Use one strong action per row. */
+  .lab-desk:has(.bench-guide-toggle) {
+    & :is(.tw-free-shelf,.tw-free-inspector,.tw-guided-shelf,.tw-guided-detail,.lesson-stage,.lesson-panel,.builder-main,.freestyle-stage) {
+      border:1px solid var(--bench-line);border-radius:7px;background:var(--bench-chrome);
+      scrollbar-width:thin;scrollbar-gutter:auto;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) :is(button,select,summary,input,a):focus-visible {
+      outline:2px solid var(--focus-ring);outline-offset:-2px;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-editor {padding:0;border:0;gap:4px;background:transparent}
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-workspace {margin:0}
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-workspace .breadboard-diagram {
+      padding:0;gap:5px;margin:0;border:0;background:transparent;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-workspace .breadboard-diagram-scroll {
+      border:1px solid #d7dad8;border-radius:7px;background:#f1f3f2;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .diagram-bench {fill:#f1f3f2}
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram > .freestyle-view-controls {
+      display:flex;align-items:center;justify-content:flex-start;gap:4px;padding:0;margin:0;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram .freestyle-view-controls button {
+      min-block-size:32px;min-inline-size:34px;padding:4px 9px;border-color:var(--bench-line);
+      color:var(--mm-ink);background:var(--bench-chrome);font-size:12px;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram .freestyle-view-controls button:hover {background:var(--bench-tint);border-color:var(--mm-line)}
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram .diagram-pin-by-name {margin-inline-start:auto}
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) [data-desk-editor] > .tw-editor-tools {
+      border:0;min-block-size:0;padding:0;background:transparent;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) [data-desk-editor] > .breadboard-editor-notice {
+      padding:3px 6px;line-height:1.3;font-size:12px;border:0;border-inline-start:3px solid var(--mm-line);
+      border-radius:0;background:var(--bench-tint);color:var(--mm-text);
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) :is(.freestyle-view-tabs,.builder-view-switch,.workbench-tabs,.lesson-circuit-view-tabs) button {
+      border-color:transparent;background:transparent;border-radius:5px;color:var(--mm-text);
+      font-weight:600;font-size:13px;box-shadow:none;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) :is(.freestyle-view-tabs,.builder-view-switch,.workbench-tabs,.lesson-circuit-view-tabs) button:is([aria-pressed=true],[aria-selected=true]) {
+      background:var(--mm-ink);color:var(--mm-surface);border-color:var(--mm-ink);box-shadow:none;
+    }
+    & :is(.tw-freestyle,.tw-guided,.tw-lesson) :is(.freestyle-view-tabs,.builder-view-switch,.workbench-tabs,.lesson-circuit-view-tabs) button:not(:disabled):hover {
+      background:var(--bench-tint);color:var(--mm-ink);border-color:var(--mm-line);
+    }
+    & :is(.tw-freestyle,.tw-guided) :is(.freestyle-run-button,.tw-guided-run):not(:disabled) {
+      background:var(--bench-active);color:var(--lab-ink);box-shadow:none;border:1px solid #dfb645;border-radius:6px;
+      font-weight:700;
+    }
+    & :is(.tw-freestyle,.tw-guided) :is(.freestyle-run-button,.tw-guided-run):not(:disabled):hover {background:#ffcd2d}
+    & :is(.tw-freestyle,.tw-guided) :is(.freestyle-steps,.builder-stepper) {
+      border:0;background:var(--bench-chrome);padding:2px;border-radius:6px;
+    }
+    & :is(.tw-freestyle,.tw-guided) :is(.freestyle-steps,.builder-stepper) button {
+      border:0;border-radius:4px;box-shadow:none;letter-spacing:0;text-transform:none;min-block-size:34px;
+      font:600 13px/1.2 var(--mm-font-body);background:transparent;color:var(--mm-text);
+    }
+    & :is(.tw-freestyle,.tw-guided) :is(.freestyle-steps,.builder-stepper) button:is([aria-selected=true],.builder-step-current) {
+      background:var(--mm-surface-highlight);color:var(--mm-ink);box-shadow:inset 0 -3px #e8b51a;
+    }
+    & :is(.tw-freestyle,.tw-guided) :is(.freestyle-steps,.builder-stepper) button:hover {background:var(--bench-tint)}
+  }
+
+  /* Free build: three compact tool groups share a row until there is a reason
+     to wrap (extra actions, fault, physical input or narrow split view). */
+  .lab-desk:has(.bench-guide-toggle) .freestyle-page > .tw-freestyle {
+    border:0;background:transparent;padding:2px 0;gap:5px;
+    & .freestyle-head {padding:0 2px;gap:8px}
+    & .freestyle-head .eyebrow {display:none}
+    & .freestyle-head .freestyle-title h1 {font-size:15px}
+    & .freestyle-workbar {gap:4px 8px;padding:0 2px 1px}
+    & .freestyle-workbar > .freestyle-work-actions {order:1;margin-inline-start:auto}
+    & .freestyle-workbar > .freestyle-wire-actions {flex:0 1 auto;align-items:center;gap:3px}
+    & .freestyle-workbar > :not(.freestyle-view-tabs,.freestyle-wire-actions,.freestyle-work-actions) {order:2}
+    & .freestyle-workbar .freestyle-button {padding-inline:7px;min-height:32px}
+    & .freestyle-view-tabs {gap:3px}
+    & .freestyle-head-actions .freestyle-button,
+    & .freestyle-workbar .freestyle-button {background:var(--bench-chrome);border-color:var(--bench-line)}
+    & .freestyle-head-actions .freestyle-button:hover,
+    & .freestyle-workbar .freestyle-button:not(:disabled):hover {background:var(--bench-tint);border-color:var(--mm-line)}
+    & .freestyle-layout {gap:7px}
+    & .freestyle-stage {padding:6px;scrollbar-width:thin;scrollbar-gutter:auto}
+    & .freestyle-head:has(.freestyle-sample) .freestyle-title {min-inline-size:0}
+    & .freestyle-workbar .freestyle-button:disabled {color:var(--mm-muted);background:transparent;border-color:transparent;opacity:.77}
+    & .freestyle-stage > details[data-sample-compatibility]:not([open]),
+    & .freestyle-stage > details[data-sample-compatibility] + details.freestyle-note:not([open]) {
+      display:inline-block;margin:0 16px 3px 0;font-size:12px;color:var(--mm-muted);
+    }
+    & .freestyle-stage > details.freestyle-note > summary {cursor:pointer;line-height:1.6}
+    & .freestyle-stage .breadboard-editor {padding:0}
+    & .freestyle-stage .breadboard-diagram > .freestyle-button[aria-pressed] {
+      align-self:flex-start;min-height:31px;border-color:var(--bench-line);font-size:12px;
+    }
+    & .tw-free-overview {padding:4px}
+    & .tw-free-overview > h3 {font-size:15px;margin:0 0 4px}
+    & .tw-free-overview > p {margin:2px 0 6px;font-size:13px}
+    & .freestyle-code-toolbar {gap:6px;justify-content:space-between}
+    & .freestyle-code-toolbar .freestyle-button {padding:4px 6px;font-size:12px;min-height:31px}
+    & .freestyle-board-list {gap:2px}
+    & .freestyle-board-list > .freestyle-hint {margin:0 2px 5px}
+    & .freestyle-board-list label input {margin:0 1px;accent-color:var(--mm-ink)}
+    & .freestyle-board-list label {padding:7px 5px;gap:7px;border-color:transparent;background:transparent}
+    & .freestyle-board-list label.is-selected {
+      background:var(--mm-surface-highlight);box-shadow:none;border-color:var(--mm-line-soft);
+    }
+    & .freestyle-board-list label:hover {border-color:var(--mm-line)}
+    & .freestyle-board-list strong {font-size:13px}
+    & .freestyle-board-list small {font-size:11.75px;line-height:1.35}
+    & .freestyle-parts-step .freestyle-filter {display:grid;gap:4px;margin-bottom:7px}
+    & .freestyle-parts-step select {max-inline-size:100%;min-inline-size:0}
+    & .freestyle-library li {grid-template-columns:18px minmax(0,1fr) auto;gap:5px;padding:4px;border-color:transparent;background:transparent}
+    & .freestyle-library li:hover {background:var(--bench-tint)}
+    & .freestyle-library li button {padding-inline:6px;min-height:32px}
+  }
+  .lab-desk:has(.bench-guide-toggle) .tw-freestyle[data-tw-instrument=closed] .freestyle-stage .breadboard-diagram-svg:not([style*="; width:"]) {
+    max-block-size:50dvh;
+  }
+  .lab-desk:has(.bench-guide-toggle) .tw-freestyle:not([data-tw-instrument=closed]) .freestyle-stage .breadboard-diagram-svg:not([style*="; width:"]) {
+    max-block-size:26dvh;
+  }
+
+  /* Guided editor: stack the block palette and timeline within the inspector.
+     A fixed 220px toolbox used to leave a 50px timeline clipped by its parent. */
+  .lab-desk:has(.bench-guide-toggle) .tw-guided {
+    & .tw-guided-shelf .builder-palette {gap:4px;border:0;padding:3px}
+    & .tw-guided-shelf .builder-palette > button {border-color:transparent}
+    & .tw-guided-shelf .builder-palette > button:hover {background:var(--bench-tint);border-color:var(--mm-line)}
+    & .builder-palette > button {min-block-size:35px;padding:4px 5px;border-color:transparent;text-align:start}
+    & .builder-palette > button:hover {background:var(--bench-tint);border-color:var(--mm-line)}
+    & .builder-search {margin:4px 0;border-color:var(--mm-line)}
+    & .tw-guided-detail {gap:3px}
+    & .tw-guided-detail > .workbench-tabs {gap:2px;justify-content:space-between}
+    & .tw-guided-detail > .workbench-tabs button {padding:4px 5px;font-size:12px;min-block-size:33px}
+    & .tw-guided-detail-pane {scrollbar-width:thin;scrollbar-gutter:auto;padding:1px;min-inline-size:0}
+    & .builder-code .builder-code-heading {gap:4px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    & .builder-code .builder-code-heading h3 {margin:0;font-size:14px}
+    & .builder-code .builder-code-heading button {
+      border:1px solid var(--mm-line-soft);background:var(--mm-surface);color:var(--mm-ink);min-height:30px;padding:4px 6px;
+      font-size:12px;cursor:pointer;border-radius:5px;
+    }
+    & .builder-code .builder-code-heading button[aria-pressed=true] {background:var(--mm-surface-highlight)}
+    & .builder-code .lesson-workspace {min-inline-size:0;max-inline-size:100%}
+    & .builder-code .block-workspace-grid {display:flex;flex-direction:column;border:0;min-height:0;overflow:visible}
+    & .builder-code .block-toolbox {
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;gap:4px;border:0;
+    }
+    & .builder-code .block-toolbox > :not(button) {grid-column:1 / -1;margin:0;font:600 12px/1.4 var(--mm-font-body);letter-spacing:0}
+    & .builder-code .block-toolbox button {color:var(--mm-ink);padding:4px 6px;font-size:12px;min-height:33px;border-color:var(--mm-line)}
+    & .builder-code .block-canvas {padding:4px;gap:5px;min-width:0}
+    & .builder-code .block-section-label {padding:2px 0;font:650 11px/1.2 var(--mm-font-body);letter-spacing:.05em;color:var(--mm-muted)}
+    & .builder-code .block-static {min-width:0;padding:5px 7px;width:100%;border-color:var(--mm-line-soft)}
+    & .builder-code .code-block {padding:4px;gap:4px;min-height:44px;inline-size:100%;min-inline-size:0;flex-wrap:wrap}
+    & .builder-code .code-block label {flex:1 1 114px;min-inline-size:0;gap:3px;font-size:12px;line-height:1.2}
+    & .builder-code .code-block :is(input,select) {inline-size:68px;min-block-size:30px;padding:2px 3px}
+    & .builder-code .block-controls button {min-width:28px;width:30px;min-height:32px;padding:2px}
+    & .builder-code .block-reset {margin:0;min-height:32px;font-size:12px;padding:4px 6px}
+    & .builder-project-tools {padding:2px 5px;min-block-size:34px;border-color:var(--bench-line)}
+    & .tw-guided-bars .tw-tool-button {border-color:var(--bench-line);background:var(--bench-chrome);color:var(--mm-text)}
+    & .builder-step-actions {border:0;background:transparent;padding-block:1px}
+    & .builder-main .builder-view-switch {margin:0;padding:0 0 3px;gap:3px;border-color:var(--bench-line)}
+    & .builder-main .builder-view-switch a {background:transparent;border-color:transparent}
+    & .builder-main > .circuit-v2-gate {margin:0;padding:1px;border:0;background:transparent;gap:3px}
+    & .builder-main [data-desk-editor] .breadboard-diagram-assumption {
+      order:0;padding:3px 6px;border-radius:4px;border:0;line-height:1.35;
+    }
+    & .builder-main .circuit-v2-preview-banner > div {display:flex;flex-wrap:wrap;gap:3px 8px;font-size:12px;line-height:1.35}
+    & .builder-main .circuit-v2-preview-banner > div > span {margin:0}
+  }
+
+  /* The beginner exercise keeps the two accessible 44px targets, actual GND
+     diagnosis, tab switch and wire-count right next to the diagram. */
+  .lab-desk:has(.bench-guide-toggle) .tw-lesson .lesson-stage {
+    & .lesson-circuit-workspace,.lesson-circuit-main {gap:4px}
+    /* A pin-list selection scrolls this pane. Keep the resulting electrical
+       warning and Undo visible without moving keyboard focus off the pin. */
+    &:has(.lab-wire-safety) {scroll-padding-block-start:70px}
+    & .lesson-circuit-workspace > .lab-wire-safety {
+      position:sticky;inset-block-start:0;z-index:5;display:flex;align-items:center;
+      justify-content:space-between;gap:8px;padding:4px 8px;font-size:13px;line-height:1.35;
+    }
+    & .lesson-circuit-workspace > .lab-wire-safety button {margin:0;flex:none;min-block-size:44px}
+    & .lab-wire-safety + .lab-ground-task:not(:has(button)) {display:none}
+    & .lesson-circuit-workspace .lab-ground-task {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+    & .lesson-circuit-workspace .lab-ground-task .lab-trigger {margin:0}
+    & .lesson-circuit-workspace .lab-ground-task small {flex:1 1 190px}
+    & .lesson-circuit-heading {padding:0 4px;justify-content:flex-end}
+    & .lesson-circuit-main .lesson-circuit-view-tabs {padding:0}
+    & .lesson-circuit-heading {min-height:0;line-height:1.3}
+  }
+
+  /* Keep spare guidance one click away, without hiding diagnostic guidance. */
+  .lab-desk:has(.bench-guide-toggle[aria-expanded=false]) {
+    & .tw-guided .builder-content:not([data-step=choose]) .tw-guided-shelf .builder-step-intro:not(:has(:focus-visible)),
+    & .tw-freestyle:not(.is-expanded) .freestyle-title:has(+ .freestyle-head-actions .freestyle-sample) > h1:not(:focus-visible) {
+      position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+    }
+    & .tw-guided .breadboard-editor:has(.breadboard-diagram-assumption) > .breadboard-model-note,
+    & .tw-freestyle:not(.is-expanded) .freestyle-board-help,
+    & .tw-guided .builder-content:not([data-step=choose]) .builder-guidance:not(.builder-guidance-blocked):not(.builder-guidance-running) > div > p:not(.builder-guidance-label),
+    & .tw-guided .tw-editor-status[data-idle-hint],
+    & .tw-lesson .tw-editor-status[data-idle-hint] {display:none}
+    & .tw-freestyle:not(.is-expanded) .freestyle-head:has(.freestyle-sample) .freestyle-head-actions {justify-content:flex-start}
+    & .tw-freestyle:not(.is-expanded) .freestyle-title:has(+ .freestyle-head-actions .freestyle-sample):not(:has(.freestyle-save-status,.freestyle-notice)) {flex:0}
+    & .tw-freestyle:not(.is-expanded) .freestyle-head:has(.freestyle-sample) .freestyle-exit-action {margin-inline-start:auto}
+  }
+  .lab-desk:has(.bench-guide-toggle) .tw-guided {
+    & .tw-guided-shelf .builder-step-intro {
+      display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:4px 6px;margin:0;
+    }
+    & .tw-guided-shelf .builder-step-intro h2 {font-size:14px}
+    & .tw-guided-shelf .builder-guide {display:flex;flex-direction:column;gap:8px;min-height:0}
+    & .tw-guided-shelf .builder-guide > * {max-inline-size:100%;min-inline-size:0;overflow-wrap:anywhere}
+    & .tw-guided-shelf .builder-guide .builder-guidance {border-color:var(--mm-line-soft)}
+    & .tw-guided-shelf .builder-guide .builder-guidance-blocked {border-inline-start-color:#c34322}
+    & .tw-guided-shelf .builder-guide .builder-guidance-label {font:600 12px/1.4 var(--mm-font-body);letter-spacing:0}
+    & .tw-guided-shelf .builder-guide .builder-guidance-label span {display:block;margin:0}
+    & .tw-guided-shelf .builder-guide .builder-lesson-brief {padding:4px 6px;margin:0;border-color:var(--mm-line-soft)}
+    & .builder-main [data-desk-editor] > .tw-editor-tools .tw-editor-status {flex:0 1 auto}
+    & .builder-main [data-desk-editor] > .tw-editor-tools {justify-content:flex-end}
+    & .tw-guided-shelf .builder-guidance {display:grid;gap:7px;padding:6px;margin:0;min-width:0}
+    & .tw-guided-shelf .builder-guidance > div {min-width:0}
+    & .tw-guided-shelf .builder-guidance button {min-height:32px;font-size:12px;padding:4px}
+    & .tw-guided-shelf .builder-toolbar {display:flex;flex-flow:column;gap:5px;align-items:stretch}
+    & .tw-guided-shelf .builder-toolbar :is(select,label) {min-width:0;max-width:100%}
+    & .tw-guided-shelf .builder-toolbar .builder-actions {flex-wrap:wrap}
+    & .tw-guided-detail .builder-code.tw-guided-detail-pane {border:0;margin:0;padding:2px}
+    & .tw-guided-detail .builder-code .cpp-practice {min-inline-size:0;flex:none}
+    & .tw-guided-detail .builder-code .cpp-toolbar {flex-wrap:wrap}
+    & .tw-guided-detail .builder-code .cpp-practice textarea {height:clamp(194px,39dvh,460px)}
+    & .tw-guided-detail .builder-code .cpp-footer {flex-wrap:wrap}
+    & .tw-guided-detail .builder-code .code-block {padding-block:4px;box-sizing:border-box;min-block-size:44px}
+    & .tw-guided-detail .builder-code .block-canvas .code-block:not(:has(select)) {min-block-size:41px}
+    & .tw-guided-detail .builder-code .block-canvas .code-block label {margin:0}
+    & .tw-guided-detail .builder-code .block-canvas .code-block select {width:65px}
+    & .tw-guided-detail .builder-code .block-canvas .code-block input {width:62px}
+    & .tw-guided-detail .builder-code .block-controls button {background:var(--mm-surface);border-color:var(--mm-line-soft)}
+    & .builder-main [data-desk-editor]:has(> .breadboard-editor-notice):not(:has(> .breadboard-selected-wire,[title].tw-editor-status)) {
+      flex-flow:row wrap;gap:3px;align-items:center;
+      & > * {flex:1 1 100%;min-inline-size:0}
+      & > .tw-editor-tools {order:-4;flex:0 1 auto;max-width:100%}
+      & > .breadboard-editor-notice {order:-5;flex:1 1 180px}
+    }
+    & .tw-guided-shelf > :is(.builder-capability-details,.builder-palette,.builder-guide) {flex-shrink:0}
+  }
+  .lab-desk:has(.bench-guide-toggle) .tw-freestyle:not(.is-expanded) .freestyle-stage .breadboard-editor {
+    flex-flow:row wrap;gap:5px;align-items:center;
+    & > * {flex:1 1 100%;min-inline-size:0}
+    & > :is(.breadboard-grid-details,.breadboard-pin-details,.breadboard-wire-list):not([open]) {
+      flex:0 1 auto;max-inline-size:100%;padding:0;background:none;border:0;
+    }
+    & > :is(.breadboard-grid-details,.breadboard-pin-details,.breadboard-wire-list) > summary {
+      padding:4px 8px;min-height:29px;cursor:pointer;border-radius:5px;
+      font:500 12px/1.4 var(--mm-font-body);background:var(--bench-tint);color:var(--mm-text);
+    }
+    & .breadboard-diagram {
+      flex-flow:row wrap;gap:5px;align-items:center;
+      & > * {flex:1 1 100%;min-inline-size:0}
+      & > :is(.freestyle-button,.diagram-source-details:not([open]),.freestyle-feature-list:not([open])) {
+        flex:0 1 auto;max-inline-size:100%;font-size:12px;
+      }
+      & > details > summary {cursor:pointer;padding:4px 6px;min-height:28px}
+    }
+  }
+  .lab-desk:has(.bench-guide-toggle) .tw-lesson .lesson-panel-body .lesson-section-heading {
+    display:block;margin:0 0 6px;padding-block:4px;
+    & h2 {font-size:19px;margin:3px 0;line-height:1.25}
+    & > p {margin:4px 0;font-size:13px}
+  }
+  .lab-desk:has(.bench-guide-toggle) .tw-lesson .lesson-stage .lesson-circuit-view-tabs {
+    justify-content:flex-start;
+  }
+  .lab-desk:has(.bench-guide-toggle) .tw-lesson .lesson-stage .lesson-circuit-main:has(.tw-editor-tools):not(:has(.tw-editor-status[title])) {
+    & .lesson-circuit-view-tabs {margin-inline-end:180px}
+    & [data-desk-editor] > .tw-editor-tools {justify-content:flex-end;align-self:flex-end;flex-wrap:nowrap}
+  }
+  .lab-desk:has(.bench-guide-toggle[aria-expanded=false]) .tw-lesson .lesson-stage .lesson-circuit-main:has(.tw-editor-status[data-idle-hint]) .tw-editor-tools {
+    margin-block-start:-36px;
+  }
+}
+
+/* Bench controls fit the actual 3D pane, not a fixed share of the window.
+   Optional runtime/lesson details are a local disclosure; alerts remain nearby. */
+.freestyle-3d-tools:not([data-active=true]) {display:contents}
+.freestyle-3d-tools:not([data-active=true]) > .freestyle-3d-tools-content {display:contents}
+.freestyle-3d-tools:not([data-active=true]) > summary,
+.freestyle-3d-tools:not(:has(.freestyle-3d-tools-content:not(:empty))) {display:none}
+.freestyle-3d-tools > summary {cursor:pointer;font-size:13px;color:var(--mm-ink);padding:4px 7px}
+@media (min-width:1050px) {
+  .lab-desk .freestyle-3d-tools[data-active=true] {position:relative;z-index:8}
+  .lab-desk .freestyle-3d-tools[data-active=true] > summary {
+    inline-size:fit-content;max-inline-size:100%;border:1px solid var(--mm-line-soft);border-radius:5px;
+    background:var(--mm-surface);padding:3px 6px;line-height:1.4;
+  }
+  .lab-desk .freestyle-3d-tools[data-active=true][open] > .freestyle-3d-tools-content {
+    position:absolute;inset-block-start:100%;inset-inline-start:0;
+    inline-size:min(490px,100%);max-block-size:min(48dvh,360px);
+    overflow:auto;scrollbar-width:thin;padding:8px;border:1px solid var(--mm-line);
+    background:var(--mm-surface);color:var(--mm-ink);border-radius:7px;box-shadow:0 8px 20px #08122524;
+  }
+  .lab-desk .freestyle-assembly:has(> [data-fit-assembly]) {
+    grid-template-rows:none;grid-auto-rows:max-content;min-block-size:0;row-gap:4px;
+  }
+  .lab-desk .freestyle-assembly > [data-fit-assembly] {min-block-size:0}
+}
+
+.freestyle-stage > .functional-assembly-toggle {margin:0 0 4px;padding:3px 7px;min-block-size:27px}
+.functional-assembly-caption {
+  display:flex;align-items:center;gap:3px 9px;flex-wrap:wrap;border-inline-start:3px solid var(--mm-signal);
+  padding:3px 7px;color:var(--mm-text);font-size:13px;
+}
+.functional-assembly-caption strong {color:var(--mm-ink)}
+.functional-assembly-caption > p {margin:0;font-size:12px;flex:1 1 100%}
+.functional-assembly .freestyle-assembly-stage canvas {cursor:grab}
+.functional-assembly .freestyle-assembly-stage canvas:active {cursor:grabbing}
+.functional-scene-labels {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.functional-scene-labels > span {
+  position:absolute;transform:translate(-50%,-115%);max-inline-size:min(135px,30%);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 4px;font:600 11px/1.25 var(--mm-font-body);
+  background:var(--mm-surface);color:var(--mm-ink);border:1px solid var(--mm-line-soft);border-radius:4px;
+}
+.functional-scene-labels > [data-functional-net-marker] {background:#ffda5f;color:#211701;border-color:#aa8019}
+.functional-scene-error,.functional-assembly-warning {padding:5px 8px;color:var(--mm-text)}
+.functional-terminal-list [role=group] {display:flex;flex-wrap:wrap;gap:4px;max-block-size:150px;overflow:auto}
+.functional-terminal-list button[aria-pressed=true] {background:#ffda5f;color:#211701}
+.functional-terminal-list button:focus-visible {outline:2px solid var(--focus-ring);outline-offset:-2px}
+
+/* Once a title and ordinary save controls fit side by side, combine them into
+   a single project bar. Rare recovery states retain their full-width row. */
+@media (min-width:1240px) {
+  .lab-desk:has(.bench-guide-toggle) .circuit-builder-page.mm-fit.tw-guided:has(.builder-content:not([data-step=choose])):not(:has(.builder-project-tools :is([role=alert],[role=status]:not(:empty),#builder-project-export-reason))) {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(570px,48%);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:3px 5px;padding:3px 8px 5px;
+    & > .catalog-page-heading {grid-row:1;grid-column:1;min-inline-size:0;flex-wrap:wrap;block-size:auto;max-block-size:none;gap:4px 6px;padding:2px 4px;border:0}
+    & > .builder-content {display:contents}
+    & > .builder-content > .builder-project-tools {grid-row:1;grid-column:2;border:0;background:transparent;gap:4px;padding:1px}
+    & > .builder-content > .builder-project-tools .builder-project-actions {min-inline-size:0;gap:3px}
+    & > .builder-content > .builder-project-tools .builder-project-actions input:not([type=file]) {width:142px}
+    & > .builder-content > .tw-guided-bars {grid-row:2;grid-column:1/-1}
+    & > .builder-content > .tw-guided-power-alert {grid-row:3;grid-column:1/-1}
+    & > .builder-content > .builder-workbench {grid-row:4;grid-column:1/-1}
+    & > .builder-content > .builder-step-actions {grid-row:5;grid-column:1/-1}
+  }
+}

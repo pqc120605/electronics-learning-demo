@@ -1,0 +1,769 @@
+
+/* Opt in only the tools which own their panes. Documentation and catalog keep their normal scroll. */
+.site-frame:has(> .site-scroll > main > .technical-workbench),
+.site-frame:has(> .site-scroll > main > .freestyle-page > .tw-freestyle) {
+  block-size:100vh; block-size:100dvh; min-block-size:0; overflow:hidden;
+  display:flex; flex-direction:column;
+  --tw-gutter:8px;
+  --tw-border:var(--mm-line-strong);
+}
+body:has(.site-frame > .site-scroll > main > .technical-workbench),
+body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {overflow:hidden;min-block-size:0}
+.lab-desk .site-scroll:has(> main > .technical-workbench),
+.lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) {
+  flex:1 1 0; min-block-size:0; min-inline-size:0; overflow:hidden; display:flex; flex-direction:column;
+}
+.lab-desk .site-scroll:has(> main > .technical-workbench) > main,
+.lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main {
+  flex:1 1 0; min-block-size:0; max-width:none; min-inline-size:0; width:auto; padding:0; overflow:hidden; display:flex; flex-direction:column;
+}
+.lab-desk .site-scroll:has(> main > .technical-workbench) > .site-footer,
+.lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > .site-footer {display:none}
+.lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite,
+.lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite {margin:3px 8px;padding:3px 6px;min-block-size:0;flex:none}
+.lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite .mm-tour-invite-title,
+.lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite .mm-tour-invite-title {margin:0;font-size:12px}
+.lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite button,
+.lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite button {min-block-size:34px}
+.technical-workbench {flex:1 1 0;min-block-size:0;min-inline-size:0;max-width:none;overflow:hidden}
+.workbench-scroll {min-block-size:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.workbench-tabs {display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.workbench-tabs button,.tw-return-circuit,.tw-tool-button {
+  border:1px solid var(--mm-line);background:var(--mm-surface);color:var(--mm-ink);
+  padding:5px 9px;min-block-size:35px;border-radius:4px;font:650 13px/1.2 var(--mm-font-body);cursor:pointer;
+}
+.workbench-tabs button:is([aria-selected=true],[aria-pressed=true]),.tw-return-circuit[aria-pressed=true],.tw-tool-button[aria-expanded=true] {
+  background:var(--lab-yellow);color:var(--lab-ink);border-color:var(--lab-ink);
+}
+.workbench-tabs button:focus-visible,.tw-tool-button:focus-visible {outline:2px solid var(--focus-ring);outline-offset:-2px}
+.tw-mobile-tabs,.tw-return-circuit {display:none}
+.tw-drawer-head {display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap;padding:3px 6px;border-bottom:1px solid var(--mm-line)}
+@media (max-width:960px) {
+  .app-workspace-frame .site-scroll:has(> main > .technical-workbench),
+  .app-workspace-frame .site-scroll:has(> main > .freestyle-page > .tw-freestyle) {margin-block-end:calc(60px + env(safe-area-inset-bottom))}
+}
+@media (max-width:900px) {
+  .tw-mobile-tabs {display:flex}
+  .workbench-tabs button,.tw-return-circuit,.tw-tool-button {min-block-size:44px}
+}
+
+/* Free build: do not remount the circuit to show the instrument. */
+.lab-desk .freestyle-page:has(> .tw-freestyle) {
+  display:flex;flex-direction:column;flex:1 1 0;min-block-size:0;inline-size:auto;padding:4px 8px;gap:4px;overflow:hidden;
+}
+.lab-desk .freestyle-page > .tw-freestyle,
+.lab-desk .tw-freestyle.is-expanded {
+  flex:1 1 0;display:flex;flex-direction:column;min-block-size:0;max-block-size:none;
+  padding:5px;gap:5px;overflow:hidden;
+}
+.lab-desk .tw-freestyle .freestyle-head {flex:none;display:flex;align-items:center;gap:4px 10px}
+.lab-desk .tw-freestyle .freestyle-head .freestyle-title {flex:1 1 190px}
+.lab-desk .tw-freestyle .freestyle-head h1,.lab-desk .tw-freestyle .freestyle-head h2 {font-size:16px;line-height:1.2;margin:0}
+.lab-desk .tw-freestyle .freestyle-head p {margin:0}
+.lab-desk .tw-freestyle .freestyle-head .eyebrow {font-size:10px}
+.lab-desk .tw-freestyle .freestyle-head-actions {display:flex;gap:4px;align-items:center;flex-wrap:wrap;flex:2 1 auto;width:auto;justify-content:flex-end}
+.lab-desk .tw-freestyle .freestyle-head-actions .freestyle-extra-trigger {display:inline-flex}
+.lab-desk .tw-freestyle .freestyle-head-actions .freestyle-extra-actions {display:flex;gap:4px;flex-wrap:wrap;flex:1 1 100%;justify-content:end}
+.lab-desk .tw-freestyle .freestyle-head-actions[data-extra-open=false] .freestyle-extra-actions {display:none}
+.lab-desk .tw-freestyle .freestyle-head-actions .freestyle-sample {display:inline-flex;align-items:center;min-width:0;gap:5px}
+.lab-desk .tw-freestyle .freestyle-head-actions .freestyle-sample select {max-inline-size:170px;min-block-size:32px}
+.lab-desk .tw-freestyle .freestyle-head-actions .freestyle-note {font-size:12px}
+.lab-desk .tw-freestyle .freestyle-steps {flex:0 0 auto;gap:3px;padding:2px}
+.lab-desk .tw-freestyle .freestyle-steps button {flex:1 1 auto;padding:4px 6px;min-block-size:33px;justify-content:center;font-size:12px}
+.lab-desk .tw-freestyle .freestyle-workbar {flex:none;gap:4px;max-block-size:31dvh;overflow:auto;overscroll-behavior:contain}
+.lab-desk .tw-freestyle .freestyle-workbar :is(.freestyle-button,.freestyle-view-tabs button) {min-block-size:32px;padding:4px 7px;font-size:12px}
+.lab-desk .tw-freestyle .freestyle-workbar button.freestyle-run-button {min-block-size:34px}
+.lab-desk .tw-freestyle .freestyle-workbar .freestyle-wire-actions {gap:4px}
+.lab-desk .tw-freestyle .freestyle-workbar .freestyle-diagnostics {max-block-size:7dvh;overflow:auto}
+.lab-desk .tw-freestyle > :is(.freestyle-draft,.freestyle-warning,.freestyle-mapping-review) {flex:none;max-block-size:18dvh;overflow:auto}
+.lab-desk .tw-freestyle .freestyle-layout {
+  flex:1 1 0;min-block-size:0 !important;block-size:auto;min-inline-size:0;display:grid;gap:5px;
+  grid-template-columns:minmax(145px,19%) minmax(0,1fr) minmax(190px,25%);
+  grid-template-rows:minmax(0,1fr);grid-template-areas:'shelf canvas inspector';
+}
+.lab-desk .tw-freestyle[data-tw-instrument]:not([data-tw-instrument=closed]) .freestyle-layout {
+  grid-template-areas:'shelf canvas inspector' 'shelf measure inspector';
+  grid-template-rows:minmax(100px,1fr) clamp(145px,25dvh,260px);
+}
+.lab-desk .tw-freestyle[data-tw-tall]:not([data-tw-instrument=closed]) .freestyle-layout {
+  grid-template-rows:minmax(100px,1fr) clamp(180px,38dvh,350px);
+}
+.lab-desk .tw-freestyle.panel-closed .freestyle-layout {grid-template-columns:0 minmax(0,1fr) minmax(190px,25%)}
+.lab-desk .tw-freestyle.panel-closed .tw-free-shelf {display:none}
+.lab-desk .tw-freestyle #freestyle-step-panel {display:contents}
+.lab-desk .tw-freestyle .tw-free-shelf {grid-area:shelf}
+.lab-desk .tw-freestyle .tw-free-inspector {grid-area:inspector}
+.lab-desk .tw-freestyle .freestyle-stage {grid-area:canvas;padding:5px;min-block-size:0;display:block}
+.lab-desk .tw-freestyle :is(.tw-free-shelf,.tw-free-inspector,.tw-free-instruments) {
+  border:1px solid var(--tw-border,var(--mm-line-strong));border-radius:5px;background:var(--mm-surface);min-width:0;min-height:0;
+}
+.lab-desk .tw-freestyle :is(.tw-free-shelf,.tw-free-inspector) {padding:6px}
+.tw-free-overview {padding:4px;overflow-wrap:anywhere}
+.tw-free-overview h3 {margin:4px 0}
+.tw-free-overview summary {cursor:pointer}
+.lab-desk .tw-freestyle .freestyle-filter input {min-inline-size:0;max-inline-size:100%}
+.lab-desk .tw-freestyle .freestyle-stage .breadboard-diagram-svg {max-block-size:none}
+.lab-desk .tw-freestyle .tw-free-instruments {grid-area:measure;display:flex;flex-direction:column;overflow:hidden}
+.lab-desk .tw-freestyle .tw-free-instruments[data-open=false] {display:none}
+.lab-desk .tw-freestyle .tw-free-instruments .freestyle-observe {max-block-size:none;overflow:auto;flex:1 1 0;min-height:0}
+.lab-desk .tw-freestyle .tw-free-instruments .freestyle-observe .freestyle-run {display:none}
+.lab-desk .tw-freestyle .tw-free-instruments .tw-free-trace {flex:1 1 0;padding:5px}
+.lab-desk .freestyle-bench:not(.tw-freestyle) .tw-free-instruments {display:contents}
+.lab-desk .freestyle-bench:not(.tw-freestyle) :is(.tw-free-shelf,.tw-free-inspector) {overflow:visible}
+@media (max-width:900px) {
+  .lab-desk .tw-freestyle .freestyle-title .eyebrow,.lab-desk .tw-freestyle .freestyle-head .freestyle-exit-action {display:none}
+  .lab-desk .tw-freestyle .freestyle-head {gap:4px}
+  .lab-desk .tw-freestyle .freestyle-head .freestyle-title {flex:1 1 100%}
+  .lab-desk .tw-freestyle .freestyle-head-actions {justify-content:flex-start}
+  .lab-desk .tw-freestyle .freestyle-head-actions .freestyle-sample {flex:1 1 115px}
+  .lab-desk .tw-freestyle .freestyle-head-actions .freestyle-sample select {width:100%;max-width:none}
+  .lab-desk .tw-freestyle .freestyle-head-actions .freestyle-button {min-height:40px;font-size:12px}
+  .lab-desk .tw-freestyle .freestyle-steps {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .lab-desk .tw-freestyle .freestyle-steps button {min-height:44px;text-transform:none;padding:3px;font-size:12px;letter-spacing:0}
+  .lab-desk .tw-freestyle .freestyle-step-index {display:none}
+  .lab-desk .tw-freestyle .tw-return-circuit {display:block;align-self:end;min-height:38px;margin-block-end:-1px}
+  .lab-desk .tw-freestyle .freestyle-workbar .freestyle-button,.lab-desk .tw-freestyle .freestyle-workbar .freestyle-view-tabs button {min-height:40px}
+  .lab-desk .tw-freestyle .freestyle-workbar .freestyle-wire-actions button:disabled {display:none}
+  .lab-desk .tw-freestyle .freestyle-layout,
+  .lab-desk .tw-freestyle[data-tw-instrument] .freestyle-layout {
+    min-block-size:0;grid-template: minmax(0,1fr) / minmax(0,1fr);grid-template-areas:'main';
+  }
+  .lab-desk .tw-freestyle .freestyle-layout :is(.tw-free-shelf,.tw-free-inspector,.freestyle-stage,.tw-free-instruments) {grid-area:main}
+  .lab-desk .tw-freestyle:not([data-tw-mobile=shelf]) .tw-free-shelf,
+  .lab-desk .tw-freestyle:not([data-tw-mobile=code]) .tw-free-inspector,
+  .lab-desk .tw-freestyle:not([data-tw-mobile=circuit]) .freestyle-stage,
+  .lab-desk .tw-freestyle:not([data-tw-mobile=measure]) .tw-free-instruments {display:none}
+  .lab-desk .tw-freestyle .tw-drawer-wide {display:none}
+}
+
+
+
+/* Guided room: the same circuit sits between a parts shelf and a task inspector. */
+.lab-desk .tw-guided.circuit-builder-page.mm-fit {
+  display:flex;flex-direction:column;flex:1 1 0;min-block-size:0;max-block-size:none;
+  overflow:hidden;padding:4px 8px;gap:4px;
+}
+.lab-desk .tw-guided .catalog-page-heading {flex:none;padding:4px 6px;margin:0;min-height:0}
+.lab-desk .tw-guided .catalog-page-heading h1 {font-size:17px;margin:0;line-height:1.25}
+.lab-desk .tw-guided .catalog-page-heading .eyebrow {font-size:10px;margin:0}
+.lab-desk .tw-guided .catalog-page-heading > p:not(.eyebrow) {font-size:12px;margin:2px 0}
+.lab-desk .tw-guided > .builder-guided-session {flex:none;padding:4px 7px;margin:0;font-size:12px;max-height:54px;overflow:auto}
+.lab-desk .tw-guided > .builder-guided-session p {margin:0}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content {
+  display:flex;flex-direction:column;flex:1 1 0;min-block-size:0;max-block-size:none;gap:5px;padding:3px;overflow:hidden;
+}
+.lab-desk .tw-guided .builder-stepper {flex:0 0 auto;gap:4px;padding:2px}
+.lab-desk .tw-guided .builder-stepper button {margin:0;min-block-size:35px;padding:4px 7px}
+.tw-guided-toolbar {display:flex;gap:4px;flex:none;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.lab-desk .tw-guided .builder-project-tools {
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0;padding:4px;flex:none;
+  max-block-size:20dvh;overflow:auto;
+}
+.lab-desk .tw-guided .builder-project-tools label {margin:0}
+.lab-desk .tw-guided .builder-project-tools input {max-inline-size:100%;min-block-size:31px}
+.lab-desk .tw-guided .builder-project-tools :is(button,a) {min-block-size:32px;padding:4px 7px}
+.lab-desk .tw-guided .builder-content > .builder-guided-session {flex:none;max-height:60px;overflow:auto;padding:3px;margin:0}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-workbench {
+  flex:1 1 0;min-block-size:0;min-inline-size:0;block-size:auto;overflow:hidden;display:grid;gap:5px;
+  grid-template-columns:minmax(150px,20%) minmax(0,1fr) minmax(210px,26%);grid-template-rows:minmax(0,1fr);
+  grid-template-areas:'shelf canvas inspector';grid-auto-rows:0;
+}
+.lab-desk .tw-guided .builder-content[data-tw-shelf=false] .builder-workbench {grid-template-columns:0 minmax(0,1fr) minmax(210px,26%)}
+.lab-desk .tw-guided .builder-content[data-tw-shelf=false] .tw-guided-shelf {display:none}
+.lab-desk .tw-guided .builder-content[data-tw-meter=true] .builder-workbench {
+  grid-template-areas:'shelf canvas inspector' 'shelf measure inspector';
+  grid-template-rows:minmax(90px,1fr) clamp(120px,25dvh,235px);
+}
+.lab-desk .tw-guided .builder-content[data-tw-tall][data-tw-meter=true] .builder-workbench {grid-template-rows:minmax(90px,1fr) clamp(167px,37dvh,320px)}
+.lab-desk .tw-guided .tw-guided-shelf {grid-area:shelf}
+.lab-desk .tw-guided .tw-guided-detail {grid-area:inspector;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.lab-desk .tw-guided .tw-guided-detail > .workbench-tabs {flex:none}
+.lab-desk .tw-guided .tw-guided-detail-pane {flex:1 1 0;padding:3px}
+.lab-desk .tw-guided .tw-guided-drawer {grid-area:measure;padding:5px;max-block-size:none}
+.lab-desk .tw-guided .builder-content:not([data-tw-meter=true]) .tw-guided-drawer {display:none}
+.lab-desk .tw-guided .tw-guided-save {grid-area:inspector;z-index:1;margin:47px 0 0;padding:4px;background:var(--mm-surface)}
+.lab-desk .tw-guided [hidden] {display:none!important}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench .builder-main {
+  grid-area:canvas;position:relative;inset:auto;block-size:auto;min-block-size:0;max-block-size:none;
+  min-inline-size:0;overflow:auto;padding:5px;display:flex;flex-direction:column;gap:4px;
+}
+.lab-desk .tw-guided .builder-main > * {flex-shrink:0}
+.lab-desk .tw-guided .builder-main .builder-view-switch {
+  position:sticky;inset-block-start:-5px;z-index:3;display:flex;flex-wrap:wrap;gap:4px;
+  padding:3px;background:var(--mm-surface);border-block-end:1px solid var(--mm-line);
+}
+.lab-desk .tw-guided .builder-main .builder-view-switch :is(button,a) {min-height:33px;padding:4px 6px;font-size:12px}
+.lab-desk .tw-guided .builder-main .builder-spice-bridge {order:4}
+.lab-desk .tw-guided .builder-main .builder-canvas {min-height:205px}
+.lab-desk .tw-guided :is(.tw-guided-shelf,.tw-guided-detail,.tw-guided-drawer) {
+  border:1px solid var(--tw-border,var(--mm-line-strong));border-radius:5px;background:var(--mm-surface);
+  min-block-size:0;min-inline-size:0;padding:5px;
+}
+.lab-desk .tw-guided .tw-guided-shelf > :is(.builder-guide,.builder-palette) {overflow:visible;max-block-size:none;margin:0 0 5px;padding:6px}
+.lab-desk .tw-guided .builder-step-actions {display:flex;justify-content:flex-end;gap:4px;flex:none;margin:0;padding:3px}
+.lab-desk .tw-guided .builder-step-actions :is(a,button) {min-block-size:34px;padding:4px 9px}
+.lab-desk .tw-guided .builder-content[data-step=choose] .builder-workbench {grid-template:'shelf' minmax(0,1fr)/minmax(0,1fr)}
+.lab-desk .tw-guided .builder-content[data-step=choose] .tw-guided-shelf {display:block}
+.lab-desk .tw-guided .builder-content[data-step=choose] .builder-workbench > :not(.tw-guided-shelf) {display:none!important}
+@media(max-width:900px) {
+  .lab-desk .tw-guided .catalog-page-heading {padding:3px 5px}
+  .lab-desk .tw-guided .catalog-page-heading h1 {font-size:16px}
+  .lab-desk .tw-guided .catalog-page-heading > p {display:none}
+  .lab-desk .tw-guided > .builder-guided-session {max-height:42px}
+  .lab-desk .tw-guided .tw-guided-toolbar {justify-content:flex-start}
+  .lab-desk .tw-guided .tw-desktop-tool {display:none}
+  .lab-desk .tw-guided .builder-stepper button {min-block-size:40px;padding:3px 4px}
+  .lab-desk .tw-guided .builder-workbench {grid-template:'main' minmax(0,1fr)/minmax(0,1fr)!important}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench > :is(.builder-main,.tw-guided-shelf,.tw-guided-detail,.tw-guided-drawer,.tw-guided-save) {grid-area:main}
+  .lab-desk .tw-guided .builder-content:not([data-tw-mobile=circuit]):not([data-step=choose]) .builder-workbench > .builder-main,
+  .lab-desk .tw-guided .builder-content:not([data-tw-mobile=shelf]):not([data-step=choose]) .builder-workbench > .tw-guided-shelf,
+  .lab-desk .tw-guided .builder-content:not([data-tw-mobile=code]):not([data-tw-project]) .tw-guided-detail,
+  .lab-desk .tw-guided .builder-content[data-tw-project] .builder-workbench > :is(.builder-main,.tw-guided-shelf,.tw-guided-drawer),
+  .lab-desk .tw-guided .builder-content:not([data-tw-mobile=measure]) .tw-guided-drawer {display:none!important}
+  .lab-desk .tw-guided .builder-content[data-tw-mobile=shelf] .tw-guided-shelf {display:block}
+  .lab-desk .tw-guided .builder-content:not([data-tw-project]) .builder-project-tools {display:none}
+  .lab-desk .tw-guided .builder-step-actions :is(a,button),.lab-desk .tw-guided .builder-main .builder-view-switch :is(button,a) {min-height:44px}
+  .lab-desk .tw-guided .tw-drawer-wide {display:none}
+}
+
+
+
+/* LED lesson keeps the measured circuit on the left and a single learning task on the right. */
+.lab-desk .lesson-page.mm-fit.tw-lesson {
+  display:flex;flex-direction:column;min-block-size:0;max-block-size:none;gap:5px;padding:5px 8px;overflow:hidden;
+}
+.tw-lesson-bar {
+  display:flex;flex:none;align-items:center;gap:6px 9px;
+  border:1px solid var(--tw-border,var(--mm-line-strong));border-radius:5px;background:var(--mm-surface);padding:5px 7px;
+}
+.tw-lesson-settings {position:relative;flex:none;z-index:6}
+.tw-lesson-settings summary,.tw-lesson-flow summary,.tw-lesson-part-details summary {
+  cursor:pointer;font-weight:700;font-size:13px;padding:7px;border:1px solid var(--mm-line);border-radius:4px;
+}
+.tw-lesson-settings[open] > :not(summary) {
+  position:absolute;z-index:6;inset-inline-start:0;min-width:min(280px,80vw);max-width:80vw;
+  background:var(--mm-surface);border:1px solid var(--mm-line-strong);padding:6px;margin:0;
+}
+.tw-lesson-settings[open] > .lesson-breadcrumb {inset-block-start:calc(100% + 3px)}
+.tw-lesson-settings[open] > :not(summary):not(.lesson-breadcrumb) {inset-block-start:calc(100% + 52px);max-height:42dvh;overflow:auto}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-heading {margin:0;padding:0;border:0;flex:1 1 auto;min-width:0;min-height:0;background:transparent}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-heading h1 {margin:0;font-size:clamp(16px,2vw,22px);line-height:1.15}
+.lab-desk .tw-lesson .lesson-heading :is(.eyebrow,.lesson-intro,.lesson-level) {display:none}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;padding:0;margin:0;border:0;background:transparent;min-height:0}
+.lab-desk .tw-lesson .lesson-brief dl {display:none}
+.lab-desk .tw-lesson .lesson-brief :is(button,a) {min-height:34px;padding:4px 7px;font-size:12px}
+.lab-desk .tw-lesson .lesson-brief .lab-fault {max-width:390px;margin:0}
+.lab-desk .tw-lesson .lesson-board-notice {flex:none;max-height:65px;overflow:auto;margin:0;padding:4px}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-body {
+  flex:1 1 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);
+  grid-template-rows:minmax(0,1fr);gap:5px;min-block-size:0;min-inline-size:0;overflow:hidden;order:0;
+}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-stage {
+  display:block;order:initial;min-block-size:0;min-inline-size:0;max-block-size:none;overflow:auto;
+  overscroll-behavior:contain;scrollbar-gutter:stable;padding:4px;border:1px solid var(--mm-line);border-radius:5px;
+}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-stage > :last-child {max-block-size:none}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-panel {display:flex;flex-direction:column;order:initial;min-height:0;min-width:0;overflow:hidden}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-tabs {flex:none;display:flex;gap:3px;max-width:none;min-width:0;overflow:auto;padding:3px}
+.lab-desk .tw-lesson .lesson-studio-tabs button {flex:none;padding:5px 8px;min-block-size:35px;white-space:nowrap;font-size:13px}
+.lab-desk .tw-lesson .lesson-studio-tabs .lesson-tab-index {display:none}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-panel-body {
+  flex:1 1 0;min-block-size:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;max-block-size:none;padding:4px;
+}
+.lab-desk .tw-lesson .lesson-panel-body > .lesson-section {margin:0;padding:4px}
+.lab-desk .tw-lesson .lesson-circuit-workspace {min-block-size:0;padding:4px;margin:0;max-block-size:none}
+.lab-desk .tw-lesson .lesson-circuit-heading {gap:5px;margin:0;padding:0}
+.lab-desk .tw-lesson .lesson-circuit-heading :is(p,h3) {margin:0}
+.lab-desk .tw-lesson .lesson-circuit-layout {grid-template-columns:minmax(0,1fr);gap:4px}
+.lab-desk .tw-lesson .lesson-circuit-main {min-width:0;min-height:0}
+.lab-desk .tw-lesson .lesson-circuit-view-tabs {padding:2px;gap:4px}
+.lab-desk .tw-lesson .lesson-circuit-view-tabs button {padding:4px 7px;min-height:34px}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-circuit-workspace .breadboard-diagram-svg {max-block-size:none}
+.lab-desk .tw-lesson :is(.tw-lesson-flow,.tw-lesson-part-details) {margin-block:4px}
+.lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-dock {flex:none;order:3;gap:4px;padding:4px;margin:0}
+.lab-desk .tw-lesson .lesson-studio-dock :is(a,button) {min-block-size:34px;padding:4px 8px;font-size:13px}
+@media(max-width:900px) {
+  .tw-lesson-bar {flex-wrap:wrap;gap:4px;padding:3px 4px}
+  .tw-lesson-settings[open] > :not(summary) {min-inline-size:0;inline-size:min(310px,87vw);max-inline-size:87vw}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-heading h1 {font-size:17px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief {justify-content:flex-start}
+  .lab-desk .tw-lesson .lesson-brief button {min-height:40px;font-size:12px}
+  .tw-lesson-settings summary {min-height:40px;display:flex;align-items:center}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-body {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-panel {display:contents}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-tabs {grid-row:1;grid-column:1;align-self:start}
+  .lab-desk .tw-lesson .lesson-studio-tabs button,.lab-desk .tw-lesson .lesson-circuit-view-tabs button,.lab-desk .tw-lesson .lesson-studio-dock :is(a,button) {min-block-size:44px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-panel-body {grid-row:2;grid-column:1;overflow:auto}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-stage {display:none}
+  .lab-desk .lesson-page.mm-fit.tw-lesson[data-lab-step=wiring] .lesson-stage {display:block;grid-column:1;grid-row:2}
+  .lab-desk .lesson-page.mm-fit.tw-lesson[data-lab-step=wiring] .lesson-panel-body {display:none}
+  .lab-desk .tw-lesson .lesson-circuit-heading h3 {font-size:15px}
+}
+
+
+
+.tw-lesson-notes-toggle {display:none}
+@media(max-width:900px) {
+  .lab-desk .tw-lesson .tw-lesson-notes-toggle {display:inline-flex;align-items:center}
+  .lab-desk .lesson-page.mm-fit.tw-lesson[data-lab-step=wiring][data-tw-wiring-notes] .lesson-stage {display:none}
+  .lab-desk .lesson-page.mm-fit.tw-lesson[data-lab-step=wiring][data-tw-wiring-notes] .lesson-panel-body {display:block}
+}
+
+
+
+/* Reset legacy single-column stretch and place the drawing before supporting notes. */
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-workbench {align-items:stretch}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-workbench > .tw-guided-shelf {grid-area:shelf}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-workbench > .tw-guided-detail,
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-workbench > .tw-guided-save {grid-area:inspector}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-workbench > .tw-guided-drawer {grid-area:measure}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench > .builder-main {grid-area:canvas;align-self:stretch}
+.lab-desk .tw-guided .builder-main .builder-view-switch {order:-5}
+.lab-desk .tw-guided .builder-main > :is(.builder-canvas-wrap,.circuit-v2-gate,.schematic-shell) {order:-3}
+.lab-desk .tw-guided .builder-main .builder-canvas-wrap {min-height:245px;grid-template-rows:minmax(215px,1fr) auto}
+.lab-desk .tw-guided .builder-content[data-step=assemble] .builder-code:not([hidden]),
+.lab-desk .tw-guided .builder-content[data-step=code] .builder-main > .builder-view-switch,
+.lab-desk .tw-guided .builder-content[data-step=code] .builder-palette,
+.lab-desk .tw-guided .builder-content[data-step=run] .builder-palette {display:flex}
+.lab-desk .tw-guided .builder-content[data-step=code] .builder-main > :is(.builder-canvas-wrap,.circuit-v2-gate,.schematic-shell),
+.lab-desk .tw-guided .builder-content[data-step=code] .builder-main .schematic-shell,
+.lab-desk .tw-guided .builder-content[data-step=code][data-tw-meter=true] .tw-guided-drawer {display:block}
+.lab-desk .tw-guided .builder-content[data-step=code] .builder-main > .builder-canvas-wrap {display:grid}
+.lab-desk .tw-guided .builder-content[data-step=assemble] .tw-guided-shelf > .builder-palette {max-block-size:none;overflow:visible}
+.lab-desk .tw-guided .catalog-page-heading > .builder-return-links {margin:1px 0}
+.lab-desk .tw-guided .builder-project-tools > [role=status]:empty {display:none}
+.lab-desk .tw-guided .builder-project-tools > div:first-child {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lab-desk .tw-guided .builder-project-actions {align-items:center;gap:4px;min-block-size:0;margin:0}
+.lab-desk .tw-guided .builder-content .builder-topline {gap:3px}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-editor {
+  display:flex;flex-direction:column;min-block-size:0;gap:4px;padding:4px;
+}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-editor > .breadboard-workspace {order:-2}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-editor > .breadboard-pin-details {order:-3;margin:0}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-editor > :is(.breadboard-editor-heading,.breadboard-pin-picker) {padding:4px;margin:0}
+.lab-desk .tw-freestyle .freestyle-stage > .breadboard-editor {padding:3px}
+.lab-desk .tw-freestyle .freestyle-stage .breadboard-diagram-svg {
+  min-inline-size:min(100%,480px);max-inline-size:100%;max-block-size:38dvh;width:100%;
+}
+.lab-desk .tw-freestyle:not([data-tw-instrument=closed]) .freestyle-stage .breadboard-diagram-svg {max-block-size:28dvh}
+.lab-desk .tw-freestyle .tw-inline-nav,.lab-desk .tw-inline-nav {display:contents}
+.lab-desk .tw-freestyle .tw-free-nav {display:flex;align-items:stretch;gap:4px;flex:none}
+.lab-desk .tw-freestyle .tw-free-nav .freestyle-steps {flex:1}
+.lab-desk .tw-freestyle.panel-closed:not([data-tw-shelf-collapsed]) .freestyle-layout {
+  grid-template-columns:minmax(145px,19%) minmax(0,1fr) minmax(190px,25%);
+}
+.lab-desk .tw-freestyle.panel-closed:not([data-tw-shelf-collapsed]) .tw-free-shelf {display:block}
+.lab-desk .tw-freestyle[data-tw-shelf-collapsed] .freestyle-layout {grid-template-columns:0 minmax(0,1fr) minmax(190px,25%)}
+.lab-desk .tw-freestyle[data-tw-shelf-collapsed] .tw-free-shelf {display:none}
+.lab-desk .tw-freestyle .tw-free-nav .tw-return-circuit {margin:0}
+.lab-desk .tw-lesson .breadboard-editor .breadboard-diagram-svg {min-inline-size:0}
+.lab-desk .tw-lesson .lesson-brief > dl {display:none}
+.lab-desk .tw-lesson .lesson-brief {align-items:center}
+@media(max-width:900px) {
+  .lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite,
+  .lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite {
+    display:flex;align-items:center;flex-wrap:nowrap;justify-content:space-between;gap:3px;
+    padding:2px 4px;margin:1px 5px;min-height:0;
+  }
+  .lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite :is(.mm-tour-invite-actions,button),
+  .lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite :is(.mm-tour-invite-actions,button) {flex-wrap:nowrap;flex-shrink:0;gap:3px;padding:3px 4px;font-size:11px}
+  .lab-desk .tw-freestyle .freestyle-head {min-height:0;padding:3px 4px}
+  .lab-desk .tw-freestyle .freestyle-head-actions {font-size:12px;gap:3px}
+  .lab-desk .tw-freestyle .freestyle-head-actions .freestyle-button {min-height:36px;padding:4px 5px}
+  .lab-desk .tw-freestyle .freestyle-workbar {max-block-size:100px;padding:2px}
+  .lab-desk .tw-freestyle .freestyle-workbar .freestyle-work-actions {display:flex;flex-wrap:wrap;gap:3px}
+  .lab-desk .tw-freestyle .freestyle-workbar .tw-shelf-toggle {display:none}
+  .lab-desk .tw-freestyle .freestyle-workbar .freestyle-work-actions > :is(button,details) {min-height:36px}
+  .lab-desk .tw-freestyle .freestyle-workbar .freestyle-view-tabs button {min-height:38px;padding:3px 5px}
+  .lab-desk .tw-freestyle.panel-closed:not([data-tw-shelf-collapsed]) .freestyle-layout,
+  .lab-desk .tw-freestyle[data-tw-shelf-collapsed] .freestyle-layout {grid-template:'main' minmax(0,1fr)/minmax(0,1fr)}
+  .lab-desk .tw-freestyle.panel-closed:not([data-tw-shelf-collapsed]):not([data-tw-mobile=shelf]) .tw-free-shelf {display:none}
+  .lab-desk .tw-freestyle[data-tw-shelf-collapsed][data-tw-mobile=shelf] .tw-free-shelf {display:block}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench > :is(.builder-main,.tw-guided-shelf,.tw-guided-detail,.tw-guided-drawer,.tw-guided-save) {grid-area:main}
+  .lab-desk .tw-guided .builder-stepper {display:flex;gap:3px;overflow:auto;padding:2px}
+  .lab-desk .tw-guided .builder-stepper button {flex:1 0 auto;font-size:12px}
+  .lab-desk .tw-guided .tw-guided-toolbar .tw-mobile-tabs {flex:1 1 auto;display:flex}
+  .lab-desk .tw-guided .tw-guided-toolbar button[aria-expanded] {display:none}
+  .lab-desk .tw-guided .tw-guided-toolbar .tw-tool-button {font-size:12px;min-block-size:40px}
+  .lab-desk .tw-guided .catalog-page-heading {min-height:0}
+  .lab-desk .tw-guided .catalog-page-heading > .builder-return-links {display:block;font-size:11px}
+  .lab-desk .tw-guided .builder-main .builder-view-switch {position:static}
+  .lab-desk .tw-guided .builder-main .builder-view-switch :is(button,a) {padding:3px 5px}
+  .lab-desk .tw-lesson .lesson-brief {max-block-size:45px}
+  .lab-desk .tw-lesson .lesson-brief:has([role=alert]),.lab-desk .tw-lesson .lesson-brief:has([role=status]) {max-block-size:none}
+  .lab-desk .tw-lesson-bar {justify-content:space-between}
+  .lab-desk .tw-lesson .lesson-brief > button {min-block-size:35px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-dock {display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+  .lab-desk .tw-lesson .lesson-studio-dock :is(a,button) {padding:3px 6px;font-size:12px;line-height:1.1}
+}
+
+
+
+/* Prioritize the diagram itself, not its surrounding documentation block. */
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram {
+  display:flex;flex-direction:column;gap:4px;padding:4px;
+}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram > .breadboard-diagram-scroll {order:-5}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram > .freestyle-view-controls {order:-4}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram > :is(.diagram-navigation-hint,.breadboard-diagram-assumption) {font-size:12px;margin:3px 0}
+.lab-desk .tw-freestyle .breadboard-editor > .breadboard-pin-details {order:-1}
+.lab-desk .tw-guided .builder-main > .circuit-v2-gate {padding:4px;display:flex;flex-direction:column;min-block-size:0}
+.lab-desk .tw-guided .builder-main > .circuit-v2-gate > .breadboard-editor {order:-1}
+.lab-desk .tw-guided .builder-main > .circuit-v2-gate > :is(h2,p) {margin:4px 0;font-size:12px}
+.lab-desk .tw-guided .builder-main :is(.builder-canvas-wrap,.breadboard-diagram-svg) {max-inline-size:100%}
+.lab-desk .tw-guided .builder-main > .builder-view-switch {flex-wrap:nowrap;overflow:auto}
+.lab-desk .tw-guided .builder-main .builder-view-switch :is(button,a) {flex:none;white-space:nowrap}
+.lab-desk .tw-guided .builder-main .builder-view-switch [role=note] {font-size:11px;min-width:150px}
+.lab-desk .tw-guided .catalog-page-heading :is(h1,p) {line-height:1.15}
+@media(max-width:900px) {
+  .lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite,
+  .lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite {min-height:0;height:37px;max-height:37px}
+  .lab-desk .site-scroll:has(.technical-workbench,.tw-freestyle) .mm-tour-invite-title {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .catalog-page-heading {padding:3px 5px;margin:0;min-height:0;text-align:left}
+  .lab-desk .tw-guided .catalog-page-heading > .builder-return-links {
+    display:flex;gap:4px;padding:0;margin:2px 0;align-items:center;flex-wrap:nowrap;font-size:11px;
+  }
+  .lab-desk .tw-guided .builder-return-links button {margin:0;padding:3px 4px;min-height:26px;font-size:11px}
+  .lab-desk .tw-guided .builder-stepper ol {display:flex;overflow:auto;gap:3px;flex:1;margin:0}
+  .lab-desk .tw-guided .builder-stepper ol li {flex:none}
+  .lab-desk .tw-guided .builder-stepper .builder-step-number {display:none}
+  .lab-desk .tw-guided .builder-stepper .builder-step-count {flex:none;white-space:nowrap;font-size:10px}
+  .lab-desk .tw-guided .tw-guided-toolbar {flex-wrap:nowrap}
+  .lab-desk .tw-guided .tw-guided-toolbar .tw-mobile-tabs {flex:1 1 0;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+  .lab-desk .tw-guided .tw-guided-toolbar .tw-mobile-tabs button {flex:none;white-space:nowrap;padding:3px 5px;font-size:12px}
+  .lab-desk .tw-guided .tw-guided-toolbar .tw-meter-toggle {display:none}
+  .lab-desk .tw-guided .tw-guided-toolbar .tw-tool-button {padding:3px 5px;white-space:nowrap}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-main > .builder-view-switch {display:flex;flex-wrap:nowrap;max-height:50px;overflow:auto;align-items:center}
+  .lab-desk .tw-guided .builder-main > .builder-view-switch button {min-height:35px}
+  .lab-desk .tw-guided .builder-main > .circuit-v2-gate :is(.builder-canvas-wrap,.breadboard-diagram-svg) {min-inline-size:0}
+  .lab-desk .tw-guided .builder-main > .circuit-v2-gate > .breadboard-editor {padding:2px}
+  .lab-desk .tw-lesson .tw-lesson-bar {display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief {grid-column:1/-1;justify-content:flex-start}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-heading {padding:0;margin:0}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief > button {min-height:33px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-tabs {display:flex;flex-wrap:nowrap;min-height:46px}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task {padding:4px 6px;font-size:13px;line-height:1.2}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task .lab-trigger {gap:4px;margin:4px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task .lab-trigger button {min-height:44px;padding:4px;line-height:1.1;font-size:12px}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task small {font-size:11px}
+  .lab-desk .tw-lesson .lesson-circuit-heading {min-height:0;gap:4px}
+  .lab-desk .tw-lesson .lesson-circuit-heading .eyebrow {display:none}
+  .lab-desk .tw-freestyle .freestyle-head-actions {display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;align-items:center;justify-content:stretch}
+  .lab-desk .tw-freestyle .freestyle-head-actions > .freestyle-extra-actions {grid-column:1/-1}
+  .lab-desk .tw-freestyle .freestyle-head-actions .freestyle-sample {font-size:11px}
+  .lab-desk .tw-freestyle .freestyle-head-actions .freestyle-sample select {min-inline-size:0}
+}
+@media(max-height:690px) and (max-width:900px) {
+  .lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite,
+  .lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite {display:none}
+  .lab-desk .tw-lesson .lesson-circuit-heading :is(h3,p) {display:none}
+  .lab-desk .tw-lesson .lesson-circuit-heading {padding:0}
+}
+
+
+
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram > .freestyle-diagram-stage {order:-5;min-inline-size:0}
+.lab-desk .tw-guided .builder-content[data-step=code] .builder-main > .circuit-v2-gate {display:flex}
+.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-diagram-svg[style*="; width:"] {max-inline-size:none;max-block-size:none}
+@media(max-width:900px) {
+  .lab-desk .tw-lesson .lesson-circuit-heading {font-size:12px}
+  .lab-desk .tw-lesson .lesson-circuit-workspace {padding:3px}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task {min-block-size:0}
+  .lab-desk .tw-guided .builder-main > .circuit-v2-gate {gap:3px}
+  .lab-desk .tw-guided .builder-main .breadboard-diagram {gap:3px;padding:3px}
+}
+
+
+
+@media(min-width:901px) {
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .catalog-page-heading {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 9px;align-items:center;text-align:left;
+  }
+  .lab-desk .tw-guided .catalog-page-heading .eyebrow {grid-column:1/-1}
+  .lab-desk .tw-guided .builder-return-links button {padding:4px 7px;font-size:12px;min-height:30px}
+}
+@media(min-width:901px) and (max-height:765px) {
+  .lab-desk .site-scroll:has(> main > .technical-workbench) > main > .mm-tour-invite {
+    margin-block:2px;padding-block:2px;min-block-size:0;block-size:34px;
+  }
+  .lab-desk .tw-guided .builder-project-tools > div:first-child {font-size:12px}
+  .lab-desk .tw-guided .builder-project-tools {gap:2px 5px;padding:2px}
+  .lab-desk .tw-guided .builder-project-tools .builder-project-actions {padding:0}
+}
+
+
+
+/* Keep explanatory locked-view text associated with its button without making the strip taller. */
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench > .tw-guided-shelf {grid-area:shelf}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench > :is(.tw-guided-detail,.tw-guided-save) {grid-area:inspector}
+.lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench > .tw-guided-drawer {grid-area:measure}
+.lab-desk .tw-guided .builder-main > .builder-view-switch {align-items:center;min-block-size:38px;max-block-size:48px}
+.lab-desk .tw-guided .builder-main > .builder-view-lock-reason {font-size:12px;margin:2px 0}
+.tw-handoff-short {display:none}
+@media(max-width:900px) {
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content .builder-workbench > :is(.tw-guided-shelf,.tw-guided-detail,.tw-guided-save,.tw-guided-drawer) {grid-area:main}
+}
+@media(max-width:345px) and (max-height:710px) {
+  .lab-desk .tw-lesson .tw-lesson-bar {grid-template-columns:auto minmax(0,1fr) auto;gap:4px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief {grid-column:auto}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief:has([role=alert],[role=status]) {grid-column:1/-1}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief .tw-lesson-handoff {min-block-size:44px;padding:3px 5px;white-space:nowrap}
+  .tw-handoff-short {display:inline}
+  .tw-handoff-long {display:none}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-stage {padding:2px;scrollbar-gutter:auto}
+  .lab-desk .tw-lesson .lesson-stage .breadboard-diagram-scroll {scrollbar-gutter:auto}
+  .lab-desk .tw-lesson .lesson-circuit-workspace,
+  .lab-desk .tw-lesson .lesson-circuit-workspace .breadboard-editor,
+  .lab-desk .tw-lesson .lesson-circuit-workspace .breadboard-diagram {padding:2px}
+}
+
+
+
+/* One compact status row and one action row above the guided drawing. */
+.lab-desk .site-scroll:has(> main > .tw-guided) > main > .mm-tour-invite {display:none}
+.tw-guided-bars {display:contents}
+.lab-desk .tw-guided-session-info {position:relative;min-width:0;margin:0;font-size:12px}
+.lab-desk .tw-guided-session-info summary {
+  padding:4px 6px;border:1px solid var(--mm-line);border-radius:4px;background:var(--mm-surface);
+  font-weight:650;cursor:pointer;
+}
+.lab-desk .tw-guided-session-info[open] > p {
+  position:absolute;inset-block-start:100%;inset-inline-end:0;z-index:8;
+  inline-size:min(370px,85vw);background:var(--mm-surface);border:1px solid var(--mm-line-strong);padding:7px;margin:3px 0 0;
+}
+@media(min-width:901px) {
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit > .catalog-page-heading {
+    display:flex;flex-flow:row nowrap;align-items:center;gap:5px 9px;
+    min-block-size:0;max-block-size:49px;padding:4px 6px;margin:0;
+  }
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit > .catalog-page-heading > * {margin:0}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit > .catalog-page-heading > .eyebrow {display:none}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit > .catalog-page-heading h1 {font-size:16px}
+  .lab-desk .tw-guided-session-info {margin-inline-start:auto}
+  .lab-desk .tw-guided .tw-guided-bars {flex:none;display:flex;align-items:flex-end;gap:4px;min-width:0}
+  .lab-desk .tw-guided .tw-guided-bars > .builder-topline {flex:1 1 0;min-width:0}
+  .lab-desk .tw-guided .tw-guided-bars .tw-guided-toolbar {flex:0 0 auto}
+  .lab-desk .tw-guided .tw-guided-bars .builder-stepper {gap:3px;padding:2px 3px}
+  .lab-desk .tw-guided .tw-guided-bars .builder-stepper ol {gap:4px}
+  .lab-desk .tw-guided .tw-guided-bars .builder-stepper button {gap:4px;padding:3px 5px;min-height:34px}
+  .lab-desk .tw-guided .tw-guided-bars .tw-tool-button {font-size:12px;min-height:34px;padding:3px 6px}
+  .lab-desk .tw-guided .builder-content:not([data-step=choose]) .tw-guided-shelf {display:flex;flex-direction:column;gap:4px}
+  .lab-desk .tw-guided .builder-content:not([data-step=choose])[data-tw-shelf=false] .tw-guided-shelf {display:none}
+  .lab-desk .tw-guided .tw-guided-shelf > .builder-palette {order:-1}
+}
+@media(max-width:900px) {
+  .lab-desk .tw-guided .catalog-page-heading > .tw-guided-session-info {margin-block:2px}
+  .lab-desk .tw-guided-session-info[open] > p {inset-inline:0 auto}
+}
+@media(max-width:345px) and (max-height:710px) {
+  .lab-desk .tw-lesson .tw-lesson-settings summary {font-size:12px;padding:3px 6px}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-heading h1 {font-size:14px;line-height:1.14;overflow-wrap:normal}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-brief .tw-lesson-handoff {font-size:12px;padding:3px 5px;min-inline-size:65px}
+}
+
+
+
+@media(min-width:901px) {
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit > .catalog-page-heading {block-size:34px;padding-block:2px}
+  .lab-desk .tw-guided .builder-return-links button {min-block-size:28px;padding:2px 5px}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-content {gap:4px}
+  .lab-desk .site-scroll:has(> main > .freestyle-page > .tw-freestyle) > main > .mm-tour-invite {display:none}
+  .lab-desk .tw-freestyle .tw-free-nav .tw-return-circuit {display:none}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform {display:flex;flex-direction:column;gap:4px;padding:5px;margin:0}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > header {order:-5;margin:0}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > p {order:-4;margin:0;font-size:11px;line-height:1.25}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-axis {order:-3;margin:0}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-channel {order:-2;margin:0}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-channel svg {min-block-size:42px}
+}
+
+
+
+/* Laptop desks open as workspaces, not as content pages with a permanent navigation column. */
+.lab-desk .workspace-top-actions .lab-desk-navigation,
+.tw-guided-run,.tw-editor-tools {display:none}
+@media(min-width:1050px) {
+  .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle) > .workspace-topbar {
+    block-size:52px;min-block-size:52px;flex:none;padding-block:4px;
+  }
+  .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle) .workspace-top-actions button {
+    min-block-size:34px;
+  }
+  .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle) .workspace-top-actions .lab-desk-navigation {display:inline-flex;align-items:center}
+  .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle) :is(.workspace-sidebar,.workspace-help-panel) {inset-block-start:52px}
+  .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle):has(.lab-desk-navigation[aria-expanded=false]) > .workspace-sidebar {display:none}
+  .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle):has(.lab-desk-navigation[aria-expanded=false]) > :is(.site-scroll,.workspace-offline-notice),
+  .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle):has(.lab-desk-navigation[aria-expanded=false]) > .site-scroll > main {margin-inline-start:0}
+  .lab-desk .tw-guided.circuit-builder-page.mm-fit .builder-workbench {grid-template-columns:minmax(145px,14%) minmax(0,1fr) minmax(235px,23%)}
+  .lab-desk .tw-guided .builder-content[data-tw-shelf=false] .builder-workbench {grid-template-columns:0 minmax(0,1fr) minmax(235px,23%)}
+  .lab-desk .tw-guided .builder-content[data-step=choose] .builder-workbench {grid-template:'shelf' minmax(0,1fr)/minmax(0,1fr)}
+  .lab-desk .tw-guided .builder-shelf .builder-part-picker {padding:3px}
+  .lab-desk .tw-guided .tw-guided-run {display:inline-flex;align-items:center;padding:4px 8px;min-height:35px;white-space:nowrap}
+  .lab-desk .tw-guided .tw-guided-mobile-run {display:none}
+  .lab-desk .tw-guided .tw-guided-bars .builder-step-number {display:none}
+  .lab-desk .tw-guided .tw-guided-bars .builder-stepper button {justify-content:center;min-inline-size:0;font-size:12px}
+  .lab-desk .tw-guided .builder-project-tools {min-block-size:37px;gap:3px;padding:2px 3px}
+  .tw-guided-project-info {position:relative;z-index:3;font-size:12px}
+  .tw-guided-project-info summary {border:1px solid var(--mm-line);padding:4px 6px;border-radius:4px;cursor:pointer}
+  .tw-guided-project-info[open] small {
+    display:block;position:absolute;z-index:4;inset-block-start:calc(100% + 4px);inset-inline-start:0;
+    inline-size:275px;padding:6px;background:var(--mm-surface);border:1px solid var(--mm-line-strong);
+  }
+  .lab-desk .tw-guided .builder-main > .circuit-v2-preview-banner {
+    order:-4;display:flex;align-items:center;gap:4px 7px;flex-wrap:wrap;margin:0;padding:3px 6px;
+    font-size:12px;min-block-size:0;
+  }
+  .lab-desk .tw-guided .builder-main > .circuit-v2-preview-banner :is(button,p,small) {font-size:12px;margin:0}
+  .lab-desk .tw-guided .builder-main > .circuit-v2-preview-banner button {padding:3px 6px;min-height:31px}
+  .lab-desk .tw-guided .builder-main > .circuit-v2-gate {padding:2px}
+  .lab-desk .tw-guided .builder-main .breadboard-diagram {padding:3px;margin:0}
+  .lab-desk .tw-guided .builder-main .breadboard-diagram-svg,
+  .lab-desk .tw-lesson .breadboard-diagram-svg {inline-size:100%;max-inline-size:100%}
+  .lab-desk :is(.tw-guided,.tw-lesson) .breadboard-diagram-svg[style*="; width:"] {max-inline-size:none}
+  .lab-desk .tw-guided .builder-code textarea {min-block-size:175px;max-block-size:100%;min-inline-size:0}
+  .lab-desk .tw-guided .builder-code > .builder-code-heading,
+  .lab-desk .tw-guided .builder-code > .builder-code-note {margin:2px 0;padding:2px;font-size:12px}
+  .lab-desk .tw-guided .builder-code .builder-code-heading h3 {font-size:15px;margin:2px 0}
+  .lab-desk .tw-guided .tw-guided-drawer {display:flex;flex-direction:column;gap:4px}
+  .lab-desk .tw-guided .tw-guided-drawer > .tw-drawer-head {order:-4}
+  .lab-desk .tw-guided .tw-guided-drawer > .tw-guided-gpio-readout {order:-3}
+  .lab-desk .tw-guided .tw-guided-drawer > :is(p.eyebrow,h2) {font-size:13px;line-height:1.2;margin:1px 0;flex:none}
+  .lab-desk .tw-guided .tw-guided-drawer > * {flex-shrink:0}
+  .lab-desk .tw-guided .tw-guided-gpio-readout {
+    display:flex;flex-wrap:wrap;gap:4px 10px;padding:5px 7px;border:1px solid var(--mm-line-strong);
+    border-radius:4px;background:var(--mm-surface-highlight);color:var(--mm-ink);font-size:13px;
+  }
+  .lab-desk .tw-guided .tw-guided-gpio-readout small {flex-basis:100%;font-size:11px}
+  .lab-desk .tw-guided .tw-guided-power-alert {margin:0;padding:3px 6px;min-block-size:0;flex:none}
+  .lab-desk .tw-guided .tw-guided-power-alert button {min-block-size:30px}
+  .lab-desk [data-desk-editor] > .tw-editor-tools {
+    display:flex;align-items:center;gap:4px 7px;flex-wrap:wrap;order:-6;
+    padding:3px 4px;min-block-size:31px;border:1px solid var(--mm-line);border-radius:4px;background:var(--mm-surface);
+  }
+  .tw-editor-status {flex:1 1 140px;font-size:12px;min-inline-size:0;overflow-wrap:anywhere}
+  .lab-desk [data-desk-editor] > :is(.tw-editor-tools,.breadboard-selected-wire) :is(button,select) {
+    min-height:30px;padding:2px 6px;font-size:12px;
+  }
+  .lab-desk [data-desk-editor] > .breadboard-selected-wire {
+    order:-5;display:flex;align-items:center;min-block-size:0;gap:3px 6px;flex-wrap:wrap;padding:3px 5px;margin:0;
+  }
+  .lab-desk [data-desk-editor] > .breadboard-selected-wire :is(h3,p) {font-size:12px;margin:0;line-height:1.2}
+  .lab-desk [data-desk-editor] > .breadboard-selected-wire .breadboard-wire-actions {display:flex;flex-wrap:wrap;gap:4px;margin:0}
+  .lab-desk [data-desk-editor] > .breadboard-selected-wire label {display:flex;align-items:center;gap:4px}
+  .lab-desk [data-desk-editor] > .breadboard-editor-notice {order:-4;font-size:12px;padding:3px 5px;margin:0}
+  .lab-desk [data-desk-editor] > .breadboard-editor-heading {margin:0;padding:3px 5px}
+  .lab-desk [data-desk-editor] > .breadboard-editor-heading :is(h2,p) {font-size:12px;line-height:1.2;margin:0}
+  .lab-desk .tw-freestyle .freestyle-layout {grid-template-columns:minmax(160px,15%) minmax(0,1fr) minmax(235px,23%)}
+  .lab-desk .tw-freestyle.panel-closed:not([data-tw-shelf-collapsed]) .freestyle-layout {grid-template-columns:minmax(160px,15%) minmax(0,1fr) minmax(235px,23%)}
+  .lab-desk .tw-freestyle[data-tw-shelf-collapsed] .freestyle-layout {grid-template-columns:0 minmax(0,1fr) minmax(235px,23%)}
+  .lab-desk:has(.lab-widen[aria-pressed=true]) :is(.tw-freestyle,.tw-freestyle.panel-closed) .freestyle-layout {
+    grid-template-columns:minmax(130px,13%) minmax(0,1fr) minmax(185px,19%);
+  }
+  .lab-desk:has(.lab-widen[aria-pressed=true]) .tw-freestyle[data-tw-shelf-collapsed] .freestyle-layout {
+    grid-template-columns:0 minmax(0,1fr) minmax(185px,19%);
+  }
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-body {grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task {padding:4px 6px;margin:0;line-height:1.2}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task .lab-trigger {margin:4px 0}
+  .lab-desk .tw-lesson .lesson-stage .lab-ground-task small {font-size:12px}
+  .lab-desk .tw-lesson .lesson-circuit-heading {padding:3px 4px;margin:0}
+  .lab-desk .tw-lesson .lesson-circuit-heading :is(h3,p) {font-size:13px}
+}
+
+
+
+@media(min-width:1050px) {
+  .lab-desk [data-desk-editor] > .freestyle-wire-actions {display:none}
+}
+
+
+
+@media(min-width:1050px) {
+  .lab-desk .tw-guided .builder-code:not([hidden]) {display:flex;flex-direction:column}
+}
+
+
+
+@media(min-width:1050px) {
+  .lab-desk .tw-guided .builder-main {container-type:size}
+  .lab-desk .tw-guided .builder-content[data-tw-meter=true] .builder-main .breadboard-diagram-svg:not([style*="; width:"]) {
+    max-block-size:max(112px,calc(100cqh - 109px));
+  }
+  .lab-desk .tw-guided .builder-main [data-desk-editor] .breadboard-diagram-assumption {order:-6;min-block-size:0;padding:2px 4px;margin:0}
+}
+
+
+
+@media(min-width:1050px) {
+  .lab-desk .site-scroll:has(> main > .tw-lesson) > main > .mm-tour-invite {display:none}
+  .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-tabs {
+    display:flex;flex-flow:row nowrap;overflow-x:auto;gap:3px;margin:0;padding:3px;
+  }
+  .lab-desk .tw-lesson .lesson-studio-tabs button {font-size:12px;padding:3px 6px}
+  .lab-desk .tw-lesson #lesson-code:not([hidden]) {display:flex;flex-direction:column;gap:5px}
+  .lab-desk .tw-lesson #lesson-code > .lesson-section-heading {order:-6;display:block;margin:0;padding:3px 4px}
+  .lab-desk .tw-lesson #lesson-code > .lesson-section-heading :is(h2,p) {max-inline-size:none;margin:0;line-height:1.2}
+  .lab-desk .tw-lesson #lesson-code > .lesson-section-heading h2 {font-size:16px}
+  .lab-desk .tw-lesson #lesson-code > .lesson-section-heading .eyebrow {display:none}
+  .lab-desk .tw-lesson #lesson-code > .lesson-section-heading p {font-size:12px}
+  .lab-desk .tw-lesson #lesson-code > .lesson-code-tabs {order:-5;margin:0}
+  .lab-desk .tw-lesson #lesson-code > .cpp-practice {order:-4;margin:0}
+  .lab-desk .tw-lesson #lesson-code .cpp-practice textarea {max-block-size:215px;min-block-size:165px}
+  .lab-desk .tw-lesson #lesson-code > .lab-task {margin:0;padding:5px 6px;font-size:12px}
+  .lab-desk .tw-lesson #lesson-code > .lab-task button {min-height:31px;padding:3px 6px}
+}
+
+
+
+@media(min-width:1050px) {
+  .lab-desk .tw-guided .tw-guided-shelf .builder-palette {display:flex;flex-direction:column;align-items:stretch}
+  .lab-desk .tw-guided .tw-guided-shelf .builder-palette > button {inline-size:100%}
+  .lab-desk .tw-guided .builder-content[data-tw-meter=true] .builder-main .breadboard-diagram-svg:not([style*="; width:"]) {
+    max-block-size:max(105px,calc(100cqh - 140px));
+  }
+  .lab-desk .tw-guided .builder-code .cpp-toolbar {min-block-size:0;padding:4px;gap:4px}
+  .lab-desk .tw-guided .builder-code .cpp-toolbar button {min-block-size:30px;padding:3px 5px;font-size:11px}
+}
+
+
+
+/* A contact-reference card is not part of the circuit stage. Keep review safely reachable without forcing outer bench scroll. */
+.freestyle-mapping-review.freestyle-contact-summary {padding:6px 8px;margin:4px 0}
+.freestyle-contact-state {display:flex;flex:1 1 380px;align-items:center;gap:4px 12px;flex-wrap:wrap;min-inline-size:0}
+.freestyle-contact-state :is(h3,p) {font-size:12px;line-height:1.3;margin:0}
+.freestyle-contact-details {min-inline-size:0}
+.freestyle-contact-details > summary {
+  cursor:pointer;border:1px solid currentColor;border-radius:4px;padding:4px 7px;font-weight:700;font-size:12px;
+  min-block-size:28px;line-height:1.3;
+}
+.freestyle-contact-detail-body {font-size:13px;line-height:1.4;padding:6px}
+.freestyle-contact-detail-body > p {margin:0 0 6px}
+@media (min-width:1050px) {
+  .lab-desk .freestyle-page > .tw-freestyle.has-mapping-review:has(> .freestyle-contact-summary),
+  .lab-desk .tw-freestyle.is-expanded.has-mapping-review:has(> .freestyle-contact-summary) {overflow:hidden}
+  .lab-desk .tw-freestyle.has-mapping-review:has(> .freestyle-contact-summary) > .freestyle-layout {
+    flex:1 1 0;min-height:0 !important;block-size:auto;
+  }
+  .lab-desk .tw-freestyle > .freestyle-contact-summary.freestyle-mapping-review {
+    position:relative;z-index:4;display:flex;align-items:center;gap:3px 8px;flex-wrap:wrap;
+    overflow:visible;max-block-size:none;min-block-size:34px;margin:0;padding:2px 5px;
+  }
+  .lab-desk .tw-freestyle > .freestyle-contact-summary:hover,
+  .lab-desk .tw-freestyle > .freestyle-contact-summary:focus-within {z-index:8}
+  .lab-desk .tw-freestyle > .freestyle-contact-summary > .freestyle-button {margin:0;min-block-size:30px;padding:3px 6px;font-size:12px}
+  .lab-desk .tw-freestyle .freestyle-contact-detail-body {
+    position:absolute;z-index:1;inset-inline-end:3px;inset-block-start:calc(100% + 3px);
+    inline-size:min(760px,calc(100% - 6px));max-block-size:min(46dvh,360px);overflow:auto;overscroll-behavior:contain;
+    padding:9px 10px;background:#fff8e8;color:#302512;border:1px solid #bd7a2b;border-radius:6px;box-shadow:0 5px 15px #30251233;
+  }
+}
+
+@media(min-width:1050px) {
+  .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .tw-free-overview > :is(h3,p) {margin:2px 0;font-size:12px;line-height:1.3}
+  .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-code-step {min-block-size:0;gap:4px}
+  .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-code-step > .freestyle-editor {
+    order:1;flex:0 0 auto;block-size:clamp(175px,29dvh,260px);min-block-size:0;max-block-size:100%;
+  }
+  .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-code-step > :not(.freestyle-code-toolbar,.freestyle-editor) {order:2}
+  .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-editor textarea {min-block-size:0;block-size:100%;overflow:auto}
+}

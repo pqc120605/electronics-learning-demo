@@ -292,8 +292,11 @@ export function BeginnerLearningPage() {
       <Link to={route('/topics')}>Chủ đề học</Link>
       <h1>Nền tảng điện tử</h1>
       <p><strong>{completed}/{BEGINNER_ACTIVITIES.length} hoạt động đạt tiêu chí.</strong> <a href="#beginner-activities">Chọn hoạt động</a></p>
-      <p><Link to={route('/tools/spice?lab=rc-charge')}>Thực hành đo mạch analog với ngspice</Link></p>
-      <p><Link to={route('/learn/digital-lab')}>Thực hành IC và giao tiếp số</Link></p>
+      <nav className="lab-jump" aria-label="Thực hành từng bước">
+        <a href="#beginner-controls">1. Thiết lập</a>
+        <a href="#beginner-prediction">2. Dự đoán</a>
+        <a href="#beginner-explanation">3. Giải thích</a>
+      </nav>
       <details className="beginner-scope"><summary>Phạm vi mô hình</summary>
         <p>Bằng chứng từ mô hình giáo dục và kiểm tra kết nối; không phải chạy firmware, giải mạch analog hay phép đo kit thật.</p>
       </details>
@@ -391,6 +394,10 @@ export function BeginnerLearningPage() {
           </aside>
         </div>
       </div>
+      {activity.id === 'closed-loop' && observedThisActivity && <aside className="lab-continue">
+        <div><strong>Thử lại với ESP32</strong><p>Trên breadboard đã có LED và điện trở. Hãy tự nối dây cuối rồi đo nhịp đèn.</p></div>
+        <Link className="button-primary" to={route('/learn/esp32-led?board=esp32-devkit&exercise=ground&step=wiring')}>Nối dây cuối →</Link>
+      </aside>}
       <aside className="beginner-assessment" aria-label="Tiêu chí hoàn thành">
         <h3 aria-live="polite">{assessment.status === 'met' ? 'Đã đạt tiêu chí hoạt động' : 'Tiêu chí hoạt động'}</h3>
         <p>{assessment.observed}/{assessment.required} trường hợp có dự đoán đúng khớp quan sát. {assessment.explanationCorrect ? 'Giải thích đúng.' : 'Cần chọn giải thích đúng.'}</p>
@@ -407,6 +414,10 @@ export function BeginnerLearningPage() {
         <button type="button" disabled={!nextActivity} onClick={() => { if (nextActivity) navigate(nextActivity.id) }}>Hoạt động tiếp theo</button>
       </div>
     </section>
+    <nav className="lab-more lab-next-rooms" aria-label="Các phòng thực hành">
+      <Link to={route('/tools/spice?lab=rc-charge')}>Thực hành đo mạch analog với ngspice</Link>
+      <Link to={route('/learn/digital-lab')}>Thực hành IC và giao tiếp số</Link>
+    </nav>
     <section className="beginner-storage" aria-labelledby="beginner-repairs-heading">
       <h2 id="beginner-repairs-heading">Thử thách sửa mạch</h2>
       <p>{repairsDone}/{BEGINNER_REPAIRS.length} kỹ năng đã kiểm. Dự đoán và kiểm tra trước, sửa một điểm rồi thử lại.</p>

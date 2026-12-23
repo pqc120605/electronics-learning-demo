@@ -5,15 +5,15 @@ import type { BoardDiagramPresentation } from '../../lib/boardTopView'
 import { useId, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
 import { boardPartPins, boardPinConnectionIssue, createCircuitPinSearch } from '../../lib/boardCircuitPins'
 import { boardCapabilityRegistry } from '../../data/boardCapabilityRegistry'
-import { getR2cBreadboard } from '../../data/catalogR2cBoards'
-import { breadboardCounts, breadboardRowsInView, RAIL_IDS, parseHole, type RailId } from '../../lib/breadboardGrid'
+import { getR2cBreadboard, LEGACY_BREADBOARD } from '../../data/catalogR2cBoards'
+import { breadboardCounts, breadboardRowsInView, holeNet, RAIL_IDS, parseHole, type RailId } from '../../lib/breadboardGrid'
 import { boardC49SeatOf } from '../../lib/c49BoardMount'
 import { occupancy } from '../../lib/mountResolve'
 import { createNetIndexV2, type CircuitNetIndexV2 } from '../../lib/circuitNetsV2'
 import { circuitEndpointId as endpointId, type CircuitDocV2, type CircuitEndpointV2 } from '../../lib/circuitDocV2'
 import { breadboardWireRoleOptions, wireEndpointLabel as endpointLabel } from '../../lib/breadboardDiagram'
 import { BreadboardDiagram, type WireSignalLabel } from './BreadboardDiagram'
-import { CircuitPartInspector } from './CircuitPartInspector'
+import { CircuitPartInspector, useInspectionListHover } from './CircuitPartInspector'
 import type { BoardFeatureSelection } from '../board/boardSceneTypes'
 import type { FreestyleWireLayout, WireBend } from '../../lib/freestyle/freestyleWireLayout'
 import './BreadboardEditor.css'
@@ -32,6 +32,7 @@ type Props = {
   netIndex?: CircuitNetIndexV2
   presentation?: BoardDiagramPresentation
   compact?: boolean
+  deskTools?: { undo?: () => void; canUndo?: boolean; undoMove?: boolean }
   inspectPartBodies?: boolean
   selectedWireId: string | null
   selectedPartId?: string | null
@@ -45,6 +46,7 @@ type Props = {
   pendingWireControls?: { j5Choice?: J5ContactChoiceR21; cancel: () => void }
   onSelectEndpoint: (endpoint: CircuitEndpointV2, choice?: J5ContactChoiceR21, use?: 'start-wire' | 'inspect') => void | boolean
   onInspectEndpoint?: (key: string) => void
+  onProbeEndpoint?: (key: string) => void
   onSelectPart?: (partId: string, extend?: boolean) => void
   onSelectParts?: (partIds: string[]) => void
   onSelectWire: (id: string) => void
@@ -54,6 +56,7 @@ type Props = {
   onRemoveWire: (id: string) => void
   onChangePartValue?: (id: string, value: CircuitDocV2['parts'][number]['value']) => boolean | void
   onMovePart?: (partId: string) => void
+  onDropParts?: (next: CircuitDocV2, ids: string[]) => void | boolean
   onRemovePart?: (partId: string) => void
   onCancelMove?: () => void
   movingPart?: boolean
@@ -64,7 +67,10 @@ type Props = {
   litPartIds?: ReadonlySet<string>
   wireSignals?: ReadonlyMap<string, WireSignalLabel>
   lessonWiring?: { selectedEndpointId?: string; noticeIsError: boolean; onClearNotice: () => void }
+  /** Opt-in controls for an educational fixture with reviewed pin aliases/geometry. */
+  fixturePins?: { hidden: ReadonlySet<string>; diagramHidden: ReadonlySet<string>; unavailable: ReadonlyMap<string, string> }
   readOnly?: boolean
+  initialViewportFit?: boolean
   wireLayout?: FreestyleWireLayout
   onWireBendChange?: (wireId: string, bend: WireBend | null) => void
 }
@@ -78,6 +84,37 @@ function endpointFromId(id: string): CircuitEndpointV2 {
   if (id.startsWith('bb1:')) return toEndpoint(id)
   const separator = id.lastIndexOf(':')
   return { kind: 'pin', partId: id.slice(0, separator), pinId: id.slice(separator + 1) }
+}
+
+type NetProbe = { doc: CircuitDocV2; source: CircuitEndpointV2; other?: CircuitEndpointV2 }
+
+function probeReading(probe: NetProbe, index: CircuitNetIndexV2) {
+  const { source, other, doc } = probe
+  const first = index.netOf(endpointId(source))
+  const board = doc.breadboards[0]
+  const label = (point: CircuitEndpointV2) => point.kind === 'hole'
+    ? point.holeId.replace(/^bb1:/, '')
+    : endpointLabel(point, doc)
+  if (!first) return 'Chưa xác định điểm đầu.'
+  const origin = label(source)
+  if (!other) return origin + ' · ' + first.holes.size + ' lỗ, ' + first.wireIds.size + ' dây. Chọn điểm thứ hai để so sánh.'
+  const second = index.netOf(endpointId(other))
+  const pair = origin + ' ↔ ' + label(other) + ': '
+  if (!second) return pair + 'Chưa xác định kết nối.'
+  if (endpointId(source) === endpointId(other)) return origin + ' · Đây là điểm đầu. Chọn một điểm khác.'
+  const same = first === second
+  const a = parseHole(endpointId(source), board?.spec)
+  const b = parseHole(endpointId(other), board?.spec)
+  if (a && b && board) {
+    const strip = holeNet(a, board)
+    if (strip && strip === holeNet(b, board) && same)
+      return pair + (a.kind === 'grid' ? 'Nối chung qua dải 5 lỗ.' : 'Nối chung trên cùng đoạn ray.')
+    if (a.kind === 'grid' && b.kind === 'grid' && a.column === b.column)
+      return pair + (same ? 'Nối chung qua đường nối bắc qua khe.' : 'Không nối chung. Khe giữa tách hai dải.')
+    if (!same && a.kind === 'rail' && b.kind === 'rail' && a.rail === b.rail)
+      return pair + 'Không nối chung. Ray này chia thành hai đoạn.'
+  }
+  return pair + (same ? 'Nối chung trong mô hình.' : 'Không nối chung trực tiếp. Không tính đường qua linh kiện.')
 }
 
 export function BreadboardEditor(props: Props) {
@@ -169,7 +206,7 @@ export function BreadboardEditor(props: Props) {
   const inspectUnroutedWire = (wireId: string) => {
     setInspectedPartId(null)
     onSelectWire(wireId)
-    requestAnimationFrame(() => wireDetailsRef.current?.focus())
+    requestAnimationFrame(() => wireDetailsRef.current?.focus(props.deskTools && window.matchMedia('(min-width: 1050px)').matches ? { preventScroll: true } : undefined))
   }
   const selectedWire = doc.wires.find(wire => wire.id === selectedWireId)
   const [previousWireId, setPreviousWireId] = useState(selectedWireId)
@@ -179,8 +216,33 @@ export function BreadboardEditor(props: Props) {
     if (editingEnd) setEditingEnd(null)
   }
   const occupied = useMemo(() => occupancy(doc, doc.lessonId), [doc])
-  const highlightedNetWireIds = useMemo(() => new Set(netIndex.netOf(highlightedNetKey ?? '')?.wireIds ?? []), [netIndex, highlightedNetKey])
-  const highlightedNet = highlightedNetKey ? netIndex.netOf(highlightedNetKey) : undefined
+  // Transient only: never add a wire to compare two points. Invalidate the
+  // reading when the editable document, selection, or interaction mode changes.
+  const [inspection, setInspection] = useState<NetProbe | null>(null)
+  const probe = inspection && inspection.doc === doc && !readOnly && !props.movingPart && !pendingEndpoint
+    && !clickStart && !editingEnd && selectedEndpointKey === endpointId(inspection.source) ? inspection : null
+  const closeProbeRef = useRef<HTMLButtonElement>(null)
+  useLayoutEffect(() => {
+    if (inspection && !probe) setInspection(null)
+    if (probe && !probe.other) closeProbeRef.current?.focus({ preventScroll: true })
+  }, [probe, inspection])
+  const inspectNet = props.onProbeEndpoint ?? props.onInspectEndpoint
+  const probeAction = clickStart && inspectNet && !readOnly && !editingEnd && !props.movingPart && !lessonWiring
+    && netIndex.netOf(endpointId(clickStart)) && <button type="button" className="tw-tool-button breadboard-probe-start" onClick={() => {
+      clearDrag()
+      cancelClickConnection()
+      setInspectedPartId(null)
+      setInspection({ doc, source: clickStart })
+      inspectNet(endpointId(clickStart))
+    }}>Xem các điểm nối chung</button>
+  function closeProbe() {
+    setInspection(null)
+    inspectNet?.('')
+    editorRef.current?.focus({ preventScroll: true })
+  }
+  const highlightKey = probe ? endpointId(probe.source) : highlightedNetKey
+  const highlightedNet = highlightKey ? netIndex.netOf(highlightKey) : undefined
+  const highlightedNetWireIds = useMemo(() => new Set(highlightedNet?.wireIds ?? []), [highlightedNet])
   const selectedNet = selectedWire ? netIndex.netOf(endpointId(selectedWire.from)) : undefined
   const connecting = gesture.kind === 'connect'
   const lessonEdit = gesture.kind === 'edit' && selectedWire?.id === gesture.wireId ? gesture.end : null
@@ -222,6 +284,11 @@ export function BreadboardEditor(props: Props) {
   }
 
   function choose(endpoint: CircuitEndpointV2, chosen?:J5ContactChoiceR21) {
+    if (props.fixturePins?.hidden.has(endpointId(endpoint)) || props.fixturePins?.unavailable.has(endpointId(endpoint))) return
+    if (probe) {
+      setInspection({ ...probe, other: endpoint })
+      return
+    }
     const choice=chosen??contactChoice(endpoint)
     if (readOnly) { onSelectEndpoint(endpoint); return }
     if (inspectOnlyEndpoint(endpoint, choice)) return
@@ -296,7 +363,7 @@ export function BreadboardEditor(props: Props) {
   }
 
   function startDrag(event: PointerEvent<HTMLElement | SVGElement>, endpoint: CircuitEndpointV2,choice?:J5ContactChoiceR21) {
-    if (readOnly || props.movingPart || event.button !== 0 || !event.isPrimary) return
+    if (probe || readOnly || props.movingPart || event.button !== 0 || !event.isPrimary) return
     suppressClickRef.current = false
     if (inspectOnlyEndpoint(endpoint, choice)) return
     if (lessonWiring && (!connecting || gesture.from || event.pointerType === 'touch')) return
@@ -349,7 +416,7 @@ export function BreadboardEditor(props: Props) {
     if (!hole) return null
     const endpoint = toEndpoint(id)
     const use = occupied[id]
-    const active = usedBySelected(endpoint)
+    const active = probe ? highlightedNet?.holes.has(id) : usedBySelected(endpoint)
     const pending = activePending?.kind === 'hole' && activePending.holeId === id
     const label = hole.kind === 'grid'
       ? `Lỗ ${hole.column}${hole.row} · dải ${hole.column}${hole.row <= 'e' ? 'a–e' : 'f–j'}`
@@ -378,33 +445,42 @@ export function BreadboardEditor(props: Props) {
   const pinButtons = useMemo(() => doc.parts
     .filter(part => part.boardProfile || !boardC49SeatOf(part, breadboardSpec))
     .flatMap(part => boardPartPins(part)
-      .filter(pin => !part.boardProfile || !Object.hasOwn(part.boardProfile.aliases, pin.id))
+      .filter(pin => (!part.boardProfile || !Object.hasOwn(part.boardProfile.aliases, pin.id)) && !props.fixturePins?.hidden.has(part.id + ':' + pin.id))
       .map(pin => ({
         partId: part.id,
         pinId: pin.id,
         label: part.type === 'board' ? pinLabels?.[pin.id] ?? pin.label : pin.label,
         catalogLabel: pin.label,
-      }))), [doc.parts, breadboardSpec, pinLabels])
+      }))), [doc.parts, breadboardSpec, pinLabels, props.fixturePins])
   const visiblePinButtons = useMemo(() => {
     if (!props.compact || !pinFilter.trim()) return pinButtons
     const matches = createCircuitPinSearch(pinFilter)
     return pinButtons.filter(pin => matches(`${pin.partId}:${pin.pinId} ${pin.label} ${pin.catalogLabel}`))
   }, [pinButtons, pinFilter, props.compact])
 
+  const pickerHover = useInspectionListHover(visiblePinButtons)
   const pinPicker = <div className="breadboard-pin-picker" role="group" aria-label="Chân linh kiện và board">
       {visiblePinButtons.map(pin => {
         const endpoint: CircuitEndpointV2 = { kind: 'pin', partId: pin.partId, pinId: pin.pinId }
         const key = endpointId(endpoint)
         const pending = activePending?.kind === 'pin' && endpointId(activePending) === key
-        return <button key={key} type="button" className={`breadboard-pin-target ${pending ? 'is-pending' : ''}`} data-breadboard-control-endpoint={key}
+        const unavailable = props.fixturePins?.unavailable.get(key)
+        return <button key={key} type="button" disabled={!!unavailable} title={unavailable} aria-description={unavailable} className={`breadboard-pin-target ${pending ? 'is-pending' : ''}`} data-breadboard-control-endpoint={key}
+          {...pickerHover.handlers(key)}
           aria-pressed={pending || (!connecting && lessonWiring?.selectedEndpointId === key)} aria-label={lessonWiring ? `${pin.partId} · ${pin.label}; Chân ${key}` : `Chọn chân ${pin.partId} ${pin.label}`}
           onFocus={() => setFocusedPickerPin(key)} onBlur={() => setFocusedPickerPin(null)} onClick={event => { setFocusedPickerPin(key); activateEndpoint(event, endpoint) }} onPointerDown={event => startDrag(event, endpoint)} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={clearDrag}>{pin.partId} · {pin.label}</button>
       })}
     </div>
 
-  return <section className={`breadboard-editor mm-keep-light${lessonWiring ? ' breadboard-editor-lesson' : ''}`} ref={editorRef} tabIndex={props.compact ? -1 : undefined} aria-label="Lắp mạch trên breadboard" onKeyDown={event => {
+  return <section className={`breadboard-editor mm-keep-light${lessonWiring ? ' breadboard-editor-lesson' : ''}`} data-desk-editor={!!props.deskTools || undefined} ref={editorRef} onKeyDownCapture={pickerHover.clear} tabIndex={-1} aria-label="Lắp mạch trên breadboard" onKeyDown={event => {
     if (event.key !== 'Escape') return
     if (event.target instanceof HTMLSelectElement) return
+    if (probe) {
+      event.preventDefault()
+      event.stopPropagation()
+      closeProbe()
+      return
+    }
     if (lessonWiring) {
       if (!connecting && !lessonEdit) return
     } else if (!clickStart && !editingEnd && !drag) return
@@ -413,7 +489,24 @@ export function BreadboardEditor(props: Props) {
     if (lessonWiring) cancelGesture()
     else { cancelClickConnection(); setEditingEnd(null) }
   }}>
-    {lessonWiring ? renderLessonWiring() : !props.compact && <><header className="breadboard-editor-heading">
+    {probe && <div className="breadboard-probe" role="group" aria-label="Xem các điểm nối chung">
+      <span role="status" aria-atomic="true"><strong>Chỉ xem · </strong>{probeReading(probe, netIndex)}</span>
+      <button type="button" ref={closeProbeRef} aria-keyshortcuts="Escape" onClick={closeProbe}>Thoát xem</button>
+    </div>}
+    {props.deskTools && !probe && !readOnly && !lessonWiring && <div className="tw-editor-tools" role="group" aria-label="Thao tác nối dây trên bàn">
+      <span role="status" className="tw-editor-status" data-idle-hint={!clickStart || undefined} title={clickStart ? endpointLabel(clickStart, doc) : undefined}>
+        {clickStart ? 'Đầu dây: ' + endpointLabel(clickStart, doc) : props.onDropParts && doc.parts.some(p=>p.mount.kind==='breadboard') ? 'Kéo thân linh kiện để di chuyển. Chọn hai điểm để nối dây.' : 'Chọn hai điểm để nối dây'}
+      </span>
+      {probeAction}
+      {!readOnly && clickStart && <button type="button" className="tw-tool-button" aria-keyshortcuts="Escape" onClick={() => {
+        clearDrag()
+        cancelClickConnection()
+        editorRef.current?.focus({ preventScroll: true })
+      }}>Hủy đầu dây</button>}
+      {!readOnly && props.deskTools.undo && <button type="button" className="tw-tool-button" disabled={!props.deskTools.canUndo} onClick={props.deskTools.undo}>{props.deskTools.undoMove ? 'Hoàn tác di chuyển' : 'Hoàn tác dây'}</button>}
+    </div>}
+    {probeAction && <div className="breadboard-probe-inline">{probeAction}</div>}
+    {lessonWiring ? renderLessonWiring() : !probe && !props.compact && <><header className="breadboard-editor-heading">
       <div><p className="breadboard-editor-eyebrow">LẮP MẠCH · ĐIỂM CẮM THẬT TRONG MÔ HÌNH</p><h2>Breadboard và dây nối</h2></div>
       <p>Chọn một chân hoặc lỗ để bắt đầu; chọn đích để nối. Có thể kéo trực tiếp giữa hai điểm.</p>
     </header>
@@ -429,10 +522,12 @@ export function BreadboardEditor(props: Props) {
       if (event.key === 'Escape' && props.movingPart) { event.stopPropagation(); props.onCancelMove?.() }
       else if (event.key === 'Escape' && inspectedPart) { event.stopPropagation(); closeInspector() }
     }}>
-      <BreadboardDiagram onInspectUnroutedWire={readOnly || lessonWiring ? undefined : inspectUnroutedWire}
+      <BreadboardDiagram onDropParts={probe || readOnly || props.movingPart || activePending || editingEnd || connecting || lessonEdit || drag ? undefined : props.onDropParts}
+        initialViewportFit={props.initialViewportFit} omittedBoardPinKeys={props.fixturePins?.diagramHidden} onInspectUnroutedWire={probe || readOnly || lessonWiring ? undefined : inspectUnroutedWire}
         boardFeatureSelection={props.boardFeatureSelection} onSelectBoardFeature={props.onSelectBoardFeature}
-        inspectPartBodies={props.inspectPartBodies} nanoGeometryReady={props.nanoGeometryReady} focusedEndpointId={focusedPickerPin} onPointerInspectPin={() => setFocusedPickerPin(null)} j5Face={props.j5Geometry ? j5Face : undefined} onChooseJ5Contact={readOnly?undefined:(endpoint,face,detail)=>{if(suppressClickRef.current&&(detail??0)>0){suppressClickRef.current=false;return}setJ5Face(face);choose(endpoint,{endpoint,face})}} onStartJ5ContactDrag={readOnly?undefined:(event,endpoint,face)=>startDrag(event,endpoint,{endpoint,face})} j5Geometry={props.j5Geometry} wireContactFaces={props.wireContactFaces} seatPreview={props.seatPreview} wirePreview={drag?.moved ? { endpoint: endpointId(drag.from), lineRef: dragLine, contactFace: drag.choice?.face } : undefined}
-        wireLayout={props.wireLayout} onWireBendChange={readOnly ? undefined : props.onWireBendChange} doc={doc} presentation={props.presentation} selectedWireId={selectedWireId} selectedPartId={selectedPartId} selectedPartIds={props.selectedPartIds} onSelectParts={props.onSelectParts ? ids=>{setInspectedPartId(null);props.onSelectParts?.(ids)} : undefined} selectedEndpointId={lessonWiring?.selectedEndpointId ?? (pendingEndpoint ? endpointId(pendingEndpoint) : clickStart ? endpointId(clickStart) : selectedEndpointKey)} focusedHoleId={focusedDiagramHoleId} showHeading={Boolean(lessonWiring)} onFocusHole={setFocusedDiagramHoleId} activeWireIds={activeWireIds} traceLevel={traceLevel} litPartIds={litPartIds} wireSignals={wireSignals} highlightedHoleIds={highlightedNet?.holes ?? (r2c ? netIndex.netOf(selectedEndpointKey ?? '')?.holes : undefined)} highlightedWireIds={highlightedNetWireIds} onChooseEndpoint={choose} onActivateEndpoint={activateEndpoint} onStartEndpointDrag={startDrag} onMoveEndpointDrag={moveDrag} onFinishEndpointDrag={finishDrag} onCancelEndpointDrag={clearDrag} onSelectWire={id => { setInspectedPartId(null); onSelectWire(id) }} adjustWirePath={!readOnly && !editingEnd && !connecting && !lessonEdit} onSelectPart={(partId,extend) => {
+        inspectPartBodies={props.inspectPartBodies} nanoGeometryReady={props.nanoGeometryReady} hoveredPickerId={pickerHover.id} focusedEndpointId={focusedPickerPin} onPointerInspectPin={() => setFocusedPickerPin(null)} j5Face={props.j5Geometry ? j5Face : undefined} onChooseJ5Contact={readOnly?undefined:(endpoint,face,detail)=>{if(suppressClickRef.current&&(detail??0)>0){suppressClickRef.current=false;return}setJ5Face(face);choose(endpoint,{endpoint,face})}} onStartJ5ContactDrag={readOnly?undefined:(event,endpoint,face)=>startDrag(event,endpoint,{endpoint,face})} j5Geometry={props.j5Geometry} wireContactFaces={props.wireContactFaces} seatPreview={props.seatPreview} wirePreview={drag?.moved ? { endpoint: endpointId(drag.from), lineRef: dragLine, contactFace: drag.choice?.face } : undefined}
+        wireLayout={props.wireLayout} onWireBendChange={probe || readOnly ? undefined : props.onWireBendChange} doc={doc} presentation={props.presentation} selectedWireId={selectedWireId} selectedPartId={selectedPartId} selectedPartIds={props.selectedPartIds} onSelectParts={!probe && props.onSelectParts ? ids=>{setInspectedPartId(null);props.onSelectParts?.(ids)} : undefined} selectedEndpointId={lessonWiring?.selectedEndpointId ?? (pendingEndpoint ? endpointId(pendingEndpoint) : clickStart ? endpointId(clickStart) : selectedEndpointKey)} focusedHoleId={focusedDiagramHoleId} showHeading={Boolean(lessonWiring)} onFocusHole={setFocusedDiagramHoleId} activeWireIds={activeWireIds} traceLevel={traceLevel} litPartIds={litPartIds} wireSignals={wireSignals} highlightedHoleIds={highlightedNet?.holes ?? (r2c ? netIndex.netOf(selectedEndpointKey ?? '')?.holes : undefined)} highlightedWireIds={highlightedNetWireIds} onChooseEndpoint={choose} onActivateEndpoint={activateEndpoint} onStartEndpointDrag={startDrag} onMoveEndpointDrag={moveDrag} onFinishEndpointDrag={finishDrag} onCancelEndpointDrag={clearDrag} onSelectWire={id => { setInspectedPartId(null); onSelectWire(id) }} adjustWirePath={!probe && !readOnly && !editingEnd && !connecting && !lessonEdit} onSelectPart={(partId,extend) => {
+        if (probe) return
         const active = document.activeElement
         inspectorTrigger.current = active instanceof HTMLElement || active instanceof SVGElement ? active : null
         onSelectPart?.(partId,extend)
@@ -464,7 +559,7 @@ export function BreadboardEditor(props: Props) {
         editorRef.current?.focus({ preventScroll: true })
       }}>Hủy nối dây</button>
     </div>}
-    {highlightedNet && <p className="breadboard-net-cross-probe" role="status">Đang xem net <code>{highlightedNet.key}</code> · {highlightedNet.wireIds.size} dây</p>}
+    {highlightedNet && !probe && <p className="breadboard-net-cross-probe" role="status">Đang xem net <code>{highlightedNet.key}</code> · {highlightedNet.wireIds.size} dây</p>}
     <details className="breadboard-grid-details">
       <summary>Mở lưới lỗ chi tiết để kiểm tra vị trí endpoint</summary>
       <div className="breadboard-editor-scroll" aria-label="Lưới lỗ breadboard">
@@ -482,7 +577,7 @@ export function BreadboardEditor(props: Props) {
     {drag && <div className="breadboard-wire-preview" aria-hidden="true" ref={dragLabel}>Đang nối từ {endpointLabel(drag.from, doc)}</div>}
     {!lessonWiring && <>{notice && <p className="breadboard-editor-notice" role="status">{notice}</p>}
     {props.movingPart && props.seatPreview === undefined && <button type="button" onClick={props.onCancelMove}>Hủy di chuyển</button>}
-    {selectedWire && !readOnly && <section className="breadboard-selected-wire" aria-label={`Chỉnh dây ${selectedWire.id}`} ref={wireDetailsRef} tabIndex={-1}>
+    {selectedWire && !probe && !readOnly && <section className="breadboard-selected-wire" aria-label={`Chỉnh dây ${selectedWire.id}`} ref={wireDetailsRef} tabIndex={-1}>
       <h3>Đang chọn dây {selectedWire.id}</h3>
       <p>{endpointLabel(selectedWire.from, doc)} ↔ {endpointLabel(selectedWire.to, doc)}</p>
       <div className="breadboard-wire-actions">
@@ -503,6 +598,9 @@ export function BreadboardEditor(props: Props) {
   </section>
 
   function renderModelNote() {
+    // The opt-in LED editor embeds the same legacy assumption next to its 2D canvas.
+    // Adafruit's parent source/dimensions and child rail topology are distinct.
+    if (props.fixturePins && !lessonWiring && doc.lessonId === 'blink' && spec === LEGACY_BREADBOARD) return null
     return <p className="breadboard-model-note" role="note">{r2c
       ? 'Lưới '+gridColumns+' × 10 của mẫu Adafruit '+r2c.pid+'. Tọa độ tham chiếu theo bản vẽ.'
       : 'Lưới 30 × 10 theo mô hình giáo dục. Số lỗ và cách nối ray nguồn là giả định 400 tie-point, chưa xác minh trên mẫu vật lý.'}</p>

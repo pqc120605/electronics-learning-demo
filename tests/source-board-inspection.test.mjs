@@ -9,6 +9,7 @@ const arduino = read('src/data/arduinoSourceInspectionR23.json')
 const adafruit = read('src/data/adafruitSourceInspectionR24.json')
 const nano = read('src/data/nanoEverySourceInspectionR25.json')
 const nanoR30 = read('src/data/nanoEveryC190ReferenceR30.json')
+const nanoR31 = read('src/data/nanoEveryReferenceR31.json')
 const xiao = read('src/data/xiaoS3SourceInspectionR27.json')
 const originalFetch = globalThis.fetch
 const bytesFor = url => readFileSync('public' + url.split(/[?#]/, 1)[0])
@@ -92,7 +93,7 @@ for (const source of [...adafruit, nano, xiao]) test(`${source.boardId} shows ev
   const original = await loadGeometry(current.assetUrl)
   const viewed = display(original)
   assert.notEqual(original, viewed)
-  const overlay = source === nano ? nanoR30.parts : []
+  const overlay = source === nano ? [...nanoR30.parts, ...nanoR31.parts] : []
   const correction = source === nano ? JSON.parse(readFileSync('src/data/nanoEverySot363ReferenceR32.json')) : undefined
   const removals = new Set(correction?.removals.flatMap(item => item.materialIndices))
   const retained = original.batches.filter(batch => batch.nodeName !== source.sourceNode || !removals.has(batch.materialIndex))

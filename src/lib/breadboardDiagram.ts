@@ -6,16 +6,20 @@ import { getBreadboardGrid, getComponentMesh } from '../data/componentModels'
 import { getApprovedRemainingPart } from '../data/approvedRemainingParts'
 import { getInputAlias, type BuilderLessonId } from '../data/builderLessons'
 import { getSimulationTarget } from '../data/simulationTargets'
+import { getGuidedV5LessonDraft } from './guidedV5LessonDraft'
 import type { CircuitDocV2, CircuitEndpointV2 } from './circuitDocV2'
+import { physicalWireEndpoint } from './physicalWireEndpoint'
 import { getR2cBreadboard, LEGACY_BREADBOARD, type BreadboardSpec } from '../data/catalogR2cBoards'
 import { allBreadboardHoles, breadboardCounts, breadboardRowsInView, formatHole, holeNet, holeToMm, parseHole } from './breadboardGrid'
 import { footprintHoles, resolvePartGeometry } from './mountResolve'
+import { reseatBreadboardParts } from './breadboardMove'
 import { boardPartPins,boardProfileIssue } from './boardCircuitPins'
 import {j5WireSurfacePoint,type J5ContactFace} from './freestyle/j5WireContactFaces'
 import type {J5WireGeometryBinding} from './freestyle/j5VerifiedWireEditR21'
 import {getJ5R21GeometryState} from './j5GeometryR21'
 import {j5TopArtwork} from './j5TopViewR21'
-import { routeWires, type RouterWire } from './wireRouter'
+import { routeWires, type RouterWire, type RoutedWire, type RouterObstacle, type RouterPoint, type WireRouteResult } from './wireRouter'
+import { templateFor } from './freestyle/freestyleTemplateContacts'
 import {projectTopViewPoint,type BoardDiagramPresentation} from './boardTopView'
 import { boardC49SeatOf, c49BodyBounds, c49Contacts, c49HoleCovered, c49Pose, c49Position, getC49Fit } from './c49BoardMount'
 import { rotateXZ,localToWorld } from './assemblyLayout'
@@ -35,8 +39,9 @@ export type DiagramPin = DiagramPoint & { partId: string; pinId: string; key: st
 export type DiagramUnconnectedPad = DiagramPoint & { partId: string; physicalPad: number }
 export type DiagramPart = { id: string; type: string; label: string; value: string; resistance?: number; mount: 'breadboard' | 'bench'; pins: DiagramPin[]; unconnectedPads?: DiagramUnconnectedPad[]; center: DiagramPoint; rotation: number; width: number; height: number }
 export type DiagramWire = { id: string; role: 'signal' | 'power' | 'ground'; fromKey: string; toKey: string; from: DiagramPoint; to: DiagramPoint; points: DiagramPoint[]; path: string;fromContactFace?:J5ContactFace;toContactFace?:J5ContactFace }
+type UnroutedWire = Pick<DiagramWire, 'id' | 'fromKey' | 'toKey' | 'from' | 'to'>
 type DiagramBox = DiagramPoint & { width: number; height: number }
-export type BreadboardDiagram = { width: number; height: number; board: DiagramBox; breadboard: DiagramBox; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; diagnostics: string[]; diagnosticWireIds: ReadonlyMap<string, string>; railVerified: boolean; boardSeated: boolean; boardRotation: number; seatPreview?: { box: DiagramBox; contacts: DiagramHole[] } }
+export type BreadboardDiagram = { width: number; height: number; board: DiagramBox; breadboard: DiagramBox; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; unroutedWires: UnroutedWire[]; diagnostics: string[]; diagnosticWireIds: ReadonlyMap<string, string>; railVerified: boolean; boardSeated: boolean; boardRotation: number; seatPreview?: { box: DiagramBox; contacts: DiagramHole[] } }
 
 const SCALE = 9.2
 const BREADBOARD_BOUNDS = { minX: -41.5, minZ: -27.5, width: 83, depth: 55 }
@@ -109,6 +114,273 @@ export const breadboardWireRoleOptions = {
   ground: 'GND · đen',
 } satisfies Record<DiagramWire['role'], string>
 
+// The four audited layouts and their topology-preserving translations only.
+// Other endpoint edits, part/value/board revisions or manual bends stay on the original router.
+const PICO_STOCK_PROFILES = new Map([
+  ['raspberry-pi-pico', 'Pico R3 · thiết kế tham chiếu chính hãng'],
+  ['raspberry-pi-pico-w', 'Pico W · thiết kế tham chiếu chính hãng'],
+  ['raspberry-pi-pico-2', 'Pico 2 · thiết kế tham chiếu chính hãng · không header'],
+  ['raspberry-pi-pico-2-h', 'Pico 2 H · SC1632 · with headers'],
+])
+const STOCK_ROUTE_PHASES = [
+  {
+    template: 'ultrasonic', dx: 0.635,
+    parts: [
+      ["ultrasonic1","ultrasonic",[7,2,0],null],
+      ["battery1","battery",["right",0],{"label":"Nguồn 5 V lý tưởng"}],
+      ["resistor1","resistor",[16,7,0],{"ohm":2200}],
+      ["resistor2","resistor",[23,7,0],{"ohm":3300}],
+    ],
+    wires: [
+      ["w1","board:gnd","bb1:B-:1","ground"],
+      ["w2","battery1:negative","bb1:B-:2","ground"],
+      ["w3","battery1:positive","bb1:7e","power"],
+      ["w4","bb1:B-:3","bb1:10e","ground"],
+      ["w5","board:trig","bb1:8e","signal"],
+      ["w6","bb1:9e","bb1:16j","signal"],
+      ["w7","bb1:20j","bb1:23j","signal"],
+      ["w8","bb1:23i","board:echo","signal"],
+      ["w9","bb1:27j","bb1:B-:4","ground"],
+    ],
+  },
+  {
+    template: 'seg-display', dx: 0.3175,
+    parts: [
+      ["sevensegme1","seven-segment",[12,7,90],null],
+      ["resistor1","resistor",[3,8,0],{"ohm":330}],
+      ["resistor2","resistor",[19,8,0],{"ohm":330}],
+      ["resistor3","resistor",[25,8,0],{"ohm":330}],
+    ],
+    wires: [
+      ["w1","board:gnd","bb1:B-:1","ground"],
+      ["w2","bb1:14j","bb1:B-:2","ground"],
+      ["w3","bb1:14e","bb1:B-:3","ground"],
+      ["w4","board:seg0","bb1:3j","signal"],
+      ["w5","bb1:7j","bb1:15e","signal"],
+      ["w6","board:seg1","bb1:19j","signal"],
+      ["w7","bb1:23j","bb1:16e","signal"],
+      ["w8","board:seg2","bb1:25j","signal"],
+      ["w9","bb1:29j","bb1:15j","signal"],
+    ],
+  },
+  {
+    dx: 0.3175, // servo-pulse
+    parts: [
+      ["battery1","battery",["right",0],null],
+      ["servo1","servo",["right",1],null],
+    ],
+    wires: [
+      ["w1","board:gnd","bb1:B-:1","ground"],
+      ["w2","battery1:negative","bb1:B-:2","ground"],
+      ["w3","servo1:gnd","bb1:B-:3","ground"],
+      ["w4","battery1:positive","servo1:vcc","power"],
+      ["w5","board:ledOut","servo1:signal","signal"],
+    ],
+  },
+  {
+    dx: 0.3175, // relay-led
+    parts: [
+      ["battery1","battery",["right",0],null],
+      ["relay1","relay",["right",1],null],
+      ["resistor1","resistor",[4,2,0],null],
+      ["led1","led",[12,2,0],null],
+    ],
+    wires: [
+      ["w1","board:gnd","bb1:B-:1","ground"],
+      ["w2","battery1:negative","bb1:B-:2","ground"],
+      ["w3","relay1:gnd","bb1:B-:3","ground"],
+      ["w4","battery1:positive","relay1:vcc","power"],
+      ["w5","board:ledOut","relay1:in","signal"],
+      ["w6","battery1:positive","relay1:com","power"],
+      ["w7","relay1:no","bb1:4e","signal"],
+      ["w8","bb1:8e","bb1:13e","signal"],
+      ["w9","bb1:12e","bb1:B-:4","ground"],
+    ],
+  },
+].map(({ template, dx, parts, wires }) => ({
+  template, dx, signature: JSON.stringify([parts, wires]), parts, wires,
+}))
+const WIRE_CLEARANCE = 0.6
+const POINT_EPSILON = 1e-7
+
+/** An interactive move can translate socket positions but must leave the same
+ * wire ends on the same leg strips. Merely changing a mount without relocating
+ * its jumpers does NOT qualify for a retry. No endpoint or clearance is changed here. */
+function translatedStock(doc: CircuitDocV2, stock: typeof STOCK_ROUTE_PHASES[number]) {
+  if (stock.parts.length !== doc.parts.length-1 || stock.wires.length !== doc.wires.length) return false
+  const before = new Map<string,string>(), after = new Map<string,string>()
+  let changed = false
+  for (const [i,part] of doc.parts.slice(1).entries()) {
+    const [id,type,at,value] = stock.parts[i]
+    if (part.id !== id || part.type !== type || !Array.isArray(at)
+      || JSON.stringify(value) !== JSON.stringify(part.value ?? null)) return false
+    if (part.mount.kind === 'bench') {
+      if (part.mount.lane !== at[0] || part.mount.order !== at[1]) return false
+      continue
+    }
+    const [col,row,rotation]=at
+    if (typeof col !== 'number' || typeof row !== 'number' || rotation !== part.mount.rotation) return false
+    changed ||= part.mount.col !== col || part.mount.row !== row
+    const prev = footprintHoles({...part,mount:{...part.mount,col,row}}), next = footprintHoles(part)
+    if (!prev || !next || prev.length !== next.length) return false
+    for (const [j,leg] of prev.entries()) {
+      const a=holeNet(leg), b=holeNet(next[j])
+      if (!a || !b || before.has(a) || after.has(b)) return false
+      before.set(a,part.id+':'+j)
+      after.set(b,part.id+':'+j)
+    }
+  }
+  const sameEnd=(source:string,end:CircuitEndpointV2) => {
+    const target=endpointKey(end)
+    const a=before.get(holeNet(source) ?? ''), b=after.get(holeNet(target) ?? '')
+    return a || b ? a===b : source===target
+  }
+  return changed && doc.wires.every((w,i) => {
+    const [id,a,b,role] = stock.wires[i]
+    return id===w.id && role===(w.role??'signal') && sameEnd(a,w.from) && sameEnd(b,w.to)
+  })
+}
+
+function stockRoutePhase(doc: CircuitDocV2, presentation?: BoardDiagramPresentation): number | undefined {
+  const board = doc.parts[0]
+  const profile = board?.boardProfile
+  if (doc.schema !== 2 || doc.lessonId !== 'freestyle' || doc.openPins?.length
+    || doc.parts.some(part => part.geometrySource || part.boardSeat || part.intentionalShort)
+    || !board || board.id !== 'board'
+    || board.type !== 'board' || board.mount.kind !== 'bench' || board.mount.lane !== 'left'
+    || board.mount.order !== 0 || !profile || !presentation || profile.boardId !== presentation.id
+    || presentation.model?.id !== profile.boardId || !presentation.topView
+    || boardProfileIssue(profile)) return
+  const pico = PICO_STOCK_PROFILES.get(profile.boardId) === profile.revision
+  const unoR4 = profile.boardId === 'arduino-uno-r4-minima' || profile.boardId === 'arduino-uno-r4-wifi'
+  if (!pico && !unoR4) return
+  if (doc.breadboards.length !== 1 || doc.breadboards[0].id !== 'bb1'
+    || doc.breadboards[0].spec !== '400-30' || doc.breadboards[0].railSplit !== false) return
+  const parts = doc.parts.slice(1).map(({ id, type, mount, value }) => [
+    id, type, mount.kind === 'bench' ? [mount.lane, mount.order]
+      : mount.kind === 'breadboard' && mount.board === 'bb1' ? [mount.col, mount.row, mount.rotation] : null,
+    value ?? null,
+  ])
+  const wires = doc.wires.map(wire => [wire.id, endpointKey(wire.from), endpointKey(wire.to), wire.role ?? 'signal'])
+  const signature = JSON.stringify([parts, wires])
+  const stock = STOCK_ROUTE_PHASES.find(stock => stock.signature === signature)
+    ?? STOCK_ROUTE_PHASES.find(candidate => translatedStock(doc,candidate))
+  if (!stock) return
+  if (!stock.template) return pico ? stock.dx : undefined
+  if (profile.boardId === 'raspberry-pi-pico') return stock.dx
+  // Eight R1-only layouts: Pico W / 2 / 2 H sonar and segments, UNO R4 segments.
+  // Match the approved alias IDs as well as the complete part and wire signature.
+  if (unoR4 && stock.template !== 'seg-display') return
+  const template = templateFor(profile.boardId, stock.template)
+  if (template && profile.revision === template.source.boardRevision
+      && profile.aliases.gnd === template.source.ground.padId
+      && template.roles.every(role => profile.aliases[role] === template.source.roles[role].padId)) return stock.dx
+}
+
+type CheckedRouteSegment = {
+  horizontal: boolean; line: number; min: number; max: number; terminalKeys: string[]
+}
+function isSafeStockRoute(routes: readonly RoutedWire[], wires: readonly RouterWire[], obstacles: readonly RouterObstacle[]): boolean {
+  const byId = new Map(wires.map(wire => [wire.id, wire]))
+  const previousSegments: CheckedRouteSegment[] = []
+  for (const { id, points } of routes) {
+    const wire = byId.get(id)
+    if (!wire || points.length < 2) return false
+    byId.delete(id)
+    if (points.some(([x, y]) => !Number.isFinite(x) || !Number.isFinite(y))) return false
+    const wireSegments: CheckedRouteSegment[] = []
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i]
+      const horizontal = Math.abs(a[1] - b[1]) < POINT_EPSILON
+      if (!horizontal && Math.abs(a[0] - b[0]) >= POINT_EPSILON) return false
+      const axis = horizontal ? 0 : 1
+      const line = a[1 - axis], min = Math.min(a[axis], b[axis]), max = Math.max(a[axis], b[axis])
+      if (max - min < POINT_EPSILON) continue
+      for (const { id: obstacle, x, y, width, height } of obstacles) {
+        const left = x - WIRE_CLEARANCE, right = x + width + WIRE_CLEARANCE
+        const top = y - WIRE_CLEARANCE, bottom = y + height + WIRE_CLEARANCE
+        const [perpLo, perpHi, alongLo, alongHi] = horizontal ? [top, bottom, left, right] : [left, right, top, bottom]
+        if (line <= perpLo + POINT_EPSILON || line >= perpHi - POINT_EPSILON
+          || Math.min(max, alongHi) - Math.max(min, alongLo) <= POINT_EPSILON) continue
+        const inside = ([px, py]: RouterPoint) => px >= left - POINT_EPSILON && px <= right + POINT_EPSILON
+          && py >= top - POINT_EPSILON && py <= bottom + POINT_EPSILON
+        // Escape only the owning footprint directly from the exact terminal. Re-entering that
+        // same footprint later is invalid too; a different footprint has no exception.
+        if (!(obstacle === wire.fromObstacleId && points.slice(0, i).every(inside)
+          || obstacle === wire.toObstacleId && points.slice(i).every(inside))) return false
+      }
+      const terminalKeys: string[] = []
+      // An exact shared endpoint can overlap its stub/escape (up to three legs).
+      // Match the full directed prefix, not just the endpoint name, to prevent
+      // accepting an accidental later overlap after the wires diverge.
+      const fromTerminal=wire.fromPhysicalKey ?? wire.fromEndpointKey, toTerminal=wire.toPhysicalKey ?? wire.toEndpointKey
+      if (i <= 3 && fromTerminal) terminalKeys.push(JSON.stringify([fromTerminal, points.slice(0, i)]))
+      if (points.length - i <= 3 && toTerminal) terminalKeys.push(JSON.stringify([toTerminal, points.slice(i).reverse()]))
+      const overlaps = previousSegments.some(other => horizontal === other.horizontal
+        && Math.abs(line - other.line) < POINT_EPSILON
+        && Math.min(max, other.max) - Math.max(min, other.min) > POINT_EPSILON
+        && !terminalKeys.some(key => other.terminalKeys.includes(key)))
+      if (overlaps) return false
+      wireSegments.push({ horizontal, line, min, max, terminalKeys })
+    }
+    previousSegments.push(...wireSegments)
+  }
+  return byId.size === 0
+}
+
+function rerouteStock(
+  primary: WireRouteResult, dx: number, wires: readonly RouterWire[], obstacles: readonly RouterObstacle[],
+): WireRouteResult {
+  // Same A*, pitch, and physical clearance; translate its grid phase, not the layout.
+  const shift = ([x, y]: RouterPoint): RouterPoint => [x + dx, y]
+  const candidate = routeWires(wires.map(wire => ({ ...wire, from: shift(wire.from), to: shift(wire.to) })),
+    obstacles.map(box => ({ ...box, x: box.x + dx })), { clearanceMm: WIRE_CLEARANCE, maxExpandedNodes: 18_000 })
+  if (candidate.errors.length || candidate.routes.length !== wires.length) return primary
+  const byId = new Map(wires.map(wire => [wire.id, wire]))
+  const routes = candidate.routes.map(route => {
+    const wire = byId.get(route.id)
+    return {
+      ...route,
+      points: route.points.map(([x, y], i): RouterPoint =>
+        i === 0 && wire ? wire.from : i === route.points.length - 1 && wire ? wire.to : [x - dx, y]),
+    }
+  })
+  return isSafeStockRoute(routes, wires, obstacles) ? { ...candidate, routes } : primary
+}
+
+function retryGuidedLdrOrder(
+  primary:WireRouteResult, doc:CircuitDocV2, presentation:BoardDiagramPresentation | undefined,
+  wires:readonly RouterWire[],obstacles:readonly RouterObstacle[],
+):WireRouteResult {
+  if (doc.lessonId!=='analog-ldr' || presentation?.id!=='esp32-devkit' || presentation.model?.id!=='esp32-devkit-v1-30pin'
+    || !presentation.topView || primary.errors.length!==1 || primary.errors[0].wireId!=='ldr-resistor-mid'
+    || wires.length!==doc.wires.length || primary.routes.length!==wires.length-1) return primary
+  const stock=getGuidedV5LessonDraft('analog-ldr','esp32-devkit')
+  const layout=(c:CircuitDocV2)=>JSON.stringify([c.breadboards,c.parts.map(({boardProfile:_profile,...part})=>part),
+    c.wires.map(w=>[w.id,endpointKey(w.from),endpointKey(w.to),w.role])])
+  if (!stock) return primary
+  if (layout(stock)!==layout(doc)) {
+    // Replay only column/row translations from the stock lesson. A changed wire,
+    // rotation, component, or shared net must not qualify for stock retry.
+    const moved=stock.parts.flatMap((part,index)=>{
+      const mount=part.mount, proposed=doc.parts[index]?.mount
+      if (mount.kind!=='breadboard' || proposed?.kind!=='breadboard'
+        || (mount.col===proposed.col && mount.row===proposed.row)) return []
+      return [{...part,mount:{...mount,col:proposed.col,row:proposed.row}}]
+    })
+    if (!moved.length) return primary
+    const placed=reseatBreadboardParts(stock,moved)
+    if (placed.error || layout(placed.doc)!==layout(doc)) return primary
+  }
+  // Both branch leads meet at the same input. Route that fanout together before
+  // the other wires constrain its escape. Temporary IDs affect only A* order.
+  const prioritized=wires.map(w=>({...w,id:(w.id==='ldr-mid'?'0':w.id==='ldr-resistor-mid'?'1':'2')+w.id}))
+  const candidate=routeWires(prioritized,obstacles,{clearanceMm:WIRE_CLEARANCE,maxExpandedNodes:18_000})
+  if (candidate.errors.length || candidate.routes.length!==wires.length) return primary
+  const routes=candidate.routes.map(route=>({...route,id:route.id.slice(1)}))
+  return isSafeStockRoute(routes,wires,obstacles) ? {...candidate,routes} : primary
+}
+
 /** Top-down teaching diagram geometry. Electrical identity always comes from CircuitDocV2. */
 export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDiagramPresentation, previewColumn?: number, options?: {
   wireContactFaces?: unknown; j5Geometry?: J5WireGeometryBinding; nanoBottomVisible?: boolean; wireLayout?: FreestyleWireLayout
@@ -121,7 +393,9 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     diagnosticWireIds.set(message, wireId)
   }
   const art=presentation?.topView
-  const detachedBox=art?{x:30,y:34,width:(art.boundsMm.maxX-art.boundsMm.minX)*SCALE,height:(art.boundsMm.maxZ-art.boundsMm.minZ)*SCALE}:BOARD_BOX
+  // Workbench display pose only. It leaves board profile, net IDs and millimetre anchors intact.
+  const detachedDisplayAngle = art?.id === 'esp32-devkit' && art.assetSha256 === 'b3d0a6b0be0900f4ec6dc2e23ec2bd3a180ab78c359ade9a52b9604723c82f21' ? 180 : 0
+  const detachedBox=art?{x:art.id === 'esp32-s3-devkitc-1' ? 64 : 30,y:34,width:(art.boundsMm.maxX-art.boundsMm.minX)*SCALE,height:(art.boundsMm.maxZ-art.boundsMm.minZ)*SCALE}:BOARD_BOX
   const boardPart = doc.parts.find(part => part.type === 'board')
   const breadboard = doc.breadboards[0]
   const spec = breadboard?.spec
@@ -193,7 +467,7 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       if(!projected){missingBoardPins.push(pin.id);return []}
       position=options?.nanoBottomVisible&&nanoEveryR26Contact(boardPart.boardProfile?.boardId,pin.id,boardPart.boardProfile)
         ? {...projected,x:boardBox.x+boardBox.width-(projected.x-boardBox.x)}
-        : projected
+        : detachedDisplayAngle === 180 ? {x:2*boardBox.x+boardBox.width-projected.x,y:2*boardBox.y+boardBox.height-projected.y} : projected
       const edges:Array<[NonNullable<DiagramPin['side']>,number]>=[['left',position.x-boardBox.x],['right',boardBox.x+boardBox.width-position.x],['top',position.y-boardBox.y],['bottom',boardBox.y+boardBox.height-position.y]]
       side=edges.sort((a,b)=>a[1]-b[1])[0][0]
     }
@@ -291,8 +565,6 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
         unconnectedPads, center, rotation: 0, width, height })
       continue
     }
-    const center = { x: boardBox.x + boardBox.width / 2, y: nextBenchTop + 34 }
-    nextBenchTop += 68
     const geometry = resolvePartGeometry(part.type, doc.lessonId)
     const definitions = def?.pins ?? []
     const coordinates = definitions.map(pin => geometry?.pinsMm[pin.id]).filter((point): point is number[] => Array.isArray(point) && point.length >= 3 && point.every(Number.isFinite))
@@ -303,13 +575,21 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     const minX = Math.min(...coordinates.map(point => point[0])), maxX = Math.max(...coordinates.map(point => point[0]))
     const minZ = Math.min(...coordinates.map(point => point[2])), maxZ = Math.max(...coordinates.map(point => point[2]))
     const midpointX = (minX + maxX) / 2, midpointZ = (minZ + maxZ) / 2
+    // In this projection source X is the vertical axis. Reserve space for both
+    // the drawn body and exact terminal offsets, plus a margin to its neighbors.
+    const halfTerminalHeight = (maxX - minX) * SCALE / 2
+    const halfSlot = Math.max(34, Math.ceil(halfTerminalHeight + 13))
+    const center = { x: boardBox.x + boardBox.width / 2, y: nextBenchTop + halfSlot }
+    nextBenchTop += 2 * halfSlot
+    // Escape a multi-pin row perpendicularly so neighboring pads do not share a lead.
+    const horizontalRow = definitions.length > 2 && maxX - minX < 1e-8 && maxZ - minZ > 1e-8
     const pins: DiagramPin[] = definitions.flatMap(pin => {
       const pointMm = geometry.pinsMm[pin.id]
       const definition = def.pins.find(item => item.id === pin.id)
       if (!pointMm || !definition) return []
       // Bench terminals are shown on opposite sides of the device body. This view does not claim a breadboard hole.
       const point = { x: center.x + (pointMm[2] - midpointZ) * SCALE, y: center.y + (pointMm[0] - midpointX) * SCALE }
-      const value: DiagramPin = { ...point, partId: part.id, pinId: pin.id, key: `${part.id}:${pin.id}`, label: definition.label, side: point.x < center.x ? 'left' : 'right' }
+      const value: DiagramPin = { ...point, partId: part.id, pinId: pin.id, key: `${part.id}:${pin.id}`, label: definition.label, side: horizontalRow ? 'bottom' : point.x < center.x ? 'left' : 'right' }
       pinPoints.set(value.key, point)
       pinByKey.set(value.key, value)
       return [value]
@@ -383,8 +663,12 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     const fromEdge = nearSeatedEdge(fromKey, from), toEdge = nearSeatedEdge(toKey, to)
     return {
       id: wire.id,
+      // Keep the visible and saved keys untouched. Only an exact physical
+      // terminal (including its logical alias) may share a fixed escape lead.
       fromEndpointKey: fromKey,
       toEndpointKey: toKey,
+      fromPhysicalKey: physicalWireEndpoint(doc,wire.from),
+      toPhysicalKey: physicalWireEndpoint(doc,wire.to),
       from: toRouterPoint(from),
       to: toRouterPoint(to),
       fromExit: fromEdge ?? (fromContactFace?boardExit(from):sideToExit(fromPin?.side)),
@@ -394,14 +678,28 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       role: wire.role,
     }
   })
-  const routed = routeWires(routerWires, obstacleBoxes.map(box => ({ id: box.id, x: box.x / SCALE, y: box.y / SCALE, width: box.width / SCALE, height: box.height / SCALE })), { clearanceMm: 0.6 })
+  const routerObstacles = obstacleBoxes.map(box => ({ ...box, x: box.x / SCALE, y: box.y / SCALE, width: box.width / SCALE, height: box.height / SCALE }))
+  let routed = routeWires(routerWires, routerObstacles, { clearanceMm: WIRE_CLEARANCE })
+  if (!seat && previewColumn === undefined && !manualBends.size && routerWires.length === doc.wires.length
+    && routed.errors.length === 1 && routed.errors[0].wireId === 'w5' && routed.routes.length === routerWires.length - 1) {
+    const phase = stockRoutePhase(doc, presentation)
+    if (phase !== undefined) routed = rerouteStock(routed, phase, routerWires, routerObstacles)
+  }
+  if (!seat && previewColumn===undefined && !manualBends.size)
+    routed=retryGuidedLdrOrder(routed,doc,presentation,routerWires,routerObstacles)
   routed.errors.filter(error => !manualBends.has(error.wireId)).forEach(error => reportWireIssue(error.wireId, `không thể định tuyến dây vuông góc: ${error.reason}`))
   const routesById = new Map(routed.routes.map(route => [route.id, route]))
+  const unroutedWires: UnroutedWire[] = []
   const wires: DiagramWire[] = wireCandidates.flatMap(({ wire, fromKey, toKey, from, to,fromContactFace,toContactFace }) => {
     const bend = manualBends.get(wire.id)
     const route = routesById.get(wire.id)
     const points = bend ? [from, bend, to] : route?.points.map(([x, y]) => ({ x: x * SCALE, y: y * SCALE }))
-    if (!points) return []
+    if (!points) {
+      // Both terminal positions were resolved above. Keep them for inspection
+      // without inventing a route or changing the electrical connection.
+      unroutedWires.push({ id: wire.id, fromKey, toKey, from, to })
+      return []
+    }
     const path = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ')
     return [{ id: wire.id, role: wire.role ?? 'signal', fromKey, toKey, from, to, points, path,...(fromContactFace?{fromContactFace}:{}),...(toContactFace?{toContactFace}:{}) }]
   })
@@ -416,7 +714,7 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       return hole ? [hole] : []
     }),
   } : undefined
-  return { width: doc.breadboards.length ? breadboardBox.x+breadboardBox.width+34 : Math.max(330,boardBox.x+boardBox.width+30), height, board:boardBox, breadboard:breadboardBox, holes, boardPins, parts: diagramParts, wires, diagnostics, diagnosticWireIds, railVerified: Boolean(profile?.railHoles), boardSeated: Boolean(seat), boardRotation: pose ? pose.rotationDeg : 0, seatPreview }
+  return { width: doc.breadboards.length ? breadboardBox.x+breadboardBox.width+34 : Math.max(330,boardBox.x+boardBox.width+30), height, board:boardBox, breadboard:breadboardBox, holes, boardPins, parts: diagramParts, wires, unroutedWires, diagnostics, diagnosticWireIds, railVerified: Boolean(profile?.railHoles), boardSeated: Boolean(seat), boardRotation: pose ? pose.rotationDeg : detachedDisplayAngle, seatPreview }
 }
 
 export { wireColor as breadboardDiagramWireColor }

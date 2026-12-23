@@ -16,6 +16,7 @@ export function LoginPage() {
   const { pathname } = useLocation()
   const [params] = useSearchParams()
   const next = safeNextPath(params.get('next'), communityBase(pathname))
+  const guestNext = safeNextPath(params.get('next'), pathname.startsWith('/app/') ? '/app' : '/')
   const [pending, setPending] = useState<OAuthProviderId | null>(null)
   const [error, setError] = useState('')
   const [sessionBusy, setSessionBusy] = useState(false)
@@ -88,7 +89,7 @@ export function LoginPage() {
 
         <div className="auth-guest">
           <p><strong>Chế độ khách:</strong> tiến độ học, mạch và bài nháp được lưu cục bộ trong trình duyệt này, không gửi lên máy chủ.</p>
-          <Link to={pathname.startsWith('/app') ? '/app' : '/'}>Tiếp tục với chế độ khách</Link>
+          <Link to={guestNext}>Tiếp tục với chế độ khách</Link>
         </div>
         <p className="auth-fineprint">Khi đăng nhập, Mạch Mở chỉ hiển thị tên và ảnh đại diện từ Google/GitHub. Xem <Link to="/privacy">chính sách quyền riêng tư</Link>.</p>
       </section>

@@ -56,3 +56,22 @@ test('bench inspection search matches Vietnamese without accents and exact CAD c
   assert.deepEqual(matches('  '), ['r1', 'r10', 'q1'])
   assert.equal(JSON.stringify(features), original)
 })
+
+
+test('point preference follows only an existing prioritized source region and invalidates identical overlap sets',async()=>{
+ const {resolveBoardInspectionPreference}=await server.ssrLoadModule('/src/lib/boardInspectionPresentation.ts')
+ const regions=Object.freeze([Object.freeze({id:'pad-group'}),Object.freeze({id:'mcu'}),Object.freeze({id:'usb'})])
+ const original=JSON.stringify(regions)
+ const mcu=resolveBoardInspectionPreference(regions,'mcu'),usb=resolveBoardInspectionPreference(regions,'usb')
+ assert.equal(mcu.preferredId,'mcu');assert.equal(usb.preferredId,'usb')
+ assert.notEqual(mcu.signature,usb.signature,'same candidate list must not suppress a different actual region')
+ assert.equal(resolveBoardInspectionPreference(regions,'mcu').signature,mcu.signature,'stationary same-region motion is deduplicated')
+ const none=resolveBoardInspectionPreference(regions)
+ for(const missing of ['filtered-parent','mcu ',undefined]){
+  const rejected=resolveBoardInspectionPreference(regions,missing)
+  assert.equal(rejected.preferredId,undefined)
+  assert.equal(rejected.signature,none.signature,'unknown or filtered parent cannot override children')
+ }
+ assert.equal(resolveBoardInspectionPreference([], 'mcu').preferredId,undefined)
+ assert.equal(JSON.stringify(regions),original,'source region identity and priority stay unchanged')
+})

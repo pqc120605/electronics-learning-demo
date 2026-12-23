@@ -143,3 +143,93 @@ test('canceling a response ignores late content and keeps the pending question f
   await expect(input).toHaveValue('Vì sao LED cần điện trở?')
   expect(attempts).toBe(1)
 })
+
+const syntheticContextMarker = 'ASTRA_SYNTHETIC_PREVIOUS_CIRCUIT'
+async function loadGuideFixture(page, sample) {
+  await page.getByRole('combobox', { name: 'Mạch mẫu', exact: true }).selectOption(sample)
+  await page.getByRole('button', { name: 'Dựng mạch mẫu', exact: true }).click()
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1') ?? 'null')?.sampleId)).toBe(sample)
+}
+async function openCurrentCircuitAi(page) {
+  const open = page.getByRole('button', { name: 'Hỏi Mở về mạch này', exact: true })
+  if (!await open.isVisible()) await page.getByRole('button', { name: 'Thao tác', exact: true }).click()
+  await open.click()
+  const panel = page.getByRole('dialog', { name: 'Mở — bạn đồng hành học điện tử' })
+  await panel.getByRole('button', { name: 'Hỏi AI', exact: true }).click()
+  return panel
+}
+async function askCurrentCircuitAi(panel, question) {
+  await panel.getByRole('textbox', { name: 'Câu hỏi cho Mở AI' }).fill(question)
+  await panel.getByRole('button', { name: 'Gửi câu hỏi tới AI', exact: true }).click()
+}
+test('a different circuit clears consent without resending previous context-derived history', async ({ page }) => {
+  test.setTimeout(85000)
+  await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
+  await page.route('**/api/local-tools/**', route => route.fulfill({ status: 404 }))
+  await page.route('**/api/guide-ai/status', route => route.fulfill({ json: { state: 'ready', model: 'gpt-test', provider: 'openai' } }))
+  const requests = []
+  await page.route('**/api/guide-ai/chat', (route) => {
+    const payload = route.request().postDataJSON()
+    requests.push(payload)
+    const ref = payload.evidence[0].id
+    const text = requests.length === 1 ? syntheticContextMarker : 'Điện trở giới hạn dòng qua LED.'
+    return route.fulfill({ json: { status: 'answered', model: 'gpt-test', answer: text + ' [' + ref + ']', sourceIds: [ref] } })
+  })
+  await page.goto('/build/freestyle?board=esp32-devkit')
+  await loadGuideFixture(page, 'servo-pulse')
+  const first = await openCurrentCircuitAi(page)
+  const consent = first.getByRole('checkbox', { name: 'Dùng ngữ cảnh bài đang mở' })
+  await expect(consent).not.toBeChecked()
+  await consent.check()
+  await askCurrentCircuitAi(first, 'Tôi nên kiểm tra gì trong mạch đang lắp?')
+  await expect(first.getByRole('log')).toContainText(syntheticContextMarker)
+  expect(requests[0].evidence[0]).toMatchObject({ id: 'S0', text: expect.stringContaining('5 dây') })
+  await first.getByRole('button', { name: 'Thu gọn Mở' }).click()
+  await loadGuideFixture(page, 'button-led')
+  const second = await openCurrentCircuitAi(page)
+  await expect(second.getByRole('checkbox', { name: 'Dùng ngữ cảnh bài đang mở' })).not.toBeChecked()
+  await expect(second.getByRole('log')).toContainText(syntheticContextMarker)
+  await askCurrentCircuitAi(second, 'Vì sao LED cần điện trở?')
+  await expect.poll(() => requests.length).toBe(2)
+  expect(requests[1].history).toEqual([])
+  expect(requests[1].evidence.some(e => e.id === 'S0')).toBe(false)
+  await expect(second.locator('.guide-ai-answer')).toHaveCount(2)
+  await askCurrentCircuitAi(second, 'Vì sao vậy?')
+  await expect.poll(() => requests.length).toBe(3)
+  expect(requests[2].history).toHaveLength(1)
+  expect(requests[2].history[0].question).toBe('Vì sao LED cần điện trở?')
+  expect(JSON.stringify(requests[2])).not.toContain(syntheticContextMarker)
+})
+
+test('changing the active circuit aborts a pending contextual answer and does not surface the prior pending answer', async ({ page }) => {
+  test.setTimeout(85000)
+  await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
+  await page.route('**/api/local-tools/**', route => route.fulfill({ status: 404 }))
+  await page.route('**/api/guide-ai/status', route => route.fulfill({ json: { state: 'ready', model: 'gpt-test', provider: 'openai' } }))
+  let release, began
+  const waitForRelease = new Promise(resolve => { release = resolve })
+  const waitForStart = new Promise(resolve => { began = resolve })
+  await page.route('**/api/guide-ai/chat', async route => {
+    const payload = route.request().postDataJSON()
+    const ref = payload.evidence[0].id
+    began(payload)
+    await waitForRelease
+    await route.fulfill({ json: { status: 'answered', model: 'gpt-test', answer: syntheticContextMarker+' ['+ref+']', sourceIds:[ref] } }).catch(() => {})
+  })
+  try {
+    await page.goto('/build/freestyle?board=esp32-devkit')
+    await loadGuideFixture(page, 'servo-pulse')
+    const first = await openCurrentCircuitAi(page)
+    await first.getByRole('checkbox', { name: 'Dùng ngữ cảnh bài đang mở' }).check()
+    await askCurrentCircuitAi(first, 'Tôi nên kiểm tra gì trong mạch đang lắp?')
+    expect((await waitForStart).evidence[0].id).toBe('S0')
+    await first.getByRole('button', { name: 'Thu gọn Mở' }).click()
+    await loadGuideFixture(page, 'button-led')
+    const second = await openCurrentCircuitAi(page)
+    await expect(second.getByRole('checkbox', { name: 'Dùng ngữ cảnh bài đang mở' })).not.toBeChecked()
+    await expect(second.getByText('Đã dừng câu hỏi về mạch cũ vì ngữ cảnh thay đổi.')).toBeVisible()
+    await expect(second.getByRole('button', { name: 'Dừng trả lời' })).toHaveCount(0)
+    release()
+    await expect(second.getByText(syntheticContextMarker, { exact: false })).toHaveCount(0)
+  } finally { release() }
+})

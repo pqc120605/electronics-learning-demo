@@ -1,3 +1,4 @@
+import { TechnicalPanes } from '../components/TechnicalPanes'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { createFirmwareLoadGuard, fetchFirmwareText, downloadFirmwareTrace } from '../lib/firmwareWorkflow'
@@ -25,6 +26,7 @@ export function FirmwareHexToolPage() {
   const [hexSource, setHexSource] = useState('')
   const [avrFrame, setAvrFrame] = useState<Atmega328pSnapshot>()
   const [avrRunning, setAvrRunning] = useState(false)
+  const [pane, setPane] = useState('hex')
   const [avrError, setAvrError] = useState('')
   const [targetId, setTargetId] = useState<Atmega328pBoardId>('arduino-uno-r3')
   const [targetConfirmed, setTargetConfirmed] = useState(false)
@@ -129,6 +131,7 @@ export function FirmwareHexToolPage() {
     setAvrFrame(undefined)
     setAvrError('')
     setAvrRunning(true)
+    setPane('trace')
     let worker: Worker
     try {
       worker = new Worker(new URL('../workers/avr8js.worker.ts', import.meta.url), { type: 'module' })
@@ -182,64 +185,42 @@ export function FirmwareHexToolPage() {
     setAvrRunning(false)
   }
 
-  return (
-    <div className="firmware-tool-page">
-      <header className="firmware-tool-hero">
-        <p className="eyebrow"><span className="eyebrow-line" /> CÔNG CỤ BỔ TRỢ · FIRMWARE</p>
-        <h1>Kiểm tra tệp Intel HEX</h1>
-        <p>Chọn firmware đã biên dịch để kiểm tra cấu trúc, checksum, vùng địa chỉ và dung lượng trước khi dùng với simulator tương thích.</p>
+  return <div className="firmware-tool-page technical-workbench mm-fit tw-workspace tw-hex">
+    <header className="tw-title">
+      <h1>Kiểm tra và chạy thử firmware</h1>
+      <p>Giả lập CPU · không nạp board thật</p>
+      <div className="firmware-header-actions">
         <Link to={productRoute('/build')}>Quay lại bàn lắp mạch <span aria-hidden="true">↗</span></Link>
-      </header>
-
-      <section className="firmware-tool-card" aria-labelledby="firmware-tool-upload-title">
-        <div className="firmware-tool-card-heading">
-          <span className="firmware-tool-icon" aria-hidden="true">HEX</span>
-          <div>
-            <h2 id="firmware-tool-upload-title">Chọn firmware</h2>
-            <p>Tệp được đọc ngay trong trình duyệt; nội dung không tải lên máy chủ.</p>
-          </div>
-        </div>
-        <label className="firmware-tool-file" htmlFor="firmware-hex-file">
-          <span>Chọn tệp .hex</span>
-          <small>{fileName || 'Hỗ trợ .hex, .ihx, .ihex · tối đa 2 MB'}</small>
-          <input id="firmware-hex-file" type="file" accept=".hex,.ihx,.ihex,text/plain" onChange={inspectFile} />
-        </label>
-        <div className="firmware-tool-sample-actions">
-          <button className="firmware-tool-fixture" type="button" onClick={loadBlinkFirmware}>Nạp firmware LED nhấp nháy mẫu</button>
-          <button className="firmware-tool-fixture" type="button" onClick={loadArduinoBlinkFirmware}>Nạp HEX biên dịch từ Arduino IDE</button>
-          <a href="/firmware/atmega328p-d13-blink.hex" download="atmega328p-d13-blink.hex">Tải file .hex</a>
-          <a href="/firmware/arduino-uno-d13-blink/arduino-uno-d13-blink.hex" download="arduino-uno-d13-blink.hex">Tải HEX Arduino Uno</a>
-          <a href="/firmware/arduino-uno-d13-blink/arduino-uno-d13-blink.ino" download="arduino-uno-d13-blink.ino">Tải sketch .ino cho Arduino IDE</a>
-        </div>
-        {loading && <p role="status">Đang đọc firmware…</p>}
-        {loading && <button type="button" onClick={clear}>Hủy tải firmware</button>}
-        {error && <p className="firmware-tool-error" role="alert"><strong>Tệp chưa hợp lệ</strong>{error}</p>}
-        {avrFrame && !avrRunning && avrFrame.pinTransitionEvents.length > 0 && <button type="button" className="firmware-tool-fixture" onClick={() => downloadFirmwareTrace(avrFrame)}>Tải trace D13 · CSV</button>}
-        {image && (
-          <div className="firmware-tool-result" role="status" aria-live="polite">
-            <div className="firmware-tool-result-heading">
-              <div><span className="firmware-tool-valid-dot" /> Cấu trúc hợp lệ</div>
-              <button type="button" onClick={clear}>Xóa kết quả</button>
+        {avrRunning && <button type="button" onClick={stopAvrSpike}>Dừng AVR</button>}
+      </div>
+    </header>
+    <TechnicalPanes active={pane} onActive={setPane} panes={[
+      { id: 'hex', label: 'Nạp AVR · HEX', content:
+      <section className="firmware-tool-card firmware-avr-stack" aria-labelledby="firmware-tool-upload-title">
+        <div className="firmware-avr-controls">
+          <div className="firmware-tool-card-heading">
+            <span className="firmware-tool-icon" aria-hidden="true">HEX</span>
+            <div>
+              <h2 id="firmware-tool-upload-title">Chọn firmware AVR</h2>
+              <p>Đọc tệp HEX ngay trên máy.</p>
             </div>
-            <dl className="firmware-tool-stats">
-              <div><dt>Dữ liệu</dt><dd>{image.byteLength.toLocaleString('vi-VN')} byte</dd></div>
-              <div><dt>Bản ghi</dt><dd>{image.recordCount}</dd></div>
-              <div><dt>Địa chỉ bắt đầu</dt><dd>{image.entryAddress === undefined ? 'Không khai báo' : addressLabel(image.entryAddress)}</dd></div>
-            </dl>
-            <h3>Các vùng địa chỉ</h3>
-            <ul className="firmware-tool-segments">
-              {image.segments.map((segment) => (
-                <li key={segment.address}>
-                  <code>{addressLabel(segment.address)} – {addressLabel(segment.address + segment.data.length - 1)}</code>
-                  <span>{segment.data.length.toLocaleString('vi-VN')} byte</span>
-                </li>
-              ))}
-            </ul>
-            <div className="firmware-avr-runner">
-              <div>
-                <strong>Thử nghiệm firmware · AVR8js</strong>
-                <small>{target?.name ?? 'Chọn board hỗ trợ'} · ATmega328P · tối đa 1 giây mô phỏng ở 16 MHz</small>
-              </div>
+          </div>
+          <label className="firmware-tool-file" htmlFor="firmware-hex-file">
+            <span>Chọn tệp .hex</span>
+            <small>{fileName || '.hex, .ihx, .ihex · tối đa 2 MB'}</small>
+            <input id="firmware-hex-file" type="file" accept=".hex,.ihx,.ihex,text/plain" onChange={inspectFile} />
+          </label>
+          <div className="firmware-tool-sample-actions">
+            <button className="firmware-tool-fixture" type="button" onClick={loadBlinkFirmware}>Nạp firmware LED nhấp nháy mẫu</button>
+            <button className="firmware-tool-fixture" type="button" onClick={loadArduinoBlinkFirmware}>Nạp HEX biên dịch từ Arduino IDE</button>
+          </div>
+          {loading && <div className="firmware-avr-loading"><span role="status">Đang đọc firmware…</span> <button type="button" onClick={clear}>Hủy tải firmware</button></div>}
+          <div className="firmware-avr-runner">
+            <div>
+              <strong>Thử nghiệm firmware · AVR8js</strong>
+              <small>ATmega328P · tối đa 1 giây mô phỏng ở 16 MHz</small>
+            </div>
+            {image ? <>
               <label className="firmware-target-select">
                 <span>Chọn board đích</span>
                 <select value={targetId} disabled={avrRunning} onChange={(event) => {
@@ -251,16 +232,61 @@ export function FirmwareHexToolPage() {
                 }}>
                   {atmega328pFirmwareTargets.map((item) => <option key={item.boardId} value={item.boardId}>{item.name} · {item.mcu}</option>)}
                 </select>
-                {target && <a className="firmware-target-source" href={target.referenceUrl} target="_blank" rel="noreferrer">Tài liệu board và pinout chính hãng ↗</a>}
               </label>
               <label className="firmware-target-confirmation">
                 <input type="checkbox" checked={targetConfirmed} disabled={avrRunning} onChange={(event) => setTargetConfirmed(event.currentTarget.checked)} />
                 <span>Tôi xác nhận HEX được biên dịch cho ATmega328P trên {target?.name ?? 'board đã chọn'}. Intel HEX không tự khai báo hoặc xác minh MCU đích.</span>
               </label>
-              <button type="button" onClick={avrRunning ? stopAvrSpike : runAvrSpike} disabled={!avrRunning && !canRunAtmega328pFirmware(targetId, targetConfirmed)}>
-                {avrRunning ? 'Dừng' : 'Chạy thử'}
-              </button>
+            </> : <small>Chọn tệp hoặc nạp mẫu trước khi chạy.</small>}
+            <button type="button" className="tw-main-action" onClick={runAvrSpike}
+              disabled={avrRunning || !hexSource || !canRunAtmega328pFirmware(targetId, targetConfirmed)}>
+              {avrRunning ? 'Đang chạy…' : 'Chạy thử'}
+            </button>
+          </div>
+        </div>
+        <section className="firmware-avr-inspection" aria-label="Chi tiết HEX và tài liệu" tabIndex={0}>
+          {error && <p className="firmware-tool-error" role="alert"><strong>Tệp chưa hợp lệ</strong>{error}</p>}
+          {image && (
+            <div className="firmware-tool-result">
+              <div className="firmware-tool-result-heading">
+                <div role="status"><span className="firmware-tool-valid-dot" aria-hidden="true" /> Cấu trúc hợp lệ</div>
+                <button type="button" onClick={clear}>Xóa kết quả</button>
+              </div>
+              <dl className="firmware-tool-stats">
+                <div><dt>Dữ liệu</dt><dd>{image.byteLength.toLocaleString('vi-VN')} byte</dd></div>
+                <div><dt>Bản ghi</dt><dd>{image.recordCount}</dd></div>
+                <div><dt>Địa chỉ bắt đầu</dt><dd>{image.entryAddress === undefined ? 'Không khai báo' : addressLabel(image.entryAddress)}</dd></div>
+              </dl>
+              <details className="tw-note">
+                <summary>Các vùng địa chỉ</summary>
+                <ul className="firmware-tool-segments">
+                {image.segments.map((segment) => (
+                  <li key={segment.address}>
+                    <code>{addressLabel(segment.address)} – {addressLabel(segment.address + segment.data.length - 1)}</code>
+                    <span>{segment.data.length.toLocaleString('vi-VN')} byte</span>
+                  </li>
+                ))}
+                </ul>
+              </details>
+              {target && <a className="firmware-target-source" href={target.referenceUrl} target="_blank" rel="noreferrer">Tài liệu board và pinout chính hãng ↗</a>}
             </div>
+          )}
+          <details className="firmware-tool-note">
+            <summary>Phạm vi mô phỏng và tệp mẫu</summary>
+            <p>Trang có hai HEX mẫu cho ATmega328P: một bản assembly bare-metal và một bản biên dịch từ sketch Arduino Uno bằng Arduino IDE 2.3.10, Arduino AVR Boards 1.8.8 (arduino:avr:uno). Chọn Uno R3 hoặc Nano classic để chạy cùng core ATmega328P 16 MHz và quan sát D13/PB5. Đây không phải bằng chứng mô phỏng đầy đủ firmware hoặc mạch điện; Mục Intel HEX chỉ phân tích và chạy theo cấu hình ATmega328P đã chọn; dùng bảng UF2 riêng cho Raspberry Pi Pico.</p>
+            <div className="firmware-tool-sample-actions">
+              <a href="/firmware/atmega328p-d13-blink.hex" download="atmega328p-d13-blink.hex">Tải file .hex</a>
+              <a href="/firmware/arduino-uno-d13-blink/arduino-uno-d13-blink.hex" download="arduino-uno-d13-blink.hex">Tải HEX Arduino Uno</a>
+              <a href="/firmware/arduino-uno-d13-blink/arduino-uno-d13-blink.ino" download="arduino-uno-d13-blink.ino">Tải sketch .ino cho Arduino IDE</a>
+            </div>
+          </details>
+        </section>
+      </section>
+      },
+      { id: 'trace', label: 'D13 & Serial', content: <section className="firmware-tool-result">
+        <div className="tw-result-title"><h2>AVR8js · Đầu ra D13 và UART0</h2></div>
+        {!avrFrame && !avrError && <p>{avrRunning ? 'Đang chạy firmware…' : 'Chọn HEX và xác nhận board ATmega328P để chạy thử.'}</p>}
+        {avrFrame && !avrRunning && avrFrame.pinTransitionEvents.length > 0 && <button type="button" className="firmware-tool-fixture" onClick={() => downloadFirmwareTrace(avrFrame)}>Tải trace D13 · CSV</button>}
             {avrError && <p className="firmware-tool-error" role="alert">{avrError}</p>}
             {avrFrame && (
               <div className="firmware-avr-frame" role="status" aria-live="polite">
@@ -275,15 +301,10 @@ export function FirmwareHexToolPage() {
               <pre aria-label="Dữ liệu UART0 do AVR8js phát ra">{avrFrame.serialText || 'Chưa có dữ liệu UART trong khoảng chạy này.'}</pre>
               <small>{avrFrame.serialByteCount.toLocaleString('vi-VN')} byte{avrFrame.serialTruncated ? ' · đã chạm giới hạn lưu 4.096 byte' : ''}</small>
             </section>}
-            <p className="firmware-tool-disclaimer">Intel HEX được kiểm tra cú pháp; CPU AVR8js chạy trong Web Worker và chỉ quan sát GPIO D13 cùng một số ngoại vi cơ bản. Firmware phải được biên dịch cho ATmega328P. Đây chưa phải mô phỏng mạch điện, không xác minh đúng MCU từ nội dung HEX và không nạp lên board thật.</p>
-          </div>
-        )}
-      </section>
-      <Rp2040FirmwarePanel />
-      <section className="firmware-tool-note">
-        <strong>Phân biệt hai tệp mẫu</strong>
-        <p>Trang có hai HEX mẫu cho ATmega328P: một bản assembly bare-metal và một bản biên dịch từ sketch Arduino Uno bằng Arduino IDE 2.3.10, Arduino AVR Boards 1.8.8 (arduino:avr:uno). Chọn Uno R3 hoặc Nano classic để chạy cùng core ATmega328P 16 MHz và quan sát D13/PB5. Đây không phải bằng chứng mô phỏng đầy đủ firmware hoặc mạch điện; các board khác chưa chạy firmware trong công cụ này.</p>
-      </section>
-    </div>
-  )
+            <p className="firmware-tool-disclaimer">Giả lập ATmega328P: quan sát D13 và UART0, không mô phỏng mạch điện.</p>
+            <details className="tw-note"><summary>Giới hạn của AVR8js</summary><p>Intel HEX được kiểm tra cú pháp, không xác minh MCU. Worker chỉ quan sát D13 và một số ngoại vi cơ bản. Dùng HEX biên dịch cho ATmega328P; không nạp lên board thật.</p></details>
+      </section> },
+      { id: 'pico', label: 'Pico · UF2', content: <Rp2040FirmwarePanel /> },
+    ]}/>
+  </div>
 }

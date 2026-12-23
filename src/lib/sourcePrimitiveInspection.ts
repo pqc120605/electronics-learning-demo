@@ -138,7 +138,7 @@ function includeBatch(box: NodeBounds, batch: GpuBatch) {
 /** All ranges were checked against the exact GLB in the data preparation step.
  * Keep the parsed object and arrays used by copper-readiness and wire proofs. */
 export function registerSourceInspectionGeometry(original: ParsedBoardGlb, fallback: ParsedBoardGlb, model: SourceModel,
-  verifiedSha256: string, overlay?: ParsedBoardGlb, correction?: { geometry: ParsedBoardGlb; remove: ReadonlyMap<number, string> }) {
+  verifiedSha256: string, overlay?: ParsedBoardGlb, correction?: { geometry: ParsedBoardGlb; remove: ReadonlyMap<number, string> }, reference?: ParsedBoardGlb) {
   if (model.sha256 !== verifiedSha256) return
   const owners = new Map<number, string>()
   for (const item of model.items) for (const material of item.materials) {
@@ -179,7 +179,7 @@ export function registerSourceInspectionGeometry(original: ParsedBoardGlb, fallb
   const displayBounds = replace ? nodeBounds.filter(box => !removedNodes.has(box.nodeName) ||
     displayBatches.some(batch => batch.nodeName === box.nodeName)) : nodeBounds
   displayGeometry.set(fallback, {
-    batches: [...displayBatches, ...(overlay?.batches ?? []), ...(replace ? correction.geometry.batches : [])],
-    nodeBounds: [...displayBounds, ...(overlay?.nodeBounds ?? []), ...(replace ? correction.geometry.nodeBounds : [])],
+    batches: [...displayBatches, ...(overlay?.batches ?? []), ...(replace ? correction.geometry.batches : []), ...(reference?.batches ?? [])],
+    nodeBounds: [...displayBounds, ...(overlay?.nodeBounds ?? []), ...(replace ? correction.geometry.nodeBounds : []), ...(reference?.nodeBounds ?? [])],
   })
 }

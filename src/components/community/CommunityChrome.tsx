@@ -11,8 +11,8 @@ export function PreviewBanner() {
   return (
     <p className="community-preview-banner" role="note">
       <strong>{remote ? 'Cộng đồng online' : 'Bản xem trước · trên thiết bị'}</strong>
-      <span>{remote ? 'Mọi người có thể xem bài đã đăng online. Bản nháp và bài lưu trên thiết bị nằm riêng.' : 'Bài viết chưa đồng bộ. Bài, bình luận và tệp đã lưu chỉ có trên trình duyệt này. Dọn dữ liệu trang có thể làm mất chúng.'}</span>
-      {!canUseOnlineCommunity && <span>Tính năng chia sẻ bài trực tuyến chưa được bật. Bạn vẫn có thể viết và lưu trên thiết bị này.</span>}
+      <span>{remote ? 'Mọi người có thể xem bài đã đăng online. Bản nháp và bài lưu trên thiết bị nằm riêng.' : 'Bài, bình luận và tệp chỉ lưu trên trình duyệt này. Xóa dữ liệu trang có thể làm mất chúng.'}</span>
+      {!canUseOnlineCommunity && <span>Chưa bật chia sẻ online.</span>}
       {canUseOnlineCommunity && <button type="button" onClick={() => { try { setCommunitySource(remote ? 'preview' : 'remote') } catch (cause) { setError(cause instanceof Error ? cause.message : 'Không đổi được nguồn.') } }}>{remote ? 'Xem bài trên thiết bị' : 'Mở cộng đồng online'}</button>}
       {error && <span role="alert">{error}</span>}
     </p>
@@ -28,8 +28,14 @@ export const COMMUNITY_RULES: readonly string[] = [
 ]
 
 export function CommunityRules({ compact = false }: { compact?: boolean }) {
+  if (compact) return (
+    <details className="community-rules community-rules-compact">
+      <summary>Quy tắc cộng đồng</summary>
+      <ol>{COMMUNITY_RULES.map(rule => <li key={rule}>{rule}</li>)}</ol>
+    </details>
+  )
   return (
-    <section className={`community-rules${compact ? ' community-rules-compact' : ''}`} aria-labelledby="community-rules-title">
+    <section className="community-rules" aria-labelledby="community-rules-title">
       <h2 id="community-rules-title">Quy tắc cộng đồng</h2>
       <ol>{COMMUNITY_RULES.map(rule => <li key={rule}>{rule}</li>)}</ol>
     </section>

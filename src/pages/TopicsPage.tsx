@@ -1,3 +1,4 @@
+import { LabJourneyLinks } from '../components/LabSpotlight'
 import { BeginnerResumeCard } from '../components/learning/BeginnerResumeCard'
 import { LearningProgressReportDownload } from '../components/learning/LearningProgressReport'
 import { Link } from 'react-router-dom'
@@ -42,9 +43,14 @@ export function TopicsPage() {
     <section className="catalog-page-heading">
       <p className="eyebrow">LỘ TRÌNH · CHỦ ĐỀ</p>
       <h1>Chủ đề học</h1>
-      <p>Chọn bài bạn muốn thử, rồi chọn board của bạn. Bạn có thể học theo lộ trình hoặc mở bất kỳ bài nào.</p>
-      <div className="catalog-actions">{resume.state !== 'all-complete' && <Link className="button-primary" to={productRoute(resume.route)}>{resume.label} ↗</Link>}<Link to={productRoute('/projects')}>Xem dự án thực hành →</Link></div>
+      <p>Chưa từng lắp mạch? Bắt đầu bằng một LED. Nếu bạn đã có board, hãy chọn bài và phiên bản phù hợp bên dưới.</p>
+      <div className="catalog-actions">
+        <Link className="button-primary" to={productRoute('/learn/basics')}>Thử mạch đầu tiên →</Link>
+        {resume.state !== 'all-complete' && <Link to={productRoute(resume.route)}>{resume.label} ↗</Link>}
+        <Link to={productRoute('/projects')}>Xem dự án thực hành →</Link>
+      </div>
     </section>
+    <section className="lab-topic-path"><LabJourneyLinks /></section>
     <LessonNavigation />
     <BeginnerResumeCard />
     <section className="content-section topic-page-section" aria-labelledby="topic-digital-lab-title">

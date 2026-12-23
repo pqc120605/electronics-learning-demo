@@ -1,0 +1,1076 @@
+{
+  "titleVi": "Đề xuất R1: 16 cấu hình chân cho ba mạch mẫu mô phỏng trong Mạch Mở",
+  "revision": "MM-EDU-ROLE-BINDINGS-R1",
+  "purposeVi": "16 board × 3 mẫu, chỉ triển khai khi duyệt đúng phiên bản và SHA-256 tệp này. Dùng đúng ID chân đã tồn tại trên mô hình đã ký trong dự án; không sửa sơ đồ chân nhà sản xuất, đồ họa CAD, ánh xạ firmware, thiết bị thật hoặc bản nháp cũ.",
+  "cautionVi": "Không dùng làm sơ đồ lắp mạch thật. Nhánh GPIO 3,3 V của HC-SR04 hiện dùng nguồn 5 V lý tưởng riêng/GND chung, chia áp Echo 2,2 kΩ/3,3 kΩ cho 3,0 V danh định; không bảo đảm ngưỡng logic, dung sai, dòng hoặc tương thích mạch thật. Nhánh board 5 V giữ nhánh mô phỏng hiện có, không áp dụng cho phần cứng nếu chưa đối chiếu và đo kiểm đúng board/module.",
+  "verificationVi": "Không kích hoạt mẫu nếu sai SHA/tài sản phiên bản, đầu nối nguồn, cặp 2D/3D/schematic, ngữ nghĩa code hoặc bảo toàn bản nháp. Không thêm trình chạy hoặc dùng trình chạy của board khác.",
+  "mode": "simulated_educational_only",
+  "sourceTree": {
+    "baseHead": "d1a3ee295fdd5e352f7b2b2e8366653243574f1d",
+    "pinRegistry": "src/data/benchBoardPins.json",
+    "template": "src/lib/freestyle/freestyleCircuit.ts",
+    "existingTopologyLines": [
+      268,
+      389
+    ],
+    "freshSamplesOnly": true,
+    "physicalApproval": false,
+    "noExternalAssetCopy": true
+  },
+  "templates": {
+    "dual-led": {
+      "usedRoles": [
+        "ledOut",
+        "trig"
+      ],
+      "sameTopology": "Two existing series-resistor LED paths with common ground"
+    },
+    "ultrasonic": {
+      "usedRoles": [
+        "trig",
+        "echo"
+      ],
+      "sameTopology": "Existing 3.3 V / 5 V branches; only proposed virtual signal roles; source limits per board"
+    },
+    "seg-display": {
+      "usedRoles": [
+        "seg0",
+        "seg1",
+        "seg2"
+      ],
+      "sameTopology": "Only A/B/C; existing three 330-ohm links and common rail, not full display firmware"
+    }
+  },
+  "limitations": [
+    "Existing approved pin landmarks and complete asset bytes must be reverified before implementation.",
+    "No simulated GPIO reused by different required roles in the same sample; shared across different examples allowed.",
+    "No physical board/firmware/measurement approval. No changes to exact power/ECHO topology; no flyback/current/supply claim.",
+    "Firmware/runtime remains available only at separately verified board-specific scope; no generic fallback or promise of newly supported compilation."
+  ],
+  "records": [
+    {
+      "boardId": "seeed-xiao-esp32-s3",
+      "boardRevision": "XIAO ESP32-S3 · STEP chính hãng v2 · bản thường (không phải Sense/Plus)",
+      "assetPath": "/models/seeed-xiao-esp32-s3.glb",
+      "assetSha256": "866adb2f4068574976bd1b5f7763a07e1d800bbc2e489a3efdfe473dbf5424d2",
+      "logicVolts": 3.3,
+      "codeNamespace": "raw-gpio-in-doc_symbolic-Arduino-Dn-in-code",
+      "ground": {
+        "padId": "xiao-s3-gnd"
+      },
+      "reservedInput": {
+        "padId": "xiao-s3-d4",
+        "existingFixtureEncodedValue": 5
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "xiao-s3-d5",
+          "pinMapValue": 6,
+          "sourceToken": "D5",
+          "mcuSignal": "GPIO6"
+        },
+        "trig": {
+          "padId": "xiao-s3-d0",
+          "pinMapValue": 1,
+          "sourceToken": "D0",
+          "mcuSignal": "GPIO1"
+        },
+        "echo": {
+          "padId": "xiao-s3-d1",
+          "pinMapValue": 2,
+          "sourceToken": "D1",
+          "mcuSignal": "GPIO2"
+        },
+        "seg0": {
+          "padId": "xiao-s3-d0",
+          "pinMapValue": 1,
+          "sourceToken": "D0",
+          "mcuSignal": "GPIO1"
+        },
+        "seg1": {
+          "padId": "xiao-s3-d1",
+          "pinMapValue": 2,
+          "sourceToken": "D1",
+          "mcuSignal": "GPIO2"
+        },
+        "seg2": {
+          "padId": "xiao-s3-d3",
+          "pinMapValue": 4,
+          "sourceToken": "D3",
+          "mcuSignal": "GPIO4"
+        }
+      },
+      "sourceUrls": [
+        "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_SCH_v1.1.pdf",
+        "https://wiki.seeedstudio.com/xiao_esp32s3_pin_multiplexing/",
+        "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32S3/pins_arduino.h"
+      ],
+      "sourceNote": "Schematic v1.1 2023-03-27. Git blob for Arduino pin witness b019fd2d747f64bd7d991eba07555e7ab4e0e4b4. Avoid GPIO3 strap (D2). Preserve R13 exact."
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-5323",
+      "boardRevision": "Adafruit Feather ESP32-S3 · PID #5323 · 8 MB flash · no PSRAM",
+      "assetPath": "/models/adafruit-feather-esp32-s3-5323.glb",
+      "assetSha256": "b655f774699e598c7f9102ecb8832b73eb503a0ea5ed0b6e118ac1f9102dda36",
+      "logicVolts": 3.3,
+      "codeNamespace": "raw-esp32-gpio",
+      "ground": {
+        "padId": "jp1-13"
+      },
+      "reservedInput": {
+        "padId": "jp3-10",
+        "existingFixtureEncodedValue": 5
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "jp3-9",
+          "pinMapValue": 6,
+          "sourceToken": "6",
+          "mcuSignal": "GPIO6"
+        },
+        "trig": {
+          "padId": "jp3-8",
+          "pinMapValue": 9,
+          "sourceToken": "9",
+          "mcuSignal": "GPIO9"
+        },
+        "echo": {
+          "padId": "jp3-7",
+          "pinMapValue": 10,
+          "sourceToken": "10",
+          "mcuSignal": "GPIO10"
+        },
+        "seg0": {
+          "padId": "jp3-8",
+          "pinMapValue": 9,
+          "sourceToken": "9",
+          "mcuSignal": "GPIO9"
+        },
+        "seg1": {
+          "padId": "jp3-7",
+          "pinMapValue": 10,
+          "sourceToken": "10",
+          "mcuSignal": "GPIO10"
+        },
+        "seg2": {
+          "padId": "jp3-6",
+          "pinMapValue": 11,
+          "sourceToken": "11",
+          "mcuSignal": "GPIO11"
+        }
+      },
+      "sourceUrls": [
+        "https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts",
+        "https://github.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/blob/main/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.brd"
+      ],
+      "sourceNote": "Official signed-header matches exact Eagle Git blob e5267ed7e2307e5737991c6a55c21986bf1310f6."
+    },
+    {
+      "boardId": "adafruit-feather-esp32-s3-tft-5483",
+      "boardRevision": "Adafruit Feather ESP32-S3 TFT · PID #5483 · 4 MB flash · 2 MB PSRAM",
+      "assetPath": "/models/adafruit-feather-esp32-s3-tft-5483.glb",
+      "assetSha256": "f4136a50fb5621bbc5546fbc1c32adaf65f6de24acb23dea68db6b461200184b",
+      "logicVolts": 3.3,
+      "codeNamespace": "raw-esp32-gpio",
+      "ground": {
+        "padId": "jp1-13"
+      },
+      "reservedInput": {
+        "padId": "jp3-10",
+        "existingFixtureEncodedValue": 5
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "jp3-9",
+          "pinMapValue": 6,
+          "sourceToken": "6",
+          "mcuSignal": "GPIO6"
+        },
+        "trig": {
+          "padId": "jp3-8",
+          "pinMapValue": 9,
+          "sourceToken": "9",
+          "mcuSignal": "GPIO9"
+        },
+        "echo": {
+          "padId": "jp3-7",
+          "pinMapValue": 10,
+          "sourceToken": "10",
+          "mcuSignal": "GPIO10"
+        },
+        "seg0": {
+          "padId": "jp3-8",
+          "pinMapValue": 9,
+          "sourceToken": "9",
+          "mcuSignal": "GPIO9"
+        },
+        "seg1": {
+          "padId": "jp3-7",
+          "pinMapValue": 10,
+          "sourceToken": "10",
+          "mcuSignal": "GPIO10"
+        },
+        "seg2": {
+          "padId": "jp3-6",
+          "pinMapValue": 11,
+          "sourceToken": "11",
+          "mcuSignal": "GPIO11"
+        }
+      },
+      "sourceUrls": [
+        "https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/pinouts",
+        "https://github.com/adafruit/Adafruit-ESP32-S3-TFT-Feather-PCB/blob/main/Adafruit%20ESP32-S3%20TFT%20Feather.brd"
+      ],
+      "sourceNote": "Exact Eagle Git blob 1a3fcc5c7a014185e957f4736fe88a1577187778; target header (not TFT or I2C onboard nets)."
+    },
+    {
+      "boardId": "esp32-devkitm-1",
+      "boardRevision": "ESP32-DevKitM-1 · PCB V1.0",
+      "assetPath": "/models/board-catalog-remaining-1/esp32-devkitm-1.glb",
+      "assetSha256": "b905a7deee63efa73780782784e77cfc64d7f39fa6ba5b45f2f6e029c9d3b0f3",
+      "logicVolts": 3.3,
+      "codeNamespace": "raw-esp32-gpio",
+      "ground": {
+        "padId": "j1-1"
+      },
+      "reservedInput": {
+        "padId": "j1-12",
+        "existingFixtureEncodedValue": 25
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "j1-13",
+          "pinMapValue": 26,
+          "sourceToken": "26",
+          "mcuSignal": "GPIO26"
+        },
+        "trig": {
+          "padId": "j3-4",
+          "pinMapValue": 21,
+          "sourceToken": "21",
+          "mcuSignal": "GPIO21"
+        },
+        "echo": {
+          "padId": "j3-5",
+          "pinMapValue": 22,
+          "sourceToken": "22",
+          "mcuSignal": "GPIO22"
+        },
+        "seg0": {
+          "padId": "j3-4",
+          "pinMapValue": 21,
+          "sourceToken": "21",
+          "mcuSignal": "GPIO21"
+        },
+        "seg1": {
+          "padId": "j3-5",
+          "pinMapValue": 22,
+          "sourceToken": "22",
+          "mcuSignal": "GPIO22"
+        },
+        "seg2": {
+          "padId": "j3-7",
+          "pinMapValue": 23,
+          "sourceToken": "23",
+          "mcuSignal": "GPIO23"
+        }
+      },
+      "sourceUrls": [
+        "https://dl.espressif.com/dl/schematics/SCH_ESP32-DEVKITM-1_V1_20200910A.pdf"
+      ],
+      "sourceNote": "Sheet 2 2020-09-10 uses connector-local J3 numbers, not global pad labels."
+    },
+    {
+      "boardId": "esp32-s2-devkitc-1",
+      "boardRevision": "ESP32-S2-DevKitC-1-N8R2 · PCB V1, schematic 2022-08-17",
+      "assetPath": "/models/board-catalog-remaining-1/esp32-s2-devkitc-1.glb",
+      "assetSha256": "66f531d8a643169865f29e98d70087f1a3bd0986139a40f01ac51c66cc03091f",
+      "logicVolts": 3.3,
+      "codeNamespace": "raw-esp32-gpio",
+      "ground": {
+        "padId": "j1-22"
+      },
+      "reservedInput": {
+        "padId": "j1-4",
+        "existingFixtureEncodedValue": 4
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "j1-5",
+          "pinMapValue": 5,
+          "sourceToken": "5",
+          "mcuSignal": "GPIO5"
+        },
+        "trig": {
+          "padId": "j1-6",
+          "pinMapValue": 6,
+          "sourceToken": "6",
+          "mcuSignal": "GPIO6"
+        },
+        "echo": {
+          "padId": "j1-7",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "GPIO7"
+        },
+        "seg0": {
+          "padId": "j1-6",
+          "pinMapValue": 6,
+          "sourceToken": "6",
+          "mcuSignal": "GPIO6"
+        },
+        "seg1": {
+          "padId": "j1-7",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "GPIO7"
+        },
+        "seg2": {
+          "padId": "j1-12",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "GPIO8"
+        }
+      },
+      "sourceUrls": [
+        "https://dl.espressif.com/dl/schematics/esp-idf/SCH_ESP32-S2-DEVKITC-1_V1_20220817.pdf"
+      ],
+      "sourceNote": "Sheet 2; exact N8R2 SOLO-2."
+    },
+    {
+      "boardId": "raspberry-pi-pico-w",
+      "boardRevision": "Pico W · thiết kế tham chiếu chính hãng",
+      "assetPath": "/models/raspberry-pi-pico-w.glb",
+      "assetSha256": "28757a63380a94c2a9492f8c12fb9a2663d2d0db3b8d441403c2aafc477f7acb",
+      "logicVolts": 3.3,
+      "codeNamespace": "pico-gp-number",
+      "ground": {
+        "padId": "j0-18"
+      },
+      "reservedInput": {
+        "padId": "j0-19",
+        "existingFixtureEncodedValue": 14
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "j0-20",
+          "pinMapValue": 15,
+          "sourceToken": "15",
+          "mcuSignal": "GP15"
+        },
+        "trig": {
+          "padId": "j0-21",
+          "pinMapValue": 16,
+          "sourceToken": "16",
+          "mcuSignal": "GP16"
+        },
+        "echo": {
+          "padId": "j0-22",
+          "pinMapValue": 17,
+          "sourceToken": "17",
+          "mcuSignal": "GP17"
+        },
+        "seg0": {
+          "padId": "j0-4",
+          "pinMapValue": 2,
+          "sourceToken": "2",
+          "mcuSignal": "GP2"
+        },
+        "seg1": {
+          "padId": "j0-5",
+          "pinMapValue": 3,
+          "sourceToken": "3",
+          "mcuSignal": "GP3"
+        },
+        "seg2": {
+          "padId": "j0-6",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "GP4"
+        }
+      },
+      "sourceUrls": [
+        "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf"
+      ],
+      "sourceNote": "The Pico W exact signed wireless asset."
+    },
+    {
+      "boardId": "raspberry-pi-pico-2",
+      "boardRevision": "Pico 2 · thiết kế tham chiếu chính hãng · không header",
+      "assetPath": "/models/raspberry-pi-pico-2.glb",
+      "assetSha256": "38ba3e6ddefb82bc71a5cf7d610f799876bfc866022ee02e8a0ee44788992846",
+      "logicVolts": 3.3,
+      "codeNamespace": "pico-gp-number",
+      "ground": {
+        "padId": "j0-18"
+      },
+      "reservedInput": {
+        "padId": "j0-19",
+        "existingFixtureEncodedValue": 14
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "j0-20",
+          "pinMapValue": 15,
+          "sourceToken": "15",
+          "mcuSignal": "GP15"
+        },
+        "trig": {
+          "padId": "j0-21",
+          "pinMapValue": 16,
+          "sourceToken": "16",
+          "mcuSignal": "GP16"
+        },
+        "echo": {
+          "padId": "j0-22",
+          "pinMapValue": 17,
+          "sourceToken": "17",
+          "mcuSignal": "GP17"
+        },
+        "seg0": {
+          "padId": "j0-4",
+          "pinMapValue": 2,
+          "sourceToken": "2",
+          "mcuSignal": "GP2"
+        },
+        "seg1": {
+          "padId": "j0-5",
+          "pinMapValue": 3,
+          "sourceToken": "3",
+          "mcuSignal": "GP3"
+        },
+        "seg2": {
+          "padId": "j0-6",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "GP4"
+        }
+      },
+      "sourceUrls": [
+        "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      ],
+      "sourceNote": "SC1631 bare, do not assume hardware header present."
+    },
+    {
+      "boardId": "raspberry-pi-pico-2-h",
+      "boardRevision": "Pico 2 H · SC1632 · with headers",
+      "assetPath": "/models/raspberry-pi-pico-2-h.glb",
+      "assetSha256": "b3ce57f26b5267be6d64ff899846b8c6db2bccb4c5186434317870e48e94395a",
+      "logicVolts": 3.3,
+      "codeNamespace": "pico-gp-number",
+      "ground": {
+        "padId": "j0-18"
+      },
+      "reservedInput": {
+        "padId": "j0-19",
+        "existingFixtureEncodedValue": 14
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "j0-20",
+          "pinMapValue": 15,
+          "sourceToken": "15",
+          "mcuSignal": "GP15"
+        },
+        "trig": {
+          "padId": "j0-21",
+          "pinMapValue": 16,
+          "sourceToken": "16",
+          "mcuSignal": "GP16"
+        },
+        "echo": {
+          "padId": "j0-22",
+          "pinMapValue": 17,
+          "sourceToken": "17",
+          "mcuSignal": "GP17"
+        },
+        "seg0": {
+          "padId": "j0-4",
+          "pinMapValue": 2,
+          "sourceToken": "2",
+          "mcuSignal": "GP2"
+        },
+        "seg1": {
+          "padId": "j0-5",
+          "pinMapValue": 3,
+          "sourceToken": "3",
+          "mcuSignal": "GP3"
+        },
+        "seg2": {
+          "padId": "j0-6",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "GP4"
+        }
+      },
+      "sourceUrls": [
+        "https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf"
+      ],
+      "sourceNote": "SC1632 with headers and distinct asset; do not substitute SC1631 geometry."
+    },
+    {
+      "boardId": "arduino-uno-r4-minima",
+      "boardRevision": "UNO R4 Minima · ABX00080",
+      "assetPath": "/models/arduino-catalog-1/arduino-uno-r4-minima.glb",
+      "assetSha256": "e95cc50ab51524c6a699d5590065b6cd8772a7fd85ae73850fbb01cb1cecd15e",
+      "logicVolts": 5,
+      "codeNamespace": "arduino-digital-header-index",
+      "ground": {
+        "padId": "janalog-6"
+      },
+      "reservedInput": {
+        "padId": "jdigital-3",
+        "existingFixtureEncodedValue": 2
+      },
+      "virtualSonarSource": {
+        "kind": "existing-5V-board-rail-ideal",
+        "padId": "janalog-5"
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "jdigital-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "RA4M1 P103"
+        },
+        "trig": {
+          "padId": "jdigital-10",
+          "pinMapValue": 9,
+          "sourceToken": "9",
+          "mcuSignal": "RA4M1 P303"
+        },
+        "echo": {
+          "padId": "jdigital-11",
+          "pinMapValue": 10,
+          "sourceToken": "10",
+          "mcuSignal": "RA4M1 P112"
+        },
+        "seg0": {
+          "padId": "jdigital-6",
+          "pinMapValue": 5,
+          "sourceToken": "5",
+          "mcuSignal": "RA4M1 P102"
+        },
+        "seg1": {
+          "padId": "jdigital-7",
+          "pinMapValue": 6,
+          "sourceToken": "6",
+          "mcuSignal": "RA4M1 P106"
+        },
+        "seg2": {
+          "padId": "jdigital-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "RA4M1 P107"
+        }
+      },
+      "sourceUrls": [
+        "https://docs.arduino.cc/resources/pinouts/ABX00080-full-pinout.pdf"
+      ],
+      "sourceNote": "5 V RA4M1. Existing load and resistor values have no verified physical drive-current claim."
+    },
+    {
+      "boardId": "arduino-uno-r4-wifi",
+      "boardRevision": "UNO R4 WiFi · ABX00087",
+      "assetPath": "/models/arduino-catalog-1/arduino-uno-r4-wifi.glb",
+      "assetSha256": "ec2299601bf417a4ac1d981e6a087785f54117819de6caded64cfe580e95a576",
+      "logicVolts": 5,
+      "codeNamespace": "arduino-digital-header-index",
+      "ground": {
+        "padId": "janalog-6"
+      },
+      "reservedInput": {
+        "padId": "jdigital-3",
+        "existingFixtureEncodedValue": 2
+      },
+      "virtualSonarSource": {
+        "kind": "existing-5V-board-rail-ideal",
+        "padId": "janalog-5"
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "jdigital-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "RA4M1 P106"
+        },
+        "trig": {
+          "padId": "jdigital-10",
+          "pinMapValue": 9,
+          "sourceToken": "9",
+          "mcuSignal": "RA4M1 P303"
+        },
+        "echo": {
+          "padId": "jdigital-11",
+          "pinMapValue": 10,
+          "sourceToken": "10",
+          "mcuSignal": "RA4M1 P103"
+        },
+        "seg0": {
+          "padId": "jdigital-6",
+          "pinMapValue": 5,
+          "sourceToken": "5",
+          "mcuSignal": "RA4M1 P107"
+        },
+        "seg1": {
+          "padId": "jdigital-7",
+          "pinMapValue": 6,
+          "sourceToken": "6",
+          "mcuSignal": "RA4M1 P111"
+        },
+        "seg2": {
+          "padId": "jdigital-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "RA4M1 P112"
+        }
+      },
+      "sourceUrls": [
+        "https://docs.arduino.cc/resources/pinouts/ABX00087-full-pinout.pdf"
+      ],
+      "sourceNote": "5 V RA4M1 headers, not separate ESP32-S3 coprocessor. Physical current not approved."
+    },
+    {
+      "boardId": "arduino-nano-esp32",
+      "boardRevision": "Nano ESP32 · ABX00083",
+      "assetPath": "/models/arduino-catalog-1/arduino-nano-esp32.glb",
+      "assetSha256": "aa402b945cb978ed1760d8fcc27367f61395f4c459cecf771e63fdaeadc92167",
+      "logicVolts": 3.3,
+      "codeNamespace": "raw-gpio-in-doc_symbolic-Arduino-Dn-in-code",
+      "ground": {
+        "padId": "jp2-4"
+      },
+      "reservedInput": {
+        "padId": "jp2-5",
+        "existingFixtureEncodedValue": 5
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "jp2-6",
+          "pinMapValue": 6,
+          "sourceToken": "D3",
+          "mcuSignal": "GPIO6"
+        },
+        "trig": {
+          "padId": "jp2-12",
+          "pinMapValue": 18,
+          "sourceToken": "D9",
+          "mcuSignal": "GPIO18"
+        },
+        "echo": {
+          "padId": "jp2-13",
+          "pinMapValue": 21,
+          "sourceToken": "D10",
+          "mcuSignal": "GPIO21"
+        },
+        "seg0": {
+          "padId": "jp2-8",
+          "pinMapValue": 8,
+          "sourceToken": "D5",
+          "mcuSignal": "GPIO8"
+        },
+        "seg1": {
+          "padId": "jp2-9",
+          "pinMapValue": 9,
+          "sourceToken": "D6",
+          "mcuSignal": "GPIO9"
+        },
+        "seg2": {
+          "padId": "jp2-10",
+          "pinMapValue": 10,
+          "sourceToken": "D7",
+          "mcuSignal": "GPIO10"
+        }
+      },
+      "sourceUrls": [
+        "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+        "https://support.arduino.cc/hc/en-us/articles/10483225565980-Select-pin-numbering-for-Nano-ESP32-in-Arduino-IDE"
+      ],
+      "sourceNote": "Pin map uses raw GPIO, code uses symbolic Dn under both IDE numbering modes. 3.3 V, not Nano Every."
+    },
+    {
+      "boardId": "arduino-nano-every",
+      "boardRevision": "ABX00028 · NANOEveryV4.0",
+      "assetPath": "/models/board-catalog-remaining-1/arduino-nano-every.glb",
+      "assetSha256": "b92ac3ce9546fb7eeaa8f14ad20803b9346b208ee3cbffd824b77d22f453151a",
+      "logicVolts": 5,
+      "codeNamespace": "arduino-digital-header-index",
+      "ground": {
+        "padId": "jp3-4"
+      },
+      "reservedInput": {
+        "padId": "jp3-5",
+        "existingFixtureEncodedValue": 2
+      },
+      "virtualSonarSource": {
+        "kind": "existing-5V-board-rail-ideal",
+        "padId": "jp2-12"
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "jp3-11",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "ATmega4809 PE3"
+        },
+        "trig": {
+          "padId": "jp3-12",
+          "pinMapValue": 9,
+          "sourceToken": "9",
+          "mcuSignal": "ATmega4809 PB0"
+        },
+        "echo": {
+          "padId": "jp3-13",
+          "pinMapValue": 10,
+          "sourceToken": "10",
+          "mcuSignal": "ATmega4809 PB1"
+        },
+        "seg0": {
+          "padId": "jp3-8",
+          "pinMapValue": 5,
+          "sourceToken": "5",
+          "mcuSignal": "ATmega4809 PB2"
+        },
+        "seg1": {
+          "padId": "jp3-9",
+          "pinMapValue": 6,
+          "sourceToken": "6",
+          "mcuSignal": "ATmega4809 PF4"
+        },
+        "seg2": {
+          "padId": "jp3-10",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "ATmega4809 PA1"
+        }
+      },
+      "sourceUrls": [
+        "https://docs.arduino.cc/resources/pinouts/ABX00028-full-pinout.pdf"
+      ],
+      "sourceNote": "Exact V4.0, not Nano classic or ESP32."
+    },
+    {
+      "boardId": "stm32-nucleo",
+      "boardRevision": "MB1136-F401RE-C04 · project package v1.1",
+      "assetPath": "/models/board-catalog-a1/stm32-nucleo.glb",
+      "assetSha256": "d6b48bdaa9a396921ff68e7e640ab1ae90e1c90f5e3d247638ca93cb57b5e8c6",
+      "logicVolts": 3.3,
+      "codeNamespace": "arduino-digital-header-index",
+      "ground": {
+        "padId": "cn6-6"
+      },
+      "reservedInput": {
+        "padId": "cn9-3",
+        "existingFixtureEncodedValue": 10
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "trig": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "echo": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        },
+        "seg0": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "seg1": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "seg2": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        }
+      },
+      "sourceUrls": [
+        "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/schematic_pack/mb1136-default-c04_schematic.pdf#page=5"
+      ],
+      "sourceNote": "UM1724 Rev17 table 16; schematic sheet 5. The existing physical LED is D4/PB5, not Arduino D5. Leave original firmware labels and legacy F401 separate model unchanged."
+    },
+    {
+      "boardId": "stm32-nucleo-f411re",
+      "boardRevision": "NUCLEO-F411RE · MB1136-F411RE-C04",
+      "assetPath": "/models/board-catalog-remaining-1/stm32-nucleo-f411re.glb",
+      "assetSha256": "de63773bd9b55f65c78b88902f3ed55c961f3f17c8add58afc23781278bff454",
+      "logicVolts": 3.3,
+      "codeNamespace": "arduino-digital-header-index",
+      "ground": {
+        "padId": "cn6-6"
+      },
+      "reservedInput": {
+        "padId": "cn9-3",
+        "existingFixtureEncodedValue": 10
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "trig": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "echo": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        },
+        "seg0": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "seg1": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "seg2": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        }
+      },
+      "sourceUrls": [
+        "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/schematic_pack/mb1136-default-c04_schematic.pdf#page=5"
+      ],
+      "sourceNote": "UM1724 Rev17 table 16; schematic sheet 5. The existing physical LED is D4/PB5, not Arduino D5. Leave original firmware labels and legacy F401 separate model unchanged."
+    },
+    {
+      "boardId": "stm32-nucleo-l476rg",
+      "boardRevision": "NUCLEO-L476RG · MB1136-L476RG-C04",
+      "assetPath": "/models/board-catalog-remaining-1/stm32-nucleo-l476rg.glb",
+      "assetSha256": "9ac6fe7f6256c610bd93e5de6278f9ad9a3a7ea02554d70ab670d3b768a0701d",
+      "logicVolts": 3.3,
+      "codeNamespace": "arduino-digital-header-index",
+      "ground": {
+        "padId": "cn6-6"
+      },
+      "reservedInput": {
+        "padId": "cn9-3",
+        "existingFixtureEncodedValue": 10
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "trig": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "echo": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        },
+        "seg0": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "seg1": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "seg2": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        }
+      },
+      "sourceUrls": [
+        "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/schematic_pack/mb1136-default-c04_schematic.pdf#page=5"
+      ],
+      "sourceNote": "UM1724 Rev17 table 23; schematic sheet 5. The existing physical LED is D4/PB5, not Arduino D5. Leave original firmware labels and legacy F401 separate model unchanged."
+    },
+    {
+      "boardId": "stm32-nucleo-f446re",
+      "boardRevision": "NUCLEO-F446RE · MB1136-F446RE-C04",
+      "assetPath": "/models/board-catalog-remaining-1/stm32-nucleo-f446re.glb",
+      "assetSha256": "b803c7ad4c20f31d0bc4b38278af31ed2ad2023eebdc1235392b9000b5f05db2",
+      "logicVolts": 3.3,
+      "codeNamespace": "arduino-digital-header-index",
+      "ground": {
+        "padId": "cn6-6"
+      },
+      "reservedInput": {
+        "padId": "cn9-3",
+        "existingFixtureEncodedValue": 10
+      },
+      "virtualSonarSource": {
+        "kind": "independent-5V-ideal-with-common-GND",
+        "echoDividerOhm": [
+          2200,
+          3300
+        ]
+      },
+      "roles": {
+        "ledOut": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "trig": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "echo": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        },
+        "seg0": {
+          "padId": "cn9-5",
+          "pinMapValue": 4,
+          "sourceToken": "4",
+          "mcuSignal": "PB5"
+        },
+        "seg1": {
+          "padId": "cn9-8",
+          "pinMapValue": 7,
+          "sourceToken": "7",
+          "mcuSignal": "PA8"
+        },
+        "seg2": {
+          "padId": "cn5-1",
+          "pinMapValue": 8,
+          "sourceToken": "8",
+          "mcuSignal": "PA9"
+        }
+      },
+      "sourceUrls": [
+        "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/schematic_pack/mb1136-default-c04_schematic.pdf#page=5"
+      ],
+      "sourceNote": "UM1724 Rev17 table 19; schematic sheet 5. The existing physical LED is D4/PB5, not Arduino D5. Leave original firmware labels and legacy F401 separate model unchanged."
+    }
+  ]
+}

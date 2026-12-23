@@ -1,4 +1,7 @@
-import { compileSketch, type SketchPeripheral, type SketchSnapshot } from '../sketchInterpreter'
+import { boardC49SeatOf, getC49R2Profile, isC49VersionedSeat } from '../c49BoardMount'
+import { c49RoleBindingIssue } from '../boardCircuitPins'
+import { templateFor, templateLimit } from './freestyleTemplateContacts'
+import { compileSketch, sketchBoards, type SketchPeripheral, type SketchSnapshot } from '../sketchInterpreter'
 import type {CircuitDocV2} from '../circuitDocV2'
 import {boardContactRuntimeIssue} from '../nanoEveryUsbTestpointsR26'
 import {j5R21WorkspaceIssue} from './j5R21Upgrade'
@@ -122,6 +125,23 @@ function attachWorker(worker: Worker, runId: string, callbacks: RuntimeCallbacks
 export async function startFreestyleRun(options: { boardId: string; language: FreestyleLanguage; code: string; tools: LocalTools | null; inputs: readonly RuntimeInput[]; circuit?:CircuitDocV2;workspace?:FreestyleWorkspace; bootrom?: ArrayBuffer; peripherals?: readonly SketchPeripheral[]; signal?: AbortSignal; wired?: { hex: string; graph: CoupledCircuit; stimuli: CircuitStimuli } } & RuntimeCallbacks): Promise<RuntimeController | null> {
   const j5Issue=(options.workspace&&(j5R21WorkspaceIssue(options.workspace)??j5WireContactFacesIssue(options.workspace)??boardContactRuntimeIssue(options.workspace.doc)))||(options.circuit&&boardContactRuntimeIssue(options.circuit))
   if(j5Issue){options.onError(j5Issue);return null}
+  // Fail closed before the sketch resolver can substitute its display fallback.
+  // A C49-only teaching profile is valid exclusively with its own approved seat.
+  const { workspace, boardId, wired } = options
+  const board = getFreestyleBoard(boardId)
+  const doc = workspace?.doc ?? options.circuit
+  const seat = doc && boardC49SeatOf(doc.parts.find(part => part.type === 'board'), doc.breadboards[0]?.spec)
+  const seatIssue = doc && c49RoleBindingIssue(doc, boardId)
+  const scopedSeat = isC49VersionedSeat(seat) && Boolean(getC49R2Profile(boardId))
+  if (seatIssue) { options.onError(seatIssue); return null }
+  if (!boardId || board.id !== boardId || board.inspectionOnly || (workspace && workspace.boardId !== boardId)
+      || (!scopedSeat && !sketchBoards.some(item => item.id === boardId))
+      || (!wired && !board.languages.includes(options.language))
+      || (wired && (boardId !== 'arduino-uno-r3' || wired.graph.board !== boardId))) {
+    options.onError('Không có trình chạy tương ứng với board và mạch đã chọn.')
+    return null
+  }
+  if (workspace && templateFor(boardId, workspace.sampleId)) { options.onError(templateLimit); return null }
   const choice = chooseEngine(options.boardId, options.language, options.tools, Boolean(options.bootrom))
   const runId = newRunId()
 

@@ -20,6 +20,13 @@ import type { Bounds, Vec3 } from '../assemblyLayout'
 import {getBoardTopView,type BoardDiagramPresentation} from '../boardTopView'
 import { getA3Board } from './a3EspProfiles'
 import { getA4Board } from './a4EspProfiles'
+import { getA5Board } from './a5PicoProfiles'
+import { getA6Board } from './a6PicoProfiles'
+import { getA8Board } from './a8Ra4m1Profiles'
+import { getA9Board } from './a9Stm32Profiles'
+import { getA10Board } from './a10AvrRuntime'
+import { getA11Board } from './a11EspRuntime'
+import { getA12Board } from './a12Profiles'
 import { getActiveA4Board } from './a4EspFixture'
 import { getActiveA5Board } from './a5PicoFixture'
 import { getActiveA6Board } from './a6PicoFixture'
@@ -32,7 +39,7 @@ import { getActiveA11Board } from './a11EspFixture'
 import { getActiveA12Board } from './a12Fixture'
 import { approvedArduinoBoardModels } from '../../data/approvedArduinoBoardModels'
 import type { CircuitDocV2 } from '../circuitDocV2'
-import { getBenchBoardProfile } from '../boardCircuitPins'
+import { canWireBoardPin, getBenchBoardProfile } from '../boardCircuitPins'
 import { boardC49SeatOf, isC49VersionedSeat, getC49R2Profile } from '../c49BoardMount'
 import type { BoardCircuitProfile } from '../boardCircuitPins'
 import {XIAO_S3} from '../xiaoS3PinRevision'
@@ -122,6 +129,15 @@ export function freestylePresentation(boardId: string, pinMap: PinMap, doc?: Cir
   const sourcePath = sourceInspectionBasePath(view.model.assetUrl)
   const exactAsset = view.fullPinContext && physicalProfile?.assetPath === sourcePath
   if (view.topView?.asset.split('?')[0] !== sourcePath) view.topView = undefined
+  if (exactAsset && view.boardProfile?.boardId === id) {
+    for (const [role, pad] of Object.entries(view.boardProfile.aliases)) {
+      const source = physicalProfile!.pins.find(item => item.id === pad && canWireBoardPin(item))
+      if (!source) continue
+      // Current source label matches the physical endpoint, not an interpreter alias.
+      view.pinLabels[role] = source.label
+      view.pinAnchors[role] = source.anchorMm as Vec3
+    }
+  }
   for (const pin of exactAsset ? physicalProfile!.pins : []) {
     // An empty drill centre remains a logical identity, never a generic hit marker.
     // R21 surface projection/resolution supplies the verified face separately.
@@ -131,6 +147,33 @@ export function freestylePresentation(boardId: string, pinMap: PinMap, doc?: Cir
   }
   return view
 }
+/** Exact pad IDs shared by the approved fixture and the same board source.
+ *  For a new educational sample only. This does not activate that firmware or
+ *  choose a new GPIO. A numerical -1/different number has no approved alias.
+ */
+export function freshSampleRoleAnchors(view: FreestylePresentation, pinMap: PinMap): Record<string, readonly number[]> {
+  const id = view.canonicalId
+  const profile = getBenchBoardProfile(id, view.boardProfile)
+  if (!profile || profile.assetPath !== sourceInspectionBasePath(view.model.assetUrl)) return {}
+  const fixture = getA3Board(id) ?? getA4Board(id) ?? getA5Board(id) ?? getA6Board(id)
+    ?? getA7Board(id) ?? getA8Board(id) ?? getA9Board(id) ?? getA10Board(id) ?? getA11Board(id) ?? getA12Board(id)
+  const anchors: Record<string, readonly number[]> = { ...view.pinAnchors }
+  if (!fixture) return anchors
+  const assign = (role: string, id: string | undefined) => {
+    const pin = profile.pins.find(item => item.id === id && !item.auxiliary && canWireBoardPin(item))
+    if (pin && pin.anchorMm.length === 3 && pin.anchorMm.every(Number.isFinite)) anchors[role] = pin.anchorMm
+  }
+  assign('gnd', fixture.ground.pinId)
+  if (Number.isInteger(pinMap.input) && pinMap.input >= 0 && pinMap.input === fixture.button.gpio) assign('input', fixture.button.pinId)
+  if (Number.isInteger(pinMap.ledOut) && pinMap.ledOut >= 0 && pinMap.ledOut === fixture.led.gpio) assign('ledOut', fixture.led.pinId)
+  const power = fixture.power.label.toUpperCase()
+  const fiveVolt = /^(?:\+?5V|VBUS)(?:\b|$)/.test(power)
+  if (fiveVolt) assign('v5', fixture.power.pinId)
+  if (fiveVolt === (getFreestyleBoard(view.id).logic === '5 V')
+      && (fiveVolt || /^(?:\+?3V3|3\.3V)(?:\b|$)/.test(power))) assign('vcc', fixture.power.pinId)
+  return anchors
+}
+
 /** Registered pad centers; provenance stays CAD or educational reference, never a physical-kit observation. */
 export function freestylePinAnchor(view: FreestylePresentation, pinMap: PinMap, role: string): Vec3 | undefined {
   if(hasJ5R21(view.canonicalId,view.boardProfile)&&getJ5R21Target(view.canonicalId)?.contacts.some(c=>c.id===role))return undefined
@@ -138,6 +181,14 @@ export function freestylePinAnchor(view: FreestylePresentation, pinMap: PinMap, 
   const sourcePath = sourceInspectionBasePath(view.model.assetUrl)
   const physical = view.fullPinContext && profile?.assetPath === sourcePath && profile.pins.find(pin => pin.id === role)
   if (physical) return physical.anchorMm as Vec3
+  // A newly generated sample can carry exact aliases even when this is not
+  // the signed firmware fixture itself. Reuse only the recorded pad identity
+  // on the identical source asset. Never infer a point for an unmatched role.
+  const alias = view.boardProfile?.aliases[role]
+  if (alias && view.fullPinContext && view.boardProfile?.boardId === view.canonicalId && profile?.assetPath === sourcePath) {
+    const bound = profile.pins.find(pin => pin.id === alias && canWireBoardPin(pin))
+    if (bound) return bound.anchorMm as Vec3
+  }
   if(view.canonicalId===XIAO_S3&&view.fullPinContext&&profile){
     const net=role==='gnd'?'GND':role==='vcc'?'VCC_3V3':role==='v5'?'VBUS':undefined
     const pin=profile.pins.find(pin=>net?pin.net===net:Number.isInteger(pinMap[role as SignalPin])&&pin.gpio===pinMap[role as SignalPin])

@@ -1,0 +1,36 @@
+{
+  "approvalSha256": "8bce03b0a924b5b53b31e836bf8f985977f8652a9fa40adfe2c2e66bd5eb7a68",
+  "boardId": "seeed-xiao-esp32c3",
+  "baseSha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab",
+  "baseAssetPath": "/models/seeed-xiao-esp32-c3.glb",
+  "assetPath": "/models/seeed-xiao-esp32-c3-x4-reference-r35.glb",
+  "assetSha256": "783db728f826ab8d697e109a45ed044475b8878a13117cdd8adf2529f04c798c",
+  "featureId": "cad-x4",
+  "nodeName": "REFERENCE_R35_X4",
+  "boundsMm": {
+    "min": [
+      144.2086,
+      1.595,
+      102.2256
+    ],
+    "max": [
+      145.8086,
+      2.095,
+      104.2256
+    ]
+  },
+  "source": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf#page=3",
+  "topArt": {
+    "center": [
+      145.0086,
+      1.845,
+      103.2256
+    ],
+    "size": [
+      1.6,
+      0.5,
+      2
+    ],
+    "color": "rgb(168,173,176)"
+  }
+}

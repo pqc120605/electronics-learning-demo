@@ -1,9 +1,14 @@
+import { TechnicalPanes } from '../components/TechnicalPanes'
 import { useState } from 'react'
 import './RobotSimulationLessonPage.css'
 
 const steps = ['Quan sát hướng', 'Thử một lệnh', 'Gặp chướng ngại vật']
 
 const progressKey = 'machmo-robot-lesson-steps-v1'
+const firstMark = 0
+const lastMark = 4
+const middleMark = 2
+const markX = (mark: number) => 22 + mark * 14
 
 function readCompletedSteps(): string[] {
   try {
@@ -14,14 +19,19 @@ function readCompletedSteps(): string[] {
 
 export function RobotSimulationLessonPage() {
   const [motion, setMotion] = useState('Đứng yên')
+  const [mark, setMark] = useState(middleMark)
   const [obstacle, setObstacle] = useState(false)
   const [completed, setCompleted] = useState(readCompletedSteps)
   const [storageFailed, setStorageFailed] = useState(false)
-  const move = (direction: string) => {
+  const move = (direction: string, step = 0) => {
     setObstacle(false)
-    setMotion(direction)
+    const next = Math.min(lastMark, Math.max(firstMark, mark + step))
+    setMark(next)
+    setMotion(step && next === mark ? 'Đã tới biên đường ảo' : direction)
   }
   const tryObstacle = () => {
+    // A separate example starts at the middle mark; no sensor/physical control.
+    setMark(middleMark)
     setObstacle(true)
     setMotion('Dừng trước chướng ngại vật')
   }
@@ -34,25 +44,27 @@ export function RobotSimulationLessonPage() {
     } catch { setStorageFailed(true) }
   }
 
-  return <div className="robot-lesson">
-    <header className="robot-lesson-header">
-      <p className="robot-lesson-eyebrow">BÀI HỌC TƯƠNG TÁC · MÔ PHỎNG KHÁI NIỆM</p>
-      <h1 id="robot-lesson-title">Khám phá chuyển động của robot</h1>
-      <p>Robot cần nhận lệnh để tiến, lùi, rẽ hoặc dừng. Hãy quan sát cách thay đổi hướng đi trong hoạt cảnh ảo.</p>
-      <p className="robot-lesson-limit"><strong>Giới hạn:</strong> Đây là hoạt động khái niệm chạy ngay trong trình duyệt. Hình ảnh và trạng thái là minh họa; chúng không điều khiển, đo đạc hay xác nhận robot hoặc phần cứng thật.</p>
+  return <div className="robot-lesson technical-workbench mm-fit tw-workspace tw-robot">
+    <header className="tw-title">
+      <h1 id="robot-lesson-title">Khám phá chuyển động của robot</h1><p>Minh họa khái niệm · không điều khiển robot thật</p>
     </header>
-
+    <TechnicalPanes panes={[
+      { id: 'field', label: 'Sân thử ảo', content:
     <section className="robot-simulator" aria-labelledby="robot-simulator-title">
-      <div className="robot-simulator-heading"><div><p className="robot-lesson-eyebrow">SÂN THỬ ẢO</p><h2 id="robot-simulator-title">Chọn một lệnh chuyển động</h2></div><span className="robot-concept-badge">Mô phỏng khái niệm</span></div>
+      <div className="robot-simulator-heading"><div><p className="robot-lesson-eyebrow">SÂN THỬ ẢO</p><h2 id="robot-simulator-title">Thử lệnh trên đường ảo</h2></div><span className="robot-concept-badge">Mô phỏng khái niệm</span></div>
       <div className="robot-world" aria-label="Hoạt cảnh robot ảo">
-        <div className={`robot-avatar ${motion.includes('Rẽ trái') ? 'turn-left' : motion.includes('Rẽ phải') ? 'turn-right' : ''}`} aria-hidden="true">🤖</div>
+        <div className="robot-track" aria-hidden="true">
+          {Array.from({ length: lastMark + 1 }, (_, index) => <span key={index} data-current={index === mark} style={{ left: markX(index) + '%' }} />)}
+        </div>
+        <div className={`robot-avatar ${motion === 'Rẽ trái' ? 'turn-left' : motion === 'Rẽ phải' ? 'turn-right' : ''}`}
+          data-mark={mark + 1} style={{ left: markX(mark) + '%' }} aria-hidden="true">🤖</div>
         {obstacle && <div className="robot-obstacle" aria-hidden="true">▧</div>}
         <span className="robot-world-label">{obstacle ? 'Vật cản ảo' : 'Đường đi ảo'}</span>
       </div>
-      <p className="robot-status" role="status" aria-label="Trạng thái robot ảo">Trạng thái ảo: <strong>{motion}</strong></p>
+      <p className="robot-status" role="status" aria-label="Trạng thái robot ảo">Trạng thái ảo: <strong>{motion}</strong> <small>· Mốc {mark + 1}/{lastMark + 1}</small></p>
       <div className="robot-controls" aria-label="Lệnh robot ảo">
-        <button type="button" onClick={() => move('Đi thẳng')}>Tiến</button>
-        <button type="button" onClick={() => move('Lùi lại')}>Lùi</button>
+        <button type="button" onClick={() => move('Đi thẳng', 1)}>Tiến</button>
+        <button type="button" onClick={() => move('Lùi lại', -1)}>Lùi</button>
         <button type="button" onClick={() => move('Rẽ trái')}>Rẽ trái</button>
         <button type="button" onClick={() => move('Rẽ phải')}>Rẽ phải</button>
         <button type="button" onClick={() => move('Đứng yên')}>Dừng</button>
@@ -60,10 +72,15 @@ export function RobotSimulationLessonPage() {
       <button className="robot-obstacle-button" type="button" onClick={tryObstacle}>Thử tình huống chướng ngại vật</button>
     </section>
 
+      },
+      { id: 'lesson', label: 'Các bước & giới hạn', content: <>
     <section className="robot-lesson-steps" aria-labelledby="robot-steps-title">
       <p className="robot-lesson-eyebrow">LÀM THEO TỪNG BƯỚC</p><h2 id="robot-steps-title">Quan sát, thử và suy nghĩ</h2>
-      <ol>{steps.map((step, index) => <li key={step}><div><strong>{index + 1}. {step}</strong><p>{index === 0 ? 'Nhấn Tiến hoặc Lùi và quan sát trạng thái ảo.' : index === 1 ? 'Thử rẽ trái, rẽ phải rồi nhấn Dừng.' : 'Chọn tình huống vật cản và quan sát robot dừng lại.'}</p></div><button type="button" aria-pressed={completed.includes(step)} onClick={() => toggleStep(step)}>{completed.includes(step) ? `Đã hoàn thành: ${step}` : `Hoàn thành: ${step}`}</button></li>)}</ol>
+      <ol>{steps.map((step, index) => <li key={step}><div><strong>{index + 1}. {step}</strong><p>{index === 0 ? 'Nhấn Tiến hoặc Lùi để dịch một mốc.' : index === 1 ? 'Thử rẽ trái, rẽ phải rồi nhấn Dừng.' : 'Tình huống vật cản bắt đầu ở mốc giữa.'}</p></div><button type="button" aria-pressed={completed.includes(step)} onClick={() => toggleStep(step)} aria-label={completed.includes(step) ? `Đã hoàn thành: ${step}` : `Hoàn thành: ${step}`}>{completed.includes(step) ? 'Đã xong' : 'Đánh dấu'}</button></li>)}</ol>
       <p className="robot-completion">Đã tự đánh dấu {completed.length}/{steps.length} bước. {storageFailed ? 'Trình duyệt chỉ giữ tiến độ cho lần mở này.' : 'Tiến độ được lưu trên trình duyệt này.'}</p>
     </section>
+      <details className="tw-note robot-lesson-limit"><summary>Giới hạn của sân thử</summary><p>Đây là các mốc và lệnh minh họa trong trình duyệt, không mô phỏng cảm biến, quỹ đạo động lực học hay điều khiển, đo đạc hoặc xác nhận robot thật.</p></details>
+      </> },
+    ]}/>
   </div>
 }

@@ -20,6 +20,25 @@ before(async () => {
 after(async () => { await vite?.close() })
 const load = name => vite.ssrLoadModule('/src/lib/' + name + '.ts')
 
+const sharedCatalogPath = 'src/data/remaining-catalog-board-assets.json'
+function assertApprovedBoardAsset(asset, boardId) {
+  const live = readFileSync(asset.path)
+  if (asset.path !== sharedCatalogPath) {
+    assert.equal(digest(live), asset.sha256, asset.path)
+    return
+  }
+  // A7/A9 approved an older shared catalog's exact bytes. Later boards can be
+  // updated without re-approving STM32, but each covered STM32 entry must match
+  // that immutable archive in full (not just a count or a few role pins).
+  const source = readFileSync(new URL('./a7-a9-approved-board-assets.json', import.meta.url))
+  assert.equal(digest(source), asset.sha256, 'approved A7/A9 catalog bytes')
+  if (asset.entry !== undefined) assert.equal(asset.entry, boardId)
+  const approvedEntry = JSON.parse(source).filter(entry => entry.id === boardId)
+  const liveEntry = JSON.parse(live).filter(entry => entry.id === boardId)
+  assert.equal(approvedEntry.length, 1, 'one approved catalog entry for ' + boardId)
+  assert.deepEqual(liveEntry, approvedEntry, 'active catalog drift for ' + boardId)
+}
+
 for (const board of proposal.boards) {
   test(board.orderCode + ' maps each approved 2D/3D pad and preserves its saved circuit', async () => {
     const { buildA7Fixture, validateA7Circuit, getActiveA7Board } = await load('freestyle/a7Stm32Fixture')
@@ -32,7 +51,7 @@ for (const board of proposal.boards) {
     const { parseFreestyleWorkspace } = await load('freestyle/freestyleCircuit')
     assert.equal(a7ApprovalSha256, approvalSha256)
     for (const file of [board.model, board.topView, board.headerManifest]) {
-      assert.equal(digest(readFileSync(file.path)), file.sha256)
+      assertApprovedBoardAsset(file, board.id)
     }
     const { boardId, doc, pinMap } = buildA7Fixture(board.fixtureId)
     assert.equal(boardId, board.id)

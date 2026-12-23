@@ -1,7 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
-import { RecentProjectResume } from '../components/learning/RecentProjectResume'
-import { BeginnerResumeCard, useBeginnerResume } from '../components/learning/BeginnerResumeCard'
-import { beginnerResumeUrl } from '../lib/beginnerRepair'
+import { LabSpotlight } from '../components/LabSpotlight'
+import { BeginnerResumeCard } from '../components/learning/BeginnerResumeCard'
 import { Link } from 'react-router-dom'
 import { curriculumLessons } from '../data/curriculumSchema'
 import { PRODUCT_ROUTES as R, toAppRoute } from '../data/productRoutes'
@@ -72,7 +71,6 @@ const exploreLinks = [
 ]
 
 export function AppHomePage() {
-  const foundation = useBeginnerResume()
   const [studioOpened, setStudioOpened] = useState(false)
   const [courseOpened, setCourseOpened] = useState(false)
   const progress = useLearningProgress()
@@ -88,22 +86,9 @@ export function AppHomePage() {
 
   return (
     <div className="app-home-page">
-      <section className="app-home-hero" aria-labelledby="app-home-title">
-        <div className="app-home-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" /> KHÔNG GIAN HỌC MẠCH MỞ</p>
-          <h1 id="app-home-title">Học điện tử bằng cách <span>lắp, đọc và thử.</span></h1>
-          <p className="app-home-intro">Đi từ bài học nhập môn đến thư viện board và bàn lắp mạch. Bạn có thể bắt đầu ngay trên web, không cần tạo tài khoản.</p>
-          <div className="app-home-actions">
-            <Link className="button-primary" to={beginnerResumeUrl(R.appBasics, foundation.session?.repairs)}>{foundation.session?.repairs?.active ? 'Tiếp tục sửa mạch' : foundation.session ? 'Tiếp tục thử nghiệm' : 'Thử mạch đầu tiên'} <span aria-hidden="true">↗</span></Link>
-            <Link className="app-home-secondary" to={R.appFreestyle}>Mở bàn lắp mạch</Link>
-          </div>
-          <RecentProjectResume />
-          <p className="app-home-resume">{foundation.session ? 'Mở lại hoạt động và các lần thử đã lưu trên trình duyệt này.' : 'Bắt đầu bằng việc làm LED sáng trong một mạch kín.'}</p>
-          <p className="app-home-guest"><span aria-hidden="true">✓</span> Dùng thử với tư cách khách · Không cần đăng nhập</p>
-        </div>
-      </section>
+      <LabSpotlight />
       <nav className="app-home-entry" aria-label="Lối vào không gian học">
-        <Link to={toAppRoute(resume.route)}>{resume.state === 'in-progress' || resume.state === 'next' ? resume.label : 'Mở bài học'}</Link>
+        <Link to={resume.state === 'new' ? R.appLearn : toAppRoute(resume.route)}>{resume.state === 'in-progress' || resume.state === 'next' ? resume.label : 'Chọn bài khác'}</Link>
         <Link to={R.appBoards}>Tra cứu board</Link>
         <Link to={R.appProjects}>Mở dự án mẫu</Link>
       </nav>

@@ -1,0 +1,304 @@
+/* Tool surfaces: SiteShell owns the available block-size; panes own overflow. */
+/* Public main normally centers a width-auto document. Remove that intrinsic
+   width only while a tool is mounted, otherwise a real phone shrinks the flex item. */
+.lab-desk .site-scroll:has(> main > .tw-workspace) > main {
+  inline-size: 100%; margin-inline: 0;
+}
+.technical-workbench.tw-workspace {
+  display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; min-height: 0;
+  max-width: none; width: 100%; margin: 0; height: auto; padding: 9px 12px 12px; gap: 8px; overflow: hidden;
+  color: var(--mm-text); background: var(--mm-bg); box-sizing: border-box;
+}
+.technical-workbench .tw-title {
+  display: flex; flex: none; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 3px 12px; padding: 2px 1px;
+}
+.technical-workbench .tw-title h1 { margin: 0; font: 760 clamp(20px, 2vw, 29px)/1.12 var(--mm-font-display); }
+.technical-workbench .tw-title :is(p,a,span) { margin: 0; font-size: 13px; line-height: 1.25; }
+.technical-workbench .tw-title p { color: var(--mm-muted); }
+.tw-title .tw-tag { display: inline-block; padding: 4px 7px; border: 1px solid var(--mm-line); border-radius: 3px; font: 650 11px/1.1 var(--mm-font-body); }
+.technical-workbench .tw-tools {
+  flex: none; display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; min-width: 0;
+  padding: 6px 8px; border: 1px solid var(--mm-line); border-radius: 5px; background: var(--mm-surface);
+}
+.technical-workbench .tw-tools label { min-width: 0; }
+.technical-workbench .tw-tools :is(select, button) { max-width: 100%; min-height: 36px; font-size: 13px; }
+.technical-workbench .tw-tools button:not(:disabled) { cursor: pointer; }
+.technical-workbench .tw-tools .tw-main-action:not(:disabled),
+.technical-workbench .tw-switch button[aria-pressed="true"] { background: var(--lab-yellow,#ffe372); border-color: #191a17; color: #191a17; }
+.tw-deck { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; gap: 7px; flex-direction: column; }
+.tw-switch { display: none; }
+.tw-switch button { min-width: 0; min-height: 44px; flex: 1 1 0; padding: 5px 3px; border: 1px solid var(--mm-line); border-radius: 4px; background: var(--mm-surface); color: var(--mm-text); font: 700 13px/1.15 var(--mm-font-body); cursor: pointer; overflow-wrap: anywhere; }
+.tw-panes { flex: 1 1 0; min-width: 0; min-height: 0; display: grid; grid-template-columns: var(--tw-columns,minmax(0,1fr) minmax(0,1fr)); gap: 8px; }
+.tw-pane { min-width: 0; min-height: 0; height: 100%; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--mm-line); border-radius: 5px; background: var(--mm-surface); scrollbar-gutter: stable; }
+.tw-pane:focus-visible { outline: 3px solid var(--mm-signal); outline-offset: -3px; }
+.tw-pane > :first-child { min-width: 0; }
+.technical-workbench .tw-notes { margin: 8px 0 0; font-size: 13px; line-height: 1.45; }
+.technical-workbench .tw-note, .technical-workbench details.tw-note { padding: 8px; border: 1px solid var(--mm-line); border-radius: 4px; }
+.technical-workbench .tw-note > summary { cursor: pointer; font-weight: 700; padding: 5px 0; }
+.technical-workbench .tw-note > p { margin: 6px 0; }
+
+.technical-workbench.tw-spice { --tw-columns: minmax(265px,.78fr) minmax(0,1.22fr); }
+.tw-spice .tw-tools .spice-example-label { margin: 0; font-size: 12px; white-space: nowrap; }
+.tw-spice .tw-tools select { width: min(34vw,420px); padding: 4px 7px; border: 1px solid var(--mm-line); border-radius: 4px; background: var(--mm-surface); color: var(--mm-ink); }
+.tw-spice .spice-run-actions { margin: 0; flex: 1 1 auto; max-width: 100%; gap: 5px; }
+.tw-spice :is(.spice-editor-card,.spice-output-card) { min-height: 0; border: 0; border-radius: 0; padding: 10px; }
+.tw-spice .spice-editor-card textarea { min-height: 164px; height: clamp(166px,27dvh,300px); padding: 8px; resize: vertical; }
+.tw-spice :is(.spice-card-heading,.spice-results-heading) { padding-bottom: 7px; gap: 7px; }
+.tw-spice .spice-empty-results { min-height: 160px; }
+.tw-spice .spice-scope-note { grid-template-columns: 1fr; gap: 4px; padding: 7px; margin: 9px 0 0; }
+.tw-spice .spice-netlist-help,.tw-spice .spice-budget { margin-block: 5px; }
+.tw-spice .spice-kicad-import { margin-block: 8px; padding: 8px; }
+.tw-spice .tw-editor-sub { margin-top: 10px; }
+
+.technical-workbench.tw-sketch { --tw-columns: minmax(0,1.14fr) minmax(0,.86fr); }
+.tw-sketch .tw-tools { align-items: end; }
+.tw-sketch .sketch-toolbar label { flex: 0 1 250px; }
+.tw-sketch .sketch-toolbar select { max-width: 100%; }
+.tw-sketch .sketch-clock { margin-left: auto; font-size: 12px; }
+.tw-sketch .tw-pane[data-pane="code"] { display: flex; flex-direction: column; }
+.tw-sketch .sketch-editor { flex: 1 1 auto; padding: 8px; }
+.tw-sketch .sketch-editor-frame { min-height: 180px; max-height: none; }
+.tw-sketch .sketch-observe { padding: 8px; overflow: visible; gap: 6px; }
+.tw-sketch .sketch-card { padding: 8px; gap: 6px; }
+.tw-sketch .sketch-serial { min-height: 80px; max-height: 145px; }
+.tw-sketch .sketch-analyzer svg, .tw-hex svg { max-width: 100%; }
+
+.technical-workbench.tw-hex { --tw-columns: minmax(240px,.85fr) minmax(275px,1.15fr) minmax(245px,1fr); }
+.tw-hex :is(.firmware-tool-card,.firmware-tool-result,.firmware-tool-panel,.firmware-tool-note) { min-width: 0; max-width: none; width: auto; margin: 0; padding: 10px; border: 0; border-radius: 0; box-shadow: none; }
+.tw-hex .firmware-tool-card > :is(p,a,button) { margin-top: 7px; }
+.tw-hex .firmware-tool-card-heading { min-width: 0; }
+.tw-hex .firmware-tool-sample-actions { margin-block: 8px; }
+.tw-hex .firmware-tool-result-heading { gap: 6px; flex-wrap: wrap; }
+.tw-hex .firmware-tool-stats { grid-template-columns: repeat(auto-fit,minmax(min(100%,72px),1fr)); }
+.tw-hex .firmware-avr-runner { margin-top: 8px; padding: 7px; gap: 5px; }
+.tw-hex .firmware-tool-segments { max-height: 110px; overflow: auto; }
+.tw-hex :is(button, a, input, select) { max-width: 100%; }
+.tw-hex :is(.rp2040-panel,.rp2040-actions) { min-width: 0; overflow-wrap: anywhere; }
+.tw-hex .rp2040-actions { grid-template-columns: minmax(0,1fr); }
+.tw-hex .firmware-tool-note p { margin: 4px 0 0; }
+
+.technical-workbench.tw-motion { --tw-columns: minmax(185px,.7fr) minmax(0,1.32fr) minmax(245px,.98fr); }
+.tw-motion .ms-head { flex: none; gap: 6px; align-items: center; }
+.tw-motion .ms-head a { font-size: 13px; }
+.tw-motion .ms-chooser { flex: none; gap: 6px; flex-wrap: nowrap; }
+.tw-motion .ms-chooser > label { flex: 1; }
+.tw-motion .ms-chooser :is(select,summary) { min-height: 36px; }
+.tw-motion .ms-chooser > details { position: relative; }
+.tw-motion .tw-search-pop { position: absolute; z-index: 20; inset-inline-end: 0; width: min(340px,90vw); padding: 8px; border: 1px solid var(--mm-line); border-radius: 4px; background: var(--mm-surface); max-height: 50dvh; overflow: auto; }
+.tw-motion .ms-bench { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; gap: 6px; }
+.tw-motion .ms-bay-head { flex: none; padding: 3px 0; gap: 4px; }
+.tw-motion .ms-bay-head h2 { font-size: clamp(17px,1.8vw,25px); margin: 0; }
+.tw-motion .ms-bay-head > button { min-height: 36px; }
+.tw-motion .ms-bay { border: 0; min-width: 0; }
+.tw-motion .ms-plot { padding: 7px; border-top: 0; }
+.tw-motion .ms-plot svg { max-height: clamp(108px,28dvh,245px); }
+.tw-motion .ms-adjust, .tw-motion .ms-notes > section { padding: 8px; gap: 6px; }
+.tw-motion .ms-board select { max-width: 100%; width: 100%; }
+.tw-motion .ms-notes > section { border: 0; border-radius: 0; border-bottom: 1px solid var(--mm-line); }
+.tw-motion .ms-notes { gap: 0; }
+.tw-motion .ms-meters > div { padding: 7px 5px; min-width: min(100%,90px); }
+.tw-motion .ms-meters dd { font-size: clamp(17px,1.8vw,24px); }
+.tw-motion .ms-kin canvas { height: clamp(154px,31dvh,300px); }
+.tw-motion .ms-kin-switch { padding: 7px; }
+.tw-motion .ms-kin-parts { padding-block: 3px; }
+.tw-motion .ms-knob { gap: 2px 6px; }
+.tw-motion .ms-knob input { padding: 0; }
+
+.technical-workbench.tw-digital { --tw-columns: minmax(150px,.69fr) minmax(0,1.40fr) minmax(210px,.91fr); }
+.tw-digital :is(.digital-lab-activity,.digital-lab-menu,.tw-digital-guide) { padding: 8px; border: 0; border-radius: 0; }
+.tw-digital .digital-lab-menu a { padding: 7px 8px; }
+.tw-digital .digital-lab-activity > h2 { margin: 0 0 5px; }
+.tw-digital .digital-lab-scope { margin-top: 6px; }
+.technical-workbench.tw-robot { --tw-columns: minmax(0,1.22fr) minmax(0,.78fr); }
+.tw-robot :is(.robot-simulator,.robot-lesson-steps) { margin: 0; padding: 8px; border: 0; border-radius: 0; }
+.tw-robot .robot-world { min-height: 116px; height: clamp(118px,25dvh,230px); }
+.tw-robot .robot-controls { margin-top: 6px; }
+
+@media (max-width: 1080px) {
+  .technical-workbench.tw-workspace { padding: 7px; gap: 5px; }
+  .tw-switch { flex: none; display: block; }
+  .tw-switch .workbench-tabs { display: flex; gap: 4px; overflow: visible; max-width: 100%; }
+  .tw-panes { grid-template-columns: minmax(0,1fr); }
+  .tw-pane[data-active="false"] { display: none; }
+  .tw-sketch .tw-pane[data-active="false"] { display: none; }
+  .tw-sketch .sketch-toolbar label { flex: 1 1 120px; }
+  .tw-spice .tw-tools select { flex: 1; width: 0; }
+}
+@media (max-width: 550px) {
+  .technical-workbench .tw-title { gap: 3px 6px; }
+  .technical-workbench .tw-title h1 { font-size: 20px; }
+  .technical-workbench .tw-title p { font-size: 11px; }
+  .technical-workbench .tw-tools :is(select, button) { min-height: 42px; }
+  .technical-workbench .tw-tools { padding: 4px; gap: 4px 6px; }
+  .tw-motion .ms-chooser label { font-size: 11px; }
+  .tw-motion .ms-chooser :is(select,summary) { font-size: 13px; }
+  .tw-motion .ms-plot svg { max-height: min(26dvh,200px); }
+  .tw-motion .ms-notes { gap: 0; }
+  .tw-sketch .sketch-clock { margin-left: 0; }
+}
+
+.tw-motion .ms-chooser { margin-block: 0; }
+.tw-motion .ms-chooser details, .tw-motion .ms-chooser details[open] { flex: 0 0 auto; width: auto; padding: 0 6px; }
+.tw-motion .ms-chooser details > .tw-search-pop { display: block; }
+.tw-motion .tw-search-pop > div { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.tw-motion :is(.ms-bench) > .tw-deck { align-self: stretch; }
+.tw-hex .firmware-tool-sample-actions { flex-wrap: wrap; gap: 4px 9px; }
+.tw-hex .firmware-tool-sample-actions > * { margin-top: 0; }
+.tw-hex .firmware-tool-file { min-height: 44px; padding: 7px 9px; gap: 5px; position: relative; }
+.tw-hex .firmware-tool-file input { inset-inline-start: 0; }
+.tw-hex .firmware-tool-card-heading { margin-bottom: 8px; }
+.tw-hex .firmware-tool-icon { width: 36px; height: 36px; flex-shrink: 0; }
+.tw-spice .spice-run-actions > span { min-width: 0; overflow-wrap: anywhere; }
+.tw-spice .spice-card-heading + :is(label,details,aside) { margin-top: 6px; }
+.tw-digital .digital-lab-menu a[aria-current="page"] { background: var(--lab-yellow,#ffe372); color: #191a17; }
+.tw-digital .tw-tools select { min-width: 0; flex: 1; }
+.tw-digital .tw-tools label { font-size: 13px; }
+.tw-digital .tw-guide-head { margin-top: 0; }
+.tw-digital > .tw-title { margin: 0; }
+.tw-robot .robot-lesson-limit { margin: 7px 0; }
+@media (max-width:1080px) {
+  .technical-workbench.tw-digital .tw-panes > [data-pane="lessons"] { display: none; }
+}
+
+.tw-digital > .tw-tools { display: none; }
+.tw-digital > .tw-title p { margin: 0; }
+.tw-spice .spice-editor-card .tw-note:not([open]) { padding: 5px 7px; }
+.tw-motion .ms-meters { border-bottom: 1px solid var(--mm-line); background: var(--mm-surface); }
+.tw-motion .ms-bay .ms-plot { border-bottom: 0; }
+@media (max-width:1080px) {
+  .tw-digital > .tw-tools { display: flex; }
+  .tw-pane[data-mobile="false"] { display: none; }
+}
+
+.tw-mobile-summary { display: none; }
+@media (max-width:1080px) {
+  .tw-mobile-summary { display: flex; flex-wrap: wrap; gap: 4px 7px; font-size: 12px; line-height: 1.4; }
+  .tw-mobile-summary span { background: var(--mm-bg); border-radius: 4px; padding: 4px 5px; }
+}
+
+.tw-hex .tw-result-title { display: flex; justify-content: space-between; align-items: center; gap: 5px; flex-wrap: wrap; }
+.tw-hex .tw-result-title h2 { margin: 0; font-size: 18px; }
+.tw-hex .tw-result-title button { min-height: 38px; border: 1px solid var(--mm-line); border-radius: 4px; padding: 5px 9px; color: var(--mm-ink); background: var(--mm-surface); cursor: pointer; }
+.tw-hex .firmware-avr-runner .tw-main-action:not(:disabled) { background: var(--lab-yellow,#ffe372); color: #191a17; border-color: #191a17; }
+
+.tw-spice .tw-spice-viz > figure { min-width: 0; margin: 0; }
+.tw-spice .tw-spice-viz > figure + figure { margin-top: 6px; }
+.tw-spice .tw-spice-viz .spice-probe-map svg { display: block; max-height: clamp(145px,28dvh,245px); }
+.tw-spice .tw-spice-viz .spice-plot svg { max-height: clamp(138px,25dvh,215px); }
+@media (min-width: 1081px) {
+  .tw-spice .tw-spice-viz:has(> .spice-probe-map):has(> .spice-plot) {
+    display: grid; grid-template-columns: minmax(0,.81fr) minmax(0,1.19fr); align-items: start; gap: 7px;
+  }
+  .tw-spice .tw-spice-viz > figure + figure { margin-top: 0; }
+  .tw-spice .tw-spice-viz .spice-probe-map { padding: 7px; }
+  .tw-spice .tw-spice-viz .spice-probe-map figcaption p { font-size: 12px; line-height: 1.35; }
+  .technical-workbench.tw-workspace.tw-motion:has(.ms-bench) {
+    display: grid; grid-template-columns: minmax(300px,.79fr) minmax(0,1.21fr);
+    grid-template-rows: auto minmax(0,1fr); gap: 6px 10px;
+  }
+  .tw-motion .ms-head { align-self: center; }
+  .tw-motion .ms-head h1 { font-size: 24px; }
+  .tw-motion .ms-chooser { align-self: end; }
+  .tw-motion .ms-bench { grid-column: 1 / -1; }
+  .tw-motion .ms-bay-head { align-self: stretch; }
+  .tw-motion .ms-kin canvas { height: clamp(155px,26dvh,245px); }
+}
+
+
+/* Firmware: keep actions out of the growing HEX metadata, not on top of it. */
+.tw-hex .firmware-header-actions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.tw-hex .firmware-header-actions button { min-height:38px; padding:4px 9px; border:1px solid var(--mm-line); border-radius:4px; background:var(--mm-surface); color:var(--mm-ink); cursor:pointer; }
+.tw-hex .firmware-avr-stack { padding:0; }
+.tw-hex .firmware-avr-controls { display:grid; gap:6px; min-width:0; padding:8px; border-bottom:1px solid var(--mm-line); }
+.tw-hex .firmware-avr-controls .firmware-tool-card-heading { margin:0; gap:7px; }
+.tw-hex .firmware-avr-controls .firmware-tool-card-heading p { font-size:12px; line-height:1.3; }
+.tw-hex .firmware-avr-controls .firmware-tool-file { overflow-wrap:anywhere; min-width:0; }
+.tw-hex .firmware-avr-controls .firmware-tool-sample-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin:0; }
+.tw-hex .firmware-avr-controls .firmware-tool-sample-actions button { min-width:0; min-height:40px; padding:4px 5px; border:1px solid var(--mm-line); border-radius:4px; color:var(--mm-ink); font-size:12px; line-height:1.3; text-decoration:none; overflow-wrap:anywhere; }
+.tw-hex .firmware-avr-controls .firmware-tool-sample-actions button:hover { background:var(--mm-bg); }
+.tw-hex .firmware-avr-loading { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:0; font-size:12px; }
+.tw-hex .firmware-avr-controls .firmware-avr-runner { display:grid; min-width:0; gap:5px; margin:0; padding:7px; }
+.tw-hex .firmware-avr-controls .firmware-avr-runner > div { gap:2px; }
+.tw-hex .firmware-avr-controls .firmware-target-select { min-width:0; gap:2px; font-size:12px; }
+.tw-hex .firmware-avr-controls .firmware-target-select select { min-height:36px; padding:4px 6px; }
+.tw-hex .firmware-avr-controls .firmware-target-confirmation { max-width:none; gap:6px; padding:2px 0; font-size:12px; line-height:1.35; }
+.tw-hex .firmware-avr-controls .firmware-target-confirmation input { width:16px; height:16px; }
+.tw-hex .firmware-avr-controls .tw-main-action { justify-self:stretch; min-height:40px; }
+.tw-hex .firmware-avr-inspection { min-width:0; min-height:0; padding:7px 8px; }
+.tw-hex .firmware-avr-inspection:focus-visible { outline:3px solid var(--mm-signal); outline-offset:-3px; }
+.tw-hex .firmware-avr-inspection .firmware-tool-result { padding:0; }
+.tw-hex .firmware-avr-inspection .firmware-tool-stats { gap:5px; margin:7px 0; }
+.tw-hex .firmware-avr-inspection .firmware-tool-stats > div { padding:6px; }
+.tw-hex .firmware-avr-inspection .firmware-tool-segments { max-height:none; overflow:visible; margin:0 0 6px; }
+.tw-hex .firmware-avr-inspection .firmware-tool-note { padding:6px 0; }
+.tw-hex .firmware-avr-inspection .firmware-tool-note summary { font-size:13px; font-weight:700; cursor:pointer; }
+.tw-hex .rp2040-actions { position:sticky; inset-block-start:0; z-index:1; padding:3px 0; background:var(--mm-surface); }
+.tw-hex .rp2040-actions :is(label,button) { max-width:100%; }
+.tw-hex .rp2040-actions .rp2040-run { min-inline-size:140px; justify-content:center; }
+@media (min-width:1081px) and (min-height:640px) {
+  .tw-hex .tw-pane[data-pane="hex"] { scrollbar-gutter:auto; }
+  .tw-hex .firmware-avr-stack { display:grid; grid-template-rows:auto minmax(0,1fr); min-height:0; height:100%; }
+  .tw-hex .firmware-avr-inspection { overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+}
+
+/* Tool audit fixes: keep instruments/actions visible; notes remain opt-in. */
+.tw-spice .spice-divider-practice { margin:6px 0 8px; padding:8px; }
+.tw-spice .spice-divider-practice :is(h3,p) { margin:0 0 4px; }
+.tw-spice .spice-divider-actions { margin:4px 0 6px; gap:5px; }
+.tw-spice .spice-divider-actions :is(input,button) { min-height:38px; padding:4px 7px; }
+.tw-spice .spice-result-meta { margin:5px 0; }
+.tw-spice .spice-chart-controls {
+  grid-template-columns: repeat(2,minmax(0,1fr)); gap:4px 8px;
+  padding:4px 7px 6px; margin:6px 0; font-size:13px; line-height:1.25;
+}
+.tw-spice .spice-chart-controls legend { padding-inline:3px; font-weight:700; }
+.tw-spice .spice-chart-controls label { gap:2px; }
+.tw-spice .spice-chart-controls input[type="range"] { min-height:22px; margin:0; }
+.tw-spice .spice-chart-deltas { display:flex; flex-wrap:wrap; gap:3px 10px; }
+.tw-spice .spice-probe-method { margin:5px 0; }
+
+.tw-sketch .sketch-scope { margin-top:6px; padding:5px 7px; }
+.tw-sketch .sketch-scope p { margin:5px 0; }
+.tw-sketch .sketch-pins small { font:inherit; color:var(--mm-muted); white-space:nowrap; }
+
+.tw-hex .rp2040-panel { margin:0; gap:6px; padding:10px; }
+.tw-hex .rp2040-panel > p { margin:0; line-height:1.35; }
+.tw-hex .rp2040-panel h2 { font-size:19px; }
+.tw-hex .rp2040-scope { padding:6px 8px; }
+.tw-hex .firmware-avr-inspection .firmware-tool-result > .tw-note { padding:5px 7px; margin-top:6px; }
+.tw-hex .firmware-tool-disclaimer { margin-top:7px; padding:7px 8px; line-height:1.4; }
+
+.tw-motion .ms-notes details { max-width:100%; }
+.tw-motion .ms-notes .ms-safety { font-weight:650; color:var(--mm-text-warning); margin-block:4px; }
+.tw-motion .ms-notes section > details p { margin-block:5px; }
+
+.tw-digital .tw-digital-guide .tw-note { padding:6px 7px; margin:5px 0; }
+.tw-digital .tw-digital-guide .tw-note :is(p,ol,ul) { margin-block:5px; }
+
+.tw-robot .robot-track { position:absolute; inset:58% 0 auto; height:15px; pointer-events:none; }
+.tw-robot .robot-track::before { content:""; position:absolute; inset:6px 22% auto; border-top:1px solid var(--mm-line); }
+.tw-robot .robot-track span { position:absolute; top:2px; width:9px; height:9px; border-radius:50%; transform:translateX(-50%); background:var(--mm-surface); border:1px solid var(--mm-line-dark,var(--mm-line)); }
+.tw-robot .robot-track span[data-current="true"] { background:var(--lab-yellow,#ffe372); border-color:var(--mm-ink); }
+.tw-robot .robot-world .robot-avatar {
+  position:absolute; top:43%; transform:translate(-50%,-50%) rotate(var(--robot-turn,0deg));
+  transition:left .22s ease,transform .18s ease;
+}
+.tw-robot .robot-world .robot-avatar.turn-left { --robot-turn:-35deg; }
+.tw-robot .robot-world .robot-avatar.turn-right { --robot-turn:35deg; }
+.tw-robot .robot-lesson-limit { padding:6px 8px; }
+.tw-robot .robot-lesson-limit p { margin:5px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .tw-robot .robot-world .robot-avatar { transition:none; }
+}
+
+/* Dense probe overlays: geometry and accessible buttons are unchanged. */
+.tw-spice .tw-spice-viz[data-dense="true"] :is(.spice-probe-branch-label,.spice-probe-node-value) { display:none; }
+.tw-spice .tw-spice-viz[data-dense="true"] .spice-probe-branch:is(.is-selected,:hover,:focus-visible) .spice-probe-branch-label,
+.tw-spice .tw-spice-viz[data-dense="true"] .spice-probe-node:is(.is-selected,:hover,:focus-visible) .spice-probe-node-value {
+  display:inline; paint-order:stroke; stroke:var(--mm-surface); stroke-width:3px; stroke-linejoin:round; pointer-events:none;
+}
+.tw-spice .tw-spice-viz[data-dense="true"] .spice-probe-node-name {
+  paint-order:stroke; stroke:var(--mm-surface); stroke-width:3px; stroke-linejoin:round; pointer-events:none;
+}
+.tw-spice .spice-dense-note { margin:4px 0 6px; font-size:12px; line-height:1.3; color:var(--mm-muted); }

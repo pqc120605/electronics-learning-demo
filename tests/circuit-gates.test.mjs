@@ -151,3 +151,20 @@ test('preserves exact typed targets alongside G6 G7 and G8 diagnostic strings', 
     assert.ok(action.nextStep.length > 0)
   }
 })
+
+// A real shared GND terminal must carry the same identity to the 3D router,
+// irrespective of whether it is the from or to endpoint in the document.
+test('G6 allows only the fixed escape of the same board terminal in the assembly plan', async () => {
+  const { lessonBoardPresentation } = await server.ssrLoadModule('/src/lib/lessonBoardPresentation.ts')
+  const doc = api.getLessonCircuitDoc('button-led')
+  const original = doc.wires.find(w => w.id === 'w-rail-to-gnd')
+  const shared = doc.wires.find(w => w.id === 'w-button-to-gnd')
+  assert.ok(original && shared && original.to.kind === 'pin')
+  shared.from = { ...original.to }
+  shared.to = { kind: 'pin', partId: 'button-1', pinId: 'contactB' }
+  const saved = structuredClone(doc)
+  const presentation = lessonBoardPresentation(api.getSimulationTarget('esp32-devkit'), 'button-led')
+  const gate = api.evaluateCircuitGates(doc, { presentation }).gates.find(g => g.id === 'G6')
+  assert.notEqual(gate.status, 'fail', gate.diagnostics.join('\n'))
+  assert.deepEqual(doc, saved, 'inspection may not rewrite the persisted source')
+})

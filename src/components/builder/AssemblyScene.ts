@@ -1,5 +1,6 @@
 import type { GpuBatch, NodeBounds, ParsedBoardGlb } from '../board/glbParser'
 import { inspectionDisplayGeometry } from '../../lib/sourcePrimitiveInspection'
+import { isReviewedPicoContrastSource, picoReferenceContrast } from '../../lib/picoReferenceContrast'
 import {getJ5R21GeometryRequest,getJ5R21GeometryState} from '../../lib/j5GeometryR21'
 import {getNanoEveryR26GeometryRequest,getNanoEveryR26GeometryState,pickNanoEveryR26Contact} from '../../lib/nanoEveryGeometryR26'
 import { arduinoTestPadTarget, testPadGeometryContains, type AdafruitTestPadGeometry } from '../../lib/arduinoTestPadSurfacesR38'
@@ -27,7 +28,7 @@ type CameraProjection = {
   matrix: number[]
 }
 
-type Asset = { batches: Array<GpuBatch & { buffers: WebGLBuffer[] }>; min: Vec3; max: Vec3; nodes: NodeBounds[];sourceGeometry?:ParsedBoardGlb; wireId?: string }
+type Asset = { batches: Array<GpuBatch & { buffers: WebGLBuffer[] }>; min: Vec3; max: Vec3; nodes: NodeBounds[];sourceGeometry?:ParsedBoardGlb; wireId?: string; wireEnd?: 0 | 1 }
 type Instance = { placement: AssemblyPlacement; asset: Asset; model: number[] }
 type WireMesh = { id: string; buffers: WebGLBuffer[]; indexCount: number; middle: Vec3; lengthMm: number;positions:Float32Array;indices:Uint16Array; bounds: Bounds }
 type TriangleRange = Bounds & { start: number; end: number }
@@ -426,7 +427,8 @@ export class AssemblyScene {
     this.reportAssets()
     try {
       const sourceGeometry = await loadBoardGeometry(url,controller.signal)
-      const parsed = inspectionDisplayGeometry(sourceGeometry)
+      const display = inspectionDisplayGeometry(sourceGeometry)
+      const parsed = isReviewedPicoContrastSource(url) ? picoReferenceContrast(display) : display
       controller.signal.throwIfAborted()
       if (this.disposed) return
       const gl = this.gl
@@ -519,7 +521,7 @@ export class AssemblyScene {
       if(plan.solderContactEnds?.[id]?.[index])return []
       const narrow = plan.narrowJumperEnds?.[id]?.[index]
       const width = narrow ? .32 : 1.25, height = narrow ? 2.5 : 9
-      return [{ ...this.boxAsset({ min: [x-width,y,z-width], max: [x+width,y+height,z+width] }, toLinear([.09,.09,.1])), wireId: id }]
+      return [{ ...this.boxAsset({ min: [x-width,y,z-width], max: [x+width,y+height,z+width] }, toLinear([.09,.09,.1])), wireId: id, wireEnd: index === 0 ? 0 as const : 1 as const }]
     }))
     this.jumperPlugCount = this.plugs.length
     if (this.instances.some(({placement}) => placement.type === 'board')) {
@@ -777,7 +779,7 @@ export class AssemblyScene {
       this.instances.some(instance => instance.placement.partId === partId && instance.placement.assetUrl === assetUrl)
   }
   /** Test the exact projected anchor against the same clipping and opaque surfaces as the canvas. */
-  isPointVisible(point:Vec3, facingConnector?: { partId: string; nodes: readonly string[] }):boolean {
+  isPointVisible(point:Vec3, facingConnector?: { partId: string; nodes: readonly string[] }, ownWireId?: string):boolean {
     const screen=this.project(point)
     if(!screen.visible)return false
     const { eye, forward } = this.camera()
@@ -792,7 +794,7 @@ export class AssemblyScene {
     const limit = distance - .00012
     const cover = this.pickModel(eye, direction, near, limit)
     if (cover && (cover.hit.partId !== facingConnector?.partId || !facingConnector.nodes.includes(cover.hit.nodeName))) return false
-    return this.pickJumper(eye, direction, near, Math.min(limit, cover?.distance ?? limit), true) === undefined
+    return this.pickJumper(eye, direction, near, Math.min(limit, cover?.distance ?? limit), true, ownWireId) === undefined
   }
   wireMiddle(id: string) { return this.wireMeshes.find((mesh) => mesh.id === id)?.middle }
 
@@ -918,12 +920,31 @@ export class AssemblyScene {
     return model ? { kind: 'part', hit: model.hit } : null
   }
 
-  private pickJumper(origin: Vec3, direction: Vec3, near: number, limit: number, anyHit = false): string | undefined {
+  /** An occupied contact is still selectable by its own visible plug, not by a wire
+   * passing nearby. The rendering geometry, document and generic pick stay unchanged. */
+  hitsJumperPlug(clientX: number, clientY: number, wireId: string, end: 0 | 1): boolean {
+    const { origin, direction, forward } = this.ray(clientX, clientY)
+    const depth = dot(direction, forward)
+    if (depth <= 0) return false
+    const near = this.nearPlane() / depth, far = FAR_PLANE / depth
+    const model = this.pickModel(origin, direction, near, far)
+    const limit = model?.distance ?? far
+    const target = this.plugs.find(plug => plug.wireId === wireId && plug.wireEnd === end)
+    if (!target || !rayIntersectsBounds(origin, direction, target, limit)) return false
+    const contact = target.batches.reduce((depth, batch) =>
+      Math.min(depth,surfaceDistance(origin,direction,batch.positions,batch.indices,depth,near)),limit)
+    if (contact >= limit || this.pickJumper(origin,direction,near,contact,true,wireId) !== undefined) return false
+    return !this.plugs.some(plug => plug.wireId === wireId && plug.wireEnd !== end
+      && rayIntersectsBounds(origin, direction, plug, contact)
+      && plug.batches.some(batch => surfaceDistance(origin,direction,batch.positions,batch.indices,contact,near) < contact))
+  }
+
+  private pickJumper(origin: Vec3, direction: Vec3, near: number, limit: number, anyHit = false, ignoreWireId?: string): string | undefined {
     let closest = limit
     let wireId: string | undefined
     for (let i = 0; i < this.jumperPlugCount; i++) {
       const plug = this.plugs[i]
-      if (plug.wireId === undefined || !rayIntersectsBounds(origin, direction, plug, closest)) continue
+      if (plug.wireId === undefined || plug.wireId === ignoreWireId || !rayIntersectsBounds(origin, direction, plug, closest)) continue
       for (const batch of plug.batches) {
         const hit = surfaceDistance(origin, direction, batch.positions, batch.indices, closest, near)
         if (hit >= closest) continue
@@ -933,7 +954,7 @@ export class AssemblyScene {
       }
     }
     for (const wire of this.wireMeshes) {
-      if (!rayIntersectsBounds(origin, direction, wire.bounds, closest)) continue
+      if (wire.id === ignoreWireId || !rayIntersectsBounds(origin, direction, wire.bounds, closest)) continue
       const hit = surfaceDistance(origin, direction, wire.positions, wire.indices, closest, near)
       if (hit >= closest) continue
       if (anyHit) return wire.id

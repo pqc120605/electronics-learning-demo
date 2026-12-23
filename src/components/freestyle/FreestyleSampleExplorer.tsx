@@ -1,16 +1,20 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { matchesCatalogSearch } from '../../lib/catalogSearch'
 import { freestyleSamples, type FreestyleSampleId } from '../../lib/freestyle/freestyleSampleLibrary'
+import type { SampleCompatibility } from '../../lib/freestyle/freestyleSampleCompatibility'
 import './FreestyleSampleExplorer.css'
 
 const categories = [...new Set(freestyleSamples.map(sample => sample.level))]
 
 type Props = {
+  boardName?: string
+  selectedId: FreestyleSampleId
+  support: SampleCompatibility
   onClose: () => void
   onSelect: (id: FreestyleSampleId) => void
 }
 
-export function FreestyleSampleExplorer({ onClose, onSelect }: Props) {
+export function FreestyleSampleExplorer({ boardName, selectedId, support, onClose, onSelect }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const [query, setQuery] = useState('')
@@ -47,7 +51,12 @@ export function FreestyleSampleExplorer({ onClose, onSelect }: Props) {
         {matches.map(sample => <li key={sample.id}>
           <h3>{sample.title}</h3>
           <p>{sample.summary}</p>
-          <p><strong>Cách kiểm tra</strong><br />{sample.observe}</p>
+          <p><strong>Cách kiểm tra trên board được hỗ trợ</strong><br />{sample.observe}</p>
+          {sample.id === selectedId && boardName && <div role="note">
+            <strong>{boardName} · {support.canOpen ? `2D ${support.drawn2d}/${support.wires} · 3D ${support.drawn3d}/${support.wires} dây` : 'Chỉ xem mô tả mẫu'}</strong>
+            <p>{support.reason ?? support.runReason ?? 'Chạy bằng mô hình giáo dục, không phải trên board thật.'}</p>
+            {!support.canOpen && <p>Muốn thực hành mẫu này: mở bàn trống, chọn Arduino Uno R3, rồi chọn lại mẫu. Mạch đang mở không thay đổi khi đọc.</p>}
+          </div>}
           <button type="button" className="freestyle-button" onClick={() => {
             onSelect(sample.id)
             dialog.current?.close()

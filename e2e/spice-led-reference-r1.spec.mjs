@@ -2,6 +2,26 @@ import {test,expect} from '@playwright/test'
 import fs from 'node:fs'
 const proposal=JSON.parse(fs.readFileSync(new URL('../docs/software/2026-12-01-spice-led-reference-r1-proposal.json',import.meta.url)))
 const legacy='LED with series resistor · idealized model\nV1 VIN 0 DC 5\nR1 VIN ANODE 330\nD1 ANODE 0 DLED\n.model DLED D(IS=1e-14 N=2)\n.op\n.end'
+const transientAmplifier = `* Discrete BJT educational amplifier; Gemini v3 large-signal fixture
+Vcc vcc 0 DC 5
+Vin in 0 SIN(1.0 0.5 1k)
+R1 fb 0 10k
+R2 out fb 20k
+Itail vcc ve DC 0.4m
+Q1 vc1 in ve PNP_STD
+Q2 vc2 fb ve PNP_STD
+Q3 vc2 vc2 0 NPN_STD
+Q4 vc1 vc2 0 NPN_STD
+Q5 vvas vc1 0 NPN_STD
+Rvas vcc vvas 2.2k
+Cc vvas vc1 100p
+Q6 vcc vvas b7 NPN_STD
+Q7 vcc b7 out NPN_STD
+Rpd out 0 2.2k
+.model NPN_STD NPN(IS=1e-14 BF=200 VAF=100)
+.model PNP_STD PNP(IS=1e-14 BF=200 VAF=100)
+.tran 10u 3m
+.end`
 async function observeWorkers(page){
  await page.addInitScript(()=>{
   window.__spiceObserved=[]
@@ -26,6 +46,32 @@ async function solve(page,netlist){
  return result
 }
 const value=(result,name)=>{const s=result.series.find(s=>s.name.toLowerCase()===name);expect(s,JSON.stringify(result.series)).toBeTruthy();return s.values[0]}
+for (const width of [375, 1440]) test('transient current observation preserves the nonlinear amplifier in the actual worker at ' + width, async ({ page }, testInfo) => {
+  await page.setViewportSize({ width, height: 900 })
+  await observeWorkers(page)
+  await page.goto('/tools/spice')
+  const result = await solve(page, transientAmplifier)
+  const time = result.series.find(series => series.name === 'time').values
+  const output = result.series.find(series => series.name === 'v(out)').values.filter((_, i) => time[i] >= 0.001 && time[i] <= 0.003)
+  expect(result.numPoints).toBe(311)
+  expect(Math.min(...output)).toBeCloseTo(1.479944295923483, 5)
+  expect(Math.max(...output)).toBeCloseTo(3.807568068477488, 5)
+  expect(result.series.some(series => series.name === 'i(r1)')).toBe(true)
+  const cap = result.series.find(series => series.name === 'i(cc)').values
+  expect(cap.some(value => value < 0) && cap.some(value => value > 0)).toBe(true)
+  const names = result.series.map(series => series.name)
+  expect(new Set(names).size).toBe(names.length)
+  expect(names.some(name => /@|vmmp_|__mmp_/.test(name))).toBe(false)
+  await expect(page.getByRole('textbox', { name: 'Netlist SPICE', exact: true })).toHaveValue(transientAmplifier)
+  const downloadPromise = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Tải CSV', exact: true }).click()
+  const csv = fs.readFileSync(await (await downloadPromise).path(), 'utf8')
+  expect(csv).toContain('i(cc)')
+  expect(csv).toContain('v(out)')
+  expect(csv).not.toMatch(/__mmp_|vmmp_|@cc/)
+  await testInfo.attach('local-transient-worker', { body: Buffer.from(JSON.stringify(result)), contentType: 'application/json' })
+})
+
 for(const width of [375,1440])test(`new LED DC reference uses actual worker and preserves legacy/custom at ${width}`,async({page},testInfo)=>{
  test.setTimeout(150000)
  await page.setViewportSize({width,height:900})

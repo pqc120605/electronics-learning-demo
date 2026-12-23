@@ -6,6 +6,7 @@ import {getReferenceBodyR10,composeBoardBodyOverlayR10} from '../../lib/boardBod
 import {getReferenceBodyR12,composeBoardBodyOverlayR12} from '../../lib/boardBodyOverlayR12'
 import { composeXiaoC3SwitchReferenceR33, xiaoC3SwitchR33 } from '../../lib/xiaoC3SwitchReferenceR33'
 import { composeXiaoC3UsbReferenceR34, xiaoC3UsbR34 } from '../../lib/xiaoC3UsbReferenceR34'
+import { composeXiaoC3X4R35, xiaoC3X4R35 } from '../../lib/xiaoC3X4ReferenceR35'
 import {getBoardBodyOverlayR15,composeBoardBodyOverlayR15} from '../../lib/boardBodyOverlayR15'
 import {withPicoC1C2InspectionGeometryR16} from '../../lib/boardInspection'
 import optimizedBoardModels from '../../data/optimizedBoardModels.json'
@@ -39,7 +40,10 @@ async function loadNanoEveryInspectionGeometry(baseHash: string, signal?: AbortS
     const transistors = import('../../lib/nanoEverySot363ReferenceR32')
       .then(({ loadNanoEverySot363ReferenceR32 }) => loadNanoEverySot363ReferenceR32(baseHash, getModel, optional.signal))
       .catch(() => undefined)
-    const layers = await Promise.all([Promise.race([led, unavailable]), Promise.race([transistors, unavailable])])
+    const reference = import('../../lib/nanoEveryReferenceR31')
+      .then(({ loadNanoEveryReferenceR31 }) => loadNanoEveryReferenceR31(baseHash, getModel, optional.signal))
+      .catch(() => undefined)
+    const layers = await Promise.all([Promise.race([led, unavailable]), Promise.race([transistors, unavailable]), Promise.race([reference, unavailable])])
     signal?.throwIfAborted()
     return layers
   } finally {
@@ -62,8 +66,8 @@ export async function loadBoardGeometry(source: string, signal?: AbortSignal, in
     const inspection=await inspectionPending
     signal?.throwIfAborted()
     if(inspection){
-      const [overlay, correction] = await loadNanoEveryInspectionGeometry(nanoEvery.baseAssetSha256, signal)
-      registerSourceInspectionGeometry(fallback,parsed,inspection,nanoEvery.baseAssetSha256,overlay,correction)
+      const [overlay, correction, reference] = await loadNanoEveryInspectionGeometry(nanoEvery.baseAssetSha256, signal)
+      registerSourceInspectionGeometry(fallback,parsed,inspection,nanoEvery.baseAssetSha256,overlay,correction,reference)
     }
     return parsed
   }
@@ -105,16 +109,18 @@ export async function loadBoardGeometry(source: string, signal?: AbortSignal, in
       return parseBoardGlb(buffer)
     }
     try {
-      const [q1Layer, switches, usb] = await Promise.all([
+      const [q1Layer, switches, usb, x4] = await Promise.all([
         Promise.race([loadLayer(q1.overlayAssetPath, q1.overlaySha256).catch(() => undefined), unavailable]),
         Promise.race([loadLayer(xiaoC3SwitchR33.path, xiaoC3SwitchR33.sha256).catch(() => undefined), unavailable]),
         Promise.race([loadLayer(xiaoC3UsbR34.assetPath, xiaoC3UsbR34.assetSha256).catch(() => undefined), unavailable]),
+        Promise.race([loadLayer(xiaoC3X4R35.assetPath, xiaoC3X4R35.assetSha256).catch(() => undefined), unavailable]),
       ])
       signal?.throwIfAborted()
       const withQ1 = q1Layer ? composeBoardBodyOverlayR12(base, q1Layer, q1.boardId, baseHash, q1.overlaySha256) : base
       const withSwitches = switches && baseHash === xiaoC3SwitchR33.baseSha256
         ? composeXiaoC3SwitchReferenceR33(withQ1, switches) : withQ1
-      return usb && baseHash === xiaoC3UsbR34.baseSha256 ? composeXiaoC3UsbReferenceR34(withSwitches, usb) : withSwitches
+      const withUsb = usb && baseHash === xiaoC3UsbR34.baseSha256 ? composeXiaoC3UsbReferenceR34(withSwitches, usb) : withSwitches
+      return x4 && baseHash === xiaoC3X4R35.baseSha256 ? composeXiaoC3X4R35(withUsb, x4) : withUsb
     } finally {
       clearTimeout(timer)
       signal?.removeEventListener('abort', abort)
@@ -170,9 +176,9 @@ export async function loadBoardGeometry(source: string, signal?: AbortSignal, in
       if (!inspection) return previous
       const hash = await verifiedBoardGeometryHash(buffer, inspection.sha256)
       signal?.throwIfAborted()
-      const [overlay, correction] = inspection.assetPath.endsWith('/arduino-nano-every.glb')
+      const [overlay, correction, reference] = inspection.assetPath.endsWith('/arduino-nano-every.glb')
         ? await loadNanoEveryInspectionGeometry(hash, signal) : []
-      registerSourceInspectionGeometry(original, previous, inspection, hash, overlay, correction)
+      registerSourceInspectionGeometry(original, previous, inspection, hash, overlay, correction, reference)
     } catch { signal?.throwIfAborted() }
     return previous
   }

@@ -1,0 +1,7 @@
+.breadboard-diagram .diagram-part-pin-cell:has(.diagram-part-pin:hover,.diagram-part-pin:focus-visible,.diagram-part-pin.is-selected) .diagram-part-pin-visible {
+  fill:#2db9c4;stroke:#034c61;stroke-width:2
+}
+.breadboard-editor .breadboard-pin-details[open] .breadboard-pin-picker {max-height:min(24dvh,156px)}
+.breadboard-editor .breadboard-pin-details[open] .breadboard-pin-target {min-height:34px;min-width:28px}
+.freestyle-view-controls .diagram-pin-by-name {font-weight:650;color:#134f58}
+.diagram-part-pin[data-hit-assist] {cursor:crosshair}

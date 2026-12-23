@@ -2,7 +2,7 @@ import { componentRegistry } from '../data/componentRegistry'
 import { getBreadboardGrid } from '../data/componentModels'
 import { getSimulationTarget } from '../data/simulationTargets'
 import { compileSpiceConnections } from './compileSpiceConnections'
-import { validateCircuitDoc, type CircuitDocV2, type CircuitDocDiagnostic } from './circuitDocV2'
+import { circuitEndpointId, validateCircuitDoc, type CircuitDocV2, type CircuitDocDiagnostic } from './circuitDocV2'
 import { createNetIndexV2 } from './circuitNetsV2'
 import { layout2D } from './layout2D'
 import { buildBreadboardDiagram } from './breadboardDiagram'
@@ -173,6 +173,8 @@ function evaluateG6(doc: CircuitDocV2, presentation?: BoardDiagramPresentation):
     const toPart = wire.to.kind === 'pin' ? partById.get(wire.to.partId) : undefined
     return [{
       id: wire.id, from, to, role: wire.role,
+      // Keep source terminal identity for the fixed-escape overlap checks.
+      fromEndpointKey: circuitEndpointId(wire.from), toEndpointKey: circuitEndpointId(wire.to),
       ...(fromObstacleId ? { fromObstacleId } : {}), ...(toObstacleId ? { toObstacleId } : {}),
       ...(fromPart ? { fromExit: pinExit(wire.from, from) } : {}), ...(toPart ? { toExit: pinExit(wire.to, to) } : {}),
     }]
@@ -269,10 +271,10 @@ function evaluateG8(doc: CircuitDocV2, nets: ReturnType<typeof createNetIndexV2>
   return { ...makeGate('G8', errors.length ? 'fail' : warnings.length ? 'warning' : 'pass', [...errors, ...warnings]), diagnosticActions }
 }
 
-function evaluateG9(doc: CircuitDocV2): CircuitGateResult {
+function evaluateG9(doc: CircuitDocV2, presentation?: BoardDiagramPresentation): CircuitGateResult {
   const analog = doc.lessonId.startsWith('analog-') || doc.parts.some(part => ['potentiometer','ldr','thermistor'].includes(part.type))
   if (!analog) return makeGate('G9', 'not_applicable', ['Bài này không khai báo mạch analog cần chuyển sang SPICE.'])
-  const target = getSimulationTarget('esp32-devkit')
+  const target = getSimulationTarget(presentation?.id ?? 'esp32-devkit')
   try {
     const result = compileWorkspaceSpice({
       parts: doc.parts.map(part => ({
@@ -367,7 +369,7 @@ export function evaluateCircuitGates(value: unknown, options: { presentation?: B
   try { gates.push(evaluateG6(doc, options.presentation)) } catch (error) { gates.push(makeGate('G6','fail',[`Không kiểm được định tuyến: ${String(error)}`])) }
   try { gates.push(evaluateG7(doc, netIndex)) } catch (error) { gates.push(makeGate('G7','fail',[`Không kiểm được chân hở: ${String(error)}`])) }
   try { gates.push(evaluateG8(doc, netIndex)) } catch (error) { gates.push(makeGate('G8','fail',[`Không kiểm được nguồn/GND: ${String(error)}`])) }
-  try { gates.push(evaluateG9(doc)) } catch (error) { gates.push(makeGate('G9','fail',[`Không kiểm được cầu SPICE: ${String(error)}`])) }
+  try { gates.push(evaluateG9(doc, options.presentation)) } catch (error) { gates.push(makeGate('G9','fail',[`Không kiểm được cầu SPICE: ${String(error)}`])) }
   try { gates.push(evaluateG10(doc)) } catch (error) { gates.push(makeGate('G10','fail',[`Không kiểm được parity: ${String(error)}`])) }
   return { lessonId, gates: GATE_IDS.map(id => gates.find(gate => gate.id === id) ?? makeGate(id, 'fail', ['Cổng chưa được đánh giá.'])) }
 }

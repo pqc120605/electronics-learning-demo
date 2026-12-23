@@ -163,16 +163,6 @@ export function LocalCapstonePage() {
       <p>Thiết kế một đèn chỉ sáng khi <strong>nhấn nút</strong> và <strong>biến trở vượt ngưỡng</strong>. Thử ở sát ngưỡng, rồi tìm nguyên nhân khi nhấn nút mà đèn vẫn tắt.</p>
       <p className="capstone-source">Mô hình logic giáo dục dùng net của mạch. Code Arduino là mẫu đối chiếu. Kết quả là mức logic và mã ADC mô hình.</p>
     </header>
-    <section className="capstone-card capstone-journey" aria-labelledby="capstone-journey">
-      <h2 id="capstone-journey">Từ nút nhấn đến đèn cảnh báo</h2>
-      <ol>
-        <li><Link to={route('/learn/button-led')}>Đèn điều khiển bằng nút</Link></li>
-        <li><Link to={route('/learn/analog-ldr')}>Đèn theo ánh sáng</Link></li>
-        <li aria-current="step">Đèn cảnh báo theo ngưỡng · Đang làm</li>
-      </ol>
-      <p>{boardId ? `${verifiedCount}/3 kỹ năng có bằng chứng với board và ngưỡng đang chọn.` : 'Chọn board để bắt đầu chặng đèn cảnh báo.'}</p>
-      <Link to={route(`${PRODUCT_ROUTES.publicBasics}?repair=return-wire`)}>Luyện lại cách tìm dây hồi bị hở</Link>
-    </section>
     <section className="capstone-card capstone-controls" aria-labelledby="capstone-setup">
       <h2 id="capstone-setup" tabIndex={-1}>Cấu hình đèn cảnh báo</h2>
       <label>Board của mini-project<select value={boardId} onChange={event => updateSettings({ boardId: event.target.value as CapstoneSettings['boardId'] })}>
@@ -187,26 +177,38 @@ export function LocalCapstonePage() {
           <label><input type="checkbox" checked={settings.pressed} onChange={event => updateSettings({ pressed: event.target.checked })}/> Nhấn nút thử</label>
           <label><input type="checkbox" checked={gndConnected} onChange={event => updateSettings({ gndConnected: event.target.checked })}/> Nối dây GND của nút</label>
         </div>
+        <div className="capstone-run-controls">
+          <h3 id="capstone-run" tabIndex={-1}>Dự đoán và quan sát</h3>
+          <form onSubmit={event => { event.preventDefault(); run() }}>
+            <label>Dự đoán LED<select value={prediction} onChange={event => setPrediction(event.target.value as CapstonePrediction | '')}>
+              <option value="">Chọn dự đoán</option><option value="on">LED sáng</option><option value="off">LED tắt</option>
+            </select></label>
+            <button type="submit" className="capstone-primary" disabled={!prediction || full}>Chạy và ghi kết quả</button>
+          </form>
+          {full && <p>Nhật ký đã đủ {CAPSTONE_MAX_OBSERVATIONS} lần. Tải hồ sơ rồi xóa một lần thử để tiếp tục.</p>}
+          <div className="capstone-result" role="status" aria-live="polite">
+            {latest ? <>
+              <strong>{ledText(latest.result.ledOn)}</strong>
+              <p>D2 {latest.result.buttonHigh ? 'HIGH' : 'LOW'} · A0 {latest.result.inputAdc} / 1023 · Ngưỡng {latest.result.thresholdAdc} · D9 {latest.result.outputHigh ? 'HIGH' : 'LOW'}</p>
+              <p>{latest.result.buttonHigh ? 'INPUT_PULLUP giữ D2 ở HIGH.' : 'Nút nối D2 xuống GND.'} {latest.result.inputAdc > latest.result.thresholdAdc ? 'Mã ADC vượt ngưỡng.' : 'Mã ADC chưa vượt ngưỡng.'}</p>
+            </> : <p>Chọn một dự đoán và chạy để xem tín hiệu.</p>}
+          </div>
+        </div>
       </>}
     </section>
+    <details className="capstone-card capstone-journey">
+      <summary><strong>Từ nút nhấn đến đèn cảnh báo</strong><span>{boardId ? `${verifiedCount}/3 kỹ năng có bằng chứng` : 'Lộ trình thực hành'}</span></summary>
+      <ol>
+        <li><Link to={route('/learn/button-led')}>Đèn điều khiển bằng nút</Link></li>
+        <li><Link to={route('/learn/analog-ldr')}>Đèn theo ánh sáng</Link></li>
+        <li aria-current="step">Đèn cảnh báo theo ngưỡng · Đang làm</li>
+      </ol>
+      <p>{boardId ? `${verifiedCount}/3 kỹ năng có bằng chứng với board và ngưỡng đang chọn.` : 'Chọn board để bắt đầu chặng đèn cảnh báo.'}</p>
+      <Link to={route(`${PRODUCT_ROUTES.publicBasics}?repair=return-wire`)}>Luyện lại cách tìm dây hồi bị hở</Link>
+    </details>
     {circuit && <div className="capstone-lab">
-      <section className="capstone-card" aria-labelledby="capstone-run">
-        <h2 id="capstone-run" tabIndex={-1}>Dự đoán và quan sát</h2>
-        <form onSubmit={event => { event.preventDefault(); run() }}>
-          <label>Dự đoán LED<select value={prediction} onChange={event => setPrediction(event.target.value as CapstonePrediction | '')}>
-            <option value="">Chọn dự đoán</option><option value="on">LED sáng</option><option value="off">LED tắt</option>
-          </select></label>
-          <button className="capstone-primary" disabled={!prediction || full}>Chạy và ghi kết quả</button>
-        </form>
-        {full && <p>Nhật ký đã đủ {CAPSTONE_MAX_OBSERVATIONS} lần. Tải hồ sơ rồi xóa một lần thử để tiếp tục.</p>}
-        <div className="capstone-result" role="status" aria-live="polite">
-          {latest ? <>
-            <strong>{ledText(latest.result.ledOn)}</strong>
-            <p>D2 {latest.result.buttonHigh ? 'HIGH' : 'LOW'} · A0 {latest.result.inputAdc} / 1023 · Ngưỡng {latest.result.thresholdAdc} · D9 {latest.result.outputHigh ? 'HIGH' : 'LOW'}</p>
-            <p>{latest.result.buttonHigh ? 'INPUT_PULLUP giữ D2 ở HIGH.' : 'Nút nối D2 xuống GND.'} {latest.result.inputAdc > latest.result.thresholdAdc ? 'Mã ADC vượt ngưỡng.' : 'Mã ADC chưa vượt ngưỡng.'}</p>
-          </> : <p>Chọn một dự đoán và chạy để xem tín hiệu.</p>}
-        </div>
-        <h3>Ba phép thử cần ghi</h3>
+      <section className="capstone-card" aria-labelledby="capstone-checks">
+        <h2 id="capstone-checks">Ba phép thử cần ghi</h2>
         <ul className="capstone-checklist">{checklist.map(item => <li key={item.id}>
           <span>{item.recorded ? 'Đã ghi' : 'Chưa ghi'}</span> {item.title}
           <small>{item.verified ? `Đã thực hành: ${item.skill}` : `Cần dự đoán và thử: ${item.skill}`}</small>

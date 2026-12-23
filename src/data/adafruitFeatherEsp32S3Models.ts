@@ -21,7 +21,13 @@ function describe(reference: string | undefined, value: string, footprint: strin
   if (reference === 'U1') return { name: `ESP32-S3-MINI-1 · ${reference}`, plainDescription: `${identity}; tên module được lấy từ value trong Eagle CAD.`, technicalRole: 'Module vi điều khiển ESP32-S3-MINI-1 theo thiết kế board #5323.', connection: 'Chọn chân header để tra tên chân và net nguồn đã được khai báo. Chân nội bộ module chưa được tách thành đầu nối riêng trong lớp tra cứu này; tên chân không chứng minh trạng thái firmware.', roleEvidence: 'source-backed' }
   if (reference === 'U2') return { name: `Bộ ổn áp 3,3 V · ${reference}`, plainDescription: `${identity}; CAD ghi mã AP2112/RT9080-3.3.`, technicalRole: 'Khối ổn áp theo tên linh kiện trong CAD; không khẳng định mọi BOM/revision dùng cùng mã thay thế.', connection: 'Mesh ghép theo tọa độ CAD; net nguồn chưa được tô trong viewer này.', roleEvidence: 'source-backed' }
   if (reference === 'U3') return { name: `Bộ sạc LiPo · ${reference}`, plainDescription: `${identity}; CAD ghi MCP73831T-2ACI/OT.`, technicalRole: 'IC sạc pin LiPo theo tên trong CAD.', connection: 'Chức năng được nhận diện theo part value; viewer không mô phỏng quá trình sạc hoặc dòng pin.', roleEvidence: 'source-backed' }
-  if (reference === 'U4') return { name: `Footprint BME280 · ${reference}`, plainDescription: `${identity}; Eagle CAD có footprint cảm biến, nhưng guide hãng ghi đây là vị trí dự phòng và board #5323 không lắp sẵn cảm biến BME280.`, technicalRole: 'Footprint dự phòng cho BME280; không phải linh kiện đã lắp trên board tham chiếu.', connection: 'Vị trí theo CAD. Muốn dùng cảm biến cần tự lắp đúng module/linh kiện và kiểm tra schematic, BOM cùng revision.', roleEvidence: 'source-backed' }
+  if (reference === 'U4') return {
+    name: 'U4 · Vị trí dự phòng BME280',
+    plainDescription: 'Theo Adafruit, bản #5323 tiêu chuẩn không lắp sẵn BME280. Các pad ở U4 là vị trí dự phòng cho cảm biến.',
+    technicalRole: 'Thông tin này áp dụng cho bản tiêu chuẩn, chưa xác minh từng lô sản xuất hoặc board đã sửa đổi.',
+    connection: 'Bảng chân mô tả thiết kế CAD. Không thể đọc nhiệt độ, độ ẩm hay áp suất từ vị trí trống.',
+    roleEvidence: 'source-backed',
+  }
   if (reference === 'IC1') return { name: `Fuel gauge LC709203F · ${reference}`, plainDescription: `${identity}; mã IC được lấy từ CAD.`, technicalRole: 'Mạch giám sát pin theo tên linh kiện trong CAD.', connection: 'Không mô phỏng đo pin hoặc giao tiếp I²C.', roleEvidence: 'source-backed' }
   if (reference === 'X3') return { name: `Đầu nối USB-C · ${reference}`, plainDescription: `${identity}; đầu nối nằm cạnh mép board theo CAD.`, technicalRole: 'Đầu nối USB-C trên board tham chiếu.', connection: 'Mesh STEP và vị trí ghép với thiết kế Eagle; không xác nhận khả năng cấp nguồn/dữ liệu cho mọi cáp.', roleEvidence: 'source-backed' }
   if (reference === 'LED1') return { name: `NeoPixel SK6805 · ${reference}`, plainDescription: `${identity}; mã LED được ghi trong CAD.`, technicalRole: 'LED RGB địa chỉ hóa theo thiết kế board.', connection: 'Không mô phỏng tín hiệu hay trạng thái LED trên board.', roleEvidence: 'source-backed' }
@@ -88,7 +94,7 @@ export const adafruitFeatherEsp32S3BoardModel: BoardModelManifest = {
       { path: inventory.sourceFile, sha256: inventory.sourceSha256, license: 'MIT · Adafruit CAD Parts repository; see bundled license', role: 'Official Adafruit product STEP model' },
       { path: inventory.boardCadFile, sha256: primitiveMapping.cadSource.rawSha256, license: 'CC BY-SA 3.0 · preserve README attribution and complete upstream description', role: 'Official Adafruit Eagle board placement · raw vendored CRLF bytes' },
       { path: inventory.boardCadFile, sha256: inventory.boardCadSha256, role: 'Eagle source normalized from CRLF to LF; this differs from the raw-byte checksum above' },
-      { url: 'https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts', role: 'Manufacturer header labels, analog/digital functions, I²C and safety notes' },
+      { url: 'https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts', role: 'Manufacturer header labels, analog/digital functions, I²C and safety notes; BME280 footprint only on the standard product, not a lot-specific BOM' },
       { url: 'https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/adafruit_feather_esp32s3/pins_arduino.h', role: 'Official Arduino ESP32 core variant GPIO aliases for PID #5323' },
     ],
     unverifiedReferences: [...inventory.nodes.filter((node) => !node.designator).map((node) => node.nodeName), ...footprintOnlyFeatures.filter(feature => !getBoardPrimitivePart(id, feature.designator!)).map((feature) => feature.designator!)],
@@ -101,4 +107,3 @@ export const adafruitFeatherEsp32S3BoardModel: BoardModelManifest = {
   },
   scenes: [{ id: 'pcb', label: 'PCB · CAD tham chiếu', assetUrl: sceneUrl, assetVersion, hotspots, note: `Adafruit Feather ESP32-S3 #5323 theo CAD hãng. ${inventory.mappedComponentCount + primitiveMapping.parts.length}/${inventory.cadElementCount} designator có mesh ghép được; footprint thiếu mesh vẫn tra được trong danh sách. Chọn 28 pad JP1/JP3 để tra net CAD và alias GPIO theo đúng PID; đây không phải net highlighting, mô phỏng điện hoặc firmware.` }],
 }
-

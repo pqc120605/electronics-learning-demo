@@ -28,7 +28,20 @@ function describe(reference: string | undefined, value: string, footprint: strin
   if (reference === 'X1') return { name: `Đầu nối pin JST-PH · ${reference}`, plainDescription: `${identity}; loại đầu nối lấy từ CAD.`, technicalRole: 'Đầu nối pin LiPo theo thiết kế.', connection: 'Kiểm tra cực tính và pinout trước khi dùng pin thật; viewer không mô phỏng nguồn.', roleEvidence: 'source-backed' }
   if (reference === 'CONN1') return { name: `Đầu nối STEMMA QT · ${reference}`, plainDescription: `${identity}; tên/package được lấy từ CAD.`, technicalRole: 'Đầu nối ngoại vi STEMMA QT/I²C của thiết kế.', connection: 'Chọn các pad hàn CONN1 để tra tên chân và net nguồn đã có. Đây là pad hàn PCB, không phải đầu tiếp xúc cáp. Lớp tra cứu này không mô phỏng I²C.', roleEvidence: 'source-backed' }
   if (reference === 'LED1') return { name: `NeoPixel SK6805 · ${reference}`, plainDescription: `${identity}; mã LED có trong CAD.`, technicalRole: 'LED RGB địa chỉ hóa theo thiết kế board.', connection: 'Không mô phỏng dữ liệu hoặc màu LED tích hợp.', roleEvidence: 'source-backed' }
-  if (reference === 'U4' || reference === 'IC2') return { name: `${value} · ${reference}`, plainDescription: `${identity}; value/package hiện diện trong CAD.`, technicalRole: 'Tên cảm biến được ghi trong thiết kế; chưa suy ra linh kiện nào được lắp đồng thời nếu BOM không xác nhận.', connection: 'Không hiển thị net hoặc đo dữ liệu cảm biến.', roleEvidence: 'source-backed' }
+  if (reference === 'U4') return {
+    name: 'U4 · Vị trí dự phòng BME280',
+    plainDescription: 'Theo Adafruit, bản #5483 tiêu chuẩn không lắp sẵn BME280. Các pad ở U4 là vị trí dự phòng cho cảm biến.',
+    technicalRole: 'Thông tin này áp dụng cho bản tiêu chuẩn, chưa xác minh từng lô sản xuất hoặc board đã sửa đổi.',
+    connection: 'Bảng chân mô tả thiết kế CAD. Không thể đọc nhiệt độ, độ ẩm hay áp suất từ vị trí trống.',
+    roleEvidence: 'source-backed',
+  }
+  if (reference === 'IC2') return {
+    name: 'IC2 · Vị trí BME680 trong CAD',
+    plainDescription: 'Trên bản vẽ #5483, IC2 (BME680) trùng vị trí với U4 (BME280). Đây không phải hai cảm biến lắp cạnh nhau.',
+    technicalRole: 'Chưa xác nhận BME680 được lắp trên board tham chiếu.',
+    connection: 'Các pad và đường nối trong CAD không chứng minh có cảm biến hoạt động.',
+    roleEvidence: 'source-backed',
+  }
   if ((reference === 'U$7' && footprint === 'PCBFEAT-REV-040') || (['U$54', 'U$9'].includes(reference) && footprint === 'ADAFRUIT_3.5MM')) return {
     name: `${reference === 'U$7' ? 'Dấu in revision PCB' : 'Logo Adafruit'} · ${reference} · silkscreen`,
     plainDescription: `${identity}; package nguồn chỉ có hình in layer21, không có pad SMD, lỗ hàn hoặc lỗ cơ khí. Mặt hiển thị theo element CAD.`,
@@ -90,7 +103,7 @@ export const adafruitFeatherEsp32S3TftBoardModel: BoardModelManifest = {
       { path: inventory.sourceFile, sha256: inventory.sourceSha256, license: 'MIT · Adafruit CAD Parts repository; see bundled license', role: 'Official Adafruit PID #5483 STEP model' },
       { path: inventory.boardCadFile, sha256: primitiveMapping.cadSource.rawSha256, license: 'CC BY-SA 3.0 · preserve the complete upstream README and attribution', role: 'Official Feather ESP32-S3 TFT Eagle placement · raw vendored CRLF bytes' },
       { path: inventory.boardCadFile, sha256: inventory.boardCadSha256, role: 'Eagle source normalized from CRLF to LF; this differs from the raw-byte checksum above' },
-      { url: 'https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/pinouts', role: 'Manufacturer header labels, analog/digital functions, TFT and I²C notes' },
+      { url: 'https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/pinouts', role: 'Manufacturer header labels, analog/digital functions, TFT and I²C notes; BME280 footprint only on the standard product, not a lot-specific BOM' },
       { url: 'https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/adafruit_feather_esp32s3_tft/pins_arduino.h', role: 'Official Arduino ESP32 core variant GPIO aliases for PID #5483 TFT' },
     ],
     unverifiedReferences: [...inventory.nodes.filter((node) => !node.designator).map((node) => node.nodeName), ...footprintOnlyFeatures.filter(feature => !getBoardPrimitivePart(id, feature.designator!)).map((feature) => feature.designator!)],

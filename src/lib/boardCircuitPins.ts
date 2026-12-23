@@ -13,6 +13,7 @@ import { XIAO_C3, isR5Mapping, mappingIssue, r5Mapping, xiaoC3Correction, type X
 import {XIAO_S3,isR13Mapping,s3MappingIssue,r13Mapping,xiaoS3Correction} from './xiaoS3PinRevision'
 import { normalizeCatalogText } from './catalogSearch'
 import { mandatoryOpenPinReason } from './mandatoryOpenContactsR29'
+import { boardC49SeatOf, c49Position } from './c49BoardMount'
 
 export function createCircuitPinSearch(query: string) {
   // Catalog normalization removes punctuation, including the polarity in D+ and D−.
@@ -164,7 +165,7 @@ export function boardProfilePinsMm(profile: BoardCircuitProfile): Record<string,
 }
 
 /** Only source-identical coordinates create aliases; unmatched roles remain unresolved. */
-export function withBoardPinProfile(doc: CircuitDocV2, boardId: string, anchors: Record<string, readonly number[]>, explicitMapping?: BoardContactScope): CircuitDocV2 {
+export function withBoardPinProfile(doc: CircuitDocV2, boardId: string, anchors: Record<string, readonly number[]>, explicitMapping?: BoardContactScope, options?: { refreshSeatedAliases: true }): CircuitDocV2 {
   // This historical workspace ID uses a different educational-reconstruction asset.
   if (boardId === 'stm32-nucleo-f401re') return doc
   const existing = doc.parts.find(part => part.type === 'board')?.boardProfile
@@ -174,7 +175,11 @@ export function withBoardPinProfile(doc: CircuitDocV2, boardId: string, anchors:
   if(j5ScopeIssue(boardId,mapping))return doc
   const board = getBenchBoardProfile(boardId, mapping)
   if (!board) return doc
-  const retainedAliases = mapping?.adafruitTestPadRevision && existing?.boardId === board.id ? existing.aliases : undefined
+  // Contact-scope upgrades preserve saved aliases. A confirmed, validated seat
+  // can bind the roles of its already-approved LED circuit to physical pads.
+  const seat = options?.refreshSeatedAliases && boardC49SeatOf(doc.parts.find(part => part.type === 'board'), doc.breadboards[0]?.spec)
+  const refreshSeatedAliases = seat && c49Position(seat).boardId === boardId
+  const retainedAliases = mapping?.adafruitTestPadRevision && existing?.boardId === board.id && !refreshSeatedAliases ? existing.aliases : undefined
   const aliases = retainedAliases ?? Object.fromEntries(legacyPins.flatMap(role => {
     const anchor = anchors[role.id]
     const pin = anchor && board.pins.find(pin => !/^aux-r3[89]-/.test(pin.id) && canWireBoardPin(pin) && pin.anchorMm.every((x, i) => Math.abs(x - anchor[i]) < 1e-6))
@@ -199,6 +204,20 @@ export function withBoardPinProfile(doc: CircuitDocV2, boardId: string, anchors:
   const unresolvedOpen = doc.openPins?.some(end => doc.parts.some(part=>part.id===end.partId&&part.type==='board') && legacyPins.some(pin=>pin.id===end.pinId) && !Object.hasOwn(aliases,end.pinId))
   if (unresolved || unresolvedOpen) return doc
   return { ...doc, parts: doc.parts.map(part => part.type === 'board' ? { ...part, boardProfile: profile } : part) }
+}
+
+/** Old R39 seating could save an empty role map. Keep it readable for explicit
+ * repair without activating any source or changing its physical contacts. */
+export function c49RoleBindingIssue(doc: CircuitDocV2, boardId: string): string | undefined {
+  const boards = doc.parts.filter(part => part.type === 'board')
+  if (boards.length !== 1) return undefined
+  const board = boards[0], profile = board.boardProfile
+  if (!profile?.adafruitTestPadRevision || profile.boardId !== boardId || boardProfileIssue(profile)) return undefined
+  const seat = boardC49SeatOf(board, doc.breadboards[0]?.spec)
+  const circuit = approvedMounts.profiles.find(item => item.workspaceBoardId === boardId)?.acceptanceCircuit
+  if (!seat || c49Position(seat).boardId !== boardId || !circuit) return undefined
+  if (profile.aliases.gnd !== circuit.groundPinId || profile.aliases.ledOut !== circuit.outputPinId)
+    return 'Board đang cắm thiếu liên kết LED/GND của mạch mẫu. Mở Thêm linh kiện, chọn Dời rồi xác nhận lại vị trí cắm. Bản nháp hiện tại được giữ nguyên.'
 }
 
 /** Join aliases and exact source net names only, never equal labels or estimated functions. */

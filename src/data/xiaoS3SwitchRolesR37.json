@@ -1,0 +1,28 @@
+{
+  "approvalSha256": "34b9e985a99e63b62e15d616c1c7e369da280e96d49d5834d7d8da0dbfc39067",
+  "boardId": "seeed-xiao-esp32-s3",
+  "assetPath": "/models/seeed-xiao-esp32-s3.glb",
+  "assetSha256": "866adb2f4068574976bd1b5f7763a07e1d800bbc2e489a3efdfe473dbf5424d2",
+  "entries": [
+    {
+      "featureId": "source-switch-step-149",
+      "nodeName": "source-switch-step-149",
+      "occurrence": 149,
+      "eagleReference": "K1",
+      "markOnSourceArt": "R",
+      "label": "Nút RESET · SKTAAAE010",
+      "role": "Nút R đặt lại board. Hồ sơ Eagle v1.1 ghi K1 nối EN xuống GND khi nhấn.",
+      "matchDistanceMm": 0.12071470266435011
+    },
+    {
+      "featureId": "source-switch-step-150",
+      "nodeName": "source-switch-step-150",
+      "occurrence": 150,
+      "eagleReference": "K2",
+      "markOnSourceArt": "B",
+      "label": "Nút BOOT · SKTAAAE010",
+      "role": "Nút B chọn chế độ nạp khi giữ trong lúc khởi động hoặc reset. Hồ sơ Eagle v1.1 ghi K2 nối GPIO0 xuống GND khi nhấn.",
+      "matchDistanceMm": 0.10180645751083087
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-.capstone-page{width:min(100%,1200px);margin-inline:auto;padding-block:1.5rem 4rem;color:var(--mm-ink)}
-.capstone-header{padding-block:1rem 1.25rem;max-width:75ch}
-.capstone-header h1{font-family:var(--mm-font-display);font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 .6rem}
+.capstone-page{width:min(100%,1200px);margin-inline:auto;padding-block:.8rem 4rem;color:var(--mm-ink)}
+.capstone-header{padding-block:.65rem .7rem;max-width:75ch}
+.capstone-header h1{font-family:var(--mm-font-display);font-size:clamp(1.8rem,4vw,2.45rem);line-height:1.1;margin:0 0 .4rem}
 .capstone-header p{margin:.6rem 0}
 .capstone-source{border-inline-start:3px solid var(--mm-signal);padding-inline-start:.75rem;color:var(--mm-muted);font-size:.9rem}
 .capstone-card{min-width:0;border:1px solid var(--mm-line);border-radius:var(--mm-radius-md);background:var(--mm-surface);padding:clamp(.85rem,2vw,1.3rem)}
@@ -18,9 +18,12 @@
 .capstone-toggles label{display:flex;align-items:center;gap:.45rem;min-height:34px}
 .capstone-toggles input{width:1.15rem;height:1.15rem;flex:0 0 auto}
 .capstone-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:1rem;margin-block:1rem}
-.capstone-lab form{display:grid;gap:.65rem;align-items:end}
+.capstone-run-controls{grid-column:1/-1;min-width:0;border-block-start:1px solid var(--mm-line);padding-block-start:.55rem}
+.capstone-run-controls h3{font-size:1rem;margin:0 0 .25rem}
+.capstone-run-controls form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:end;max-width:38rem}
+@media(max-width:520px){.capstone-run-controls form{grid-template-columns:minmax(0,1fr)}}
 .capstone-page .capstone-primary{background:#176a69;color:#fff;border-color:#176a69;font-weight:700}
-.capstone-result{border-inline-start:3px solid var(--mm-signal);padding:.65rem .85rem;margin-block:1rem;background:var(--mm-signal-soft);font-variant-numeric:tabular-nums}
+.capstone-result{border-inline-start:3px solid var(--mm-signal);padding:.45rem .7rem;margin-block:.65rem 0;background:var(--mm-signal-soft);font-variant-numeric:tabular-nums}
 .capstone-result strong{font-size:1.15rem}
 .capstone-result p{margin:.3rem 0;font-size:.9rem}
 .capstone-checklist{padding:0;list-style:none;margin:0;display:grid;gap:.65rem}
@@ -52,7 +55,8 @@
 .capstone-library-entry h3{margin:0;font-size:1.1rem}
 .capstone-library-entry p{margin:.4rem 0 .65rem}
 .capstone-variation{border-top:1px solid var(--mm-line);margin-top:1rem;padding-top:.6rem}
-.capstone-journey { margin-bottom:.75rem; }
+.capstone-journey { margin-block:.6rem .75rem;padding-block:.55rem; }
+.capstone-journey summary span { display:inline-block;margin-inline-start:.6rem;color:var(--mm-muted);font-size:.86rem; }
 .capstone-journey ol { display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;padding-inline-start:1.3rem;margin:.5rem 0; }
 .capstone-journey li { flex:1 1 170px; }
 .capstone-journey a { display:inline-flex;align-items:center;min-height:36px; }

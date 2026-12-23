@@ -21,6 +21,27 @@ const inspectedGeometry = bytes => classify(parse(bytes.buffer.slice(bytes.byteO
 const partitionedSource = new Map(['arduinoSourceInspectionR23', 'adafruitSourceInspectionR24', 'nanoEverySourceInspectionR25', 'xiaoS3SourceInspectionR27']
   .flatMap(file => JSON.parse(readFileSync(`src/data/${file}.json`))).map(source => [source.boardId, source]))
 const nanoEveryR32 = JSON.parse(readFileSync('src/data/nanoEverySot363ReferenceR32.json'))
+const nanoEveryR31 = JSON.parse(readFileSync('src/data/nanoEveryReferenceR31.json'))
+
+test('Blue Pill boot and SWD descriptions separate MCU facts from unbound connector pads',async()=>{
+  const model=await load('stm32-blue-pill-f103')
+  const boot=model.features.find(feature=>feature.id==='component-j4'),swd=model.features.find(feature=>feature.id==='component-j5')
+  assert.ok(boot&&swd)
+  assert.match(boot.technicalRole,/BOOT0\s*=\s*1.*BOOT1\s*=\s*0/)
+  assert.match(boot.technicalRole,/USART1/)
+  assert.match(boot.technicalRole,/chưa xác minh.*J4/i)
+  assert.match(swd.technicalRole,/SWDIO.*PA13/)
+  assert.match(swd.technicalRole,/SWCLK.*PA14/)
+  assert.match(swd.technicalRole,/chưa.*(gán|xác minh)/i)
+  for(const feature of [boot,swd]){assert.equal(feature.roleEvidence,'unverified');assert.equal(feature.placementEvidence,'principle')}
+  const urls=model.audit.sourceRefs.map(ref=>ref.url)
+  assert.ok(urls.includes('https://www.st.com/resource/en/datasheet/stm32f103c8.pdf'))
+  assert.ok(urls.includes('https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf'))
+  const pinModule=await server.ssrLoadModule('/src/lib/boardCircuitPins.ts')
+  const unresolved=pinModule.getBenchBoardProfile('stm32-blue-pill-f103').pins.filter(pin=>/^aux-j[45]-/.test(pin.id))
+  assert.equal(unresolved.length,10)
+  for(const pin of unresolved){assert.equal(pinModule.canWireBoardPin(pin),false);assert.equal(pin.inspectionOnly,true);assert.equal(pin.role,'unresolved')}
+})
 
 test('source identities explain passive and crystal types without claiming their circuit role',async()=>{
   for(const id of ['adafruit-qtpy-esp32-c3-5405','adafruit-feather-esp32-s3-5323','adafruit-feather-esp32-s3-tft-5483']){
@@ -147,10 +168,10 @@ test('all 28 inspection maps match source geometry plus approved overlays and ke
           assert.ok(child,'exact approved group/child ownership '+node)
           assert.equal(inspect.boardFeatureAtNode(model,node)?.id,child.featureId)
         }else if(source?.groupId === hotspot.featureId) {
-          // The group still includes the three bodies provided by the approved
-          // R32 overlay. The original R25 list cannot name their new meshes.
+          // R31/R32 approved display-only bodies retain the original source
+          // aggregate while their surfaces resolve individual feature IDs.
           const overlayChild = board.id === nanoEveryR32.boardId
-            ? nanoEveryR32.parts.find(part => part.meshName === node) : undefined
+            ? [...nanoEveryR32.parts, ...nanoEveryR31.parts].find(part => part.meshName === node) : undefined
           const child = overlayChild ?? source.items.find(item=>item.nodeName===node)
           assert.ok(child, board.id + ':' + node)
           assert.equal(inspect.boardFeatureAtNode(model,node)?.id,child.featureId)
@@ -159,8 +180,10 @@ test('all 28 inspection maps match source geometry plus approved overlays and ke
     }
     if (board.id === nanoEveryR32.boardId) {
       assert.equal(nanoEveryR32.approvalSha256, '82eb7c78fe12178da57243853b63632f5e2bc8d03b1f591ef059dece9d0f85ee')
+      assert.equal(nanoEveryR31.approvalSha256, '61a18e93d93aa8eb4a695d9a3179b4b34bbd242e1ca11df080c97c7c95836f25')
       const group = model.scenes.find(scene => scene.id === 'pcb').hotspots.find(hotspot => hotspot.featureId === source.groupId)
       for (const part of nanoEveryR32.parts) assert.ok(group.nodeNames.includes(part.meshName), part.meshName)
+      for (const part of nanoEveryR31.parts) assert.ok(group.nodeNames.includes(part.meshName), part.meshName)
       for (const removed of nanoEveryR32.removals) assert.ok(!group.nodeNames.includes(removed.nodeName), removed.nodeName)
     }
     assert.equal(inspect.boardFeatureAtNode(model, 'not-an-existing-node'), undefined)

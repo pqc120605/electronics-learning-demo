@@ -3,6 +3,8 @@ export type CapabilityId =
   | 'concept-illustration'
   | 'electrical-simulation'
   | 'firmware-execution'
+  | 'component-scenario'
+  | 'interface-demo'
   | 'cad-reference'
   | 'model-not-available'
   | 'present-in-sample'
@@ -30,6 +32,16 @@ export const capabilityRegistry: Record<CapabilityId, CapabilityDefinition> = {
   'electrical-simulation': {
     label: 'Mô phỏng điện',
     description: 'Có SPICE analog với netlist và mạch subset đã hỗ trợ; không chạy firmware MCU hoặc tự mô phỏng mọi board/linh kiện.',
+    state: 'limited',
+  },
+  'component-scenario': {
+    label: 'Mô phỏng trong mạch mẫu',
+    description: 'Có thể chạy mạch dựng sẵn trong phạm vi từng bài. Không suy ra đặc tính đầy đủ của IC hoặc khả năng chạy firmware.',
+    state: 'limited',
+  },
+  'interface-demo': {
+    label: 'Thử giao tiếp trong hồ sơ',
+    description: 'Có bài thử giao tiếp theo tình huống tại hồ sơ, không có nghĩa mọi cách nối hoặc firmware đều chạy trên bàn.',
     state: 'limited',
   },
   'firmware-execution': {

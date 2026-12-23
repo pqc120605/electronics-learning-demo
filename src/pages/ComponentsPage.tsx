@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { motionModels } from '../data/motionSignalModels'
+import { catalogEvidence, conceptParts } from '../lib/catalogEvidence'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CatalogBreadboardExplorer } from '../components/CatalogBreadboardExplorer'
 import { CatalogPartExplorer } from '../components/CatalogPartExplorer'
@@ -10,6 +12,7 @@ import { componentSourceLevels, getComponentReferences, getComponentSourceLevel 
 import { CapabilityBadge, CapabilityLegend } from '../components/CapabilityBadge'
 import { getCatalogModel, getLessonsUsingComponent } from '../lib/componentCatalog'
 import { useProductRoute } from '../lib/useProductRoute'
+import type { CapabilityId } from '../data/capabilityRegistry'
 import { matchesCatalogSearch } from '../lib/catalogSearch'
 import { getFreestylePartId } from '../lib/catalogPracticeLinks'
 import { freestyleSamples } from '../lib/freestyle/freestyleSampleLibrary'
@@ -19,6 +22,8 @@ import { GuideContextBridge } from '../components/guide/GuideContext'
 import { catalogGroups, groupLabel, partsGallery } from '../data/partsGallery'
 import './BoardCatalogPage.css'
 import './ComponentsPage.css'
+
+const MotionSignalLab = lazy(() => import('../components/MotionSignalLab'))
 
 type Part = (typeof partsGallery)[number]
 
@@ -31,15 +36,25 @@ function PartThumbnail({ item }: { item: Part }) {
 function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
   const productRoute = useProductRoute()
   const current = item.part
+  const evidence = catalogEvidence(item)
+  const linkedModels = evidence.related
   const { variant, breadboard } = item
   const model = getCatalogModel(current.id)
-  const capabilityId = model?.simulation === 'supported' ? 'present-in-sample'
-    : model || item.board ? 'visual-reference' : 'catalog-only'
   const freestylePartId = getFreestylePartId(current.id)
   const practiceSamples = freestyleSamples.filter(sample => sample.parts.some(id => id === current.id))
   const analogPractices = spicePractices.filter(practice => practice.parts.includes(current.id))
   const digitalPractices = digitalLabLessons.filter(lesson => lesson.parts.some(id => id === current.id))
   const lessons = getLessonsUsingComponent(current.id)
+  const capabilityId: CapabilityId = item.hasUnoFirmware ? 'firmware-execution'
+    : analogPractices.length ? 'electrical-simulation'
+    : variant?.revision === 'R5' ? 'component-scenario'
+    : variant?.revision === 'R2B' ? 'interface-demo'
+    : (digitalPractices.length || breadboard || variant?.simulation === 'digital' || model?.simulation === 'supported') ? 'present-in-sample'
+    : linkedModels.length ? 'concept-illustration'
+    : model || item.board ? 'visual-reference' : 'catalog-only'
+  const symbolText = evidence.symbol === 'unsupported' ? 'Bàn Schematic dùng khối tên/chân thay ký hiệu riêng.'
+    : evidence.symbol === 'kit-module' ? 'Bàn Schematic dùng khối với các chân có tên.'
+    : 'Bàn Schematic có ký hiệu riêng.'
   const source = componentSourceLevels[getComponentSourceLevel(current.id)]
   const references = getComponentReferences(current.id)
   const referencePhotos = references.flatMap((reference) => reference.photos ?? [])
@@ -61,7 +76,7 @@ function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
     <article className="component-catalog-detail parts-detail">
       <p className="eyebrow">{groupLabel(item.group)}</p>
       <h1 ref={detailHeadingRef} tabIndex={-1}>{current.name}</h1>
-      <CapabilityBadge id={analogPractices.length ? 'electrical-simulation' : digitalPractices.length || breadboard || variant?.simulation === 'digital' ? 'present-in-sample' : capabilityId} />
+      <CapabilityBadge id={capabilityId} />
       <p className="component-summary">{current.summary}</p>
       {(breadboard || freestylePartId) && <Link className="component-freestyle-link"
         to={productRoute('/build/freestyle?' + new URLSearchParams(breadboard ? {breadboard:breadboard.catalogId,resume:'1'} : {part:freestylePartId!}))}>
@@ -83,11 +98,20 @@ function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
             <div><dt>{item.isNewReference ? 'Điều kiện sử dụng' : 'Ứng dụng'}</dt><dd>{current.use}</dd></div>
             {!item.isNewReference && <div className="component-safety"><dt>Lưu ý</dt><dd>{current.caution}</dd></div>}
           </dl>
-          {model && <div className="component-capability">
-            <strong>Trong bàn lắp mạch</strong>
+          <section className="component-lessons" aria-label="Phạm vi mô hình">
+            <h2>Phạm vi mô hình</h2>
+            <dl>
+              <div><dt>Hình học</dt><dd>{evidence.geometry}. Không dùng để chế tạo.</dd></div>
+              <div><dt>Khả năng</dt><dd>{evidence.use}{item.hasUnoFirmware && ' Bài Uno R3 riêng chạy firmware mẫu; không áp dụng cho mọi board.'}</dd></div>
+              {evidence.placement && <div><dt>Chân và ký hiệu</dt><dd>{evidence.anchorCount}/{evidence.pinCount} chân có tọa độ trên hình 3D. {symbolText}</dd></div>}
+              <div><dt>Nguồn</dt><dd>{evidence.source}. Chưa xác nhận trên phần cứng của bạn.</dd></div>
+            </dl>
+          </section>
+          {model && <details className="component-capability">
+            <summary>Chi tiết lắp và tên chân</summary>
             <p>{model.explanation}</p>
             <p>Chân mô hình: {model.pins.map(({ label, id }) => label + ' (' + id + ')').join(' · ')}</p>
-          </div>}
+          </details>}
           {lessons.length > 0 && <section className="component-lessons" aria-labelledby="component-lessons-title">
             <h2 id="component-lessons-title">Dùng trong bài</h2>
             <ul>{lessons.map((lesson) => <li key={lesson.id}><Link to={productRoute(lesson.route)}>{lesson.title}</Link></li>)}</ul>
@@ -107,6 +131,12 @@ function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
                 </li>)}
               </ul>
             </section>}
+          {linkedModels.length > 0 && <section className="component-lessons" aria-labelledby="component-model-lab-title">
+            <h2 id="component-model-lab-title">Mô hình &amp; tín hiệu</h2>
+            <ul>{linkedModels.map(m => <li key={m.id}>
+              <Link to={productRoute('/components?lab=motion&model=' + m.id)}>{m.title}</Link>
+            </li>)}</ul>
+          </section>}
           <section className="component-references" aria-labelledby="component-references-title">
             <h2 id="component-references-title">Tài liệu tham khảo</h2>
             <p><strong>{source.label}.</strong> {source.note}</p>
@@ -134,6 +164,7 @@ export function ComponentsPage() {
   const group = catalogGroups.find((category) => category === searchParams.get('group')) ?? ''
   const source = searchParams.get('source') ?? ''
   const practice = searchParams.get('practice') === '1'
+  const experiments = searchParams.get('experiment') === '1'
   const componentId = searchParams.get('component')
   const detail = partsGallery.find(({ part }) => part.id === componentId)
   const filters = new URLSearchParams(searchParams)
@@ -149,13 +180,21 @@ export function ComponentsPage() {
     (!group || group === category)
     && (source === 'product' ? productSource : source === 'general' ? !productSource : true)
     && (!practice || hasPractice)
+    && (!experiments || motionModels.some(m => conceptParts(m).includes(part.id)))
     && matchesCatalogSearch([part.id, part.name, variant?.mpn, part.summary, part.use, ...part.tags].join(' '), query),
   )
 
+  if (searchParams.get('lab') === 'motion' && !componentId) {
+    return <Suspense fallback={<p role="status">Đang mở mô hình và tín hiệu…</p>}><MotionSignalLab /></Suspense>
+  }
   if (detail) return <div className="catalog-page parts-library"><PartDetail item={detail} backHref={galleryHref} /></div>
   return <div className="catalog-page parts-library">
     <header className="parts-header">
-      <div><h1>Kho linh kiện</h1><p>Tra mã linh kiện, mở tài liệu hãng và tìm bài thực hành liên quan.</p></div>
+      <div>
+        <h1>Kho linh kiện</h1>
+        <p>Tra mã linh kiện, mở tài liệu hãng và tìm bài thực hành liên quan.</p>
+        <Link className="component-freestyle-link" to={productRoute('/components?lab=motion')}>Mô hình &amp; tín hiệu · {motionModels.length} thí nghiệm ↗</Link>
+      </div>
       <Link className="button-primary" to={productRoute('/build')}>Mở bàn lắp mạch <span aria-hidden="true">↗</span></Link>
     </header>
     <section className="parts-controls" aria-label="Tìm và lọc linh kiện">
@@ -178,11 +217,15 @@ export function ComponentsPage() {
       </label>
       <div className="parts-results">
         <output aria-live="polite">{results.length === partsGallery.length ? partsGallery.length : results.length + ' / ' + partsGallery.length} linh kiện</output>
-        {(query || group || source || practice) && <button type="button" onClick={() => setSearchParams({}, { replace: true })}>Xóa bộ lọc</button>}
+        {(query || group || source || practice || experiments) && <button type="button" onClick={() => setSearchParams({}, { replace: true })}>Xóa bộ lọc</button>}
       </div>
       <label className="parts-practice-filter">
         <input type="checkbox" checked={practice} onChange={(event) => update('practice', event.target.checked ? '1' : '')} />
         Có bài thực hành
+      </label>
+      <label className="parts-practice-filter">
+        <input type="checkbox" checked={experiments} onChange={(event) => update('experiment', event.target.checked ? '1' : '')} />
+        Có thí nghiệm liên quan
       </label>
     </section>
     {componentId && <p className="board-reference-warning" role="status">Không tìm thấy linh kiện trong liên kết.</p>}
@@ -206,7 +249,9 @@ export function ComponentsPage() {
                 <div className="parts-thumbnail" aria-hidden="true"><PartThumbnail item={item} /></div>
                 <div className="parts-card-body">
                   <strong>{item.part.name}</strong>
-                  <span className="parts-card-status" data-active={item.canBuild || item.hasPractice}>{availability}</span>
+                  <span className="parts-card-status" data-active={item.canBuild || item.hasPractice}>{availability}
+              {item.canBuild && item.hasPractice && <small> · {item.hasUnoFirmware ? 'Firmware mẫu' : 'Có bài thực hành'}</small>}
+            </span>
                 </div>
               </Link>
             </li>

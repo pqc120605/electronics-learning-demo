@@ -1,0 +1,46 @@
+{
+  "approvalSha256": "5cd4876f938197a8ed8efa37b6bf5fb93d8f0dfa7cba669a883e99b7818aa98c",
+  "targets": [
+    {
+      "boardId": "arduino-uno-r4-minima",
+      "sku": "ABX00080",
+      "assetUrl": "/models/arduino-inspection-r23/arduino-uno-r4-minima.glb?v=65d39aa9096e",
+      "assetVersion": "65d39aa9096e",
+      "revision": "ABX00080-cad-files/Additional files/PCB(ABX00080).step",
+      "featureIds": [
+        "cad-source-pcb-r1",
+        "cad-source-pcb-c1",
+        "cad-source-pcb-c3",
+        "cad-source-pcb-c22",
+        "cad-source-pcb-c2",
+        "cad-source-pcb-c23",
+        "cad-source-pcb-y1",
+        "cad-source-pcb-r2",
+        "cad-source-pcb-r12",
+        "cad-source-pcb-r19"
+      ]
+    },
+    {
+      "boardId": "arduino-uno-r4-wifi",
+      "sku": "ABX00087",
+      "assetUrl": "/models/arduino-inspection-r23/arduino-uno-r4-wifi.glb?v=389bef9c4184",
+      "assetVersion": "389bef9c4184",
+      "revision": "ABX00087-cad-files/Additional files/PCB(ABX00087).step",
+      "featureIds": [
+        "cad-source-pcb-r5",
+        "cad-source-pcb-c1",
+        "cad-source-pcb-r4",
+        "cad-source-pcb-r55",
+        "cad-source-pcb-c22",
+        "cad-source-pcb-r56",
+        "cad-source-pcb-r8",
+        "cad-source-pcb-r21",
+        "cad-source-pcb-r37",
+        "cad-source-pcb-r41",
+        "cad-source-pcb-c23",
+        "cad-source-pcb-r53",
+        "cad-source-pcb-r54"
+      ]
+    }
+  ]
+}

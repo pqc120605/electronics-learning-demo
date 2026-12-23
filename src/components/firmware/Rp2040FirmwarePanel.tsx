@@ -71,16 +71,15 @@ export function Rp2040FirmwarePanel() {
   const channels = frame ? Object.entries(frame.channels).filter(([, events]) => events.length > 0).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })) : []
 
   return <section className="firmware-tool-panel rp2040-panel" aria-labelledby="rp2040-panel-title">
-    <p className="eyebrow">THỬ NGHIỆM FIRMWARE · RP2040JS</p>
     <h2 id="rp2040-panel-title">Raspberry Pi Pico · RP2040</h2>
-    <p>CPU Cortex-M0+ của RP2040 được giả lập bằng rp2040js trong Web Worker, tối đa 1 giây mô phỏng ở 125 MHz. Quan sát GPIO 0–29 và UART0.</p>
+    <p>rp2040js · GPIO và UART0 · tối đa 1 giây mô phỏng</p>
     <div className="rp2040-actions">
       <label className="rp2040-file"><span>Chọn tệp .uf2</span><input type="file" accept=".uf2,application/octet-stream" onChange={readUf2} disabled={running} /></label>
       <button type="button" onClick={() => reset(buildPicoBlinkDemoImage(), 'pico-blink-gp25 (Mạch Mở lắp ráp)')} disabled={running}>Nạp firmware Pico mẫu · nháy GP25</button>
       <button type="button" className="rp2040-run" onClick={running ? stop : run} disabled={!image && !running}>{running ? 'Dừng' : 'Chạy trên RP2040'}</button>
     </div>
     {source && <p className="rp2040-source">Firmware: <strong>{source}</strong></p>}
-    <p className="rp2040-note">Firmware dùng Pico SDK/Arduino-Pico gọi hàm trong bootrom RP2040. Bản này chưa nạp bootrom nên các UF2 đó có thể dừng sớm; firmware mẫu tự lắp ráp không cần bootrom.</p>
+    <p className="rp2040-note">Bản này chưa nạp bootrom RP2040; một số UF2 có thể dừng sớm.</p>
     {error && <p className="simulation-instrument-error" role="alert">{error}</p>}
     {frame && <>
       <div className="simulation-avr-state" role="status"><strong>GP25 (LED trên board) · {frame.led25 === 'on' ? 'HIGH · LED bật' : frame.led25 === 'off' ? 'LOW · LED tắt' : 'INPUT · chưa cấu hình output'}</strong><span>{frame.simulatedMilliseconds.toFixed(2)} ms mô phỏng · {frame.cycles.toLocaleString('vi-VN')} chu kỳ</span></div>
@@ -89,6 +88,10 @@ export function Rp2040FirmwarePanel() {
         : <p className="rp2040-note">Chưa có GPIO nào đổi mức trong khoảng chạy này.</p>}
       <div className="firmware-serial"><strong>UART0</strong><pre aria-label="Dữ liệu UART0 do rp2040js phát ra">{frame.serialText || 'Chưa có dữ liệu UART trong khoảng chạy này.'}</pre></div>
     </>}
-    <p className="firmware-tool-disclaimer">Đây là giả lập CPU và ngoại vi số, không phải phép đo trên board thật và không mô phỏng điện áp/dòng.</p>
+    <details className="tw-note rp2040-scope">
+      <summary>Phạm vi RP2040</summary>
+      <p>Giả lập Cortex-M0+ ở 125 MHz bằng Web Worker, quan sát GPIO 0–29 và UART0. Không đo board thật, điện áp hay dòng.</p>
+      <p>Pico SDK/Arduino-Pico có thể gọi bootrom. Firmware mẫu không yêu cầu bootrom nên có thể dùng để kiểm tra GP25.</p>
+    </details>
   </section>
 }

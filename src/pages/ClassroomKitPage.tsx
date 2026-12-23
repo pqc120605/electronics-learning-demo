@@ -1,3 +1,4 @@
+import { LabJump } from '../components/LabNavigator'
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { boards } from '../data/boards'
@@ -310,14 +311,12 @@ export function ClassroomKitPage() {
           {selfHostedOAuthEnabled && <ClassroomOnlinePanel bundle={bundle} />}
           <p className="classroom-kit-intro">Chọn board, bài học và số trạm để tính danh sách dụng cụ dùng lại qua các buổi. Lưu trên thiết bị hoặc xuất gói để chia sẻ thủ công.</p>
         </div>
-        <div className="classroom-kit-actions">
-          <button type="button" className="secondary" onClick={() => { if (validateStationInput()) window.print() }}>In phiếu chuẩn bị</button>
-          <button type="button" onClick={exportBundle}>Tải gói JSON</button>
-          <button type="button" className="secondary" onClick={exportSharePack}>Tải gói chia sẻ</button>
-          <button type="button" className="secondary" onClick={exportCsv}>Tải danh sách CSV</button>
-          <button type="button" className="secondary" onClick={() => fileInput.current?.click()}>Nhập gói</button>
-          <input ref={fileInput} className="classroom-kit-file" type="file" accept=".json,.csv,application/json,text/csv" onChange={importBundle} aria-label="Chọn tệp gói kit JSON hoặc CSV để nhập" />
-        </div>
+        <p className="lab-kit-count" aria-live="polite"><strong>{bundle.stationCount} trạm</strong> · {bundle.lessonIds.length} bài · {inventory.length} loại dụng cụ</p>
+        <LabJump title="Chuẩn bị lớp" items={[
+          ['classroom-kit-setup-title','Thiết lập'], ['classroom-kit-lessons-title','Chọn bài'],
+          ['classroom-kit-inventory-title','Dụng cụ'], ['classroom-kit-safety-title','An toàn'],
+          ['lab-kit-file','In, nhập và xuất'], ['kit-preset-title','Phiên bản'],
+        ]} />
       </header>
 
       <p className="classroom-kit-status" role="status" aria-live="polite">{message || (storageRecovery ? 'Kế hoạch đang mở chưa được lưu; gói cũ được giữ nguyên.' : 'Kế hoạch kit được lưu trong trình duyệt này. Mục lớp học trực tuyến tùy chọn cần đăng nhập.')}</p>
@@ -345,47 +344,6 @@ export function ClassroomKitPage() {
           </div>
         </div>
       </section>}
-
-      <section className="classroom-kit-card classroom-kit-preset" aria-labelledby="kit-preset-title">
-        <h2 id="kit-preset-title">Revision điện trở bài học</h2>
-        <p>{bundle.schemaVersion === 3 ? bundle.presetRevision : 'Legacy v1/v2 · giữ nguyên trị số chưa rõ và các override cũ'}</p>
-        {bundle.schemaVersion === 3 && <p className="classroom-kit-hash">SHA-256: {bundle.configurationSHA256}<br />Kế hoạch: {bundle.planId} · revision {bundle.planRevision}</p>}
-        <p>{LESSON_PRESET_LIMITS}</p>
-        <p>Lưu trong trình duyệt chịu giới hạn dung lượng và chính sách xóa dữ liệu; chưa phải lưu trữ đám mây bền vững. Hãy xuất tệp để giữ bản sao.</p>
-        {bundle.schemaVersion !== 3 && <div className="classroom-kit-actions"><button type="button" onClick={() => { setUpgradePreview(previewClassroomKitUpgrade(bundle)); setUpgradeChoice('') }}>Xem trước bản cập nhật</button></div>}
-        {upgradePreview && <section className="classroom-kit-upgrade" role="group" aria-labelledby="kit-upgrade-title">
-          <h3 id="kit-upgrade-title">Tạo bản sao theo {LESSON_PRESET_REVISION}</h3>
-          <p>Bản gốc và các override vẫn được giữ riêng. Bảng so sánh hiển thị số lượng tổng trước khi gán override.</p>
-          <div className="classroom-kit-table-wrap"><table>
-            <caption>So sánh trị số và số lượng trước / sau</caption>
-            <thead><tr><th>Linh kiện / trị số</th><th>Trước</th><th>Sau</th></tr></thead>
-            <tbody>{[...new Set([...upgradePreview.before, ...upgradePreview.after].map(row => row.componentId))].map(id => {
-              const before = upgradePreview.before.find(row => row.componentId === id)
-              const after = upgradePreview.after.find(row => row.componentId === id)
-              return <tr key={id}><th>{after?.label ?? before?.label}<small>{id}</small></th><td>{before?.quantity ?? 0}</td><td>{after?.quantity ?? 0}</td></tr>
-            })}</tbody>
-          </table></div>
-          {upgradePreview.requiresOverrideChoice && <label className="classroom-kit-field">Override họ điện trở cũ: {upgradePreview.legacyQuantity} · cần quyết định rõ
-            <select aria-label="Xử lý override điện trở cũ" value={upgradeChoice} onChange={event => setUpgradeChoice(event.target.value)}>
-              <option value="">Chọn cách xử lý override chưa ánh xạ</option>
-              <option value="leave-old">Để override ở bản gốc; bản sao dùng mặc định</option>
-              {upgradePreview.after.filter(row => row.bomKey).map(row => <option key={row.bomKey} value={row.bomKey}>Gán riêng cho {row.label}{bundle.variantOverrides?.[row.bomKey!] ? ` (thay override ${bundle.variantOverrides[row.bomKey!].quantity} trong bản sao)` : ''}</option>)}
-            </select>
-          </label>}
-          <div className="classroom-kit-actions">
-            <button type="button" disabled={Boolean(storageConflict) || (upgradePreview.requiresOverrideChoice && !upgradeChoice)} onClick={adoptUpdatedCopy}>Tạo và dùng bản cập nhật</button>
-            <button type="button" className="secondary" onClick={() => { setUpgradePreview(null); setMessage('Đã hủy cập nhật; kế hoạch và bản gốc giữ nguyên.') }}>Hủy cập nhật</button>
-          </div>
-        </section>}
-        {originals.length > 0 && <details><summary>Bản gốc đã giữ ({originals.length})</summary><div className="classroom-kit-actions">{originals.map((raw, index) => <button key={index} type="button" className="secondary" onClick={() => exportOriginal(raw, index)}>Tải nguyên trạng bản gốc {index + 1}</button>)}</div></details>}
-      </section>
-
-      <section className="classroom-kit-privacy" aria-labelledby="classroom-kit-privacy-title">
-        <span aria-hidden="true">i</span>
-        <div><strong id="classroom-kit-privacy-title">Kế hoạch cục bộ, không chứa hồ sơ học sinh</strong><p>Gói chia sẻ thủ công có board/revision, liên kết bài, nhãn mô phỏng, kit và lưu ý an toàn; không có tên, email, điểm số hay mã học sinh. Giấy phép chỉ áp dụng cấu hình bạn tạo, không đổi quyền ảnh/model/nội dung có sẵn. Tệp kế hoạch này không tự tải lên máy chủ. Mục lớp học trực tuyến bên dưới là luồng riêng cần đăng nhập; bài nộp chỉ được chia sẻ khi bạn chủ động gửi.</p></div>
-      </section>
-
-      <LearningProgressReportImport />
 
       <div className="classroom-kit-grid">
         <section className="classroom-kit-card" aria-labelledby="classroom-kit-setup-title">
@@ -433,6 +391,52 @@ export function ClassroomKitPage() {
         </section>
       </div>
 
+      <section className="classroom-kit-card classroom-kit-preset" aria-labelledby="kit-preset-title">
+        <h2 id="kit-preset-title">Revision điện trở bài học</h2>
+        <p>{bundle.schemaVersion === 3 ? bundle.presetRevision : 'Legacy v1/v2 · giữ nguyên trị số chưa rõ và các override cũ'}</p>
+        {bundle.schemaVersion === 3 && <p className="classroom-kit-hash">SHA-256: {bundle.configurationSHA256}<br />Kế hoạch: {bundle.planId} · revision {bundle.planRevision}</p>}
+        <p>{LESSON_PRESET_LIMITS}</p>
+        <p>Lưu trong trình duyệt chịu giới hạn dung lượng và chính sách xóa dữ liệu; chưa phải lưu trữ đám mây bền vững. Hãy xuất tệp để giữ bản sao.</p>
+        {bundle.schemaVersion !== 3 && <div className="classroom-kit-actions"><button type="button" onClick={() => { setUpgradePreview(previewClassroomKitUpgrade(bundle)); setUpgradeChoice('') }}>Xem trước bản cập nhật</button></div>}
+        {upgradePreview && <section className="classroom-kit-upgrade" role="group" aria-labelledby="kit-upgrade-title">
+          <h3 id="kit-upgrade-title">Tạo bản sao theo {LESSON_PRESET_REVISION}</h3>
+          <p>Bản gốc và các override vẫn được giữ riêng. Bảng so sánh hiển thị số lượng tổng trước khi gán override.</p>
+          <div className="classroom-kit-table-wrap"><table>
+            <caption>So sánh trị số và số lượng trước / sau</caption>
+            <thead><tr><th>Linh kiện / trị số</th><th>Trước</th><th>Sau</th></tr></thead>
+            <tbody>{[...new Set([...upgradePreview.before, ...upgradePreview.after].map(row => row.componentId))].map(id => {
+              const before = upgradePreview.before.find(row => row.componentId === id)
+              const after = upgradePreview.after.find(row => row.componentId === id)
+              return <tr key={id}><th>{after?.label ?? before?.label}<small>{id}</small></th><td>{before?.quantity ?? 0}</td><td>{after?.quantity ?? 0}</td></tr>
+            })}</tbody>
+          </table></div>
+          {upgradePreview.requiresOverrideChoice && <label className="classroom-kit-field">Override họ điện trở cũ: {upgradePreview.legacyQuantity} · cần quyết định rõ
+            <select aria-label="Xử lý override điện trở cũ" value={upgradeChoice} onChange={event => setUpgradeChoice(event.target.value)}>
+              <option value="">Chọn cách xử lý override chưa ánh xạ</option>
+              <option value="leave-old">Để override ở bản gốc; bản sao dùng mặc định</option>
+              {upgradePreview.after.filter(row => row.bomKey).map(row => <option key={row.bomKey} value={row.bomKey}>Gán riêng cho {row.label}{bundle.variantOverrides?.[row.bomKey!] ? ` (thay override ${bundle.variantOverrides[row.bomKey!].quantity} trong bản sao)` : ''}</option>)}
+            </select>
+          </label>}
+          <div className="classroom-kit-actions">
+            <button type="button" disabled={Boolean(storageConflict) || (upgradePreview.requiresOverrideChoice && !upgradeChoice)} onClick={adoptUpdatedCopy}>Tạo và dùng bản cập nhật</button>
+            <button type="button" className="secondary" onClick={() => { setUpgradePreview(null); setMessage('Đã hủy cập nhật; kế hoạch và bản gốc giữ nguyên.') }}>Hủy cập nhật</button>
+          </div>
+        </section>}
+        {originals.length > 0 && <details><summary>Bản gốc đã giữ ({originals.length})</summary><div className="classroom-kit-actions">{originals.map((raw, index) => <button key={index} type="button" className="secondary" onClick={() => exportOriginal(raw, index)}>Tải nguyên trạng bản gốc {index + 1}</button>)}</div></details>}
+      </section>
+
+      <section className="classroom-kit-privacy" aria-labelledby="classroom-kit-privacy-title">
+        <span aria-hidden="true">i</span>
+        <div><strong id="classroom-kit-privacy-title">Kế hoạch cục bộ, không chứa hồ sơ học sinh</strong>
+          <p>Tệp không tự tải lên máy chủ. Lớp học trực tuyến là luồng riêng cần đăng nhập.</p>
+          <details><summary>Nội dung tệp và quyền chia sẻ</summary>
+            <p>Gói chia sẻ thủ công có board/revision, liên kết bài, nhãn mô phỏng, kit và lưu ý an toàn; không có tên, email, điểm số hay mã học sinh. Giấy phép chỉ áp dụng cấu hình bạn tạo, không đổi quyền ảnh, model hay nội dung có sẵn. Bài nộp trực tuyến chỉ được chia sẻ khi bạn chủ động gửi.</p>
+          </details>
+        </div>
+      </section>
+
+      <LearningProgressReportImport />
+
       <section className="classroom-kit-card classroom-kit-inventory" aria-labelledby="classroom-kit-inventory-title">
         <div className="classroom-kit-section-heading">
           <div><p className="eyebrow">03 · DANH SÁCH DỤNG CỤ</p><h2 id="classroom-kit-inventory-title">Kit cần chuẩn bị</h2><p>Ước lượng cho bài có nhu cầu lớn nhất, không cộng dồn các buổi học. Bạn có thể sửa số lượng trước khi xuất.</p></div>
@@ -475,6 +479,19 @@ export function ClassroomKitPage() {
           <li>Không xem mô hình CAD, kiểm tra heuristic hay SPICE analog là phép kiểm chứng phần cứng hoặc firmware.</li>
           {safetyNotes.map((note, index) => <li key={`${index}-${note}`}>{note}</li>)}
         </ul>
+      </section>
+
+      <section className="classroom-kit-card lab-kit-transfer" aria-labelledby="lab-kit-file">
+        <h2 id="lab-kit-file">In, nhập và xuất kế hoạch</h2>
+        <p>JSON giữ cấu hình để mở lại. CSV là danh sách dụng cụ. Kiểm tra số trạm trước khi in hoặc chia sẻ.</p>
+        <div className="classroom-kit-actions">
+          <button type="button" className="secondary" onClick={() => { if (validateStationInput()) window.print() }}>In phiếu chuẩn bị</button>
+          <button type="button" onClick={exportBundle}>Tải gói JSON</button>
+          <button type="button" className="secondary" onClick={exportSharePack}>Tải gói chia sẻ</button>
+          <button type="button" className="secondary" onClick={exportCsv}>Tải danh sách CSV</button>
+          <button type="button" className="secondary" onClick={() => fileInput.current?.click()}>Nhập gói</button>
+          <input ref={fileInput} className="classroom-kit-file" type="file" accept=".json,.csv,application/json,text/csv" onChange={importBundle} aria-label="Chọn tệp gói kit JSON hoặc CSV để nhập" />
+        </div>
       </section>
 
       <section className="classroom-kit-next" aria-labelledby="classroom-kit-next-title">

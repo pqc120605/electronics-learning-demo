@@ -229,7 +229,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
   ],'/components','Tra cứu motor và driver',['src/data/componentRegistry.ts: dc-motor, h-bridge']),
   article('save','Bản nháp và dữ liệu được lưu ở đâu?',['lưu','bản nháp','offline','mất dữ liệu','dự án'],[
     'Mạch Mở ưu tiên làm việc cục bộ. Tùy bề mặt, bản nháp có thể nằm trong bộ nhớ của trình duyệt hoặc phiên tab; hãy đọc trạng thái lưu cạnh công cụ.',
-    'Xóa dữ liệu trang hoặc đổi trình duyệt có thể làm mất dữ liệu cục bộ. Xuất project để giữ một bản sao. Câu hỏi tra cứu nằm trong phiên giao diện. Khi bạn chọn gửi trong Hỏi AI, mục này hiển thị nơi xử lý câu hỏi.'
+    'Xóa dữ liệu trang hoặc đổi trình duyệt có thể làm mất dữ liệu cục bộ. Xuất tệp với project V4; bản V5 chỉ lưu cục bộ, chưa có tệp chuyển máy giữ đủ dây và chân. Câu hỏi tra cứu nằm trong phiên giao diện. Khi bạn chọn gửi trong Hỏi AI, mục này hiển thị nơi xử lý câu hỏi.'
   ],'/projects','Quản lý và xuất dự án',['src/lib/workspaceStorage.ts','src/pages/PrivacyPage.tsx']),
   article('views','Breadboard, schematic, 3D và PCB',['schematic','sơ đồ nguyên lý','3d','pcb','đường đồng'],[
     'Breadboard thể hiện điểm cắm; schematic trình bày ký hiệu và kết nối; 3D giúp quan sát hình dạng. Hãy dùng view phù hợp với câu hỏi bạn đang tìm hiểu.',
@@ -289,9 +289,8 @@ export function guideRoute(pathname: string) {
   if(p==='/tools/sketch')return {title:'Chạy code trên web',steps:['Chọn ví dụ đúng board và runtime đang hỗ trợ.','Sửa một đoạn nhỏ rồi Chạy; đọc lỗi theo dòng nếu có.','Quan sát Serial và GPIO; đây là runtime được ghi tên cạnh kết quả.'],href:p}
   if(p==='/tools/electronics-calculators')return {title:'Bộ tính điện tử',steps:['Chọn loại phép tính, nhập giá trị và đúng đơn vị.','Đọc kết quả cùng giả định và giới hạn.','Đối chiếu datasheet của linh kiện thật trước khi áp dụng.'],href:p}
   if(p==='/app/classroom-kits')return {title:'Lớp học và kế hoạch kit',steps:['Chọn board, bài học và số trạm để lập kế hoạch kit cục bộ.','Xuất gói để chia sẻ thủ công; trị số chưa rõ cần xác minh trước khi mua hoặc lắp.','Mục lớp học trực tuyến tùy chọn yêu cầu đăng nhập; đọc trạng thái dịch vụ trước khi tạo lớp hoặc giao bài.'],href:p}
-  if(p==='/projects')return {title:'Dự án của bạn',steps:['Mở project đã lưu hoặc nhập một bản xuất trước đó.','Đọc cảnh báo phiên bản hoặc xung đột bản nháp trước khi chọn giữ dữ liệu.','Xuất một bản sao để bảo vệ dữ liệu cục bộ.'],href:p}
+  if(p==='/projects')return {title:'Dự án của bạn',steps:['Mở project đã lưu hoặc nhập một bản xuất trước đó.','Đọc cảnh báo phiên bản hoặc xung đột bản nháp trước khi chọn giữ dữ liệu.','Xuất tệp project V4; giữ bản V5 trong Dự án trên thiết bị này (chưa xuất được tệp).'],href:p}
   if(p==='/community'||p.startsWith('/community/')||p==='/app/community'||p.startsWith('/app/community/'))return {title:'Cộng đồng và nguồn dữ liệu',steps:['Xem nhãn nguồn để biết bạn đang dùng cộng đồng online hay bản xem trước trên thiết bị.','Bản xem trước giữ bài và tệp trên thiết bị, không tự tải bài cũ lên máy chủ.','Khi đăng lỗi, giữ nội dung/tệp và đọc thông báo; chưa coi là đã gửi thành công.'],href:'/community'}
   if(p==='/feedback'||p==='/app/feedback')return {title:'Góp ý và báo lỗi',steps:['Soạn nội dung, xem trước và bỏ thông tin riêng tư không cần thiết.','Sao chép hoặc tải báo cáo rồi tự gửi bằng kênh liên hệ đã chọn.','Nháp trong phiên tab hoặc bộ nhớ không phải biên nhận gửi góp ý.'],href:'/feedback'}
   return {title:'Bắt đầu cùng Mở',steps:['Bắt đầu với bài LED nếu bạn mới học điện tử.','Dùng thư viện để đọc linh kiện và đúng phiên bản board.','Lắp theo bài trước, rồi thử mạch riêng ở bàn tự do.'],href:'/learn/blink'}
 }
-

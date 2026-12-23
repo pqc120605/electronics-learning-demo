@@ -1,3 +1,4 @@
+import { TechnicalPanes } from '../components/TechnicalPanes'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DigitalWaveform } from '../components/builder/DigitalWaveform'
 import { compileSketch, sketchBoards, type SketchError, type SketchRun, type SketchSnapshot } from '../lib/sketchInterpreter'
@@ -87,12 +88,27 @@ void loop() {
 ]
 
 const MAX_RUN_MS = 120_000
+const pwmNumber = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 })
+
+function pwmReadout(duty: number, bits: number) {
+  // In the existing 8-bit interpreter, both analogWrite and LEDC use 0–255.
+  // Keep the level itself unchanged; only match the stock Serial label's integer convention.
+  if (bits !== 8) return { percent: Math.floor(duty * 100), raw: 'Duty ' + pwmNumber.format(duty * 100) + '%' }
+  const scaled = duty * 255
+  const nearest = Math.round(scaled)
+  const integral = Math.abs(scaled - nearest) < 1e-10
+  return {
+    percent: Math.floor((integral ? nearest : scaled) * 100 / 255),
+    raw: (integral ? '' : '≈ ') + pwmNumber.format(integral ? nearest : scaled) + '/255',
+  }
+}
 
 export function SketchRunnerPage() {
   const [exampleId, setExampleId] = useState(examples[0].id)
   const [boardId, setBoardId] = useState(examples[0].board)
   const [code, setCode] = useState(examples[0].code)
   const [running, setRunning] = useState(false)
+  const [pane, setPane] = useState('code')
   const [frame, setFrame] = useState<SketchSnapshot>()
   const [compileError, setCompileError] = useState<SketchError>()
   const [inputs, setInputs] = useState<Record<number, boolean>>({})
@@ -119,19 +135,21 @@ export function SketchRunnerPage() {
     stop()
     setFrame(undefined)
     const compiled = compileSketch(code, board)
-    if (!compiled.ok) { setCompileError(compiled.error); return }
+    if (!compiled.ok) { setCompileError(compiled.error); setPane('code'); return }
     setCompileError(undefined)
     const sketch = compiled.run
     for (const [pin, level] of Object.entries(inputs)) sketch.setDigitalInput(Number(pin), level)
     for (const [pin, value] of Object.entries(analog)) sketch.setAnalogInput(Number(pin), value)
     runRef.current = sketch
     setRunning(true)
+    setPane('signals')
     let last = performance.now()
     const tick = (now: number) => {
       const elapsed = Math.min(100, Math.max(0, now - last))
       last = now
       const next = sketch.advance(elapsed)
       setFrame(next)
+      if (next.error) setPane('code')
       if (next.error || next.phase === 'stopped' || next.simulatedMilliseconds >= MAX_RUN_MS) { frameRef.current = null; setRunning(false); return }
       frameRef.current = requestAnimationFrame(tick)
     }
@@ -162,33 +180,62 @@ export function SketchRunnerPage() {
   const outputs = pins.filter(pin => pin.mode === 'output')
   const inputPins = [...new Set([...(frame?.digitalReads ?? []), ...pins.filter(pin => pin.mode === 'input' || pin.mode === 'input_pullup').map(pin => pin.pin)])].filter(pin => frame?.pins[pin]?.mode !== 'output').sort((a, b) => a - b)
   const analogPins = frame?.analogReads ?? []
-  const pinLabel = (pin: number) => `${board.id.startsWith('arduino') ? (Object.entries(board.analogAliases).find(([, value]) => value === pin)?.[0] ?? `D${pin}`) : board.id === 'raspberry-pi-pico' ? `GP${pin}` : `GPIO ${pin}`}${pin === board.ledBuiltin ? ' · LED trên board' : ''}`
+  const pinLabel = (pin: number) => {
+    const physicalAlias = Object.entries(board.nameAliases ?? {}).find(([name, value]) => /^P[A-Z]\d+$/.test(name) && value === pin)?.[0]
+    const name = board.id.startsWith('arduino')
+      ? Object.entries(board.analogAliases).find(([, value]) => value === pin)?.[0] ?? `D${pin}`
+      : board.id === 'raspberry-pi-pico' ? `GP${pin}` : physicalAlias ?? `GPIO ${pin}`
+    return name + (pin === board.ledBuiltin ? ' · LED trên board' : '')
+  }
 
-  return <div className="sketch-page mm-fit">
-    <header className="sketch-head">
-      <div><p className="eyebrow">CÔNG CỤ · CHẠY CODE TRÊN WEB</p><h1>Chạy code Arduino / ESP32</h1></div>
-      <p className="sketch-head-note">Thông dịch Arduino C++ con ngay trong trình duyệt, theo thời gian ảo. <strong>Không biên dịch và không nạp firmware thật</strong>; WiFi, I²C, SPI chưa mô phỏng.</p>
+  return <div className="sketch-page technical-workbench mm-fit tw-workspace tw-sketch">
+    <header className="tw-title">
+      <h1>Chạy code Arduino / ESP32</h1>
+      <p>Thông dịch C++ · thời gian ảo · không nạp firmware</p>
     </header>
-    <div className="sketch-toolbar" role="group" aria-label="Thiết lập và điều khiển sketch">
-      <label>Ví dụ<select value={exampleId} onChange={event => chooseExample(event.target.value)}>{examples.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+    <div className="sketch-toolbar tw-tools" role="group" aria-label="Thiết lập và điều khiển sketch">
+      <label>Ví dụ<select value={exampleId} onChange={event => { chooseExample(event.target.value); setPane('code') }}>{examples.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label>Board / MCU<select value={boardId} onChange={event => { stop(); setBoardId(event.target.value) }}>{sketchBoards.map(item => <option key={item.id} value={item.id}>{item.name} · {item.mcu}</option>)}</select></label>
-      <button type="button" className="sketch-run" onClick={running ? stop : start}>{running ? '■ Dừng' : '▶ Chạy'}</button>
+      <button type="button" className="sketch-run tw-main-action" onClick={running ? stop : start}>{running ? '■ Dừng' : '▶ Chạy'}</button>
       <span className="sketch-clock" aria-live="polite">{frame ? `${(frame.simulatedMilliseconds / 1000).toFixed(2)} s ảo · ${frame.phase === 'setup' ? 'setup()' : frame.phase === 'loop' ? 'loop()' : 'đã dừng'}` : 'Chưa chạy'}</span>
     </div>
-    <div className="sketch-body">
-      <section className="sketch-editor" aria-label="Mã nguồn sketch">
+    <TechnicalPanes active={pane} onActive={setPane} panes={[
+      { id: 'code', label: 'Mã nguồn', content:
+      <section id="lab-editor" className="sketch-editor" aria-label="Mã nguồn sketch">
         <div className="sketch-editor-frame">
           <pre className="sketch-gutter" aria-hidden="true">{Array.from({ length: lineCount }, (_, index) => <span key={index} className={error?.line === index + 1 ? 'is-error' : undefined}>{index + 1}</span>)}</pre>
           <textarea rows={lineCount + 1} value={code} onChange={event => { setCode(event.target.value); setCompileError(undefined) }} spellCheck={false} aria-label="Mã nguồn Arduino C++" aria-invalid={error ? true : undefined} aria-describedby={error ? 'sketch-error' : undefined} wrap="off" />
         </div>
         {error && <p id="sketch-error" className="sketch-error" role="alert">{error.line ? `Dòng ${error.line}: ` : ''}{error.message}</p>}
         {frame?.warnings.map(warning => <p key={warning} className="sketch-warning">{warning}</p>)}
-        <p className="sketch-board-note">{board.mcu} · ADC {board.adcBits} bit · {board.note}</p>
+        <details className="tw-note sketch-scope">
+          <summary>Board &amp; giới hạn · ADC {board.adcBits} bit</summary>
+          <p className="sketch-board-note">{board.mcu} · {board.note}</p>
+          <p className="sketch-board-note">Thông dịch C++ rút gọn: không biên dịch firmware, chưa mô phỏng Wi-Fi, I²C hay SPI.</p>
+          <p className="sketch-board-note">PWM là duty của mô hình; phần trăm lấy phần nguyên như Serial mẫu. Với mô hình 8 bit, giá trị được ghi trên thang 0–255; tần số hay độ phân giải timer không được đo.</p>
+        </details>
       </section>
+      },
+      { id: 'signals', label: 'Serial, chân & dạng sóng', content:
       <section className="sketch-observe" aria-label="Quan sát mô phỏng">
+        <div className="sketch-card sketch-serial-card">
+          <h2 id="lab-serial">Serial Monitor</h2>
+          <pre ref={serialRef} className="sketch-serial" aria-label="Đầu ra Serial" tabIndex={0}>{frame?.serial || 'Chưa có dữ liệu Serial.'}{frame?.serialTruncated ? '\n… đã cắt bớt' : ''}</pre>
+        </div>
+
         <div className="sketch-card">
-          <h2>Chân đầu ra</h2>
-          {outputs.length ? <ul className="sketch-pins">{outputs.map(pin => <li key={pin.pin} className={pin.level ? 'is-high' : 'is-low'}><span className="sketch-led" style={{ ['--duty' as string]: String(pin.pwm ?? (pin.level ? 1 : 0)) }} aria-hidden="true" /><strong>{pinLabel(pin.pin)}</strong><span>{pin.pwm !== undefined ? `PWM ${Math.round(pin.pwm * 100)} %` : pin.level ? 'HIGH' : 'LOW'}</span></li>)}</ul> : <p className="sketch-empty">Chưa có chân nào được đặt OUTPUT.</p>}
+          <h2 id="lab-pins">Chân đầu ra</h2>
+          {outputs.length ? <ul className="sketch-pins">{outputs.map(pin => {
+            const activeLowLed = board.id === 'stm32-blue-pill-f103' && pin.pin === board.ledBuiltin
+            const logicDuty = pin.pwm ?? Number(pin.level)
+            const light = activeLowLed ? 1 - logicDuty : logicDuty
+            const pwm = pin.pwm === undefined ? undefined : pwmReadout(pin.pwm, board.pwmBits)
+            return <li key={pin.pin} className={pin.level ? 'is-high' : 'is-low'}>
+              <span className="sketch-led" style={{ ['--duty' as string]: String(light) }} aria-hidden="true" />
+              <strong>{pinLabel(pin.pin)}</strong>
+              <span>{pwm ? <>PWM {pwm.percent} % <small>· {pwm.raw}</small></> : <>{pin.level ? 'HIGH' : 'LOW'}{activeLowLed ? <small> · LED {pin.level ? 'tắt' : 'bật'}</small> : null}</>}</span>
+            </li>
+          })}</ul> : <p className="sketch-empty">Chưa có chân nào được đặt OUTPUT.</p>}
         </div>
         <div className="sketch-card">
           <h2>Đầu vào</h2>
@@ -201,12 +248,9 @@ export function SketchRunnerPage() {
           })}
           {analogPins.map(pin => <label key={pin} className="sketch-analog">{pinLabel(pin)} · {Math.round((analog[pin] ?? 0) * 100)} % Vref<input type="range" min={0} max={100} value={Math.round((analog[pin] ?? 0) * 100)} onChange={event => setAnalogValue(pin, Number(event.target.value) / 100)} /></label>)}
         </div>
-        <div className="sketch-card sketch-serial-card">
-          <h2>Serial Monitor</h2>
-          <pre ref={serialRef} className="sketch-serial" aria-label="Đầu ra Serial" tabIndex={0}>{frame?.serial || 'Chưa có dữ liệu Serial.'}{frame?.serialTruncated ? '\n… đã cắt bớt' : ''}</pre>
-        </div>
-        {outputs.some(pin => frame?.events[pin.pin]?.length) && <div className="sketch-card sketch-analyzer"><h2>Logic analyzer</h2>{outputs.filter(pin => frame?.events[pin.pin]?.length).slice(0, 4).map(pin => <DigitalWaveform key={pin.pin} events={frame!.events[pin.pin]} simulatedMilliseconds={frame!.simulatedMilliseconds} signalName={pinLabel(pin.pin)} variant="light" engineLabel="trình thông dịch (thời gian ảo)" maxEvents={512} />)}</div>}
+        {outputs.some(pin => frame?.events[pin.pin]?.length) && <div className="sketch-card sketch-analyzer"><h2 id="lab-trace">Logic analyzer</h2>{outputs.filter(pin => frame?.events[pin.pin]?.length).slice(0, 4).map(pin => <DigitalWaveform key={pin.pin} events={frame!.events[pin.pin]} simulatedMilliseconds={frame!.simulatedMilliseconds} signalName={pinLabel(pin.pin)} variant="light" engineLabel="trình thông dịch (thời gian ảo)" maxEvents={512} />)}</div>}
       </section>
-    </div>
+      },
+    ]}/>
   </div>
 }

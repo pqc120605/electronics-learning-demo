@@ -1,5 +1,6 @@
 import type { BoardFeature, BoardHotspot, BoardModelManifest } from '../components/board/boardSceneTypes'
 import { withNanoEverySot363InspectionR32 } from './nanoEverySot363ReferenceR32'
+import { withXiaoS3SwitchRolesR37 } from './xiaoS3SwitchRolesR37'
 import { getArduinoInspectionAsset, hasSourcePrimitiveModel, loadAdafruitSourceInspection, loadArduinoSourceInspection, loadNanoEverySourceInspection, loadXiaoS3SourceInspection, sourceInspectionPath } from './sourcePrimitiveInspection'
 
 type InspectionItem = { featureId: string; nodeName: string | null }
@@ -121,7 +122,7 @@ export async function withSourceBoardInspection(model: BoardModelManifest): Prom
       safetyNote: 'Chưa xác minh đúng biến thể bán lẻ, sơ đồ chân hoặc chức năng trên phần cứng thật.',
       relatedLessonPartIds: [], placementEvidence: 'cad', roleEvidence: 'unverified',
     }))
-    return withInspectionItems(model, features, xiaoS3.items, xiaoS3.groupId, xiaoS3.sourceNode, xiaoS3.revision)
+    return withXiaoS3SwitchRolesR37(withInspectionItems(model, features, xiaoS3.items, xiaoS3.groupId, xiaoS3.sourceNode, xiaoS3.revision))
   }
   return hasSourcePrimitiveModel(path) ? { ...model, sourceInspectionUnavailable: true, sourceGeometryRecordsUnavailable: true } : model
 }

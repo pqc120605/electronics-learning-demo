@@ -12,3 +12,17 @@
 .lesson-circuit-workspace .breadboard-pin-picker { flex-wrap:wrap;max-height:96px;overflow:auto; }
 .lesson-circuit-workspace .circuit-schematic-svg { min-width:0;width:100%;height:auto; }
 @media(max-width:860px){.lesson-circuit-inspector{order:2}}
+
+.lesson-return-reading {display:grid;flex:1 1 245px;gap:2px;line-height:1.3}
+.lesson-return-reading span {font-size:12px}
+.lesson-circuit-workspace .lesson-return-action {
+  background:white;color:#163644;cursor:pointer;border:1px solid #84949e;
+  font:600 12px/1.3 var(--mm-font-body);padding:5px 8px;border-radius:6px;min-height:34px;
+}
+.lesson-circuit-workspace .lesson-return-action:hover {background:#f5ebc4}
+.lesson-circuit-workspace .lab-ground-task .lesson-return-action {min-height:44px}
+@media(max-width:1049px) {
+  .lesson-circuit-workspace .lesson-circuit-heading {flex-wrap:wrap}
+  .lesson-circuit-workspace .lab-ground-task button {min-height:44px}
+  .lesson-circuit-workspace .lab-ground-task .lesson-return-action {margin-inline-start:0}
+}

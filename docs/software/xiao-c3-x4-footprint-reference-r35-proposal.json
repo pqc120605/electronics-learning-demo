@@ -1,0 +1,202 @@
+{
+  "id": "MM-XIAO-C3-X4-FOOTPRINT-REFERENCE-R35",
+  "revision": "R35",
+  "date": "2026-12-08",
+  "status": "proposal-awaiting-user-approval",
+  "boardId": "seeed-xiao-esp32c3",
+  "boardRevision": "Seeed XIAO ESP32-C3 v1.3 KiCad 2026-01-16",
+  "capabilityIds": [
+    "CAT-02",
+    "WRK-07"
+  ],
+  "target": {
+    "reference": "X4",
+    "featureId": "cad-x4",
+    "nodeName": "REFERENCE_R35_X4",
+    "internalOrderCode": "306011483",
+    "footprint": "XIAO ESP32C3_v1.3:X4-SMD-2.0X1.6X0.5MM",
+    "frequencyMHz": 40,
+    "rotationKiCadDeg": -90,
+    "side": "front",
+    "role": "Passive 40 MHz crystal for the ESP32-C3 clock, with C41/C42 load capacitors of 12 pF and the R32 0 ohm link per the source."
+  },
+  "sources": [
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/XIAO ESP32C3_v1.3.kicad_pcb",
+      "sha256": "a761393935ff261a58fee3e3d7ecfb65152eaba8620de64ff7758fb0c043d1db"
+    },
+    {
+      "path": "assets/boards/vendor/seeed-xiao-esp32c3/202003511_XIAO ESP32C3_v1.3_SCH&PCB_260116/02 XIAO ESP32-C3.kicad_sch",
+      "sha256": "f2d4a788fda969994542680a6be022f7ac8e0bb94338607480e1d97f6c5c0c89"
+    },
+    {
+      "path": "public/models/seeed-xiao-esp32-c3.glb",
+      "sha256": "1c9ddcc5d43ab72af3bf44808cde942365c5e863a3c63c566e6df0c3ac42e9ab"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.inventory.json",
+      "sha256": "65f1391b48e3a646f8b06a4ed4685b1967149c4207103d5b0a064311c8de5447"
+    },
+    {
+      "path": "src/data/seeed-xiao-esp32c3.pin-anchors.json",
+      "sha256": "e5674f3001bf4f5272ce70f2a56cd99677e712549f8341c16818a18bcb8fe3bb"
+    },
+    {
+      "path": "src/data/xiaoC3Q1ReferenceBodyR12.json",
+      "sha256": "f1a661c0721791ffcb8753c14acf36defb2d4c64341ae3ab2fda21ae45b11ba9"
+    },
+    {
+      "path": "src/data/xiaoC3SwitchReferenceBodiesR33.json",
+      "sha256": "a2fefb3c102bf2f08f7f1d542214907ca904e0d0ba3dd8d77bba6ed8a44e3926"
+    },
+    {
+      "path": "src/data/xiaoC3UsbReferenceR34.json",
+      "sha256": "10a1ba4ee4858f6f3bce62fc816867b22b67916186fe6c9298aabc745441f63a"
+    }
+  ],
+  "publicSource": {
+    "pcb": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_KiCad_260116.zip",
+    "schematic": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf#page=3"
+  },
+  "sourceGeometry": {
+    "nominalPackageLengthWidthHeightMm": [
+      2,
+      1.6,
+      0.5
+    ],
+    "nominalSizeSource": "Exact v1.3 footprint identifier and matching source schematic footprint. The local Y extent is corroborated by the two silkscreen segments at ±0.8 mm. No manufacturer drawing, BOM cross-reference or physical sample was verified.",
+    "courtyardSizeLocalMm": [
+      2.286,
+      1.524
+    ],
+    "courtyardNote": "The named nominal width 1.600 mm and 1.524 mm courtyard differ. The proposed nominal body uses the explicit package name and silkscreen; the 0.038 mm on each side is a documented CAD discrepancy. No claim of tested fit.",
+    "padRows": [
+      {
+        "number": "1",
+        "net": "N$27",
+        "centerXzMm": [
+          144.5086,
+          102.6256
+        ]
+      },
+      {
+        "number": "2",
+        "net": "GND",
+        "centerXzMm": [
+          144.5086,
+          103.8256
+        ]
+      },
+      {
+        "number": "3",
+        "net": "N$26",
+        "centerXzMm": [
+          145.5086,
+          103.8256
+        ]
+      },
+      {
+        "number": "4",
+        "net": "GND",
+        "centerXzMm": [
+          145.5086,
+          102.6256
+        ]
+      }
+    ],
+    "connectedCopper": [
+      {
+        "net": "N$27",
+        "connected": [
+          "C42.1",
+          "U4.29",
+          "X4.1"
+        ]
+      },
+      {
+        "net": "N$26",
+        "connected": [
+          "C41.1",
+          "R32.2",
+          "X4.3"
+        ]
+      },
+      {
+        "net": "N$36",
+        "connected": [
+          "R32.1",
+          "U4.30"
+        ]
+      }
+    ]
+  },
+  "referenceGeometry": {
+    "construction": "Single opaque rectangular package, analytically authored. No terminals, markings, chamfers, contact or solder model. Color and material are illustrative.",
+    "centerXyzMm": [
+      145.0086,
+      1.845,
+      103.2256
+    ],
+    "sizeXyzMm": [
+      1.6,
+      0.5,
+      2
+    ],
+    "boundsMm": {
+      "min": [
+        144.2086,
+        1.595,
+        102.2256
+      ],
+      "max": [
+        145.8086,
+        2.095,
+        104.2256
+      ]
+    },
+    "colorSrgb": [
+      0.66,
+      0.68,
+      0.69
+    ],
+    "metallic": 0.17,
+    "roughness": 0.59,
+    "coordinateFrame": "X/Z equals source PCB X/Y. Positive Y is above the PCB. Local package length is along +Z per the -90° KiCad placement.",
+    "seatingPlaneMm": 1.595,
+    "copperPlaneMm": 1.55,
+    "highestAuditedPcbRenderPlaneMm": 1.585,
+    "closestVerifiedModelBounds": [
+      {
+        "nodeName": "U1",
+        "gapMm": 0.267,
+        "yOverlaps": true
+      },
+      {
+        "nodeName": "C41",
+        "gapMm": 0.32,
+        "yOverlaps": true
+      },
+      {
+        "nodeName": "C10",
+        "gapMm": 0.32,
+        "yOverlaps": true
+      },
+      {
+        "nodeName": "C44",
+        "gapMm": 0.574,
+        "yOverlaps": true
+      }
+    ]
+  },
+  "application": {
+    "activation": "Separate hash-verified optional local geometry layer that activates only for the locked XIAO C3 base. Original pad/net metadata and stable identifier stay on the same feature.",
+    "interaction": "Select the source-aligned part body in 2D and 3D, including hover, keyboard and touch. If R35 fails, keep the CAD lookup and let the existing retry control restore body selection.",
+    "preservation": "Keep 22 existing contacts, all wiring, drafts, simulation and firmware behavior, and R12.1/R33/R34. Use original PCB pad IDs strictly for lookup.",
+    "limits": "Local visual reference package. Four existing CAD lands are for inspection. No attachment points, clock simulation or manufacturing validation."
+  },
+  "verification": [
+    "Verify the approved SHA and locked source hashes, dimensions, transform, pad/net readout, and clearance from genuine geometry.",
+    "Check real 2D/3D source selection and data in Bàn lắp and Thư viện at 375/1440, with functional local retry if X4 alone is missing.",
+    "Run affected local R5/R6, R12.1, R33 and R34 checks, stable raw drafts, TypeScript and local build."
+  ]
+}

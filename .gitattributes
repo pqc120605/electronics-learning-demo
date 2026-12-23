@@ -31,3 +31,97 @@
 /docs/research/*-catalog-fidelity-*-proposal.md -text whitespace=cr-at-eol,-blank-at-eof
 /public/models/components/catalog-*/*.kicad_mod -text whitespace=cr-at-eol,-blank-at-eof
 /public/models/components/catalog-r4/tlc5928.kicad_mod whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# R13 XIAO S3 and R22 ESP32 Clone evidence: checkout bytes are SHA-256 locked.
+"/assets/boards/esp32-devkit-v1-30pin/upstream/ESP32 Dev Kit.kicad_sch" text eol=crlf
+"/assets/boards/esp32-devkit-v1-30pin/upstream/ESP32 Dev Kit.kicad_pcb" text eol=crlf
+/assets/boards/esp32-devkit-v1-30pin/README.md text eol=crlf
+/docs/software/evidence/2026-12-01-clone-readme-r19-original.md text eol=crlf
+/docs/software/evidence/2026-12-01-clone-readme-r22-append.md text eol=crlf
+/assets/boards/vendor/seeed/opl-xiao-esp32s3/ESP32S3.kicad_pcb text eol=crlf
+/src/data/seeed-xiao-esp32-s3.pin-anchors.json text eol=crlf
+/scripts/export-seeed-xiao-esp32-s3-pin-anchors.py text eol=crlf
+/docs/software/2026-12-01-esp32-clone-power-source-caveat-r22-proposal.json text eol=lf
+/docs/software/evidence/2026-12-01-clone-cp2102-power-source-research.json text eol=lf
+/src/data/esp32IndividualInspectionR19.json text eol=lf
+/docs/software/2026-11-30-xiao-s3-header-registration-r13-proposal.json text eol=lf
+/docs/research/2026-11-30-xiao-s3-hole-registration.json text eol=lf
+/docs/research/2026-11-30-xiao-s3-header-centre-audit.json text eol=lf
+/src/data/benchBoardPins.json text eol=lf
+/tests/a7-a9-approved-board-assets.json text eol=lf
+
+# Keep reviewed source, simulation and board reference bytes stable across platforms.
+/docs/software/2026-11-29-bench-aux-pin-inspection-r2-proposal.json text eol=lf
+/docs/software/2026-11-30-arduino-flat-contacts-r8-proposal.json text eol=lf
+/docs/software/2026-11-30-arduino-usb-protection-bodies-r7-proposal.json text eol=lf
+/docs/software/2026-11-30-lesson-resistor-presets-r1-proposal.json text eol=lf
+/docs/software/2026-11-30-named-pin-inspection-roles-r14-proposal.json text eol=lf
+/docs/software/2026-11-30-nano-d1-smp-reference-r10-proposal.json text eol=lf
+/docs/software/2026-11-30-nano-taj-reference-bodies-r9-proposal.json text eol=lf
+/docs/software/2026-11-30-pico-r3-c1-c2-inspection-r16-proposal.json text eol=lf
+/docs/software/2026-11-30-pico-r3-passive-bodies-r15-proposal.json text eol=lf
+/docs/software/2026-11-30-uno-annular-passive-contacts-r11-proposal.json text eol=lf
+/docs/software/2026-11-30-xiao-c3-q1-sot883-reference-r12-1-proposal.json text eol=lf
+/docs/software/2026-11-30-xiao-c3-q1-sot883-reference-r12-proposal.json text eol=lf
+/docs/software/2026-12-01-c6-h2-j5-solder-contacts-r21-proposal.json text eol=lf
+/docs/software/2026-12-01-esp32-clone-individual-inspection-r19-1-proposal.json text eol=lf
+/docs/software/2026-12-01-feather-onboard-pad-lookup-r17-proposal.json text eol=lf
+/docs/software/2026-12-01-named-pin-inspection-roles-r14-1-proposal.json text eol=lf
+/docs/software/2026-12-01-qtpy-c3-onboard-pad-lookup-r18-proposal.json text eol=lf
+/docs/software/2026-12-01-s2-switch-inspection-r20-proposal.json text eol=lf
+/docs/software/2026-12-01-spice-led-reference-r1-proposal.json text eol=lf
+/docs/software/2026-12-03-nanoevery-testpoints-r26-proposal.json text eol=lf
+/docs/software/2026-12-08-xiao-c3-switch-reference-bodies-r33-proposal.json text eol=lf
+/docs/software/2026-12-08-xiao-c3-usb0-visible-reference-r34-proposal.json text eol=lf
+/docs/software/adafruit-source-test-pad-surfaces-r39-proposal.json text eol=lf
+/docs/software/arduino-remaining-pcb-lookup-r28-proposal.json text eol=lf
+/docs/software/arduino-source-individual-inspection-r23-proposal.json text eol=lf
+/docs/software/nanoevery-c190-reference-r30-proposal.json text eol=lf
+/docs/software/evidence/2026-12-02-j5-source-disposition.json text eol=lf
+/docs/research/2026-11-29-bench-full-pin-inspection-r1-snapshot.json text eol=lf
+/docs/research/2026-11-30-arduino-contact-pad-layer-audit-r8.json text eol=lf
+/docs/research/2026-11-30-arduino-flat-contact-source-surfaces-r8.json text eol=lf
+/docs/research/2026-11-30-arduino-omitted-contact-sites-evidence.json text eol=lf
+/docs/research/2026-11-30-named-pin-role-evidence-r14.json text eol=lf
+/docs/research/2026-11-30-nano-d1-smp-registration-evidence.json text eol=lf
+/docs/research/2026-11-30-nano-taj-case-a-placement-evidence.json text eol=lf
+/docs/research/2026-11-30-pico-component-candidate-crosswalk.json text eol=lf
+/docs/research/2026-11-30-pico-r3-onboard-identity-evidence.json text eol=lf
+/docs/research/2026-11-30-uno-annular-canonical-surface-evidence-r11.json text eol=lf
+/docs/research/2026-11-30-uno-annular-contact-audit-r11.json text eol=lf
+/docs/research/2026-11-30-usb0-antmicro-blend-details.json text eol=lf
+/docs/research/2026-11-30-usb0-antmicro-source-islands.json text eol=lf
+/docs/research/2026-11-30-xiao-c3-q1-sot883-placement-evidence-r12.json text eol=lf
+/src/data/a1-nucleo-board-assets.json text eol=lf
+/src/data/approved-arduino-assets.json text eol=lf
+/src/data/approvedArduinoBoardModels.ts text eol=lf
+/src/data/arduinoFlatContactsR8.json text eol=lf
+/src/data/benchBoardAuxPinsR2.json text eol=lf
+/src/data/catalogParts.ts text eol=lf
+/src/data/catalogR4Parts.ts text eol=lf
+/src/data/catalogR5Parts.ts text eol=lf
+/src/data/componentRegistry.ts text eol=lf
+/src/data/featherOnboardPadLookupR17.json text eol=lf
+/src/data/featherPrimitiveParts.json text eol=lf
+/src/data/nanoEverySourceInspectionR25.json text eol=lf
+/src/data/nanoTajReferenceBodiesR9.json text eol=lf
+/src/data/picoPassiveReferenceBodiesR15.json text eol=lf
+/src/data/qtPyOnboardPadLookupR18.json text eol=lf
+/src/data/remaining-catalog-board-assets.json text eol=lf
+/src/data/remainingCatalogBoardModels.ts text eol=lf
+/src/data/seeed-xiao-esp32c3.pin-anchors.json text eol=lf
+/src/data/xiaoC3Q1ReferenceBodyR12.json text eol=lf
+/public/models/adafruit-feather-esp32-s3-5323.r39-pad-geometry.json text eol=lf
+/public/models/adafruit-feather-esp32-s3-tft-5483.r39-pad-geometry.json text eol=lf
+/public/models/adafruit-qtpy-esp32-c3-5405.r39-pad-geometry.json text eol=lf
+/scripts/generate-approved-arduino-models.mjs text eol=lf
+/scripts/a12-fw-r2/run-s2.py text eol=lf
+/docs/software/nanoevery-usb-reset-reference-r31-proposal.json -text
+/docs/software/uno-r4-assembly-variant-r36-proposal.json -text
+/docs/software/xiao-c3-x4-footprint-reference-r35-proposal.json -text
+/docs/software/xiao-s3-step-switch-roles-r37-proposal.json -text
+/docs/research/2026-12-15-guided-stm32-button-r1-approved.json -text
+/docs/software/2026-11-29-pico2-swd-binding-r3-proposal.json text eol=lf
+/docs/software/2026-11-30-pico2h-swd-binding-r4-proposal.json text eol=lf
+/src/lib/boardHeaderPins.ts text eol=lf
+/src/data/xiaoC3SwitchReferenceBodiesR33.json text eol=lf

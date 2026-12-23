@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { PRODUCT_ROUTES as R, PUBLIC_TO_APP_ROUTE } from '../data/productRoutes'
 import { appNavigationGroups, productFeatureRegistry } from '../data/productFeatureRegistry'
+import { LabNavigator } from './LabNavigator'
 import { AuthMenu } from './AuthMenu'
 import { HelpMenu } from './onboarding/Onboarding'
 import './AppWorkspaceNavigation.css'
@@ -41,7 +42,7 @@ export function AppWorkspaceNavigation() {
         <BrandLogo compact /><span className="workspace-brand-name"><strong>Mạch Mở</strong><small>WORKSPACE</small></span>
       </NavLink>
       <div className="workspace-current" aria-live="polite"><span>{section}</span><strong>{title}</strong></div>
-      <div className="workspace-top-actions"><HelpMenu /><AuthMenu variant="app" /><Link className="workspace-web-link" aria-label="Về website" title="Về website" to={`${R.publicHome}?surface=web`}><span className="workspace-web-label">Về website</span> <span aria-hidden="true">↗</span></Link></div>
+      <div className="workspace-top-actions"><LabNavigator key={pathname} app /><HelpMenu /><AuthMenu variant="app" /><Link className="workspace-web-link" aria-label="Về website" title="Về website" to={`${R.publicHome}?surface=web`}><span className="workspace-web-label">Về website</span> <span aria-hidden="true">↗</span></Link></div>
     </header>
     {!online && <div className="workspace-offline-notice" role="status">Đang ngoại tuyến · Bản nháp cục bộ vẫn dùng được; tính năng cần mạng có thể tạm gián đoạn.</div>}
     <aside className="workspace-sidebar" aria-label="Điều hướng không gian học">

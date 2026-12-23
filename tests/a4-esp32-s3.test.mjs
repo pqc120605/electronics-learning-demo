@@ -15,7 +15,7 @@ const enginePath = new URL('../.tmp/a2-local-assets/', import.meta.url)
 let server
 let engine
 before(async () => {
-  server = await createServer({ configFile: 'vite.config.ts', envFile: false, logLevel: 'silent', server: { middlewareMode: true } })
+  server = await createServer({ configFile: false, envDir: false, logLevel: 'silent', server: { middlewareMode: true, watch: null, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] } })
 })
 after(async () => { await server?.close() })
 const fixtureModule = () => server.ssrLoadModule('/src/lib/freestyle/a4EspFixture.ts')
@@ -160,4 +160,37 @@ test('DevKitC generic code still gets its original GPIO map and no A4 controls',
   const { doc, pinMap } = buildSampleCircuit('blink', boardId)
   assert.equal(pinMap.ledOut, 4)
   assert.equal(getActiveA4Board(boardId, doc), undefined)
+})
+
+test('only a fresh XIAO A4 uses the approved R13 contacts; legacy and modified drafts stay blocked', async () => {
+  const { buildA4Fixture, validateA4Circuit } = await fixtureModule()
+  const { XIAO_S3, r13Mapping, xiaoS3DocIssue } = await server.ssrLoadModule('/src/lib/xiaoS3PinRevision.ts')
+  const target = config.boards.find(b => b.id === XIAO_S3)
+  const { doc, pinMap } = buildA4Fixture(target.fixtureId)
+  const controller = d => d.parts.find(p => p.id === 'board')
+  assert.equal(xiaoS3DocIssue(doc, XIAO_S3), undefined)
+  const aliases = { input: target.button.pinId, ledOut: target.led.pinId, vcc: target.power.pinId, gnd: target.ground.pinId }
+  assert.deepEqual(controller(doc).boardProfile, { version: 1, boardId: XIAO_S3, revision: target.revision, aliases, ...r13Mapping })
+  const physical = structuredClone(doc)
+  for (const wire of physical.wires) for (const end of [wire.from, wire.to]) {
+    if (end.kind === 'pin' && end.partId === 'board') end.pinId = aliases[end.pinId]
+  }
+  const snapshot = structuredClone(physical)
+  assert.deepEqual(validateA4Circuit(physical, XIAO_S3, pinMap), [])
+  assert.deepEqual(physical, snapshot)
+  for (const mutate of [
+    board => { delete board.boardProfile },
+    board => { board.boardProfile.mappingSha256 = '0'.repeat(64) },
+    board => { board.boardProfile.aliases.input = target.led.pinId },
+    board => { board.boardProfile.boardId = 'other' },
+  ]) {
+    const copy = structuredClone(doc)
+    mutate(controller(copy))
+    const before = structuredClone(copy)
+    assert.ok(validateA4Circuit(copy, XIAO_S3, pinMap).length)
+    assert.deepEqual(copy, before)
+  }
+  for (const board of config.boards.filter(b => b.id !== XIAO_S3)) {
+    assert.equal(controller(buildA4Fixture(board.fixtureId).doc).boardProfile, undefined)
+  }
 })

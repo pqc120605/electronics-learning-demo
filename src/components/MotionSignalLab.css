@@ -1,0 +1,131 @@
+.ms-lab {
+  --ms-rule: 1.5px solid var(--mm-ink);
+  --ms-paper: var(--mm-surface, #fff);
+  width: min(100%, 1460px);
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 36px);
+  color: var(--mm-ink);
+  line-height: 1.48;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.ms-lab *, .ms-lab *::before, .ms-lab *::after { box-sizing: border-box; min-width: 0; }
+.ms-lab :is(h1,h2,h3,p,dl,dd) { margin: 0; }
+.ms-lab h1 { font-size: clamp(28px, 3vw, 44px); line-height: 1.2; }
+.ms-lab h2 { font-size: clamp(20px, 2vw, 28px); line-height: 1.18; }
+.ms-lab h3 { font-size: 19px; }
+.ms-lab a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
+.ms-lab button, .ms-lab select, .ms-lab input[type="search"] {
+  min-height: 44px;
+  border: 1px solid var(--mm-ink);
+  border-radius: 4px;
+  padding: 8px 12px;
+  background: var(--ms-paper);
+  color: inherit;
+  font: 650 14px/1.35 var(--mm-font-body);
+  max-width: 100%;
+}
+.ms-lab :is(button,summary,select,input[type="range"]) { cursor: pointer; }
+.ms-lab :is(button,a,input,select,summary):focus-visible { outline: 3px solid var(--mm-ink); outline-offset: 4px; }
+.ms-lab :is(button:hover,.ms-strong,button[aria-pressed="true"]) { color: #151614; background: var(--lab-yellow,#ffe372); border-color: #151614; }
+.ms-lab button:disabled { opacity: .62; cursor: wait; }
+.ms-lab :is(select,input[type="search"]) { display: block; width: 100%; font-size: 16px; }
+.ms-lab summary { font-weight: 700; padding-block: 10px; min-height: 44px; }
+.ms-lab details > * + * { margin-top: 8px; }
+.ms-lab small { font-size: 13px; }
+.ms-head,.ms-bay-head,.ms-board,.ms-chooser,.ms-actions,.ms-steps,.ms-meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.ms-head,.ms-bay-head,.ms-board { justify-content: space-between; }
+.ms-head small,.ms-bay-head small { font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .09em; }
+.ms-chooser { margin-block: 16px; align-items: end; }
+.ms-chooser label { flex: 1 1 280px; font-size: 13px; font-weight: 700; }
+.ms-chooser details { border: 1px solid var(--mm-ink); border-radius: 4px; padding-inline: 14px; background: var(--ms-paper); }
+.ms-chooser details[open] { flex-basis: 100%; padding-bottom: 14px; }
+.ms-chooser details > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.ms-bench { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(320px,1fr); gap: 16px; align-items: start; }
+.ms-bay,.ms-notes > section { background: var(--ms-paper); border: var(--ms-rule); border-radius: 5px; }
+.ms-bay-head,.ms-adjust,.ms-notes > section { padding: clamp(14px, 2vw, 22px); }
+.ms-bay-head > div { flex: 1 1 225px; }
+.ms-plot {
+  padding: 12px;
+  background: radial-gradient(#dddeda 1px, transparent 1px) center / 18px 18px, #fcfcfa;
+  border-block: var(--ms-rule);
+  color: #151614;
+  text-align: center;
+}
+.ms-plot svg { display: block; width: 100%; max-height: 270px; margin-inline: auto; }
+.ms-plot text { fill: #161616; stroke: none; font: 700 17px var(--mm-font-body); text-anchor: middle; }
+.ms-steps { gap: 7px; justify-content: center; font-weight: 720; padding-block: 7px; }
+.ms-steps span { background-color: #fcfcfa; }
+.ms-steps b { padding-inline-end: 5px; }
+.ms-meters { align-items: stretch; justify-content: space-evenly; gap: 0; border-bottom: var(--ms-rule); }
+.ms-meters > div { flex: 1 1 128px; padding: 13px; border-inline-end: 1px solid var(--mm-line); }
+.ms-meters > div:last-child { border: 0; }
+.ms-meters dt { font-size: 13px; color: var(--mm-muted); }
+.ms-meters dd { font: 750 clamp(19px, 1.65vw, 26px)/1.3 var(--mm-font-display); font-variant-numeric: tabular-nums; }
+.ms-adjust,.ms-notes,.ms-notes section,.ms-parts { display: grid; gap: 13px; }
+.ms-board { font-weight: 660; }
+.ms-lab .ms-board select { width: auto; }
+.ms-knob { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; }
+.ms-knob strong { font-variant-numeric: tabular-nums; }
+.ms-knob input { width: 100%; grid-column: 1/-1; accent-color: var(--mm-ink); height: 30px; margin: 0; }
+.ms-actions { gap: 8px; }
+.ms-lab .ms-fault-choice { min-inline-size: 0; margin: 0; padding: 8px 10px 10px; border: 1px solid var(--mm-ink); border-radius: 4px; }
+.ms-fault-choice legend { padding-inline: 4px; font-weight: 720; }
+.ms-fault-choice p { font-size: 13px; margin: 0 0 7px; }
+.ms-fault-choice > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.ms-fault-choice label { display: flex; align-items: center; gap: 7px; padding: 6px 9px; min-height: 44px; cursor: pointer; border: 1px solid var(--mm-line,#c1c1bd); border-radius: 4px; }
+.ms-fault-choice label:has(input:checked) { background: var(--lab-yellow,#ffe372); border-color: var(--mm-ink); }
+.ms-fault-choice input { margin: 0; accent-color: var(--mm-ink); width: 16px; height: 16px; flex-shrink: 0; }
+.ms-note,.ms-equation { background: var(--mm-bg); border-inline-start: 4px solid var(--lab-yellow,#ffe372); padding: 10px 12px; }
+.ms-note.ms-fault { border-color: #cc5839; }
+.ms-equation,.ms-notes pre { font: 14px/1.5 Consolas, monospace; }
+.ms-lab pre { background: #20201f; color: #fff0ab; padding: 12px; overflow: auto; max-height: 320px; border-radius: 4px; }
+.ms-notes details,.ms-parts { border-top: 1px solid var(--mm-line); }
+.ms-notes p:empty { display: none; }
+.ms-parts { padding-top: 12px; gap: 5px; }
+@media (max-width: 970px) {
+  .ms-bench { grid-template-columns: 1fr; }
+  .ms-lab { max-width: 780px; }
+}
+@media (max-width: 600px) {
+  .ms-lab { padding: 12px; font-size: 14px; }
+  .ms-chooser details { width: 100%; }
+  .ms-plot { padding-inline: 6px; }
+  .ms-plot text { font-size: 19px; }
+  .ms-lab .ms-board select { width: 100%; }
+  .ms-meters > div { padding: 8px; flex-basis: 50%; }
+  .ms-knob input { height: 44px; }
+  .ms-notes a { display: flex; min-height: 40px; align-items: center; }
+}
+
+.ms-kin-switch, .ms-kin-camera, .ms-kin-parts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ms-kin-switch { padding: 0 12px 12px; justify-content: start; }
+.ms-lab :is(.ms-kin-camera, .ms-kin-parts) button { min-width: 44px; font-size: 13px; padding: 6px 9px; }
+.ms-lab button { touch-action: manipulation; }
+.ms-kin canvas {
+  display: block;
+  width: 100%;
+  height: clamp(205px, 24vw, 310px);
+  touch-action: none;
+  cursor: grab;
+  margin-block: 6px;
+}
+.ms-kin canvas:active { cursor: grabbing; }
+.ms-kin canvas:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.ms-kin small { display: block; margin-block: 5px; }
+.ms-angle { font: 700 13px/1.4 monospace; }
+.ms-kin-parts { padding-block: 7px; }
+.ms-dimensions { background: #fff; color: #181917; padding: 9px 12px; border: 1px solid #cececa; font-size: 14px; text-align: start; }
+.ms-dimensions p + p { margin-top: 5px; }
+@media (max-width: 970px) { .ms-kin canvas { height: clamp(200px, 50vw, 340px); } }
+@media (max-width: 600px) { .ms-lab :is(.ms-kin-camera, .ms-kin-parts) button { font-size: 12px; padding: 5px; } }

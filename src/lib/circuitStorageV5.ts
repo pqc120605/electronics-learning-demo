@@ -44,7 +44,10 @@ function validateV5(value: unknown): value is CircuitWorkspaceV5 {
     || !isRecord(value.source) || value.source.key !== V4_WORKSPACE_KEY || value.source.schemaVersion !== 4
     || typeof value.updatedAt !== 'number' || !Number.isFinite(value.updatedAt) || value.updatedAt < 0) return false
   if (validateCircuitDoc(value.circuit).some(issue => issue.severity === 'error')) return false
-  const partIds = new Set((value.circuit as unknown as CircuitDocV2).parts.map(part => part.id))
+  const doc = value.circuit as unknown as CircuitDocV2
+  if (doc.guidedInput && doc.guidedInput.boardId!==value.boardId) return false
+  if (doc.parts.some(part=>part.boardProfile && part.boardProfile.boardId!==value.boardId)) return false
+  const partIds = new Set(doc.parts.map(part => part.id))
   return Object.entries(value.layout).every(([id, position]) => partIds.has(id) && isRecord(position)
     && typeof position.x === 'number' && Number.isFinite(position.x)
     && typeof position.y === 'number' && Number.isFinite(position.y))

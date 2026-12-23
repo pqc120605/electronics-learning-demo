@@ -5,8 +5,9 @@ import {hasR8Contacts,r8Target,r8Contact,r8SourceNote} from '../../lib/arduinoFl
 import {hasR11Contacts,r11Contact,r11SourceNote} from '../../lib/unoAnnularContactsR11'
 import { arduinoTestPads, arduinoTestPadTarget } from '../../lib/arduinoTestPadSurfacesR38'
 import { useAdafruitTestPadGeometry } from '../../lib/useAdafruitTestPadGeometry'
+import { useInspectionPointerMotion } from '../../lib/useInspectionPointerMotion'
 import { rotateXZ } from '../../lib/assemblyLayout'
-import { FreestyleBoardArt, type BoardArtInspection, type BoardArtTouchInspection } from '../freestyle/FreestyleBoardArt'
+import { FreestyleBoardArt, type PinInspectionHandlers, type BoardArtInspection, type BoardArtTouchInspection } from '../freestyle/FreestyleBoardArt'
 import {BoardCadPadTable} from '../board/BoardCadPadTable'
 import { isDhtPart, keypadKeys } from '../../data/kitPartProfiles'
 import type { BoardDiagramPresentation } from '../../lib/boardTopView'
@@ -17,16 +18,20 @@ import {hasNanoEveryR26,nanoEveryR26Contact} from '../../lib/nanoEveryUsbTestpoi
 import {j5TopContactPoint} from '../../lib/j5TopViewR21'
 import { boardFeatureById, loadBoardPinDetails, type BoardInspectionFeature } from '../../lib/boardInspection'
 import type { BoardFeature, BoardFeatureSelection } from '../board/boardSceneTypes'
-import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureInspectionFace, findBoardInspectionFeatures } from '../../lib/boardInspectionPresentation'
+import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureInspectionFace, findBoardInspectionFeatures, resolveBoardInspectionPreference } from '../../lib/boardInspectionPresentation'
 import type { BoardPin } from '../board/boardSceneTypes'
-import { adjacentBreadboardHole, buildBreadboardDiagram, breadboardDiagramWireColor, type DiagramPart, type DiagramPin, type DiagramUnconnectedPad } from '../../lib/breadboardDiagram'
+import { adjacentBreadboardHole, buildBreadboardDiagram, breadboardDiagramWireColor, wireEndpointLabel, type DiagramPart, type DiagramPin, type DiagramUnconnectedPad } from '../../lib/breadboardDiagram'
 import { getR2cBreadboard, type BreadboardSpec } from '../../data/catalogR2cBoards'
 import { RAIL_IDS, breadboardCounts } from '../../lib/breadboardGrid'
 import type { CircuitDocV2, CircuitEndpointV2 } from '../../lib/circuitDocV2'
 import type { FreestyleWireLayout, WireBend } from '../../lib/freestyle/freestyleWireLayout'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, RefObject } from 'react'
+import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, RefObject } from 'react'
 import { CircuitPartPinPreview, CircuitPartPreview, loosePartPin } from './CircuitPartInspector'
+import { buildPinHitAreas, type PinHitArea } from '../../lib/diagramPinTargets'
+import './CircuitPinAssist.css'
+import { useBreadboardMove, type DropParts } from './useBreadboardMove'
+import { WorkspacePartArtwork } from './WorkspacePartArtwork'
 
 export type WireSignalLabel = { text: string; tone: 'high' | 'low' | 'power' | 'ground' | 'other'; flowing: boolean }
 
@@ -34,7 +39,9 @@ type DiagramTouchTarget = { kind: 'pin'; key: string }
   | { kind: 'part'; element: SVGGElement }
   | { kind: 'board-feature'; element: SVGRectElement; point: DOMPointReadOnly }
 
-const boardPinHitRadius = 11
+// Leave a hittable body gap between tightly packed header contacts.
+// The visible marker, source coordinates and electrical identity stay unchanged.
+const boardPinHitRadius = 10
 
 function boardPinHitClip(pin: DiagramPin, pins: DiagramPin[]): string | undefined {
   const extent = boardPinHitRadius + 1
@@ -61,6 +68,9 @@ function boardPinHitClip(pin: DiagramPin, pins: DiagramPin[]): string | undefine
 }
 
 type Props = {
+  onDropParts?: DropParts
+  initialViewportFit?: boolean
+  omittedBoardPinKeys?: ReadonlySet<string>
   j5Face?:J5ContactFace
   onChooseJ5Contact?:(endpoint:CircuitEndpointV2,face:J5ContactFace,detail?:number)=>void
   onStartJ5ContactDrag?:(event:PointerEvent<SVGPathElement>,endpoint:CircuitEndpointV2,face:J5ContactFace)=>void
@@ -78,6 +88,7 @@ type Props = {
   selectedPartIds?: ReadonlySet<string>
   selectedEndpointId?: string | null
   focusedEndpointId?: string | null
+  hoveredPickerId?: string
   onPointerInspectPin?: () => void
   focusedHoleId?: string
   showHeading?: boolean
@@ -139,9 +150,7 @@ function resistorValueBands(ohms: number | undefined): string[] {
   return multiplier ? [...mantissa.replace('.', '').split('').map(digit => resistorDigitColors[Number(digit)]), multiplier] : []
 }
 
-type PinInspectionHandlers = Pick<ComponentProps<'circle'>, 'aria-describedby' | 'onPointerEnter' | 'onPointerMove' | 'onPointerLeave' | 'onFocus' | 'onBlur'>
-
-function PartBody({ part, selected, lit = false, selectedEndpointId, onSelect, onChoosePin, onActivateEndpoint, onStartEndpointDrag, onPreview, pinInspectionHandlers, onPreviewUnconnected }: { part: DiagramPart; selected: boolean; lit?: boolean; selectedEndpointId: string | null; onSelect: (extend?: boolean) => void; onChoosePin: (pin: DiagramPin) => void; onActivateEndpoint: Props['onActivateEndpoint']; onStartEndpointDrag: Props['onStartEndpointDrag']; onPreview?: (source: 'pointer' | 'focus' | 'select', active: boolean) => void; pinInspectionHandlers?: (key: string) => PinInspectionHandlers; onPreviewUnconnected: (source: 'pointer' | 'focus', pad?: DiagramUnconnectedPad) => void }) {
+function PartBody({ part, movement, selected, lit = false, selectedEndpointId, onSelect, onChoosePin, onActivateEndpoint, onStartEndpointDrag, onPreview, pinInspectionHandlers, onPreviewUnconnected, hitAreas, hitPrefix }: { part: DiagramPart; movement: ReturnType<typeof useBreadboardMove>; selected: boolean; lit?: boolean; selectedEndpointId: string | null; onSelect: (extend?: boolean) => void; onChoosePin: (pin: DiagramPin) => void; onActivateEndpoint: Props['onActivateEndpoint']; onStartEndpointDrag: Props['onStartEndpointDrag']; onPreview?: (source: 'pointer' | 'focus' | 'select', active: boolean) => void; pinInspectionHandlers?: (key: string) => PinInspectionHandlers; onPreviewUnconnected: (source: 'pointer' | 'focus', pad?: DiagramUnconnectedPad) => void; hitAreas: ReadonlyMap<string,PinHitArea>; hitPrefix: string }) {
   const lastPin = part.pins[part.pins.length - 1]
   const pinSpan = lastPin && part.pins.length > 1 ? Math.hypot(lastPin.x - part.pins[0].x, lastPin.y - part.pins[0].y) : 0
   const kitPads = part.unconnectedPads && [...part.pins, ...part.unconnectedPads]
@@ -155,10 +164,10 @@ function PartBody({ part, selected, lit = false, selectedEndpointId, onSelect, o
       return [pad, radius]
     }))
   }, [part.pins, part.unconnectedPads])
-  return <g data-diagram-part={part.id} data-mount={part.mount} className={`breadboard-diagram-part breadboard-diagram-part-${part.type} diagram-part-${part.mount} ${selected ? 'is-selected' : ''} ${lit ? 'is-lit' : ''}`}>
+  return <g transform={movement.shift(part.id)} data-diagram-part={part.id} data-mount={part.mount} className={`breadboard-diagram-part breadboard-diagram-part-${part.type} diagram-part-${part.mount} ${selected ? 'is-selected' : ''} ${lit ? 'is-lit' : ''}`}>
     {kitPads?.map(pad => <line key={pad.physicalPad} className="diagram-component-lead" x1={pad.x} x2={pad.x} y1={pad.y}
       y2={part.center.y + (pad.y < part.center.y ? -1 : 1) * part.height / 2} aria-hidden="true" pointerEvents="none" />)}
-    <g className="diagram-part-body-control" role="button" tabIndex={0} aria-pressed={selected} aria-label={`${part.label}${part.type === 'button' ? ' SW' : ''}${part.value ? ` ${part.value}` : ''} · ${part.id}`}
+    <g className="diagram-part-body-control" {...movement.body(part)} role="button" tabIndex={0} aria-pressed={selected} aria-label={`${part.label}${part.type === 'button' ? ' SW' : ''}${part.value ? ` ${part.value}` : ''} · ${part.id}`}
       onPointerEnter={onPreview && (event => { if (event.pointerType !== 'touch' && !event.buttons) onPreview('pointer', true) })}
       onPointerMove={onPreview && (event => { if (event.pointerType !== 'touch' && !event.buttons && (event.movementX || event.movementY)) onPreview('pointer', true) })}
       onPointerLeave={onPreview && (() => onPreview('pointer', false))}
@@ -196,20 +205,19 @@ function PartBody({ part, selected, lit = false, selectedEndpointId, onSelect, o
         <path d="M-10 -16H7M9 -13V-3M9 3V13M-10 16H7M-12 3V13M-12 -13V-3M-10 0H7" fill="none" stroke="#e9867f" strokeWidth="3" strokeLinecap="round" opacity=".73"/>
         <circle cx="16" cy="16" r="2" fill="#e9867f"/>
       </g>
-    </g> : <g>
-      <rect className="diagram-generic-body" x={-part.width / 2} y={-part.height / 2} width={part.width} height={part.height} rx="5" />
-      <text className="diagram-component-value" x="0" y="4" textAnchor="middle">{part.label}</text>
-      {part.value && <text className="diagram-component-value" x="0" y={-part.height / 2 - 8} textAnchor="middle">{part.value}</text>}
-    </g>}
+    </g> : <><title>{part.label}{part.value ? ' · '+part.value : ''} · Hình tham chiếu</title><WorkspacePartArtwork part={part} /></>}
     </g>
-    {part.pins.map(pin => <g key={pin.key}>
+    {part.pins.map(pin => {
+      const area=hitAreas.get(pin.key), clip=hitPrefix+'-placed-'+Array.from(pin.key,c=>c.codePointAt(0)?.toString(36)).join('-')
+      return <g key={pin.key} className="diagram-part-pin-cell">
+      {area?.points && <clipPath id={clip}><polygon points={area.points}/></clipPath>}
       <circle className="diagram-part-pin-visible" cx={pin.x} cy={pin.y} r={Math.min(6.5, hitRadii.get(pin) ?? 11)} aria-hidden="true" />
-      <circle className={`diagram-part-pin ${selectedEndpointId === pin.key ? 'is-selected' : ''}`} cx={pin.x} cy={pin.y} r={hitRadii.get(pin)} style={{ pointerEvents: 'fill' }}
-        data-diagram-endpoint={pin.key} data-circuit-endpoint={pin.key} aria-label={`${part.id} ${pin.label}${pin.holeId ? `, lỗ ${pin.holeId}` : ', đầu nối trên bàn'}${pin.physicalPad ? ` · chân ${pin.physicalPad}` : ''}`}
+      <circle className={`diagram-part-pin ${selectedEndpointId === pin.key ? 'is-selected' : ''}`} cx={pin.x} cy={pin.y} r={area?.radius ?? hitRadii.get(pin)} clipPath={area?.points ? 'url(#'+clip+')' : undefined} style={{ pointerEvents: 'fill' }}
+        data-hit-assist={area ? 'nearest' : undefined} data-diagram-endpoint={pin.key} data-circuit-endpoint={pin.key} aria-label={`${part.id} ${pin.label}${pin.holeId ? `, lỗ ${pin.holeId}` : ', đầu nối trên bàn'}${pin.physicalPad ? ` · chân ${pin.physicalPad}` : ''}`}
         role="button" tabIndex={0} {...pinInspectionHandlers?.(pin.key)} onClick={event => onActivateEndpoint(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })}
         onPointerDown={event => onStartEndpointDrag(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onKeyDown={event => selectByKeyboard(event, () => onChoosePin(pin))} />
       {pin.physicalPad && <text x={pin.x} y={pin.y + 3} textAnchor="middle" fontSize="8" fill="#15232b" pointerEvents="none" aria-hidden="true">{pin.physicalPad}</text>}
-    </g>)}
+    </g>})}
     {part.unconnectedPads?.map(pad => <g key={pad.physicalPad}>
       <circle className="diagram-part-pin" cx={pad.x} cy={pad.y} r={hitRadii.get(pad)} style={{ fill: '#e5e4e0', stroke: '#666b72', strokeDasharray: '2 2', cursor: 'help', pointerEvents: 'fill' }}
         role="button" tabIndex={0} aria-label={`Chân ${pad.physicalPad} (NC) · ${part.label}`}
@@ -230,7 +238,7 @@ function WireLevelPill({ path, signal }: { path: string; signal: WireSignalLabel
   return <g className={`diagram-level-pill is-${signal.tone}`} transform={`translate(${x} ${y})`} aria-hidden="true"><rect x="-4" y="-11" width={width} height="18" rx="9" /><text x={width / 2 - 4} y="2" textAnchor="middle">{signal.text}</text></g>
 }
 
-export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact, onStartJ5ContactDrag, j5Geometry, wireContactFaces, doc, inspectPartBodies, boardFeatureSelection, onSelectBoardFeature, presentation, seatPreview, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId: requestedEndpointId = null, focusedEndpointId = null, onPointerInspectPin, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), wireSignals, wirePreview, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onInspectUnroutedWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
+export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omittedBoardPinKeys, nanoGeometryReady, j5Face, onChooseJ5Contact, onStartJ5ContactDrag, j5Geometry, wireContactFaces, doc, inspectPartBodies, boardFeatureSelection, onSelectBoardFeature, presentation, seatPreview, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId: requestedEndpointId = null, focusedEndpointId = null, hoveredPickerId, onPointerInspectPin, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), wireSignals, wirePreview, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onInspectUnroutedWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
   const [hoveredPartId, setHoveredPartId] = useState<string>()
   const [focusedPartId, setFocusedPartId] = useState<string>()
   const [hoveredUnconnected, setHoveredUnconnected] = useState<DiagramUnconnectedPad>()
@@ -259,23 +267,30 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
   const visibleTestPads = useMemo(() => new Map(testPads.filter(pad => (pad.side === 'back') === showBottom).map(pad => [pad.id, pad])), [testPads, showBottom])
   const auxEnabled=hasR6Auxiliary(auxiliaryProfile)||Boolean(r8)||nanoActive||testPads.length>0
   const [zoom, setZoom] = useState(1)
-  const [fit, setFit] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches && doc.breadboards.length > 0)
+  const [fit, setFit] = useState(() => typeof window !== 'undefined' && ((initialViewportFit && window.matchMedia('(min-width: 901px)').matches) || (window.matchMedia('(max-width: 767px)').matches && doc.breadboards.length > 0)))
+  const [guidedFitHeight, setGuidedFitHeight] = useState<number>()
   const [explicitZoom, setExplicitZoom] = useState(false)
   const [hoveredPin, setHoveredPin] = useState<string | null>(null)
+  const pointerMotion = useInspectionPointerMotion()
   const [focusedPin, setFocusedPin] = useState<string | null>(null)
   const pinDescriptionId = useId()
+  const [previewHidden, setPreviewHidden] = useState(false)
+  const [featurePreviewActive, setFeaturePreviewActive] = useState(false)
   const pinInspectionHandlers = (key: string): PinInspectionHandlers => ({
     'aria-describedby': indicatedInfo && key === indicatedKey ? pinDescriptionId : undefined,
-    onPointerEnter: event => { if (event.pointerType !== 'touch' && !event.buttons) setHoveredPin(key) },
+    onPointerEnter: event => { if (event.pointerType !== 'touch' && !event.buttons) { setPreviewHidden(false); setFeaturePreviewActive(false); setHoveredPin(key) } },
     onPointerMove: event => {
       // Touch belongs to the wire gesture. A stationary pointer must not replace keyboard focus.
-      if (event.pointerType === 'touch' || event.buttons || (!event.movementX && !event.movementY)) return
+      if (event.pointerType === 'touch' || event.buttons || !pointerMotion.current?.moved) return
       onPointerInspectPin?.()
+      setPreviewHidden(false)
+      setFeaturePreviewActive(false)
       setFocusedPin(null)
       setHoveredPin(key)
     },
     onPointerLeave: () => setHoveredPin(null),
-    onFocus: () => { setHoveredPin(null); setFocusedPin(key) },
+    onFocus: () => { setPreviewHidden(false); setFeaturePreviewActive(false); setHoveredPin(null); setFocusedPin(key) },
+    onKeyDownCapture: () => { setHoveredPin(null); setFocusedPin(key) },
     onBlur: () => setFocusedPin(null),
   })
   const [inspectedFeatures,setInspectedFeatures]=useState<BoardInspectionFeature[]>([])
@@ -300,6 +315,8 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
   const shownFeatures = inspectedFeatures.length ? inspectedFeatures : pinnedFeature ? [pinnedFeature] : []
   const shownFeature = shownFeatures.length === 1 ? shownFeatures[0] : shownFeatures.find(feature => feature.id === chosenFeature)
   function pinFeature(feature: BoardFeature) {
+    setFeaturePreviewActive(false)
+    setPreviewHidden(false)
     if (featureAsset && onSelectBoardFeature) {
       onSelectBoardFeature({ assetUrl: featureAsset, feature })
       setInspectedFeatures([])
@@ -307,19 +324,31 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
     } else setChosenFeature(feature.id)
   }
   function closeFeatureInspection() {
+    setFeaturePreviewActive(false)
     setInspectedFeatures([])
     setChosenFeature('')
     onSelectBoardFeature?.(null)
   }
-  const inspectFeatures=(features:BoardInspectionFeature[],pinned?:boolean)=>{
+  const inspectFeatures=(features:BoardInspectionFeature[],pinned?:boolean,targetId?:string)=>{
+    setFeaturePreviewActive(Boolean(features.length && !pinned))
+    if (features.length) setPreviewHidden(false)
     // SVG pointer-leave and blur fire while moving into the adjacent inspector.
     // Keep that inspector stable until another feature, Close, or a document change.
-    if(!features.length)return
-    if(pinned && features.length===1 && featureAsset && onSelectBoardFeature) { pinFeature(features[0]); return }
-    setChosenFeature(features.length===1?features[0].id:'')
+    if (!features.length) {
+      if (pinnedFeature) { setInspectedFeatures([]); setChosenFeature('') }
+      return
+    }
+    const preferredId = resolveBoardInspectionPreference(features, targetId).preferredId
+    const chosen = preferredId ?? (features.length === 1 ? features[0].id : '')
+    if(pinned && chosen && featureAsset && onSelectBoardFeature) {
+      pinFeature(features.find(feature => feature.id === chosen)!)
+      if (features.length > 1) { setInspectedFeatures(features); setChosenFeature(chosen) }
+      return
+    }
+    setChosenFeature(chosen)
     setInspectedFeatures(previous=>previous.length===features.length&&previous.every((feature,index)=>feature.id===features[index].id)?previous:features)
   }
-  useEffect(()=>{setInspectedFeatures([]);setChosenFeature('')},[doc,presentation?.id,presentation?.topView?.assetSha256])
+  useEffect(()=>{setInspectedFeatures([]);setChosenFeature('');setFeaturePreviewActive(false);setPreviewHidden(false)},[doc,presentation?.id,presentation?.topView?.assetSha256])
   useEffect(() => { setCadSearch('') }, [featureAsset])
   const [bends, setBends] = useState<ReadonlyMap<CircuitDocV2['wires'][number], { x: number; y: number }>>(new Map())
   const dragBend = useRef<{ wireId: string; point: WireBend } | null>(null)
@@ -332,6 +361,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
   const zoomAnchor = useRef<{ x: number; y: number; offsetX: number; offsetY: number } | null>(null)
   const diagram = useMemo(() => buildBreadboardDiagram(doc, presentation, seatPreview, { wireLayout, wireContactFaces, j5Geometry, nanoBottomVisible: nanoGeometryReady && showBottom }),
     [doc, presentation, seatPreview, wireLayout, wireContactFaces, j5Geometry, nanoGeometryReady, showBottom])
+  const movement = useBreadboardMove(doc,diagram,onDropParts,selectedPartIds)
   const visibleHoles = useMemo(() => diagram.holes.filter(hole => !hole.covered), [diagram.holes])
   const visibleHoleIds = useMemo(() => new Set(visibleHoles.map(hole => hole.id)), [visibleHoles])
   const keyboardHoleId = visibleHoleIds.has(focusedHoleId) ? focusedHoleId : visibleHoles[0]?.id
@@ -354,16 +384,67 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
       .filter(pin => pin.auxiliary && pin.header && topFootprints.has(pin.header)).map(pin => pin.id))
   }, [hasBottomFeatures, presentation?.id, auxiliaryProfile, catalogFeatures])
   const roundBoardPins = useMemo(() => diagram.boardPins.filter(pin => {
+    if (omittedBoardPinKeys?.has(pin.key)) return false
     if (/^aux-r3[89]-/.test(pin.pinId) || (showBottom && topAuxiliaryPinIds.has(pin.pinId))) return false
     if (nanoEveryR26Contact(auxiliaryProfile?.boardId, pin.pinId, auxiliaryProfile)) return false
     if (r11 && auxiliaryProfile && r11Contact(auxiliaryProfile.boardId, pin.pinId)) return showBottom
     const contact = auxiliaryProfile && r8Contact(auxiliaryProfile.boardId, pin.pinId)
     return contact ? (contact.side === 'back') === showBottom : !bottomContact(pin.pinId) || showBottom
-  }), [diagram.boardPins, auxiliaryProfile, r11, showBottom, topAuxiliaryPinIds])
+  }), [diagram.boardPins, auxiliaryProfile, r11, showBottom, topAuxiliaryPinIds, omittedBoardPinKeys])
   const pinHitClips = useMemo(() => new Map(roundBoardPins.flatMap((pin, index) => {
     const points = boardPinHitClip(pin, roundBoardPins)
     return points ? [[pin.key, { id: `${pinClipPrefix}-pin-${index}`, points }] as const] : []
   })), [roundBoardPins, pinClipPrefix])
+  const [pinScale,setPinScale]=useState(.65)
+  useLayoutEffect(() => {
+    const svg=svgRef.current
+    if (!svg) return
+    const desk=initialViewportFit ? svg.closest('.builder-main') : null
+    const actions=desk?.closest('.builder-content')?.querySelector('.builder-step-actions')
+    const measure=() => {
+      if (fit && desk && window.matchMedia('(min-width: 901px)').matches && svg.getClientRects().length) {
+        const bounds=svg.getBoundingClientRect()
+        const footer=actions?.getBoundingClientRect()
+        const bottom=Math.min(window.innerHeight,desk.getBoundingClientRect().bottom,
+          footer && footer.height && footer.top>bounds.top+120 ? footer.top : window.innerHeight)
+        const available=Math.max(140,Math.floor(bottom-bounds.top-12))
+        setGuidedFitHeight(current=>current===available ? current : available)
+      } else if (desk) setGuidedFitHeight(undefined)
+      const m=svg.getScreenCTM(), cssScale=m?Math.hypot(m.a,m.b):0
+      if (cssScale>.01) setPinScale(current=>Math.abs(current-cssScale)<.001 ? current : cssScale)
+    }
+    measure()
+    const resize=new ResizeObserver(measure)
+    resize.observe(svg)
+    if (desk) resize.observe(desk)
+    if (actions) resize.observe(actions)
+    if (desk) window.addEventListener('resize',measure)
+    return () => {resize.disconnect();if (desk) window.removeEventListener('resize',measure)}
+  },[zoom,fit,initialViewportFit,diagram.width,diagram.height,contentTop])
+  const partHitAreas=useMemo(() => {
+    const pins=diagram.parts.flatMap(part=>part.pins)
+    const occupied=new Set(pins.flatMap(pin=>pin.holeId?[pin.holeId]:[]))
+    const boundary=[
+      ...roundBoardPins,
+      // Leave a grip between enlarged contact zones (particularly a two-pin LED).
+      // Never move the pin or take away its center.
+      ...diagram.parts.flatMap(part => {
+        if (!onDropParts || part.mount !== 'breadboard') return []
+        // An odd pin count can put a real terminal at the exact body center.
+        // In that case reserve a grip alongside that contact instead of covering it.
+        const angle = part.rotation * Math.PI / 180
+        const grips = [0, .32, -.32].map(f => ({
+          key:'grip:'+part.id+':'+f, x:part.center.x+f*part.width*Math.cos(angle),
+          y:part.center.y+f*part.width*Math.sin(angle),
+        })).filter(g => part.pins.every(p => Math.hypot(p.x-g.x,p.y-g.y) > 10))
+        return grips[0]?.x === part.center.x && grips[0]?.y === part.center.y ? [grips[0]] : grips
+      }),
+      ...diagram.boardPins.filter(pin=>visibleTestPads.has(pin.pinId)),
+      ...visibleHoles.filter(hole=>!occupied.has(hole.id)).map(hole=>({key:hole.id,x:hole.x,y:hole.y})),
+      ...diagram.parts.flatMap(part=>(part.unconnectedPads??[]).map((p,i)=>({key:part.id+':NC:'+i,x:p.x,y:p.y}))),
+    ]
+    return buildPinHitAreas(pins,boundary,Math.max(10,Math.min(64,13/pinScale)))
+  },[diagram.parts,diagram.boardPins,roundBoardPins,visibleTestPads,visibleHoles,pinScale,Boolean(onDropParts)])
   const touchPins = useMemo(() => new Map([...roundBoardPins, ...diagram.boardPins.filter(pin => visibleTestPads.has(pin.pinId)),
     ...diagram.parts.flatMap(part => part.pins)].map(pin => [pin.key, pin])), [roundBoardPins, diagram.boardPins, diagram.parts, visibleTestPads])
   const touchPinSelector = '.diagram-board-pin-hit-target, [data-arduino-test-pad-r38], [data-adafruit-test-pad-r39], .diagram-part-pin[data-circuit-endpoint]'
@@ -376,6 +457,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
   const touchBodyAt = (target: EventTarget | null) => target instanceof Element
     ? target.closest<SVGGElement>('.diagram-part-body-control') : null
   const startTouchInspection = (event: PointerEvent<SVGSVGElement>) => {
+    movement.resetClick()
     onPointerInspectPin?.()
     touchTarget.current = null
     if (event.pointerType !== 'touch' || !event.isPrimary) return
@@ -406,6 +488,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
   const activateTouchInspection = (event: MouseEvent<SVGSVGElement>) => {
     const target = touchTarget.current
     touchTarget.current = null
+    if (event.detail && movement.skipClick()) { event.preventDefault(); event.stopPropagation(); return }
     if (!target || event.detail === 0) return
     if (target.kind === 'board-feature') {
       if (event.currentTarget.contains(target.element) && boardArtTouchInspection.current) {
@@ -467,11 +550,16 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
     setRange(rectangle(point,point))
   }
   const moveRange = (event: PointerEvent<SVGSVGElement>) => {
+    if (movement.move(event)) return
     if (!rangeStart.current) { onMoveEndpointDrag(event);return }
     const end=pointInDiagram(event)
     if (end) setRange(rectangle(rangeStart.current,end))
   }
   const endRange = (event: PointerEvent<SVGSVGElement>) => {
+    if (movement.finish(event)) {
+      if (movement.active) { setHoveredPartId(undefined); setFocusedPartId(undefined) }
+      return
+    }
     const start=rangeStart.current
     if (!start) { onFinishEndpointDrag(event);return }
     rangeStart.current=null;setRange(undefined)
@@ -520,11 +608,11 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
   // Keep stable endpoint IDs, but don't let an unused alias cover a wired pin.
   const connectedPins=new Set(doc.wires.flatMap(wire=>[wire.from,wire.to].flatMap(endpoint=>endpoint.kind==='pin'?[`${endpoint.partId}:${endpoint.pinId}`]:[])))
   const pinPriority=(key:string)=>selectedEndpointId===key?2:connectedPins.has(key)?1:0
-  const boardPinMarkers=[...diagram.boardPins].sort((a,b)=>pinPriority(a.key)-pinPriority(b.key))
+  const boardPinMarkers=diagram.boardPins.filter(pin => !omittedBoardPinKeys?.has(pin.key)).sort((a,b)=>pinPriority(a.key)-pinPriority(b.key))
   const roundPinMarkers = [...roundBoardPins].sort((a, b) => pinPriority(a.key) - pinPriority(b.key))
   // Keyboard focus wins over pointer-enter caused by scrolling/layout under a
   // stationary mouse. Real pointer movement explicitly returns to hover mode.
-  const indicatedKey = focusedPin ?? focusedEndpointId ?? hoveredPin ?? selectedEndpointId
+  const indicatedKey = hoveredPickerId ?? focusedPin ?? focusedEndpointId ?? hoveredPin ?? selectedEndpointId
   const indicatedLoosePin = inspectPartBodies && loosePartPin(doc.parts, indicatedKey)
   const indicatedPin = diagram.boardPins.find(pin => pin.key === indicatedKey)
   const indicatedBoardPart = doc.parts.find(part => part.type === 'board')
@@ -547,6 +635,13 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
     ? presentation.model.pins.find(pin => pin.id === indicatedInfo.id) : undefined
   const scopedNanoDetail=indicatedInfo&&nanoContact(indicatedInfo.id)?presentation?.model?.pins.find(pin=>pin.id===indicatedInfo.id):undefined
   const indicatedDetail = scopedNanoDetail ?? scopedJ5Detail ?? (pinDetails?.identity===indicatedIdentity?pinDetails?.pin:undefined)
+  const pinDescription = indicatedTestPad
+    ? <p>{indicatedTestPad.assetGeometry ? 'Net ' + indicatedTestPad.net + ' theo PCB và sơ đồ Adafruit.' : indicatedTestPad.artworkVerified ? 'Vị trí đối chiếu từ đồng và mask Gerber.' : 'Vị trí tham chiếu từ PCB nguồn.'} {indicatedTestPad.net ? 'Nối dây thụ động.' : 'Chỉ tra cứu.'}</p>
+    : indicatedDetail ? <><p>{indicatedDetail.plainDescription} {indicatedDetail.technicalRole}</p><p>{indicatedDetail.functions.join(' · ')}</p><p>{indicatedDetail.safetyNote}</p></>
+      : <p>{pinDetails?.identity===indicatedIdentity&&pinDetails.failed?'Chưa tải được mô tả chân; định danh và dây vẫn được giữ nguyên.':'Đang tải thông tin chân theo board đã chọn…'}</p>
+  const previewPin = !featurePreviewActive && Boolean(hoveredPin || focusedPin) && indicatedInfo
+  const previewFeature = featurePreviewActive ? shownFeature : pinnedFeature
+  const previewId = featurePreviewActive && shownFeatures.length ? shownFeature?.id ?? 'overlap' : previewPin ? indicatedKey : pinnedFeature?.id
   const editableRoute = adjustWirePath ? diagram.wires.find(wire => wire.id === selectedWireId) : undefined
   const editableWire = editableRoute ? wireTitles.get(editableRoute.id) : undefined
   const previewBendOf = (wire: CircuitDocV2['wires'][number]) => onWireBendChange
@@ -570,11 +665,44 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
     })
   }
 
+  const revealPinList = (event:MouseEvent<HTMLButtonElement>) => {
+    const editor=event.currentTarget.closest('.breadboard-editor')
+    const details=editor?.querySelector<HTMLDetailsElement>('.breadboard-pin-details')
+    if (details) details.open=true
+    const target=details?.querySelector('input') ?? editor?.querySelector<HTMLButtonElement>('.breadboard-pin-picker button:not(:disabled)')
+    if (target && target.getClientRects().length) {
+      target.focus({preventScroll:true})
+      target.scrollIntoView({block:'nearest',inline:'nearest'})
+      return
+    }
+    setFit(false);setExplicitZoom(true);setZoom(value=>Math.max(1.6,value))
+  }
   const spec = doc.breadboards[0]?.spec
   const profile = getR2cBreadboard(spec)
   const railCount = breadboardCounts(spec).railHoles
   const marks = diagram.holes.filter(hole=>hole.kind==='rail'&&hole.id.endsWith(':1'))
-  return <section className="breadboard-diagram" aria-label="Mạch lắp thử nhìn từ trên xuống">
+  return <section className="breadboard-diagram" aria-label="Mạch lắp thử nhìn từ trên xuống" onKeyDownCapture={event => {
+    if (event.key !== 'Escape') return
+    setPreviewHidden(true)
+    if (movement.escape()) { event.preventDefault(); event.stopPropagation() }
+  }}>
+    {!movement.active && !previewHidden && previewId && <div className="freestyle-board-preview" data-board-inspection-preview={previewId}>
+      <div aria-hidden="true" data-board-preview-copy="">
+      {previewPin ? <><strong>{previewPin.label} · {previewPin.header}.{previewPin.pad}</strong><div className="freestyle-board-preview-excerpt">{pinDescription}</div>{indicatedPinReason && <p>{indicatedPinReason}</p>}</>
+        : previewFeature ? <><strong>{previewFeature.name}</strong><p className="freestyle-board-preview-excerpt">{previewFeature.plainDescription} {previewFeature.technicalRole}</p><p className="freestyle-board-preview-limit">{previewFeature.roleEvidence === 'source-backed' ? 'Vai trò có nguồn đối chiếu.' : 'Vai trò chưa được xác minh độc lập.'} {previewFeature.safetyNote}</p></>
+          : <><strong>Các vùng linh kiện chồng nhau</strong><p>{shownFeatures.map(feature => feature.name).join(' · ')}</p></>}
+      <small>{previewPin ? indicatedPinReason ? 'Chân này chỉ để tra cứu.' : 'Chọn chân để bắt đầu hoặc hoàn tất nối dây.' : 'Chọn linh kiện để giữ thông tin.'} Esc để ẩn phần xem nhanh.</small>
+      </div>
+      <button type="button" className="freestyle-board-preview-dismiss" aria-label="Ẩn phần xem nhanh" onClick={event => {
+        if (event.currentTarget === event.currentTarget.ownerDocument.activeElement) {
+          const selector = previewPin && indicatedKey ? '[data-circuit-endpoint="' + CSS.escape(indicatedKey) + '"]'
+            : previewFeature ? '[data-board-feature-2d="' + CSS.escape(previewFeature.id) + '"]' : undefined
+          const invoker = selector ? svgRef.current?.querySelector<SVGElement>(selector) : undefined
+          ;(invoker ?? scrollRef.current)?.focus({ preventScroll: true })
+        }
+        setPreviewHidden(true)
+      }}>Ẩn</button>
+    </div>}
     {nanoActive&&<><button type="button" className="freestyle-button" aria-pressed={showBottom} onClick={()=>setShowBottom(value=>!value)}>Mặt dưới Nano Every</button>{showBottom&&diagram.boardSeated&&<p role="note">Breadboard che các pad mặt dưới. Nhấc board ra để nối tại pad.</p>}</>}
     {r39Geometry.state === 'unavailable' && <p className="freestyle-note" role="status">Chưa tải được vùng đồng R39. <button type="button" className="freestyle-button" onClick={r39Geometry.retry}>Thử tải lại vùng đồng R39</button></p>}
     {testPads.length > 0 && <><button type="button" className="freestyle-button" aria-pressed={showBottom} onClick={() => setShowBottom(value => !value)}>Mặt dưới pad {testPadRevision === 'R38' ? 'Arduino R38' : 'Adafruit R39'}</button>{showBottom && <p role="note">Vùng đồng mặt dưới theo PCB nguồn. {diagram.boardSeated ? 'Nhấc board ra để xem pad đang bị breadboard che.' : ''}</p>}</>}
@@ -591,11 +719,18 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
     {doc.breadboards.length > 0 && <p className="breadboard-diagram-assumption" role="note">{profile
       ? 'Adafruit '+profile.pid+' · '+profile.pointCount+' điểm · '+(railCount ? '4 rail độc lập, mỗi rail 50 lỗ.' : 'Hai dải 5 lỗ mỗi cột, không có rail nguồn.')
       : 'Lưới minh họa 400 tie-point. Số lỗ và cách nối dải ray là giả định của mô hình, chưa xác minh trên mẫu vật lý.'}</p>}
-    <div className="freestyle-view-controls" aria-label="Thu phóng mạch 2D"><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.max(.25, z / 1.25)) }} disabled={zoom<=.25&&!fit} aria-label="Thu nhỏ mạch 2D">−</button><span>{fit ? 'Tổng quan' : `${Math.round(zoom*100)}%`}</span><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.min(4, z * 1.25)) }} disabled={zoom>=4&&!fit} aria-label="Phóng to mạch 2D">+</button><button type="button" onClick={() => { setZoom(1); setFit(true); setExplicitZoom(false) }}>Vừa khung 2D</button></div>
-    <p className="diagram-navigation-hint">Cuộn trên mạch để thu phóng. Kéo thanh cuộn để di chuyển, hoặc chọn “Vừa khung 2D”.</p>
+    <div className="freestyle-view-controls" aria-label="Thu phóng mạch 2D"><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.max(.25, z / 1.25)) }} disabled={zoom<=.25&&!fit} aria-label="Thu nhỏ mạch 2D">−</button><span>{fit ? 'Tổng quan' : `${Math.round(zoom*100)}%`}</span><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.min(4, z * 1.25)) }} disabled={zoom>=4&&!fit} aria-label="Phóng to mạch 2D">+</button><button type="button" onClick={() => { setZoom(1); setFit(true); setExplicitZoom(false) }}>Vừa khung 2D</button>{diagram.parts.length>0 && <button type="button" className="diagram-pin-by-name" onClick={revealPinList}>Chọn chân theo tên</button>}</div>
+    <p className="diagram-navigation-hint">{onDropParts && 'Kéo thân linh kiện để dời, kéo từ chân để nối. '}Cuộn để thu phóng. Dùng “Chọn chân theo tên” khi các chân nằm sát nhau.</p>
+    {diagram.unroutedWires.length>0 && <details className="breadboard-diagram-diagnostic">
+      <summary>{diagram.unroutedWires.length} dây đã lưu, chưa vẽ đường đi 2D</summary>
+      <p>Vòng cam chỉ đánh dấu hai đầu. Mạch vẫn giữ kết nối; xem 3D hoặc sơ đồ nguyên lý để kiểm tra.</p>
+      {diagram.unroutedWires.map(({id})=>onInspectUnroutedWire
+        ? <button key={id} type="button" className="breadboard-pin-target" onClick={()=>onInspectUnroutedWire(id)}>Xem dây {id}</button>
+        : <span key={id}>{id} </span>)}
+    </details>}
     <div className="freestyle-diagram-stage">
     <div ref={scrollRef} className="breadboard-diagram-scroll mm-keep-light" tabIndex={0} role="region" aria-label="Khung mạch 2D có thể cuộn và thu phóng">
-      <svg ref={svgRef} onPointerDownCapture={startTouchInspection} onClickCapture={activateTouchInspection} className="breadboard-diagram-svg" data-fit={fit} style={{ '--diagram-natural-width': `${diagram.width}px`, ...(explicitZoom ? {width: `${diagram.width * zoom}px`, minWidth: 0, maxHeight:'none'} : {}) } as CSSProperties} viewBox={`0 ${contentTop} ${diagram.width} ${diagram.height - contentTop}`} role="group" aria-label={`${presentation?.name ?? (board ? "Board ESP32" : "Chưa chọn board")}, breadboard, linh kiện và dây jumper`} onPointerDown={startRange} onPointerMove={moveRange} onPointerUp={endRange} onPointerCancel={()=>{touchTarget.current=null;rangeStart.current=null;setRange(undefined);onCancelEndpointDrag()}}>
+      <svg ref={svgRef} onPointerDownCapture={startTouchInspection} onClickCapture={activateTouchInspection} className="breadboard-diagram-svg" data-fit={fit} style={{ '--diagram-natural-width': `${diagram.width}px`, ...(explicitZoom ? {width: `${diagram.width * zoom}px`, minWidth: 0, maxHeight:'none'} : fit && initialViewportFit ? {maxHeight:guidedFitHeight} : {}) } as CSSProperties & { '--diagram-natural-width': string }} viewBox={`0 ${contentTop} ${diagram.width} ${diagram.height - contentTop}`} role="group" aria-label={`${presentation?.name ?? (board ? "Board ESP32" : "Chưa chọn board")}, breadboard, linh kiện và dây jumper`} onPointerDown={startRange} onPointerMove={moveRange} onPointerUp={endRange} onPointerCancel={()=>{movement.clear();touchTarget.current=null;rangeStart.current=null;setRange(undefined);onCancelEndpointDrag()}}>
         <defs>
           {[...pinHitClips.values()].map(({ id, points }) => <clipPath key={id} id={id}><polygon points={points} /></clipPath>)}
           <linearGradient id="diagram-board" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#1d7769"/><stop offset="1" stopColor="#103e39"/></linearGradient>
@@ -617,7 +752,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
         </g>}
         {board && <g className="diagram-board" data-diagram-part={board.id} data-board-seated={diagram.boardSeated}>
           <g>
-            {presentation ? <FreestyleBoardArt j5PartId={board.id} j5Geometry={j5Geometry} onStartJ5ContactDrag={onStartJ5ContactDrag?(event,pinId,face)=>onStartJ5ContactDrag(event,{kind:'pin',partId:board.id,pinId},face):undefined} onSelectJ5Contact={onChooseJ5Contact?(pinId,face,_binding,detail)=>onChooseJ5Contact({kind:'pin',partId:board.id,pinId},face,detail):undefined} bottomOverlay={j5Face ? j5Face === 'bottom' : showBottom && Boolean(auxEnabled || hasBottomFeatures)} view={presentation} {...diagram.board} seated={diagram.boardSeated} rotation={diagram.boardRotation} onInspect={inspectFeatures} touchInspectionRef={boardArtTouchInspection} onInspectionReady={onSelectBoardFeature ? setBoardInspection : undefined} inspectionAttempt={inspectionAttempt} onSelectBoard={()=>onSelectPart(board.id)} /> : <g className="diagram-board-body-control" role="button" tabIndex={0} aria-label="Thông tin board" onClick={()=>onSelectPart(board.id)} onKeyDown={event=>selectByKeyboard(event,()=>onSelectPart(board.id))}>
+            {presentation ? <FreestyleBoardArt j5PartId={board.id} j5PinInspection={pinInspectionHandlers} j5IndicatedKey={indicatedKey} j5Geometry={j5Geometry} onStartJ5ContactDrag={onStartJ5ContactDrag?(event,pinId,face)=>onStartJ5ContactDrag(event,{kind:'pin',partId:board.id,pinId},face):undefined} onSelectJ5Contact={onChooseJ5Contact?(pinId,face,_binding,detail)=>onChooseJ5Contact({kind:'pin',partId:board.id,pinId},face,detail):undefined} bottomOverlay={j5Face ? j5Face === 'bottom' : showBottom && Boolean(auxEnabled || hasBottomFeatures)} view={presentation} {...diagram.board} seated={diagram.boardSeated} rotation={diagram.boardRotation} onInspect={inspectFeatures} touchInspectionRef={boardArtTouchInspection} onInspectionReady={onSelectBoardFeature ? setBoardInspection : undefined} inspectionAttempt={inspectionAttempt} onSelectBoard={()=>onSelectPart(board.id)} /> : <g className="diagram-board-body-control" role="button" tabIndex={0} aria-label="Thông tin board" onClick={()=>onSelectPart(board.id)} onKeyDown={event=>selectByKeyboard(event,()=>onSelectPart(board.id))}>
             <rect x={diagram.board.x} y={diagram.board.y} width={diagram.board.width} height={diagram.board.height} rx="18" />
             <rect className="diagram-board-module" x={diagram.board.x + 43} y={diagram.board.y + 22} width={126} height={66} rx="9" />
             <path className="diagram-board-antenna" d={`M${diagram.board.x + 70} ${diagram.board.y + 48}h72`} />
@@ -635,9 +770,9 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
           {diagram.wires.map(wire => {
             const sourceWire = wireTitles.get(wire.id)
             const bend = sourceWire && previewBendOf(sourceWire)
-            const path = bend
+            const path = movement.wirePath(wire) ?? (bend
               ? `M ${wire.from.x} ${wire.from.y} L ${bend.x} ${bend.y} L ${wire.to.x} ${wire.to.y}`
-              : wire.path
+              : wire.path)
             return <g key={wire.id} className={`diagram-wire ${selectedWireId === wire.id ? 'is-selected' : ''} ${activeWireIds.has(wire.id) ? 'is-active' : ''} ${signalOf(wire.id) ? `is-level-${signalOf(wire.id)!.tone}` : ''} ${highlightedWireIds.has(wire.id) ? 'is-net-highlighted' : ''}`} data-diagram-wire={wire.id} data-wire-role={wire.role} role="button" tabIndex={0} aria-label={`${wire.id}: ${wire.fromKey} nối ${wire.toKey}${highlightedWireIds.has(wire.id) ? ' · thuộc net đang xem' : ''}${wireTitles.get(wire.id)?.role ? ` · ${wireTitles.get(wire.id)?.role}` : ''}`} onClick={() => onSelectWire(wire.id)} onKeyDown={event => selectByKeyboard(event, () => onSelectWire(wire.id))}>
               <path className="diagram-wire-outline" d={path} /><path className="diagram-wire-color" d={path} style={{ stroke: highlightedWireIds.has(wire.id) ? '#087f9b' : breadboardDiagramWireColor(wire.role) }} />
               {signalOf(wire.id)?.flowing && <path className="diagram-wire-flow" d={path} aria-hidden="true" />}
@@ -645,6 +780,22 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
             </g>
           })}
         </g>
+        {presentation?.topView?.id === 'esp32-s3-devkitc-1' && <g aria-hidden="true" data-board-readable-pin-labels="" pointerEvents="none">
+          {diagram.boardPins.map(pin => {
+            const left = pin.x < diagram.board.x + diagram.board.width / 2
+            // Names come from the signed pin map. They are outside the source body rather than
+            // repainted onto the artwork, and never receive pointer events.
+            const physicalId = board?.boardProfile?.aliases[pin.pinId] ?? pin.pinId
+            const header = /^(J[13])\.(\d+)\s*·/.exec(pin.label)
+            const pins = presentation.model?.pins
+            const source = pins?.find(entry => entry.id === physicalId) ??
+              (header ? pins?.find(entry => entry.headerReference === header[1] && entry.padNumber === header[2]) : undefined)
+            if (!source) return null
+            const label = source.label.replace(/^(TX|RX)\/GPIO(\d+)$/, '$1/$2')
+            return <text key={pin.key} x={left ? diagram.board.x - 4 : diagram.board.x + diagram.board.width + 4}
+              y={pin.y + 4} className="diagram-readable-board-pin" textAnchor={left ? 'end' : 'start'}>{label}</text>
+          })}
+        </g>}
         <g className="diagram-board-pin-layer" role="group" aria-label="Chân board">
           {roundPinMarkers.map(pin => {
             const clip = pinHitClips.get(pin.key)
@@ -712,12 +863,10 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
           return <ellipse key={pin.key} cx={pin.x} cy={pin.y}
             rx={radius*diagram.board.width/(top.boundsMm.maxX-top.boundsMm.minX)}
             ry={radius*diagram.board.height/(top.boundsMm.maxZ-top.boundsMm.minZ)}
-            fill={selectedEndpointId===pin.key?'#ffb83e':'#ae7834'} style={{cursor:'crosshair',touchAction:'none'}}
+            fill={indicatedKey===pin.key?'#ffb83e':'#ae7834'} style={{cursor:'crosshair',touchAction:'none'}}
             role="button" tabIndex={0} aria-label={pin.label} aria-pressed={selectedEndpointId===pin.key}
-            aria-describedby={indicatedInfo && pin.key === indicatedKey ? pinDescriptionId : undefined}
+            {...pinInspectionHandlers(pin.key)}
             data-nanoevery-r26-pad={pin.pinId} data-circuit-endpoint={pin.key} data-diagram-endpoint={pin.key}
-            onPointerEnter={event => { if (event.pointerType !== 'touch' && !event.buttons) setHoveredPin(pin.key) }} onPointerLeave={()=>setHoveredPin(null)}
-            onFocus={()=>setFocusedPin(pin.key)} onBlur={()=>setFocusedPin(null)}
             onPointerDown={event=>onStartEndpointDrag(event,endpoint)} onClick={event=>onActivateEndpoint(event,endpoint)}
             onKeyDown={event=>selectByKeyboard(event,()=>onChooseEndpoint(endpoint))}>
             <title>{pin.label} · {contact.net}</title>
@@ -730,7 +879,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
           {'abcdefghij'.split('').map(row => <text key={row} x={diagram.breadboard.x + 28} y={diagram.holes.find(hole => hole.id === `bb1:1${row}`)?.y! + 4}>{row.toUpperCase()}</text>)}
           {Array.from({ length: Math.ceil(breadboardCounts(spec).columns / 5) }, (_, index) => index * 5 + 1).map(column => <text key={column} x={diagram.holes.find(hole => hole.id === `bb1:${column}a`)?.x} y={diagram.breadboard.y + 40}>{column}</text>)}
         </g>}
-        {diagram.parts.some(part => part.mount === 'bench') && <g className="diagram-bench-lane" aria-label="Linh kiện đặt ngoài breadboard">
+        {diagram.parts.some(part => part.mount === 'bench') && <g className="diagram-bench-lane" pointerEvents="none" aria-label="Linh kiện đặt ngoài breadboard">
           <path d="M24 430H292" />
           <text x="32" y="451">ĐẶT NGOÀI BREADBOARD · NỐI BẰNG JUMPER</text>
         </g>}
@@ -738,7 +887,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
           {visibleHoles.map(hole => <circle key={hole.id} className={`diagram-hole-hit-target ${hole.kind === 'rail' ? 'is-rail' : ''} ${selectedEndpointId === hole.id ? 'is-selected' : highlightedHoleIds?.has(hole.id) ? 'is-same-net' : ''}`} cx={hole.x} cy={hole.y} r={11} style={occupiedHoleIds.has(hole.id) ? { pointerEvents: 'none' } : undefined} data-occupied={occupiedHoleIds.has(hole.id)} data-diagram-endpoint={hole.id} data-circuit-endpoint={hole.id} role="button" tabIndex={hole.id === keyboardHoleId ? 0 : -1} aria-label={`${hole.id} · net ${hole.net ?? 'chưa rõ'}${occupiedHoleIds.has(hole.id) ? ' · đang có chân linh kiện; dùng bàn phím hoặc lưới chi tiết để chọn lỗ' : ''}`} onFocus={() => onFocusHole?.(hole.id)} onClick={event => onActivateEndpoint(event, { kind: 'hole', holeId: hole.id })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'hole', holeId: hole.id })} onKeyDown={event => navigateHoleByKeyboard(event, hole.id, visibleHoleIds, () => rowHole(hole.id), spec)} />)}
         </g>
         <g className="diagram-mounted-parts">
-          {diagram.parts.map(part => <PartBody key={part.id} part={part} selected={selectedPartId === part.id || Boolean(selectedPartIds?.has(part.id))} lit={litPartIds.has(part.id)} selectedEndpointId={selectedEndpointId} onSelect={extend => onSelectPart(part.id,Boolean(onSelectParts)&&extend)} onChoosePin={choosePin} onActivateEndpoint={onActivateEndpoint} onStartEndpointDrag={onStartEndpointDrag}
+          {diagram.parts.map(part => <PartBody key={part.id} part={part} movement={movement} hitAreas={partHitAreas} hitPrefix={pinClipPrefix} selected={selectedPartId === part.id || Boolean(selectedPartIds?.has(part.id))} lit={litPartIds.has(part.id)} selectedEndpointId={selectedEndpointId} onSelect={extend => onSelectPart(part.id,Boolean(onSelectParts)&&extend)} onChoosePin={choosePin} onActivateEndpoint={onActivateEndpoint} onStartEndpointDrag={onStartEndpointDrag}
             pinInspectionHandlers={inspectPartBodies ? pinInspectionHandlers : undefined}
             onPreviewUnconnected={(source, pad) => {
               if (source === 'pointer') setHoveredUnconnected(pad)
@@ -761,6 +910,16 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
           {marks.map(mark=><text key={mark.id} x={diagram.breadboard.x+10} y={mark.y+4}>{mark.id.includes('+')?'+':'−'}</text>)}
           <text className="diagram-trench-label" x={diagram.breadboard.x + diagram.breadboard.width / 2} y={profile ? diagram.breadboard.y + diagram.breadboard.height / 2 + 4 : diagram.breadboard.y + 276} textAnchor="middle">RÃNH GIỮA · HAI NỬA KHÔNG NỐI</text>
         </g>}
+        {diagram.unroutedWires.map(wire => {
+          const selected = wire.id === selectedWireId
+          return <g key={wire.id} data-unrouted-wire={wire.id} data-selected={selected} pointerEvents="none" aria-hidden="true">
+            {([['from', wire.fromKey], ['to', wire.toKey]] as const).map(([end, key]) =>
+              <g key={end} data-unrouted-end={key} transform={`translate(${wire[end].x} ${wire[end].y})`}>
+                <circle r={selected ? 13 : 10} fill="none" stroke="#fff" strokeWidth={5} />
+                <circle r={selected ? 13 : 10} fill="none" stroke={selected ? '#9a3412' : '#b45309'} strokeWidth={selected ? 4 : 3} strokeDasharray="5 3" />
+              </g>)}
+          </g>
+        })}
         {editableRoute && routeHandle && <circle className="diagram-wire-handle" cx={routeHandle.x} cy={routeHandle.y} r="10" tabIndex={0} role="button"
           aria-label={`Chỉnh đường đi dây ${editableRoute.id}. Dùng phím mũi tên để di chuyển, Enter để đặt lại.`}
           onPointerDown={event => { if (event.button === 0) event.currentTarget.setPointerCapture(event.pointerId) }}
@@ -784,6 +943,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
             if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); resetBend() }
             if (delta) { event.preventDefault(); moveBend(routeHandle.x + delta[0], routeHandle.y + delta[1]) }
           }} />}
+        {movement.marks}
         {range && <rect {...range} fill="#087f9b22" stroke="#087f9b" strokeDasharray="7 3" pointerEvents="none" aria-hidden="true" />}
         {wirePreview && previewSource && <line className="diagram-wire-preview" ref={wirePreview.lineRef}
           x1={previewSource.x} y1={previewSource.y} pointerEvents="none" aria-hidden="true" />}
@@ -793,7 +953,8 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
         </g>}
       </svg>
     </div>
-    {unconnectedPad && unconnectedPart ? <aside className="freestyle-part-preview-overlay" role="status" aria-label="Chân không kết nối">
+    {movement.message}
+    {movement.active ? null : unconnectedPad && unconnectedPart ? <aside className="freestyle-part-preview-overlay" role="status" aria-label="Chân không kết nối">
       <strong>{diagram.parts.find(part => part.id === unconnectedPart.id)?.label} · Chân {unconnectedPad.physicalPad} (NC)</strong>
       <p>Chân này để hở, chỉ dùng để tra cứu.</p>
     </aside> : inspectPartBodies && partPreview && <CircuitPartPreview part={partPreview} overlay />}
@@ -832,6 +993,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
     </p>}
     {shownFeatures.length > 0 && <aside role="status" aria-live="off" aria-label="Thông tin linh kiện trên board" className="freestyle-inspection-info" data-board-feature-info={shownFeature?.id ?? 'overlap'}>
       {shownFeature ? boardFeatureDescription(shownFeature) : <><p>Các vùng bao CAD chồng nhau. Chọn linh kiện hoặc nhóm để xem:</p>{shownFeatures.map(feature=><button type="button" key={feature.id} onClick={()=>pinFeature(feature)}>{feature.name}</button>)}</>}
+      {shownFeature && shownFeatures.length > 1 && <button type="button" onClick={() => { setChosenFeature(''); setFeaturePreviewActive(true) }}>Xem các vùng chồng nhau ({shownFeatures.length})</button>}
       {shownFeature?.cadFootprint?.has3dBody === false && <p>Chỉ tra cứu footprint. Chưa có thân 3D trong model nguồn.</p>}
       <button type="button" onClick={event => {
         if (event.currentTarget === event.currentTarget.ownerDocument.activeElement) {
@@ -846,9 +1008,7 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
       {indicatedInfo && <>
         <strong>{indicatedInfo.label} · {indicatedInfo.header}.{indicatedInfo.pad}</strong>
         <div id={pinDescriptionId}>
-          {indicatedTestPad ? <p>{indicatedTestPad.assetGeometry ? 'Net ' + indicatedTestPad.net + ' theo PCB và sơ đồ Adafruit.' : indicatedTestPad.artworkVerified ? 'Vị trí đối chiếu từ đồng và mask Gerber.' : 'Vị trí tham chiếu từ PCB nguồn.'} {indicatedTestPad.net ? 'Nối dây thụ động.' : 'Chỉ tra cứu.'}</p>
-            : indicatedDetail ? <><p>{indicatedDetail.plainDescription} {indicatedDetail.technicalRole}</p><p>{indicatedDetail.functions.join(' · ')}</p><p>{indicatedDetail.safetyNote}</p></>
-              : <p>{pinDetails?.identity===indicatedIdentity&&pinDetails.failed?'Chưa tải được mô tả chân; định danh và dây vẫn được giữ nguyên.':'Đang tải thông tin chân theo board đã chọn…'}</p>}
+          {pinDescription}
           {indicatedPinReason && <p>{indicatedPinReason}</p>}
         </div>
       </>}
@@ -856,11 +1016,15 @@ export function BreadboardDiagram({ nanoGeometryReady, j5Face, onChooseJ5Contact
     {indicatedLoosePin && <CircuitPartPinPreview terminal={indicatedLoosePin} />}
     {editableRoute && <p className="diagram-navigation-hint">Kéo chốt trên dây để đổi đường đi hiển thị. Hai đầu dây giữ nguyên.{onWireBendChange ? ' Đường đi được lưu cùng bản nháp trên trình duyệt này.' : ''} <button type="button" onClick={resetBend}>Về đường tự động</button></p>}
     {presentation?.model?.audit?.status==='educational-reconstruction'&&<p role="note">Board tái dựng giáo dục: chân theo mô hình tham chiếu; bố trí linh kiện phụ còn ước lượng. Đối chiếu revision và chữ in trên board thật trước khi lắp.</p>}
-    {presentation && <details className="diagram-source-details"><summary>Nguồn hình board</summary><p>{presentation.revision} · Hình chiếu trực giao của model tham chiếu, không phải ảnh chụp hay số đo board thật.</p><a href="/board-reference/topview/NOTICE.md" target="_blank" rel="noreferrer">Nguồn, giấy phép và giới hạn model</a></details>}
+    {presentation && <details className="diagram-source-details"><summary>Nguồn hình board</summary><p>{presentation.revision} · Hình chiếu trực giao của model tham chiếu, không phải ảnh chụp hay số đo board thật.{presentation.topView?.id === 'raspberry-pi-pico' && ' Màu phân biệt thân chip và PCB, không phải màu đo trên board.'}{diagram.parts.length > 0 && ' Hình linh kiện chỉ để nhận diện; sử dụng các điểm bấm và tên chân để nối dây.'}</p><a href="/board-reference/topview/NOTICE.md" target="_blank" rel="noreferrer">Nguồn, giấy phép và giới hạn model</a></details>}
     {diagram.diagnostics.map((message, index) => {
       const wireId = diagram.diagnosticWireIds.get(message)
+      const issueWire = wireId && wireTitles.get(wireId)
+      const marked = issueWire && diagram.unroutedWires.some(wire => wire.id === issueWire.id)
       return <p key={index} className="breadboard-diagram-diagnostic" role="note">
         <span>{message}</span>
+        {issueWire && <span> Hai đầu dây: {wireEndpointLabel(issueWire.from, doc)} ↔ {wireEndpointLabel(issueWire.to, doc)}.
+          {marked && ' Vòng nét đứt màu cam đánh dấu hai đầu, chưa có đường dây 2D.'}</span>}
         {wireId && onInspectUnroutedWire && <> <button type="button" className="breadboard-pin-target" onClick={() => onInspectUnroutedWire(wireId)}>Xem dây {wireId}</button></>}
       </p>
     })}

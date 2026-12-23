@@ -1,0 +1,105 @@
+{
+  "revision": "guided-stm32-button-r1-proposal",
+  "status": "not-applied",
+  "lessonId": "button-led",
+  "newDraftsOnly": true,
+  "simulator": "educational-only",
+  "physicalFirmware": false,
+  "changeCapture": "no automatic migration",
+  "priorInputAlias": 0,
+  "newInternalTeachingAlias": 10,
+  "firmwareNamespaceWarning": "Value 10 only in interpreter; never show Arduino D10 or treat it as flashable. Use PA10 (D2 on Nucleo headers) in public-facing labels; show C++ only when the lesson parser supports explicit names. No physical testing.",
+  "activeLow": true,
+  "boards": [
+    {
+      "board": "STM32F103C8T6 Blue Pill",
+      "boardId": "stm32-blue-pill-f103",
+      "modelRevision": "Clone; revision/vendor chưa xác định; chỉ mô hình giáo dục",
+      "assetSha256": "a520c6f436e242e3c4b9032e3efcf90e180c1d41c09a8adf86f849c1c0932ec2",
+      "unchangedLed": "PA5 (J1.11)",
+      "input": {
+        "pad": "J2.7",
+        "pinId": "j2-7",
+        "mcuPin": "PA10",
+        "arduinoHeader": null
+      },
+      "ground": "j2-19",
+      "sourceUrl": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
+      "referenceOnly": true
+    },
+    {
+      "board": "NUCLEO-F401RE",
+      "boardId": "stm32-nucleo",
+      "modelRevision": "MB1136-F401RE-C04, package v1.1",
+      "assetSha256": "d6b48bdaa9a396921ff68e7e640ab1ae90e1c90f5e3d247638ca93cb57b5e8c6",
+      "unchangedLed": "D13/PA5 (CN5.6)",
+      "input": {
+        "pad": "CN9.3",
+        "pinId": "cn9-3",
+        "mcuPin": "PA10",
+        "arduinoHeader": "D2"
+      },
+      "ground": "cn6-6",
+      "sourceUrl": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf#page=45",
+      "referenceOnly": false
+    },
+    {
+      "board": "NUCLEO-F411RE",
+      "boardId": "stm32-nucleo-f411re",
+      "modelRevision": "MB1136-F411RE-C04",
+      "assetSha256": "de63773bd9b55f65c78b88902f3ed55c961f3f17c8add58afc23781278bff454",
+      "unchangedLed": "D13/PA5 (CN5.6)",
+      "input": {
+        "pad": "CN9.3",
+        "pinId": "cn9-3",
+        "mcuPin": "PA10",
+        "arduinoHeader": "D2"
+      },
+      "ground": "cn6-6",
+      "sourceUrl": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf#page=45",
+      "referenceOnly": false
+    },
+    {
+      "board": "NUCLEO-F446RE",
+      "boardId": "stm32-nucleo-f446re",
+      "modelRevision": "MB1136-F446RE-C04",
+      "assetSha256": "b803c7ad4c20f31d0bc4b38278af31ed2ad2023eebdc1235392b9000b5f05db2",
+      "unchangedLed": "D13/PA5 (CN5.6)",
+      "input": {
+        "pad": "CN9.3",
+        "pinId": "cn9-3",
+        "mcuPin": "PA10",
+        "arduinoHeader": "D2"
+      },
+      "ground": "cn6-6",
+      "sourceUrl": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf#page=49",
+      "referenceOnly": false
+    },
+    {
+      "board": "NUCLEO-L476RG",
+      "boardId": "stm32-nucleo-l476rg",
+      "modelRevision": "MB1136-L476RG-C04",
+      "assetSha256": "9ac6fe7f6256c610bd93e5de6278f9ad9a3a7ea02554d70ab670d3b768a0701d",
+      "unchangedLed": "D13/PA5 (CN5.6)",
+      "input": {
+        "pad": "CN9.3",
+        "pinId": "cn9-3",
+        "mcuPin": "PA10",
+        "arduinoHeader": "D2"
+      },
+      "ground": "cn6-6",
+      "sourceUrl": "https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf#page=53",
+      "referenceOnly": false
+    }
+  ],
+  "reservedChanges": [
+    "all A7/A9 firmware fixture pin maps",
+    "Blink",
+    "existing role wires IDs",
+    "all signed hardware assets",
+    "all user drafts and exports",
+    "logic-only existing mode",
+    "no flash/deployment/board"
+  ],
+  "fallback": "Inspect only for unresolved input; retain logic scenario and original wire/schematic; no inferred source pad."
+}

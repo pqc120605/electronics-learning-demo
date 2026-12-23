@@ -10,11 +10,12 @@ type Props = {
   sourceName: string
   expectedLevel: 'HIGH' | 'LOW'
   outputPin: number
+  outputLabel?: string
   activeIndex: number
   code: string
 }
 
-export function InputBranchBlockWorkspace({ order, onOrderChange, sensorName, sourceName, expectedLevel, outputPin, activeIndex, code }: Props) {
+export function InputBranchBlockWorkspace({ order, onOrderChange, sensorName, sourceName, expectedLevel, outputPin, outputLabel = `GPIO ${outputPin}`, activeIndex, code }: Props) {
   function move(index: number, direction: -1 | 1) {
     const target = index + direction
     if (target < 0 || target >= order.length) return
@@ -34,14 +35,14 @@ export function InputBranchBlockWorkspace({ order, onOrderChange, sensorName, so
   const content: Record<InputBranchBlockId, { title: string; text: string }> = {
     read: { title: `Đọc ${sensorName}`, text: `${sourceName} đưa tín hiệu số vào chân cảm biến` },
     compare: { title: 'Kiểm tra điều kiện', text: `Nếu digitalRead(${sensorName}) == ${expectedLevel}` },
-    on: { title: 'Bật LED', text: `Đặt GPIO ${outputPin} thành HIGH` },
-    off: { title: 'Ngược lại · tắt LED', text: `Đặt GPIO ${outputPin} thành LOW` },
+    on: { title: 'Bật LED', text: `Đặt ${outputLabel} thành HIGH` },
+    off: { title: 'Ngược lại · tắt LED', text: `Đặt ${outputLabel} thành LOW` },
   }
   const valid = order.length === inputBranchBlockOrder.length && order.every((item, index) => item === inputBranchBlockOrder[index])
   return <div className="lesson-workspace analog-block-workspace input-branch-workspace">
     <section className="workspace-help"><strong>Từ tín hiệu vào đến đầu ra</strong><p>Thử đầu vào ảo ở bảng mô phỏng: nhấn nút hoặc bật phát hiện vật cản. Quan sát giá trị đọc, điều kiện HIGH/LOW và LED phản hồi.</p></section>
     <div className="analog-block-canvas" aria-label="Các bước chương trình điều kiện đầu vào">
-      <div className="block-static block-setup">Khi bắt đầu · LED GPIO {outputPin} là đầu ra</div>
+      <div className="block-static block-setup">Khi bắt đầu · LED {outputLabel} là đầu ra</div>
       <div className="block-section-label">LẶP LẠI</div>
       {order.map((id, index) => <article key={`${id}-${index}`} draggable className={`analog-code-block input-branch-block input-branch-${id} ${activeIndex === index ? 'code-block-active' : ''}`} onDragStart={event => { event.dataTransfer.setData('text/plain', String(index)); event.dataTransfer.effectAllowed = 'move' }} onDragOver={event => event.preventDefault()} onDrop={event => dropAt(event, index)}>
         <span className="block-grip" aria-hidden="true">⠿</span><div><strong>{content[id]?.title ?? 'Khối không xác định'}</strong><p>{content[id]?.text}</p></div>

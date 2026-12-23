@@ -113,3 +113,8 @@
 @media (max-width: 870px) {
   .parts-practice-filter { align-self: center; }
 }
+
+/* Keep the gold-paper visual treatment while meeting normal-text contrast. */
+.parts-library .component-freestyle-link,.parts-library .parts-card-status[data-active="true"] {color:#0b6266}
+.parts-detail .component-capability summary {font-weight:650;cursor:pointer;padding-block:3px}
+.parts-card-status small {font-size:inherit;font-weight:550;color:#3d5057}

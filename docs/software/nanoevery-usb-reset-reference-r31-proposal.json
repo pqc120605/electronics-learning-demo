@@ -1,0 +1,85 @@
+{
+  "id": "MM-NANO-EVERY-USB-RESET-REFERENCE-R31",
+  "revision": "R31",
+  "state": "proposal",
+  "scope": "local",
+  "capabilities": ["CAT-01", "CAT-02", "WRK-06", "WRK-07"],
+  "board": "Arduino Nano Every ABX00028 · NANOEveryV4.0",
+  "evidence": {
+    "registration": ".tmp/agent-checks/nanoevery-package-placement-r31.json",
+    "sha256": "132cffc1f2c3917214a2504ab43e32c9b3941fe54435a221ae3f282f3a2bc731",
+    "pcbSurfaceYmm": 1.6,
+    "pcbTarget": "Top side only; activate only against the locked base and current R30 inspection geometry from the registration report.",
+    "sources": [
+      "https://docs.arduino.cc/resources/schematics/ABX00028-schematics.pdf",
+      "https://www.nexperia.com/chemical-content/PRTR5V0U2X.html",
+      "https://assets.nexperia.com/documents/data-sheet/PRTR5V0U2X.pdf#page=7",
+      "https://www.nexperia.com/chemical-content/PMEG6020AELR.html",
+      "https://assets.nexperia.com/documents/data-sheet/PMEG6020AELR.pdf#page=8",
+      "https://www.littelfuse.com/assetdocs/littelfuse-ck-tactile-pts820-series-datasheet?assetguid=40a5bd42-bcea-48fa-b1e7-757cd7836733#page=1",
+      "https://www.littelfuse.com/assetdocs/littelfuse-ck-tactile-pts820-series-datasheet?assetguid=40a5bd42-bcea-48fa-b1e7-757cd7836733#page=3"
+    ]
+  },
+  "geometry": {
+    "coordinates": "Millimetres, with the local axes [U, height, W] registered from the IPC pad pair in the report and origin at the MNT centre on the PCB top surface.",
+    "conventions": "Independently authored inspection bodies. Shapes, colors, fine lead geometry and absence of solder/fillets are rendering conventions. No vendor STEP, scanned assembly, engineering tolerance certificate, printed legend or copied art. Add a visual layer only.",
+    "parts": [
+      {
+        "reference": "D1", "featureId": "model-d1", "mpn": "PRTR5V0U2X,215", "package": "SOT143B",
+        "modelCentreXzMm": [-14.36, -0.31], "axisU": [1, 0], "axisW": [0, 1],
+        "outerEnvelopeUHeightWMm": [2.9, 1.0, 2.3],
+        "role": "Cụm diode bảo vệ ESD cho USB_P và USB_N theo thiết kế nguồn. Giữ nguyên tên N$1 của pad 1 và VUSB của pad 4 trong IPC.",
+        "primitives": [
+          {"name":"Body","shape":"box","centreMm":[0,0.546,0],"sizeMm":[2.9,0.892,1.3],"srgb":"#302f31"},
+          {"name":"Pin 1 mark","shape":"cylinderY24","centreMm":[-0.9,0.996,0.42],"sizeMm":[0.19,0.008,0.19],"srgb":"#c4c1bd"},
+          {"name":"Lead 1","shape":"box","centreMm":[-0.75,0.07,0.85],"sizeMm":[0.83,0.14,0.6],"srgb":"#a7abb0"},
+          {"name":"Lead 2","shape":"box","centreMm":[0.95,0.07,0.85],"sizeMm":[0.43,0.14,0.6],"srgb":"#a7abb0"},
+          {"name":"Lead 3","shape":"box","centreMm":[0.95,0.07,-0.85],"sizeMm":[0.43,0.14,0.6],"srgb":"#a7abb0"},
+          {"name":"Lead 4","shape":"box","centreMm":[-0.95,0.07,-0.85],"sizeMm":[0.43,0.14,0.6],"srgb":"#a7abb0"}
+        ]
+      },
+      {
+        "reference": "D2", "featureId": "model-d2", "mpn": "PMEG6020AELRX", "package": "SOD123W (CFP3)",
+        "modelCentreXzMm": [-13.69, -4.06], "axisU": [1, 0], "axisW": [0, 1],
+        "outerEnvelopeUHeightWMm": [3.5, 1.0, 1.7],
+        "role": "Diode Schottky trên nhánh USB cấp nguồn. IPC ghi anode A = VUSB, cathode C = +5V.",
+        "primitives": [
+          {"name":"Body","shape":"box","centreMm":[0,0.556,0],"sizeMm":[2.6,0.872,1.7],"srgb":"#373236"},
+          {"name":"Cathode stripe","shape":"box","centreMm":[0.94,0.996,0],"sizeMm":[0.14,0.008,1.58],"srgb":"#cac6c4"},
+          {"name":"Anode terminal","shape":"box","centreMm":[-1.45,0.08,0],"sizeMm":[0.6,0.16,0.9],"srgb":"#a7abb0"},
+          {"name":"Cathode terminal","shape":"box","centreMm":[1.45,0.08,0],"sizeMm":[0.6,0.16,0.9],"srgb":"#a7abb0"}
+        ]
+      },
+      {
+        "reference": "PB1", "featureId": "model-pb1", "mpn": "PTS820 J25K SMTR LFS", "package": "PTS820 J25K, no pegs",
+        "modelCentreXzMm": [-10.5, 0], "axisU": [0, -1], "axisW": [1, 0],
+        "outerEnvelopeUHeightWMm": [4.5, 2.5, 3.05],
+        "role": "Nút nhấn reset thường hở, cao danh định 2,50 mm từ PCB. Giữ nguyên sáu dòng IPC; pad 5 GND và pad 6 RESETN. Màu nút xanh theo bảng mã hãng.",
+        "primitives": [
+          {"name":"Base","shape":"box","centreMm":[0,0.175,0],"sizeMm":[3.9,0.35,2.9],"srgb":"#343337"},
+          {"name":"Case","shape":"box","centreMm":[0,0.925,0],"sizeMm":[3.9,1.15,2.9],"srgb":"#adb0b2"},
+          {"name":"Actuator","shape":"cylinderY24","centreMm":[0,2,0],"sizeMm":[2,1,2],"srgb":"#3d71ba"},
+          {"name":"Land-side tab 1","shape":"box","centreMm":[-1.575,0.07,-1.375],"sizeMm":[0.65,0.14,0.30],"srgb":"#a7abb0"},
+          {"name":"Land-side tab 2","shape":"box","centreMm":[-1.575,0.07,1.375],"sizeMm":[0.65,0.14,0.30],"srgb":"#a7abb0"},
+          {"name":"Land-side tab 3","shape":"box","centreMm":[1.575,0.07,-1.375],"sizeMm":[0.65,0.14,0.30],"srgb":"#a7abb0"},
+          {"name":"Land-side tab 4","shape":"box","centreMm":[1.575,0.07,1.375],"sizeMm":[0.65,0.14,0.30],"srgb":"#a7abb0"},
+          {"name":"Land-side tab 5","shape":"box","centreMm":[-2.075,0.07,0],"sizeMm":[0.35,0.14,0.65],"srgb":"#a7abb0"},
+          {"name":"Land-side tab 6","shape":"box","centreMm":[2.075,0.07,0],"sizeMm":[0.35,0.14,0.65],"srgb":"#a7abb0"}
+        ]
+      }
+    ]
+  },
+  "excluded": {
+    "Q1": "The conservative expanded envelope intersects one existing R16 lead bounds. Need shaped clearance and placement comparison.",
+    "Q2": "The current model draws R20 at the Q2 candidate envelope. R20 is DNP in MNT. Resolve its display layer with a separate approval and preserve lookup.",
+    "IC1": "Arduino BOM MPM3610AGQV-P differs from Gemini's base MPM3610GQV. IPC to MPM3610A pin-20 evidence conflicts. Defer as a separate explicit variant decision.",
+    "D3, FD1, FD2": "D3 is DNP; FD1 and FD2 are fiducials. No new bodies."
+  },
+  "preservation": "Keep 38 contacts on current Nano Every, historical scopes, board/part/pin identities, all pad data, wires, ability to save and recover, R26 geometry proof and R30 bodies. No USB, regulator, reset electronics or firmware implementation. No public action.",
+  "acceptance": [
+    "Verify exact proposal hash and registered source files before generating any model.",
+    "Separate display-only layer for D1, D2 and PB1; fallback to their current lookup records if it cannot be verified or loaded.",
+    "Show literal part/role/pad provenance from the locked same revision. Enable hover, keyboard selection and tap in catalog and workbench 2D/3D, and test distinct surface hits and focus.",
+    "Verify exact anchor, silhouette envelope, lead/pin-1 or cathode orientation and scope compatibility. Check R26 USB-contact and R30 LED regressions plus a local build."
+  ]
+}

@@ -6,7 +6,7 @@ import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 let server,models,PinFlowExplorer
 before(async()=>{
- server=await createServer({configFile:'.tmp/persona-vite.config.mjs',envDir:false,logLevel:'silent',server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]}})
+ server=await createServer({configFile:'vite.config.ts',envDir:false,logLevel:'silent',server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]}})
  const {esp32DevkitModel}=await server.ssrLoadModule('/src/data/esp32DevkitModel.ts');models=[esp32DevkitModel]
  for(const name of ['arduinoBoardModels','raspberryPiBoardModels','adafruitBoardModels','seeedBoardModels','espressifBoardModels'])models.push(...(await server.ssrLoadModule('/src/data/'+name+'.ts'))[name])
  ;({PinFlowExplorer}=await server.ssrLoadModule('/src/components/board/PinFlowExplorer.tsx'))

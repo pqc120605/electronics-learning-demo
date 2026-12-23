@@ -1,0 +1,10 @@
+.diagram-part-reference-frame { fill:#f4efe1; stroke:#71817f; stroke-width:1.2; }
+.diagram-part-reference-art :is(image,svg) { pointer-events:none; }
+.breadboard-diagram-part.is-selected .diagram-part-reference-frame { stroke:#087f79; stroke-width:2; }
+.breadboard-diagram-part:has([data-workspace-part-art]) .diagram-part-pin:not(.is-selected):not(:focus-visible) {
+  fill:transparent; stroke:transparent;
+}
+.breadboard-diagram-part:has([data-workspace-part-art]) .diagram-part-pin-visible {
+  r:3.5px; stroke-width:1px;
+}
+.diagram-readable-board-pin { fill:#233235; font:700 13px system-ui,sans-serif; paint-order:stroke; stroke:#fffaf0; stroke-width:2.2; stroke-linejoin:round; }

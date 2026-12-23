@@ -4,6 +4,7 @@ import {r11BoardPins} from './unoAnnularContactsR11'
 import {withR12Inspection} from './boardBodyOverlayR12'
 import { withXiaoC3SwitchInspectionR33 } from './xiaoC3SwitchReferenceR33'
 import { withXiaoC3UsbInspectionR34 } from './xiaoC3UsbReferenceR34'
+import { withXiaoC3X4ReferenceR35 } from './xiaoC3X4ReferenceR35'
 import {withPicoR3InspectionIdentity} from './picoR3InspectionIdentity'
 import {withPicoPassiveInspectionR15} from './boardBodyOverlayR15'
 import {boardInspectionFeatures,boardInspectionModel,withPicoC1C2InspectionR16,type BoardInspectionFeature} from './boardInspection'
@@ -22,6 +23,7 @@ import { withFeatherOnboardPadLookupR17, withFeatherPadLookupFailureR17 } from '
 import { withQtPyOnboardPadLookupR18, withQtPyPadLookupFailureR18 } from './qtPyOnboardPadLookupR18'
 import { hasVerifiedSourceInspection, inspectionDisplayGeometry, loadAdafruitSourceInspection, loadArduinoPcbLookupRecords, sourceInspectionPath } from './sourcePrimitiveInspection'
 import { withArduinoPcbLookupR28 } from './arduinoPcbLookupR28'
+import { withArduinoAssemblyVariantR36 } from './arduinoAssemblyVariantR36'
 import { getNanoEveryR26GeometryRequest } from './nanoEveryGeometryR26'
 
 export const boardCatalogModelFamilies = [
@@ -47,13 +49,13 @@ export async function loadBoardCatalogModel(id: string): Promise<BoardModelManif
   if (!model) return undefined
   const revision = boards.find(board => board.id === id)?.revision ?? model.audit?.revision ?? 'Phiên bản chưa xác định'
   const catalogInspection = withNamedPinInspectionR14(withPicoC1C2InspectionR16(withPicoPassiveInspectionR15(withPicoR3InspectionIdentity(withR12Inspection({ ...model, pins: [...withA2DebugFunctions(id, indexBoardHeaderPins(model, revision)),...(id==='seeed-xiao-esp32c3'?xiaoC3BottomPins():[]),...r8BoardPins(id),...r11BoardPins(id)] })))))
-  const inspected = withXiaoC3UsbInspectionR34(withXiaoC3SwitchInspectionR33(catalogInspection))
+  const inspected = withXiaoC3X4ReferenceR35(withXiaoC3UsbInspectionR34(withXiaoC3SwitchInspectionR33(catalogInspection)))
   if (id === 'arduino-uno-r4-minima' || id === 'arduino-uno-r4-wifi' || id === 'arduino-nano-esp32') {
     const [source, pcb] = await Promise.all([
       withSourceBoardInspection(inspected),
       loadArduinoPcbLookupRecords().catch(() => undefined),
     ])
-    return pcb ? withArduinoPcbLookupR28(source, pcb) : { ...source, sourceInspectionUnavailable: true }
+    return pcb ? withArduinoAssemblyVariantR36(withArduinoPcbLookupR28(source, pcb)) : { ...source, sourceInspectionUnavailable: true }
   }
   const qtPy = id === 'adafruit-qtpy-esp32-c3-5405'
   if (qtPy || id === 'adafruit-feather-esp32-s3-5323' || id === 'adafruit-feather-esp32-s3-tft-5483') {
@@ -72,11 +74,16 @@ export async function loadBoardCatalogModel(id: string): Promise<BoardModelManif
     catch { return withEsp32CloneSourceCaveatR22(withEsp32InspectionFailureR19(inspected)) }
   }
   if (id === 'arduino-nano-every') {
-    const source = await withSourceBoardInspection(inspected)
+    let source = await withSourceBoardInspection(inspected)
     try {
       const { withNanoEveryC190InspectionR30 } = await import('./nanoEveryC190ReferenceR30')
-      return withNanoEveryC190InspectionR30(source)
-    } catch { return source }
+      source = withNanoEveryC190InspectionR30(source)
+    } catch { /* Keep the independent R31 layer available. */ }
+    try {
+      const { withNanoEveryReferenceR31 } = await import('./nanoEveryReferenceR31')
+      source = withNanoEveryReferenceR31(source)
+    } catch { /* Keep already loaded source/R30 metadata available. */ }
+    return source
   }
   return withSourceBoardInspection(inspected)
 }

@@ -1,4 +1,5 @@
 import { curriculumLessons } from '../data/curriculumSchema'
+import { matchesCatalogSearch, normalizeCatalogText } from './catalogSearch'
 
 type SearchableProject = {
   name: string
@@ -34,11 +35,14 @@ export function normalizeProjectTags(value: unknown): string[] {
 }
 
 export function filterSavedProjects<T extends SearchableProject>(projects: T[], query: string): T[] {
-  const terms = query.toLocaleLowerCase('vi-VN').trim().split(/\s+/).filter(Boolean)
-  if (terms.length === 0) return projects
+  const trimmed = query.trim()
+  if (!trimmed) return projects
+  const folded = normalizeCatalogText(trimmed)
   return projects.filter((project) => {
-    const lesson = String(project.bundle.workspace?.lesson ?? '').replaceAll('-', ' ')
-    const searchable = [project.name, lesson, ...(project.tags ?? [])].join(' ').toLocaleLowerCase('vi-VN')
-    return terms.every((term) => searchable.includes(term))
+    const id = project.bundle.workspace?.lesson
+    const searchable = [project.name, String(id ?? ''), getProjectLessonLabel(id), ...(project.tags ?? [])].join(' ')
+    return folded
+      ? matchesCatalogSearch(searchable, trimmed)
+      : searchable.toLocaleLowerCase('vi-VN').includes(trimmed.toLocaleLowerCase('vi-VN'))
   })
 }

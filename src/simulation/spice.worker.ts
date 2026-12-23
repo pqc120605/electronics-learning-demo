@@ -42,7 +42,7 @@ scope.onmessage = async (event) => {
     const simulation = new Simulation()
     scope.postMessage({ type: 'progress', runId, stage: 'initializing', message: 'Đang khởi tạo ngspice WASM…' })
     await simulation.start()
-    // Ammeter 0 V nối tiếp R/C/L/D để engine trả dòng nhánh thật (xem spiceProbes.ts).
+    // Quá độ lưu dòng nội bộ; DC/AC giữ ammeter 0 V (xem spiceProbes.ts).
     simulation.setNetList(normalizeSpiceNetlistForEngine(instrumentSpiceNetlist(event.data.netlist).netlist))
     scope.postMessage({ type: 'progress', runId, stage: 'solving', message: 'Đang giải mạch và thu kết quả…' })
     const result = await simulation.runSim() as SpiceEngineResult

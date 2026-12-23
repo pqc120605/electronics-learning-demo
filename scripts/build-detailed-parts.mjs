@@ -50,7 +50,11 @@ const specs = {
     box('tab-pos', [26.5, 11, -5], [3, 0.4, 2], [0.85, 0.65, 0.3], 0.85, 0.35), box('tab-neg', [26.5, 11, 5], [3, 0.4, 2], [0.85, 0.65, 0.3], 0.85, 0.35),
     box('red-dot', [25.7, 13.5, -5], [0.4, 1.2, 1.2], [0.8, 0.1, 0.1]),
   ] },
-  'limit-switch': { note: 'Công tắc hành trình micro (KW11) có cần gạt và bánh xe.', modelNote: 'Hình dạng micro switch minh họa; vị trí chân COM/NO/NC và định mức thay đổi theo mã sản phẩm, đối chiếu ký hiệu in trên vỏ.', parts: [
+  // MM-KW11-ILLUSTRATION-R1: only this mesh uses the tab0..2 upper faces.
+  // The generic fallback has longer terminals. Never copy its Z=-6 anchors.
+  'limit-switch': {
+    pinsMm: { com: [-5, 1, -3], no: [0, 1, -3], nc: [5, 1, -3] },
+    note: 'Công tắc hành trình micro (KW11) có cần gạt và bánh xe.', modelNote: 'Hình dạng micro switch minh họa; vị trí chân COM/NO/NC và định mức thay đổi theo mã sản phẩm, đối chiếu ký hiệu in trên vỏ.', parts: [
     box('body', [0, 5, 3], [20, 10, 6.4], [0.06, 0.06, 0.07], 0.05, 0.45),
     box('plunger', [-4, 10.6, 3], [2, 1.4, 2], [0.85, 0.2, 0.15]),
     box('lever', [1.5, 11.9, 3], [17, 0.5, 4], TIN, 0.85, 0.3),
@@ -102,6 +106,7 @@ for (const id of ids) {
   const entry = manifest.find((item) => item.id === id)
   const next = { ...(entry ?? { id, mount: 'bench', pinsMm: {}, legsMm: [] }), file: `/models/components/${id}.glb`, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'),
     sizeMm: max.map((v, i) => round(v - min[i])), boundsMm: { min: min.map(round), max: max.map(round) }, triangles: Math.round(parsed.batches.reduce((s, b) => s + b.indices.length / 3, 0)),
+    ...(id === 'limit-switch' ? { pinsMm: spec.pinsMm } : {}),
     kind: 'parametric-mesh', packageName: spec.note, modelNote: spec.modelNote ?? 'Mạch Mở dựng chi tiết theo kích thước phổ biến vì không có model 3D nguồn mở phù hợp; module thật khác nhau về bố trí và kích thước.' }
   if (entry) manifest[manifest.indexOf(entry)] = next; else manifest.push(next)
   console.log(`${id}: ${next.sizeMm.join(' x ')} mm, ${next.triangles} tri`)
