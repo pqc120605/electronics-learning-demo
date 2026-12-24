@@ -1,7 +1,15 @@
 import { createNetIndexV2 } from '../circuitNetsV2'
 import {boardContactRuntimeIssue} from '../nanoEveryUsbTestpointsR26'
 import { validateCircuitDoc, type CircuitDocV2, type CircuitEndpointV2, type CircuitPartV2 } from '../circuitDocV2'
-import {getA12Board} from './a12Profiles'
+
+/** Physical pads of the board a fixture was approved for. */
+export type ButtonLedPads = {
+  id: string
+  power: { pinId: string }
+  ground: { pinId: string }
+  button: { gpio: number; pinId: string }
+  led: { gpio: number; pinId: string }
+}
 
 const pin = (partId: string, pinId: string): CircuitEndpointV2 => ({ kind: 'pin', partId, pinId })
 
@@ -39,7 +47,7 @@ export function buttonLedCircuit(prefix: 'a2' | 'a3' | 'a4' | 'a5' | 'a6' | 'a7'
     }
   }
 
-  function validate(doc: CircuitDocV2) {
+  function validate(doc: CircuitDocV2, target?: ButtonLedPads) {
     const blocked=boardContactRuntimeIssue(doc)
     if(blocked)return [blocked]
     const name = prefix.toUpperCase()
@@ -52,14 +60,13 @@ export function buttonLedCircuit(prefix: 'a2' | 'a3' | 'a4' | 'a5' | 'a6' | 'a7'
     let fixtureDoc=doc
     const controller=doc.parts.find(part=>part.id==='board')
     const profile=controller?.boardProfile
-    if(prefix==='a12'&&profile){
-      const target=getA12Board(profile.boardId)
-      if(!target||target.button.gpio!==input||target.led.gpio!==output||target.voltageV!==volts){
-        return ['Bộ chân board không khớp mạch mẫu A12.']
+    if(target&&profile){
+      if(profile.boardId!==target.id||target.button.gpio!==input||target.led.gpio!==output){
+        return [`Bộ chân board không khớp mạch mẫu ${name}.`]
       }
       const exact={vcc:target.power.pinId,gnd:target.ground.pinId,input:target.button.pinId,ledOut:target.led.pinId}
       if(Object.entries(exact).some(([role,pad])=>profile.aliases[role]!==pad)){
-        return ['Ánh xạ chân nguồn hoặc GPIO không khớp mạch mẫu A12.']
+        return [`Ánh xạ chân nguồn hoặc GPIO không khớp mạch mẫu ${name}.`]
       }
       const errors=validateCircuitDoc(doc).filter(issue=>issue.severity==='error')
       if(errors.length)return errors.map(issue=>issue.message)

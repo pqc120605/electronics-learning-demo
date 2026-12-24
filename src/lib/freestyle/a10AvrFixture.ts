@@ -35,7 +35,7 @@ export function compileA10Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
       || pinMap.input !== board.button.gpio || pinMap.ledOut !== board.led.gpio) {
     return { issues: ['Chọn đúng board và hai chân GPIO trong mạch mẫu A10.'] }
   }
-  const issues = circuitFor(board).validate(doc)
+  const issues = circuitFor(board).validate(doc, board)
   if (issues.length) return { issues }
 
   // The topology check above guarantees each endpoint belongs to the five approved nets.

@@ -31,7 +31,7 @@ export function validateA7Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
     || pinMap.input !== a7Pins.button.gpio || pinMap.ledOut !== a7Pins.led.gpio) {
     return ['Chọn đúng phiên bản board, PA10 và PB5 của mạch mẫu A7.']
   }
-  return circuit.validate(doc)
+  return circuit.validate(doc, profile)
 }
 
 export const a7DcNetlist = circuit.dcNetlist

@@ -30,7 +30,7 @@ export function validateA9Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
     || pinMap.input !== board.button.gpio || pinMap.ledOut !== board.led.gpio) {
     return ['Chọn đúng phiên bản STM32, PA10 và PB5 của mạch mẫu A9.']
   }
-  return circuit.validate(doc)
+  return circuit.validate(doc, board)
 }
 
 export const a9DcNetlist = circuit.dcNetlist

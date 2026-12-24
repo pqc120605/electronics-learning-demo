@@ -38,7 +38,7 @@ export function validateA6Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
     || pinMap.input !== a6Pins.button.gpio || pinMap.ledOut !== a6Pins.led.gpio) {
     return ['Chọn đúng phiên bản board, GP14 và GP15 của mạch mẫu A6.']
   }
-  return circuit.validate(doc)
+  return circuit.validate(doc, profile)
 }
 
 export const a6DcNetlist = circuit.dcNetlist

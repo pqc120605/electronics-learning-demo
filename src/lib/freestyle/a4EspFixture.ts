@@ -89,7 +89,7 @@ export function validateA4Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
       wires: doc.wires.map(wire => ({ ...wire, from: normalize(wire.from), to: normalize(wire.to) })),
     })
   }
-  return a4Circuit.validate(doc)
+  return a4Circuit.validate(doc, profile)
 }
 
 export const a4DcNetlist = a4Circuit.dcNetlist

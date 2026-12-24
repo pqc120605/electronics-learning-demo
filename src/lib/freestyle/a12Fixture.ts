@@ -31,7 +31,7 @@ export function validateA12Circuit(doc: CircuitDocV2, boardId: string, pinMap: P
     pinMap.input !== board.button.gpio || pinMap.ledOut !== board.led.gpio) {
     return ['Chọn đúng board và chân tín hiệu của mạch mẫu A12.']
   }
-  return circuit(board).validate(doc)
+  return circuit(board).validate(doc, board)
 }
 
 export const a12DcNetlist = (board: A12Board, pressed: boolean, outputHigh: boolean) =>

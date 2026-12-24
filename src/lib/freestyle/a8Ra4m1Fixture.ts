@@ -29,7 +29,7 @@ export function validateA8Circuit(doc: CircuitDocV2, boardId: string, pins: PinM
     || pins.input !== board.button.gpio || pins.ledOut !== board.led.gpio) {
     return ['Chọn đúng SKU UNO R4 và dùng D2/D4 của mạch mẫu A8.']
   }
-  return circuit.validate(doc)
+  return circuit.validate(doc, board)
 }
 
 export const a8DcNetlist = circuit.dcNetlist

@@ -165,7 +165,8 @@ export function freshSampleRoleAnchors(view: FreestylePresentation, pinMap: PinM
   }
   assign('gnd', fixture.ground.pinId)
   if (Number.isInteger(pinMap.input) && pinMap.input >= 0 && pinMap.input === fixture.button.gpio) assign('input', fixture.button.pinId)
-  if (Number.isInteger(pinMap.ledOut) && pinMap.ledOut >= 0 && pinMap.ledOut === fixture.led.gpio) assign('ledOut', fixture.led.pinId)
+  if (Number.isInteger(pinMap.ledOut) && pinMap.ledOut >= 0 && pinMap.ledOut === fixture.led.gpio
+      && matchesSignalMap(id, pinMap, 'ledOut', profile.pins.find(pin => pin.id === fixture.led.pinId)?.label ?? '')) assign('ledOut', fixture.led.pinId)
   const power = fixture.power.label.toUpperCase()
   const fiveVolt = /^(?:\+?5V|VBUS)(?:\b|$)/.test(power)
   if (fiveVolt) assign('v5', fixture.power.pinId)
@@ -174,10 +175,14 @@ export function freshSampleRoleAnchors(view: FreestylePresentation, pinMap: PinM
   return anchors
 }
 
-// A saved Uno alias belongs to its original GPIO. If a draft remaps
+// A saved Uno or Blue Pill alias belongs to its original GPIO. If a draft remaps
 // the signal, both the label and 3D endpoint must use the new pin map.
 function matchesSignalMap(boardId: string, map: PinMap, role: string, label: string) {
-  if (boardId !== 'arduino-uno-r3' || !SIGNAL_PINS.includes(role as SignalPin)) return true
+  if (!SIGNAL_PINS.includes(role as SignalPin)) return true
+  // Blue Pill numbers pins as port x 16 + pin, while its A9 firmware fixture
+  // stores the bare port pin: 5 means PA5 here and PB5 there.
+  if (boardId === 'stm32-blue-pill-f103') return label.split(/[ /·]+/).includes(pinDisplayName(boardId, map[role as SignalPin]))
+  if (boardId !== 'arduino-uno-r3') return true
   return label.split('/')[0] === pinDisplayName(boardId, map[role as SignalPin])
 }
 

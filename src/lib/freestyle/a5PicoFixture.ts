@@ -38,7 +38,7 @@ export function validateA5Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
     || pinMap.input !== profile.button.gpio || pinMap.ledOut !== profile.led.gpio) {
     return ['Chọn đúng phiên bản board, GP14 và GP15 của mạch mẫu A5.']
   }
-  return a5Circuit.validate(doc)
+  return a5Circuit.validate(doc, profile)
 }
 
 export const a5DcNetlist = a5Circuit.dcNetlist

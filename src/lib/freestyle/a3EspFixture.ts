@@ -15,6 +15,12 @@ export { getA3Board, getA3Fixture } from './a3EspProfiles'
 export const a3ButtonId = 'a3-button'
 export const a3LedId = 'a3-led'
 
+export function getActiveA3Board(boardId: string, doc: CircuitDocV2) {
+  const profile = getA3Board(boardId)
+  return profile && doc.parts.some(part => part.id === a3ButtonId || part.id === a3LedId || part.type === 'board' && part.value?.label === profile.revision)
+    ? profile : undefined
+}
+
 export function buildA3Fixture(fixtureId: string) {
   const profile = getA3Fixture(fixtureId)
   if (!profile) return
@@ -75,7 +81,7 @@ export function validateA3Circuit(doc: CircuitDocV2, boardId: string, pinMap: Pi
     const logical={...doc,wires:doc.wires.map(wire=>({...wire,from:normalize(wire.from),to:normalize(wire.to)})),parts:doc.parts.map(part=>part.id===installed!.id?{...part,boardProfile:undefined}:part)}
     return buttonLedCircuit('a3',profile.button.gpio).validate(logical)
   }
-  return buttonLedCircuit('a3', profile.button.gpio).validate(doc)
+  return buttonLedCircuit('a3', profile.button.gpio).validate(doc, profile)
 }
 
 export function a3DcNetlist(boardId: string, pressed: boolean, outputHigh: boolean) {

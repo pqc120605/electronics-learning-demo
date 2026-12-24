@@ -30,7 +30,7 @@ export function validateA11Circuit(doc: CircuitDocV2, boardId: string, pinMap: P
   if (!board || boardPart(doc)?.value?.label !== label(board) || pinMap.input !== board.button.gpio || pinMap.ledOut !== board.led.gpio) {
     return ['Chọn đúng board, GPIO25 và GPIO26 của mạch mẫu A11.']
   }
-  return circuit.validate(doc)
+  return circuit.validate(doc, board)
 }
 
 export const a11DcNetlist = circuit.dcNetlist

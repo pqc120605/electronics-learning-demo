@@ -135,8 +135,19 @@ export function pinDisplayName(boardId: string, pin: number): string {
   return `GPIO ${pin}`
 }
 
+/** Boards whose fixture GPIO number is not the pin number their Arduino core expects. */
+function headerPinName(boardId: string, pin: number): string | undefined {
+  const fixture = boardId === 'arduino-nano-esp32' ? getA4Board(boardId)
+    : boardId === 'stm32-nucleo-l476rg' ? getA9Board(boardId) : getA7Board(boardId)
+  const pad = fixture && [fixture.led, fixture.button].find(item => item.gpio === pin)
+  const label = pad && getBenchBoardProfile(boardId)?.pins.find(item => item.id === pad.pinId)?.label
+  return label?.match(/\bD\d+\b/)?.[0]
+}
+
 /** Tên chân để chèn vào code C++ mẫu. */
 export function pinCodeName(boardId: string, pin: number): string {
+  const header = headerPinName(boardId, pin)
+  if (header) return header
   const board = sketchBoardFor(boardId)
   if (boardId === 'stm32-blue-pill-f103') return Object.entries(board.nameAliases ?? {}).find(([name, value]) => value === pin && /^P[A-C]\d+$/.test(name))?.[0] ?? String(pin)
   return Object.entries(board.analogAliases).find(([, value]) => value === pin)?.[0] ?? String(pin)

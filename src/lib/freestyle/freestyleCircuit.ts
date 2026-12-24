@@ -19,6 +19,7 @@ import { validateCircuitDoc, type CircuitDocV2, type CircuitEndpointV2, type Cir
 import type { LivePinState } from '../avrLiveMachine'
 import { readWireLayout, type FreestyleWireLayout } from './freestyleWireLayout'
 import { freestyleSamples, sampleLanguage, type FreestyleSampleId } from './freestyleSampleLibrary'
+import { getA9Board } from './a9Stm32Profiles'
 import { sketchBoardFor, pinCodeName, SIGNAL_PINS, freestyleBoards, getFreestyleBoard, type FreestyleLanguage, type PinMap, type SignalPin } from './freestyleBoards'
 import { boardProfileIssue, getBenchBoardProfile, withBoardPinProfile, installFreshXiaoC3Profile, c49RoleBindingIssue } from '../boardCircuitPins'
 import { freestylePresentation, freshSampleRoleAnchors } from './freestylePresentation'
@@ -533,7 +534,7 @@ export type CircuitEvaluation = {
   peripherals: import('../sketchInterpreter').SketchPeripheral[]
 }
 
-type Edge = { a: string; b: string; strong: boolean }
+type Edge = { a: string; b: string; strong: boolean; partId?: string }
 type Source = { net: string; high: boolean; pwm?: number; rail?: 'vcc' | 'gnd' }
 
 /** Linh kiện cảm biến/điều khiển cần thanh trượt hoặc nút trên bàn. */
@@ -609,7 +610,7 @@ export function evaluateFreestyleCircuit(
   for (const part of doc.parts) {
     const n = (pin: string) => net(part.id, pin)
     switch (part.type) {
-      case 'resistor': case 'ldr': case 'thermistor': edges.push({ a: n('a'), b: n('b'), strong: false }); break
+      case 'resistor': case 'ldr': case 'thermistor': edges.push({ a: n('a'), b: n('b'), strong: false, partId: part.id }); break
       case 'potentiometer': edges.push({ a: n('vcc'), b: n('wiper'), strong: false }, { a: n('wiper'), b: n('gnd'), strong: false }); break
       case 'button': if (on(part.id)) edges.push({ a: n('contactA'), b: n('contactB'), strong: true }); break
       case 'keypad-4x4': {
@@ -630,12 +631,24 @@ export function evaluateFreestyleCircuit(
   let levels = new Map<string, NetLevel>()
   let conductingEdges = edges
   const switchParts = doc.parts.filter(part => ['transistor', 'mosfet', 'relay'].includes(part.type))
+  // A relay module needs its own supply, and a GPIO level only means something
+  // to it when both share a ground.
+  const joins = (from: string, to: string) => propagate(conductingEdges, [{ net: from, high: true, rail: 'vcc' }]).get(to)?.rail === 'vcc'
+  const supplies = [...(board ? ['vcc', 'v5'].map(pin => [net(board.id, pin), net(board.id, 'gnd')]) : []),
+    ...doc.parts.filter(part => part.type === 'battery').map(part => [net(part.id, 'positive'), net(part.id, 'negative')])]
+  const relayIssue = (partId: string, control: NetLevel | undefined) => {
+    const vcc = net(partId, 'vcc'), ground = net(partId, 'gnd')
+    // Both terminals must come from one supply; a floating battery closes no loop.
+    if (!supplies.some(([positive, negative]) => joins(positive, vcc) && joins(negative, ground))) return 'Relay cần đủ nguồn VCC và GND trước khi đóng tiếp điểm.'
+    if (board && !control?.rail && !joins(net(board.id, 'gnd'), ground))
+      return 'Relay cần nối chung GND với board để nhận tín hiệu IN.'
+  }
   for (let pass = 0; pass < 3; pass += 1) {
     const dynamic: Edge[] = []
     for (const part of switchParts) {
       const n = (pin: string) => net(part.id, pin)
       const control = levels.get(part.type === 'transistor' ? n('base') : part.type === 'mosfet' ? n('gate') : n('in'))
-      const closed = control?.level === 'high'
+      const closed = control?.level === 'high' && (part.type !== 'relay' || !relayIssue(part.id, control))
       if (part.type === 'transistor' && closed) dynamic.push({ a: n('collector'), b: n('emitter'), strong: true })
       if (part.type === 'mosfet' && closed) dynamic.push({ a: n('drain'), b: n('source'), strong: true })
       if (part.type === 'relay') dynamic.push({ a: n('com'), b: n(closed ? 'no' : 'nc'), strong: true })
@@ -646,6 +659,24 @@ export function evaluateFreestyleCircuit(
   const diagnostics = freestyleDiagnostics(doc, index, conductingEdges, [...SIGNAL_PINS.filter(role => role !== 'input' && role !== 'echo' && pinMap[role] >= 0),...physical.filter(point=>outputAllowed(point.pin)).map(point=>point.id)])
   warnings.push(...diagnostics.warnings)
   const level = (key: string): NetLevel => levels.get(key) ?? { level: 'float', strong: false }
+  for (const part of switchParts) {
+    const issue = part.type === 'relay' && relayIssue(part.id, levels.get(net(part.id, 'in')))
+    if (issue) warnings.push(issue)
+  }
+  /** Driven levels reachable from a net without crossing one part or a driven net. */
+  const pullsOn = (start: string, exceptPart: string) => {
+    const pulls = new Set<NetLevel['level']>(), seen = new Set([start]), queue = [start]
+    while (queue.length) {
+      const key = queue.shift()!, value = level(key)
+      if (value.strong) { pulls.add(value.level); continue }
+      for (const edge of conductingEdges) {
+        if (edge.partId === exceptPart || (edge.a !== key && edge.b !== key)) continue
+        const next = edge.a === key ? edge.b : edge.a
+        if (!seen.has(next)) { seen.add(next); queue.push(next) }
+      }
+    }
+    return pulls
+  }
 
   const outputs: PartOutput[] = []
   const peripherals: CircuitEvaluation['peripherals'] = []
@@ -735,12 +766,24 @@ export function evaluateFreestyleCircuit(
       const value = level(key)
       const analogPart = doc.parts.find(part => ['potentiometer', 'ldr', 'thermistor'].includes(part.type) && [...connected.endpoints].some(endpoint => endpoint === `${part.id}:${part.type === 'potentiometer' ? 'wiper' : 'a'}` || endpoint === `${part.id}:b`))
       let analog = value.level === 'high' ? 1 : 0
-      if (analogPart) {
+      let sensing = Boolean(analogPart)
+      if (analogPart && analogPart.type !== 'potentiometer') {
+        const a = net(analogPart.id, 'a'), b = net(analogPart.id, 'b')
+        const sensorSide = pullsOn(a === key ? b : a, analogPart.id), otherSide = pullsOn(key, analogPart.id)
+        sensing = !value.strong && a !== b
+          && (sensorSide.has('high') && otherSide.has('low') || sensorSide.has('low') && otherSide.has('high'))
+        if (!sensing) {
+          const pulls = value.strong ? otherSide : new Set([...sensorSide, ...otherSide])
+          analog = pulls.has('high') && !pulls.has('low') ? 1 : 0
+          warnings.push(`${analogPart.type === 'ldr' ? 'Quang trở' : 'Nhiệt điện trở'} cần đủ cầu chia áp: một đầu nối nguồn, đầu kia qua điện trở nối GND (hoặc ngược lại). Giá trị ADC chưa phản ánh cảm biến.`)
+        }
+      }
+      if (analogPart && sensing) {
         const ratio = typeof controls[analogPart.id] === 'number' ? Number(controls[analogPart.id]) : 0.5
         analog = analogPart.type === 'potentiometer' && (level(net(analogPart.id, 'vcc')).level !== 'high' || level(net(analogPart.id, 'gnd')).level !== 'low') ? 0 : ratio
       }
-      const digital = analogPart ? analog >= 0.5 : value.level === 'high' || (value.level === 'float' && state?.mode === 'input_pullup')
-      inputs.push({ pin, digital, analog, source: analogPart?.id ?? (value.level === 'float' ? 'hở mạch' : value.level) })
+      const digital = analogPart && sensing ? analog >= 0.5 : value.level === 'high' || (value.level === 'float' && state?.mode === 'input_pullup')
+      inputs.push({ pin, digital, analog, source: (sensing ? analogPart?.id : undefined) ?? (value.level === 'float' ? 'hở mạch' : value.level) })
     }
   }
 
@@ -1008,6 +1051,14 @@ export function parseFreestyleWorkspace(raw: string | null): FreestyleWorkspace 
         const template = templateFor(value.boardId, value.sampleId)
         if (template && matchesTemplate(template, pinMap)) Object.assign(anchors, templateAnchors(template, view, pinMap))
         candidates.push(withBoardPinProfile(basis, value.boardId, anchors, scope))
+      }
+      // Blue Pill samples used to bind the LED role to PB5 while the code said PA5.
+      // Accept such a draft and follow its pin map instead of rejecting it.
+      if (value.boardId === 'stm32-blue-pill-f103') {
+        const corrected = candidates[0].parts.find(part => part.boardProfile)?.boardProfile?.aliases
+        const legacyPad = getA9Board(value.boardId)?.led.pinId
+        restoredDoc.parts = restoredDoc.parts.map(part => part.boardProfile && corrected && part.boardProfile.aliases.ledOut === legacyPad && corrected.ledOut
+          ? { ...part, boardProfile: { ...part.boardProfile, aliases: { ...part.boardProfile.aliases, ledOut: corrected.ledOut } } } : part)
       }
       for (const part of restoredDoc.parts.filter(part=>part.boardProfile)) {
         const actual = part.boardProfile!.aliases

@@ -42,10 +42,10 @@ import { CoupledFirmwareControls, type CoupledHexRun } from './CoupledFirmwareCo
 import { firmwareChoices, runCapability } from '../../lib/freestyle/runCapability'
 import { RunOptions } from './VirtualSampleLab'
 import { a1BoardId, buildA1UnoFixture, getA1UnoFixture, getA1UnoFixtureFromDoc } from '../../lib/freestyle/a1UnoFixtures'
-import { a2BoardId, a2ButtonId, a2FixtureId, a2LedId, buildA2C3Fixture } from '../../lib/freestyle/a2C3Fixture'
+import { a2BoardId, a2ButtonId, a2FixtureId, a2LedId, buildA2C3Fixture, isA2FixtureOpen } from '../../lib/freestyle/a2C3Fixture'
 import type { A2Sample } from '../../lib/freestyle/a2C3Runtime'
 import { canOpenFirmwareFixture } from '../../lib/freestyle/firmwareDelivery'
-import { a3ButtonId, a3LedId, buildA3Fixture } from '../../lib/freestyle/a3EspFixture'
+import { a3ButtonId, a3LedId, buildA3Fixture, getActiveA3Board } from '../../lib/freestyle/a3EspFixture'
 import { getA3Board } from '../../lib/freestyle/a3EspProfiles'
 import { a4ButtonId, a4LedId, buildA4Fixture, getActiveA4Board } from '../../lib/freestyle/a4EspFixture'
 import { a5ButtonId, a5LedId, buildA5Fixture, getActiveA5Board } from '../../lib/freestyle/a5PicoFixture'
@@ -1455,7 +1455,8 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
 
   const [r4Leds, setR4Leds] = useState<{ doc: typeof doc; lit: string[] }>()
   const activeR4 = r4Leds?.doc===doc ? r4Leds.lit : undefined
-  const a3Board = getA3Board(boardId)
+  const a2Open = isA2FixtureOpen(boardId, doc)
+  const a3Board = getActiveA3Board(boardId, doc)
   const a4Board = getActiveA4Board(boardId, doc)
   const a5Board = getActiveA5Board(boardId, doc)
   const a6Board = getActiveA6Board(boardId, doc)
@@ -1463,7 +1464,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
   const a8Board = getActiveA8Board(boardId, doc)
   const a9Board = getActiveA9Board(boardId, doc)
   const localFixture = a3Board || a4Board || a5Board || a6Board || a7Board || a8Board || a9Board || a10Board || a11Board
-  const isFixedFirmwareFixture = !seatR2 && (boardId === a2BoardId || Boolean(localFixture || a12Board))
+  const isFixedFirmwareFixture = !seatR2 && (a2Open || Boolean(localFixture || a12Board))
   const a6OnlyBoard = Boolean(getA6Board(boardId))
   const fixedFixtureStage = a11Board ? 'A11' : a10Board ? 'A10' : a9Board ? 'A9' : a8Board ? 'A8' : a7Board ? 'A7' : a6Board ? 'A6' : a5Board ? 'A5' : a4Board ? 'A4' : a3Board ? 'A3' : 'A2'
   const fixtureButton = a11Board ? a11ButtonId : a10Board ? a10ButtonId : a9Board ? a9ButtonId : a8Board ? a8ButtonId : a7Board ? a7ButtonId : a6Board ? a6ButtonId : a5Board ? a5ButtonId : a4Board ? a4ButtonId : a3Board ? a3ButtonId : a2ButtonId
@@ -1524,6 +1525,8 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
     : a6OnlyBoard && !canOpenFirmwareFixture() ? 'Mạch RP2350 A6 chạy trên bản local.'
     : getA12Board(boardId) ? 'Dùng bảng đo DC của mạch mẫu A12 trên bản local.'
     : isFixedFirmwareFixture ? `Dùng nút Chạy firmware trong mạch mẫu ${fixedFixtureStage}.`
+    : boardId === a2BoardId ? 'Mở mạch mẫu A2 từ thư viện Board để chạy firmware ESP32-C3.'
+    : getA3Board(boardId) ? 'Mở mạch mẫu A3 từ thư viện Board để chạy firmware RISC-V.'
     : boardId === 'esp32-devkitm-1' ? 'Mở mạch mẫu A11 từ thư viện Board để chạy firmware ESP32.'
     : boardId === 'stm32-nucleo-l476rg' ? 'Mở mạch mẫu A9 từ thư viện Board để chạy firmware STM32.'
     : getA8Board(boardId) ? 'Mở mạch mẫu A8 từ thư viện Board để chạy firmware RA4M1.'
@@ -1772,7 +1775,7 @@ export function FreestyleBench({ variant = 'home', initialWorkspace, readOnly = 
         {(technical ? shelf === 'board' : step === 'board') && <div className="freestyle-board-step">
           <fieldset className="freestyle-board-list">
             <legend>Board / MCU</legend>
-            {boardId === a2BoardId && <p className="freestyle-note">ESP32-C3-DevKitM-1 · 3,3 V · Mạch A2</p>}
+            {a2Open && <p className="freestyle-note">ESP32-C3-DevKitM-1 · 3,3 V · Mạch A2</p>}
             {a10Board && <p className="freestyle-note">{a10Board.name} · 5 V · Mạch A10</p>}
             {a11Board && <p className="freestyle-note">{a11Board.name} · 3,3 V · Mạch A11</p>}
             {a9Board && <p className="freestyle-note">{a9Board.name} · 3,3 V · Mạch A9</p>}
