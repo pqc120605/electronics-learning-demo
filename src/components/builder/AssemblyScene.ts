@@ -488,7 +488,8 @@ export class AssemblyScene {
       return asset ? [{ placement, asset, model: placementMatrix(placement) }] : []
     })
     this.rebuildWires(plan)
-    const key = plan.placements.map(item => item.partId + ':' + (item.assetUrl ?? '')).join('|') + (plan.grid?.spec ?? '')
+    // Seating or lifting the board moves it across the bench, so the framing follows it.
+    const key = plan.placements.map(item => item.partId + ':' + (item.assetUrl ?? '') + (item.type === 'board' ? item.mount : '')).join('|') + (plan.grid?.spec ?? '')
     if (key !== this.frameKey) { this.frameKey = key; this.frameParts(plan) }
     this.resize()
   }

@@ -13,23 +13,22 @@ test('catalog loads the board-specific CAD evidence and pin groups after opening
 })
 import { mkdir, readFile } from 'node:fs/promises'
 
-test('STM32 reference geometry zooms in 2D and provides a separate named pinout', async ({ page }) => {
+test('STM32 board face zooms in 2D and links to its named pinout', async ({ page }) => {
   await page.goto('/boards?board=stm32-nucleo&view=top')
   const inspector = page.getByRole('region', { name: 'Mặt board 2D' })
-  const picture = inspector.getByRole('img', { name: 'Hình chiếu mặt board' })
-  await expect(picture).toBeVisible()
-  await expect(inspector.locator('[data-board-pad]')).toHaveCount(0)
+  await expect(inspector.getByRole('img', { name: 'Vị trí pad trên board' })).toBeVisible()
+  await expect(inspector.locator('[data-board-pad]').first()).toBeVisible()
   const zoomOut = inspector.getByRole('button', { name: 'Thu nhỏ mặt board' })
   await expect(zoomOut).toBeDisabled()
   await inspector.getByRole('button', { name: 'Phóng to mặt board' }).click()
   await expect(zoomOut).toBeEnabled()
-  await page.getByRole('button', { name: 'Tra tên và chức năng chân' }).click()
+  await page.getByRole('button', { name: 'Chân và linh kiện', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Tra cứu pinout theo tên' })).toBeVisible()
 })
 
 const boards = [
   ['arduino-uno-r3', 44, 120], ['arduino-nano-classic', 36, 37],
-  ['arduino-mega-2560-r3', 98, 72], ['esp32-devkit', 30, 26], ['raspberry-pi-pico', 40, 51],
+  ['arduino-mega-2560-r3', 98, 72], ['esp32-devkit', 30, 32], ['raspberry-pi-pico', 40, 51],
 ]
 
 for (const width of [375, 1440]) {
@@ -46,10 +45,10 @@ for (const width of [375, 1440]) {
         const inspector = page.getByRole('region', { name: 'Mặt board 2D' })
         const canvas = inspector.getByRole('img', { name: 'Vị trí pad trên board' })
         const contacts = inspector.getByRole('combobox', { name: 'Chân header' })
-        const pads = canvas.locator('[data-board-pad] circle')
+        const pads = canvas.locator('[data-board-pad]:not([data-board-pad^="aux-"]) circle')
         await expect(pads).toHaveCount(pinCount)
         const pins = await contacts.locator('option').evaluateAll(options => options.map(option => option.value).filter(Boolean))
-        expect(pins).toHaveLength(pinCount)
+        expect(pins.filter(pin => !pin.startsWith('aux-'))).toHaveLength(pinCount)
         for (const pin of pins) {
           const pad = canvas.locator(`[data-board-pad="${pin}"] circle`)
           await pad.scrollIntoViewIfNeeded()
@@ -114,15 +113,17 @@ for (const width of [375, 1440]) {
       await page.goto(`/app/boards?board=${id}&view=top`)
       const inspector = page.getByRole('region', { name: 'Mặt board 2D' })
       const contacts = inspector.getByRole('combobox', { name: 'Chân header' })
-      await expect(contacts.locator('option')).toHaveCount(pinCount + 1)
+      await expect(contacts.locator('option:not([value=""]):not([value^="aux-"])')).toHaveCount(pinCount)
       const parts = inspector.getByRole('combobox', { name: 'Linh kiện trên board' })
       await expect(parts).toBeVisible()
-      const frontCount = await parts.locator('option').count() - 1
+      // Group rows repeat parts that are already listed one by one.
+      const single = parts.locator('option:not([value=""]):not([value^="component-"])')
+      const frontCount = await single.count()
       const back = inspector.getByRole('button', { name: 'Mặt sau' })
       await back.click()
       await expect(back).toHaveAttribute('aria-pressed', 'true')
-      const backCount = await parts.locator('option').count() - 1
-      expect(frontCount + Math.max(0, backCount)).toBe(partCount)
+      const backCount = await single.count()
+      expect(frontCount + backCount).toBe(partCount)
       await back.click()
       await expect(back).toHaveAttribute('aria-pressed', 'false')
       await parts.selectOption({ index: 1 })

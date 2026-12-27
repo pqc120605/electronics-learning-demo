@@ -44,7 +44,7 @@ for (const [id, bias] of [['sn74hc08-r1','vcc'], ['sn74hc32-r2a','gnd']]) {
     await expect(result).toHaveText(/AVR8js cùng mạch số.*0 LED sáng/, { timeout: 15000 })
     await expect(result).toHaveText(/AVR8js cùng mạch số.*1 LED sáng/, { timeout: 15000 })
     await page.getByRole('tab', { name: /Quan sát/ }).click()
-    await expect(page.locator('.freestyle-engine strong')).toHaveText('AVR8js · HEX và mạch số')
+    await expect(page.locator('.freestyle-engine strong')).toHaveText('HEX · AVR8js')
     await expect(page.locator('.freestyle-outputs [data-part="led1"]')).toHaveText('led1: sáng', { timeout: 15000 })
     await page.locator('.freestyle-work-actions').getByRole('button', { name: '■ Dừng', exact: true }).click()
     await expect(page.locator('.freestyle-work-actions').getByRole('button', { name: '▶ Chạy', exact: true })).toBeVisible()

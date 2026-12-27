@@ -18,7 +18,7 @@ test('Uno choice configures the lesson circuit and labels instead of an ESP32 pi
  await expect(page).toHaveURL(/board=arduino-uno-r3/)
  await page.getByRole('button',{name:'Lắp dây · breadboard',exact:true}).click()
  await expect(page.locator('[data-board-art] image')).toHaveAttribute('href','/board-reference/topview/arduino-uno-r3.png')
- await expect(page.locator('[data-diagram-endpoint="board-1:ledOut"]')).toHaveAttribute('aria-label',/D13/)
+ await expect(page.getByRole('button',{name:/^board-1:pin-14 · .*D13$/}).first()).toBeAttached()
  await expect(page.locator('[data-board-art="esp32-devkit"]')).toHaveCount(0)
 })
 test('unknown board stays unselected and unsupported target lessons explain the missing profile',async({page})=>{

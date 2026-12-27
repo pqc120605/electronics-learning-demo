@@ -95,6 +95,8 @@ for (const width of [375, 1440]) test(`bench tour returns focus to Help at ${wid
 })
 
 test('bench tour returns focus to Help when the first-entry invitation is removed', async ({ page }) => {
+  // Desktop keeps the bench clear and offers the tour from Help; the invitation is for smaller screens.
+  await page.setViewportSize({ width: 820, height: 1000 })
   await page.goto('/build/freestyle')
   const invitation = page.getByRole('complementary', { name: 'Hướng dẫn cho người mới' })
   await invitation.getByRole('button', { name: 'Xem hướng dẫn', exact: true }).press('Enter', { timeout: 20000 })
@@ -165,7 +167,8 @@ for (const width of [375, 1440]) test(`lesson and freestyle tours have no seriou
   await page.setViewportSize({ width, height: width === 375 ? 812 : 900 })
   for (const path of ['/learn/esp32-led?board=esp32-devkit', '/build/freestyle']) {
     await page.goto(path)
-    await page.getByRole('button', { name: 'Xem hướng dẫn' }).click()
+    await page.getByRole('button', { name: 'Trợ giúp', exact: true }).click()
+    await page.getByRole('button', { name: /Hướng dẫn trang này/ }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     await page.waitForTimeout(450)
@@ -181,7 +184,8 @@ for (const width of [375, 1440]) test(`lesson and freestyle tours have no seriou
 test('reduced motion turns tour and page animations off', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/build/freestyle')
-  await page.getByRole('button', { name: 'Xem hướng dẫn' }).click()
+  await page.getByRole('button', { name: 'Trợ giúp', exact: true }).click()
+  await page.getByRole('button', { name: /Hướng dẫn trang này/ }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
   const durations = await page.evaluate(() => ['.mm-tour-card', '.freestyle-run-button', '#main-content > *'].map(selector => {
     const style = getComputedStyle(document.querySelector(selector))

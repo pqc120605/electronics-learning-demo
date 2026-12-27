@@ -26,3 +26,17 @@
   .lesson-circuit-workspace .lab-ground-task button {min-height:44px}
   .lesson-circuit-workspace .lab-ground-task .lesson-return-action {margin-inline-start:0}
 }
+
+/* Phones: the circuit is the task, so the prompt and tabs above it stay compact. */
+@media(max-width:600px) {
+  .lesson-page.mm-fit .lesson-circuit-workspace {gap:6px}
+  .lesson-page.mm-fit .lesson-circuit-workspace .lesson-circuit-main {gap:6px}
+  .lesson-page.mm-fit .lesson-circuit-workspace .lesson-circuit-heading:not(:has(button)) {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+  .lesson-page.mm-fit .lesson-circuit-workspace .lab-ground-task {gap:4px;padding:6px}
+  .lesson-page.mm-fit .lesson-circuit-workspace .lab-ground-task:has(.lab-trigger) .lesson-return-reading span {display:none}
+  .lesson-page.mm-fit .lesson-circuit-workspace .lab-ground-task .lesson-return-reading {flex-basis:100%}
+  .lesson-page.mm-fit .lesson-circuit-workspace .lab-ground-task .lab-trigger {flex-wrap:nowrap;gap:4px}
+  .lesson-page.mm-fit .lesson-circuit-workspace .lab-ground-task button {padding:4px 6px;font-size:12px}
+}

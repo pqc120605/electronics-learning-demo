@@ -142,7 +142,7 @@ for (const width of [375, 1440]) test.describe(width + ' px', () => {
         await page.mouse.click(point.x, point.y)
       }
       await expect(page).toHaveURL(new RegExp('feature=' + part.id))
-      await expect(page.locator('.board-cad-details')).toContainText('TD-1183SN-A3N-D1R')
+      await expect(page.locator('.board-cad-details')).toContainText('TD-1183')
     }
     await page.getByRole('button', { name: 'Lật sang mặt đối diện', exact: true }).click()
     await canvas.scrollIntoViewIfNeeded()

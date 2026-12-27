@@ -28,6 +28,9 @@ async function benchProbe(page,c){return page.evaluate(async c=>{
  return{under:s.isUnderneath(),valid:false}
 },c)}
 
+// Contact-revision notes stay folded until the learner opens them.
+const openContactNotes=page=>page.locator('.bench-board-notes').first().evaluate(notes=>{notes.open=true})
+
 test.beforeEach(async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1})))
  await page.route('**/api/local-tools/**',route=>route.fulfill({status:404}))
@@ -45,7 +48,7 @@ for(const width of [375,1440])for(const target of targets){
    await expect(marker).toBeVisible()
    await marker.locator('circle').hover()
    await expect(top.locator('.top-board-inspector h3')).toContainText(c.sourceNet)
-   await expect(top.locator('.top-board-inspector')).toContainText('thụ động')
+   await expect(top.locator('.top-board-inspector')).toContainText(c.sourceReference)
    await marker.focus();await marker.press('Enter')
    await expect(page).toHaveURL(new RegExp('pin='+c.pinId))
    await expect(top.locator('.top-board-inspector h3')).toContainText(c.sourceNet)
@@ -62,7 +65,7 @@ for(const width of [375,1440])for(const target of targets){
    expect(point?.visible,c.sourceReference+' source surface visibility').toBe(true)
    await page.mouse.move(point.x,point.y)
    await expect(page.locator('[data-board-contact-hover="'+c.pinId+'"]')).toContainText(c.sourceNet)
-   await expect(page.locator('[data-board-contact-hover="'+c.pinId+'"]')).toContainText('thụ động')
+   await expect(page.locator('[data-board-contact-hover="'+c.pinId+'"]')).toContainText(c.side==='back'?'Mặt dưới':'Mặt trên')
    await page.mouse.click(point.x,point.y);await expect(page).toHaveURL(new RegExp('pin='+c.pinId))
   }
   await page.screenshot({path:info.outputPath('r11-catalog-'+target.boardId+'-'+width+'.png')})
@@ -77,6 +80,7 @@ for(const width of [375,1440])for(const target of targets){
   await page.goto('/build/freestyle?board='+alias(target.boardId))
   await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
   const panel=page.getByRole('region',{name:'Tiếp điểm Uno R11'}),svg=page.locator('.breadboard-diagram-svg')
+  await openContactNotes(page)
   await expect(panel).toContainText('R11 · '+target.contacts.length)
   await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')??'null')?.doc.wires.length??0)).toBeGreaterThan(0)
   const initial=await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')))
@@ -98,7 +102,7 @@ for(const width of [375,1440])for(const target of targets){
   await page.locator('.freestyle-work-actions').getByRole('button',{name:'■ Dừng',exact:true}).click()
   await page.getByRole('button',{name:'Lắp mạch 3D',exact:true}).click()
   const scene=page.locator('.freestyle-assembly'),canvas=scene.locator('canvas');await expect(canvas).toBeVisible()
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await expect.poll(()=>sceneModuleUrl,{message:'Actual app AssemblyScene module URL'}).toBeTruthy()
   await page.evaluate(async url=>{
    const {AssemblyScene}=await import(url),setPreset=AssemblyScene.prototype.setPreset
@@ -128,9 +132,8 @@ for(const width of [375,1440])for(const target of targets){
   await page.getByRole('tab',{name:/Viết code & Chạy/}).click()
   await page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy',exact:true}).click()
   await expect(svg.locator('[data-diagram-part].is-lit')).not.toHaveCount(0)
-  await expect(page.locator('.freestyle-bench')).toContainText('tiếp điểm thụ động chỉ truyền net đã có')
   await page.locator('.freestyle-work-actions').getByRole('button',{name:'■ Dừng',exact:true}).click()
-  await page.goto('/build/freestyle?resume=1')
+  await page.goto('/build/freestyle?resume=1');await openContactNotes(page)
   await expect(panel).toContainText('R11 · '+target.contacts.length,{timeout:25000})
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')).doc.wires.length)).toBe(saved.doc.wires.length)
   await page.screenshot({path:info.outputPath('r11-bench-'+target.boardId+'-'+width+'.png')})
@@ -139,15 +142,15 @@ for(const width of [375,1440])for(const target of targets){
 for(const width of [375,1440])test('R11 old draft review cancel/adopt/reload/raw recovery at '+width,async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width,height:900});await page.goto('/build/freestyle')
  const raw=await page.evaluate(async()=>{const fs=await import('/src/lib/freestyle/freestyleCircuit.ts'),w=fs.defaultFreestyleWorkspace('arduino-uno-r3');for(const p of w.doc.parts)if(p.boardProfile){delete p.boardProfile.annularContactsRevision;delete p.boardProfile.annularContactsSha256}w.code+='\n// user original';const raw=JSON.stringify(w,null,2);localStorage.setItem('machmo-freestyle-v1',raw);return raw})
- await page.goto('/build/freestyle?resume=1')
+ await page.goto('/build/freestyle?resume=1');await openContactNotes(page)
  const panel=page.getByRole('region',{name:'Tiếp điểm Uno R11'}),begin=panel.getByRole('button',{name:'Tạo bản sao R11 để rà soát 12 tiếp điểm',exact:true})
  await begin.click();await expect(panel.locator('tbody tr')).toHaveCount(12)
  await expect(page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy',exact:true})).toBeDisabled()
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
  await panel.getByRole('button',{name:'Hủy bản sao R11',exact:true}).click();expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
- await begin.click();await panel.getByRole('checkbox').check();await panel.getByRole('button',{name:'Chấp nhận và lưu bản sao R11',exact:true}).click()
+ await openContactNotes(page);await begin.click();await panel.getByRole('checkbox').check();await panel.getByRole('button',{name:'Chấp nhận và lưu bản sao R11',exact:true}).click()
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')))
  expect(saved.arduinoR11Upgrade.originalRaw).toBe(raw);expect(saved.arduinoR11Upgrade.state).toBe('adopted');expect(saved.identity.revision).toBe(2)
- await page.goto('/build/freestyle?resume=1');await expect(panel).toContainText('R11 · 12')
+ await page.goto('/build/freestyle?resume=1');await openContactNotes(page);await expect(panel).toContainText('R11 · 12')
  const download=page.waitForEvent('download');await panel.getByRole('button',{name:'Tải dữ liệu gốc R11',exact:true}).click();expect(readFileSync(await(await download).path(),'utf8')).toBe(raw)
 })

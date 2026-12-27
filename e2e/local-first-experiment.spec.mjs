@@ -5,7 +5,7 @@ for (const [width, start] of [[375, '/'], [1440, '/app']]) {
     await page.setViewportSize({ width, height: width === 375 ? 812 : 900 })
     await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ home: 1, freestyle: 1, lab: 1 })))
     await page.goto(start)
-    await page.getByRole('link', { name: 'Thử mạch đầu tiên', exact: true }).click()
+    await page.getByRole('link', { name: 'Học từ đầu', exact: true }).click()
     await expect(page.locator('[data-activity]')).toHaveAttribute('data-activity', 'closed-loop')
     await expect(page.getByLabel('Board của thử nghiệm')).toHaveCount(0)
 

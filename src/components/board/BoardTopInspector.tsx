@@ -386,7 +386,7 @@ export default function BoardTopInspector({ top, assetUrl, inspectionFeatures, p
         {showSelectedPin ? <>
           <h3>{selected.label}</h3>
           <dl><dt>Pad</dt><dd>{selected.headerReference ?? '—'} · {selected.padNumber ?? '—'}</dd>
-            <dt>Net CAD</dt><dd>{selectedPad?.net ?? selected.netName ?? 'Chưa gán'}</dd><dt>Chức năng</dt><dd>{selected.technicalRole}</dd>
+            <dt>Net CAD</dt><dd>{selectedPad?.net ?? selected.netName ?? 'Chưa gán'}</dd>{boardFeatureUsefulText(selected.technicalRole) && <><dt>Chức năng</dt><dd>{boardFeatureUsefulText(selected.technicalRole)}</dd></>}
             <dt>Loại điện trong symbol CAD</dt><dd>{electricalNames[selectedPad?.electricalType ?? 'unspecified']} ({selectedPad?.electricalType ?? 'unspecified'})</dd>
             {isJ5R21Pin(top.id,selected.id)&&selected.catalog?.revision===j5R21Revision&&selected.catalog.role==='passive'&&<><dt>Vai trò tiếp điểm đã đối chiếu</dt><dd>Thụ động (R21)</dd></>}
             {selected.functions.length > 0 && <><dt>Chức năng phụ</dt><dd>{selected.functions.join(' · ')}</dd></>}</dl>
@@ -395,6 +395,7 @@ export default function BoardTopInspector({ top, assetUrl, inspectionFeatures, p
         </> : inspectedGroup ? <>
           <h3 data-source-group-info={inspectedGroup.id}>{boardFeatureDisplayName(inspectedGroup)}</h3>
           <FeatureText feature={inspectedGroup}/>
+          <BoardSourceCaveatR22 feature={inspectedGroup} boardId={top.id}/>
         </> : inspectedFeature ? <>
           <p className="top-board-feature-mode">{hoveredFeature ? 'Đang xem khi rê chuột hoặc focus' : 'Nhóm linh kiện đang chọn'}</p>
           <h3>{boardFeatureDisplayName(inspectedFeature)}</h3>

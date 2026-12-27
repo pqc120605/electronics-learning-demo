@@ -1,7 +1,7 @@
 import{test,expect}from'@playwright/test'
 const sourceBoard='ESP32-S2-DevKitC-1-N8R2'
 const fields=[['model-sw1','Nút BOOT','SW1'],['model-sw2','Nút RESET','SW2'],['model-j2','J2 · micro-USB tới cầu USB–UART',''],['model-j4','J4 · micro-USB native ESP32-S2','']]
-const expected=(name,reference)=>`${name} trên ${sourceBoard}.${reference?' · '+reference:''} · Vai trò có nguồn đối chiếu. · Đối chiếu đúng mã board và tài liệu hãng trước khi đấu mạch thật.`
+const expected=(name,reference)=>`${name}${reference?' · '+reference:''}`
 test.beforeEach(async({context,page})=>{
  await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
  await page.route('**/api/local-tools/**',r=>r.fulfill({status:404}))
@@ -43,7 +43,7 @@ test('Chromium exposes the confirmed component details through a stable status i
     await picker.selectOption('model-sw2')
     const reset = await readAccessibility(pickerSelector)
     expect(reset.role).toBe('combobox')
-    expect(reset.description).toMatch(/Nút RESET.*Vai trò có nguồn đối chiếu/)
+    expect(reset.description).toMatch(/^Nút RESET(?!.*Vai trò có nguồn)/)
     await expect(status).toContainText('Nút RESET')
     expect(await status.evaluate((current, original) => current === original, originalStatus)).toBe(true)
   }
@@ -254,7 +254,7 @@ test('2D inspection returns to the keyboard-focused component when the pointer l
   expect(await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))).toBe(before)
 })
 
-for (const width of [375, 1440]) test(`footprints without a body can be looked up directly in 2D at ${width}px`, async ({ page }) => {
+for (const width of [375, 1440]) test(`source components can be looked up directly in 2D at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 })
   await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
   await page.goto('/build/freestyle?board=seeed-xiao-esp32c3')
@@ -278,7 +278,8 @@ for (const width of [375, 1440]) test(`footprints without a body can be looked u
     await expect(aside).toContainText(reference)
     await expect(aside).toContainText(value)
     await expect(aside).not.toContainText('Chưa có thân 3D trong model nguồn')
-    await expect(diagram.locator(`[data-board-feature-2d="${id}"]`)).toHaveCount(0)
+    // BOOT0, USB0 and X4 gained reference bodies in R33, R34 and R35.
+    await expect(diagram.locator(`[data-board-feature-2d="${id}"]`)).toHaveCount(1)
   }
   const optionIds = picker => picker.locator('option').evaluateAll(options => options.map(option => option.value).filter(Boolean).sort())
   const ids2D = await optionIds(list)
@@ -287,7 +288,7 @@ for (const width of [375, 1440]) test(`footprints without a body can be looked u
   await bench.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
   const scene = bench.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   await expect(scene.locator('[data-selected-feature-actions]')).toHaveAttribute('data-selected-feature-actions', 'cad-x4')
-  await expect(scene.getByRole('button', { name: 'Phóng gần linh kiện', exact: true })).toBeDisabled()
+  await expect(scene.getByRole('button', { name: 'Phóng gần linh kiện', exact: true })).toBeEnabled({ timeout: 25000 })
   await scene.locator('.freestyle-feature-list summary').click()
   const list3D = scene.getByRole('combobox', { name: 'Chọn linh kiện hoặc nhóm CAD3D', exact: true })
   await expect.poll(() => optionIds(list3D)).toEqual(ids2D)
@@ -438,7 +439,7 @@ for (const { board, feature, front, width } of [
     const draft = () => page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
     const before = await draft()
     expect(before).toBeTruthy()
-    const bottom = diagram.getByRole('button', { name: 'Mặt dưới board', exact: true })
+    const bottom = diagram.getByRole('button', { name: /^Mặt dưới (?:board|pad)/ })
     await expect(bottom).toBeVisible()
     await expect(body(feature)).not.toBeAttached()
     const qtTopPad = diagram.locator('[data-circuit-endpoint="board:aux-conn1-1"]')
@@ -455,7 +456,7 @@ for (const { board, feature, front, width } of [
     await expect(diagram.locator('[data-board-feature-info="' + feature + '"]')).toBeVisible()
     await bench.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
     const scene = bench.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(scene.getByText('Đang nhìn từ dưới:', { exact: false })).toBeVisible({ timeout: 25000 })
+    await expect(scene.getByText('Đang nhìn từ dưới', { exact: false })).toBeVisible({ timeout: 25000 })
     await expect(scene.locator('[data-board-feature-3d="' + feature + '"]')).toBeVisible()
     await expect(scene.getByRole('button', { name: 'Phóng gần linh kiện', exact: true })).toBeEnabled({ timeout: 25000 })
     await bench.getByRole('button', { name: 'Lắp mạch 2D', exact: true }).click()

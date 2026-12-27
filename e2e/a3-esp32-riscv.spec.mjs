@@ -21,6 +21,9 @@ async function openA3(page, board, checkPad = false) {
   }
   await page.getByRole('link', { name: /Mở mạch nút nhấn và LED A3/ }).click()
   const panel = page.getByRole('region', { name: /^Firmware và mạch .* A3$/ })
+  const fold = page.getByText('Chạy firmware mẫu A3', { exact: true })
+  await expect(panel.or(fold).first()).toBeVisible()
+  if (await fold.isVisible()) await fold.click()
   await expect(panel).toBeVisible()
   return panel
 }

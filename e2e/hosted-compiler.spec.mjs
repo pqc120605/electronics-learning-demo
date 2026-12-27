@@ -32,7 +32,7 @@ test('hosted compiler sends sketches only after opt-in and runs the returned HEX
   await work.getByRole('button', { name: '▶ Chạy' }).click()
   await page.getByRole('tab', { name: /Quan sát/ }).click()
   await expect.poll(() => requests).toBe(1)
-  await expect(page.locator('.freestyle-engine')).toContainText('Biên dịch trên máy chủ · avr8js')
+  await expect(page.locator('.freestyle-engine')).toContainText('HEX · máy chủ')
   await expect(page.locator('.freestyle-pins')).toContainText('D13')
   await work.getByRole('button', { name: '■ Dừng' }).click()
 })

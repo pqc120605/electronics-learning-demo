@@ -83,7 +83,7 @@ for (const target of targets) {
     }, moduleUrl)
     await mode(page, '2D').click()
     await mode(page, '3D').click()
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     for (const side of new Set(target.contacts.map(pad => pad.side))) {
       await scene.getByRole('button', { name: side === 'front' ? 'Nhìn từ trên' : 'Nhìn từ dưới', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
@@ -157,9 +157,13 @@ test.describe('R39 saved workspaces', () => {
     }, qt)
     await page.reload()
     await page.getByRole('button', { name: 'Mở bản nháp đã lưu' }).tap()
+    // On a phone the board pocket opens first, then its contact section.
+    await page.getByRole('tab', { name: 'Chọn board' }).tap()
+    await page.getByText('Chi tiết tiếp điểm board', { exact: true }).tap()
     await page.getByRole('button', { name: 'Xem trước bản sao với pad R39' }).tap()
     expect(await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
     await page.getByRole('button', { name: 'Lưu bản sao R39' }).tap()
+    await page.locator('.freestyle-bench').getByRole('button', { name: 'Mạch', exact: true }).tap()
     await expect(page.getByRole('button', { name: faceToggle })).toBeVisible()
     const saved = await page.evaluate(original => ({
       archive: Object.keys(localStorage).some(key => key.startsWith('machmo-freestyle-v1:previous:') && localStorage.getItem(key) === original),

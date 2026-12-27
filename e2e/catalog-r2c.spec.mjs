@@ -98,7 +98,7 @@ for (const board of boards) {
     expect((await glb).status()).toBe(200)
     const scene = page.getByRole('region',{name:'Lắp mạch 3D'})
     await expect(scene.locator('.freestyle-assembly-pin')).toHaveAttribute('data-pin-key','bb1:'+ends[1])
-    await expect(scene.getByRole('status')).toHaveText(/lỗ trên cùng net/)
+    await expect(scene.getByRole('status').filter({hasText:/lỗ trên cùng net/})).toBeVisible()
     await scene.getByRole('button',{name:'Nhìn từ trên'}).click()
     await page.reload()
     await expect(page.locator('.diagram-hole-hit-target')).toHaveCount(board.points)

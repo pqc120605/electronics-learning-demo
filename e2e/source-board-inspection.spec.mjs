@@ -200,7 +200,6 @@ test('workbench keeps the last explicitly inspected pin or board component acros
   await expect(pin).toHaveAttribute('aria-pressed', 'false')
   expect(await draft()).toBe(saved)
 
-  await page.getByRole('button', { name: 'Mở bảng thao tác', exact: true }).click()
   await page.getByRole('tab', { name: /Chọn board/ }).click()
   const boards = page.getByRole('radio')
   await boards.and(page.locator('[value="arduino-uno-r4-wifi"]')).click()
@@ -235,7 +234,7 @@ test('workbench keeps a wire in progress while the user inspects an onboard comp
   await expect(connect).toHaveCount(0)
   await view2D.click()
   await expect(page.locator('[data-board-feature-info="cad-r26"]')).toBeVisible()
-  await expect(page.getByText(/^Đang nối từ/)).toBeVisible()
+  await expect(page.locator('.bench-next')).toContainText('Đang nối từ')
   await page.locator(`[data-diagram-endpoint="${resistor.id}:a"]`).press('Enter')
   await expect.poll(async () => (await read()).doc.wires).toMatchObject([{
     from: { kind: 'pin', partId: 'board', pinId: 'jdigital-3' },
@@ -452,7 +451,7 @@ for (const [board, id, label, face] of samples) test(`${board} catalog and bench
   await page.goto(`/build/freestyle?board=${board}`)
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1'))?.boardId), { timeout: 25_000 }).toBe(board)
   const draft = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
-  if (face === 'back') await page.getByRole('button', { name: 'Mặt dưới board', exact: true }).click()
+  if (face === 'back') await page.getByRole('button', { name: /^Mặt dưới (board|pad)/ }).click()
   const feature = page.locator(`[data-board-feature-2d="${id}"]`).first()
   await expect(feature).toBeVisible({timeout: 25_000})
   await feature.focus()
@@ -575,7 +574,7 @@ test.describe('XIAO S3 R27 physical picking', () => {
         await expect(picker).toHaveValue(id)
       }
       await picker.selectOption('cad-cad-geometry-unidentified')
-      await expect(scene.locator('[data-board-feature-3d]')).toContainText('Nhóm linh kiện CAD nguồn')
+      await expect(scene.locator('[data-board-feature-3d]')).toContainText('Nhóm linh kiện chưa có tên')
     })
   })
 })

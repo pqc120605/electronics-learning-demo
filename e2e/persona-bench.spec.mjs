@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test'
 
+// The board area shifts while the page loads; measure a target only once it stops moving.
+async function settled(target) {
+  let last = ''
+  await expect.poll(async () => {
+    const now = JSON.stringify(await target.boundingBox()), still = now === last
+    last = now
+    return still
+  }, { intervals: [300] }).toBe(true)
+}
+
 const stage = page => page.locator('.freestyle-stage')
 const run = page => page.locator('.freestyle-work-actions').getByRole('button', { name: '▶ Chạy', exact: true })
 test.beforeEach(async ({page}) => {
@@ -32,6 +42,7 @@ for (const width of [375, 1440]) test.describe(`loose parts on a ${width}px benc
     const svg = frame.locator('svg.breadboard-diagram-svg')
     const led = svg.locator('[data-diagram-part="loose-led"] .diagram-led-body')
     await frame.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await settled(led)
     const hit = await led.evaluate(element => {
       const rect = element.getBoundingClientRect()
       const x = Math.round(rect.x + rect.width / 2), y = Math.round(rect.y + rect.height / 2)
@@ -78,8 +89,9 @@ test.describe('touch wiring on the mobile bench', () => {
     await page.goto('/build/freestyle?resume=1')
     const body = page.locator('[data-diagram-part="converter"] .diagram-part-body-control')
     await body.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await settled(body)
     const hit = await body.evaluate(element => {
-      const rect = element.querySelector('.diagram-generic-body').getBoundingClientRect()
+      const rect = element.querySelector('rect').getBoundingClientRect()
       for (const u of [.5, .4, .6, .25, .75]) for (const v of [.5, .4, .6, .25, .75]) {
         const x = Math.round(rect.x + rect.width * u), y = Math.round(rect.y + rect.height * v)
         if (document.elementFromPoint(x, y)?.closest('.diagram-part-body-control') === element) return { x, y }
@@ -186,17 +198,17 @@ for (const width of [375, 1440]) test(`Hỏi Mở describes the visible bench wi
   expect(await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))).toBe(saved)
 })
 
-test('first-entry desktop tour stacks above the bench rather than consuming a side column', async ({ page }) => {
+test('desktop bench keeps its full width and offers the tour from Help', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/build/freestyle')
   const invite = page.getByRole('complementary', { name: 'Hướng dẫn cho người mới' })
-  await expect(invite).toBeVisible({timeout:20000})
-  const invitation = await invite.boundingBox()
-  const bench = await page.locator('.freestyle-bench').boundingBox()
-  expect(invitation.y + invitation.height).toBeLessThanOrEqual(bench.y + 2)
-  expect(bench.width).toBeGreaterThan(1300)
-  await page.getByRole('button', { name: 'Để sau', exact: true }).click()
+  await expect(page.locator('.freestyle-bench')).toBeVisible({timeout:20000})
   await expect(invite).toHaveCount(0)
+  const bench = await page.locator('.freestyle-bench').boundingBox()
+  expect(bench.width).toBeGreaterThan(1300)
+  await page.getByRole('button', { name: 'Trợ giúp', exact: true }).click()
+  await page.getByRole('button', { name: /Hướng dẫn trang này/ }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
 })
 
 test('mobile sample loading reveals a complete overview and retains explicit working zoom', async ({ page }) => {
@@ -224,7 +236,7 @@ test('running keeps the assembly unobstructed and waveform measurement remains e
   await page.getByRole('button', { name: 'Dựng mạch mẫu', exact: true }).click()
   await run(page).click()
   await expect(page.getByRole('tab', { name: /Quan sát/ })).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('.freestyle-trace-dock summary')).toBeVisible()
+  await expect(page.locator('.tw-free-trace')).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'Cửa sổ dạng sóng' })).toHaveCount(0)
   await expect(page.getByRole('tablist', { name: 'Bảng thao tác mạch' })).toBeVisible()
   await page.getByRole('button', { name: 'Dạng sóng', exact: true }).click()
@@ -250,10 +262,16 @@ test('short and missing-resistor diagnostics remain visible outside the observat
   })
   await page.reload()
   await page.getByRole('button', { name: 'Mở bản nháp đã lưu', exact: true }).click()
-  const warnings = page.getByRole('region', { name: 'Cảnh báo đường nối' })
+  // The next-step bar names the first problem; the overview lists every one.
+  const next = page.locator('.bench-next')
+  const warnings = page.locator('.tw-free-overview details')
+  await expect(next).toBeVisible()
+  await expect(next).toContainText('Nối tắt nguồn')
   await expect(warnings).toContainText('Nối tắt nguồn')
   await expect(warnings).toContainText('thiếu điện trở')
   await run(page).click()
+  await expect(next).toBeVisible()
+  await expect(next).toContainText('Nối tắt nguồn')
   await expect(warnings).toContainText('Nối tắt nguồn')
   await expect(warnings).toContainText('thiếu điện trở')
   await expect(page.getByLabel('Đầu ra Serial')).toContainText('LED: BAT')
@@ -292,7 +310,9 @@ test('topology warnings stay visible when an existing Uno HEX runs with the circ
   }, raw)
   await page.goto('/build/freestyle?resume=1')
   await expect(page.locator('.freestyle-bench')).toBeVisible({ timeout: 20000 })
-  const warnings = page.getByRole('region', { name: 'Cảnh báo đường nối' })
+  // The next-step bar names the first problem; the overview lists every one.
+  const next = page.locator('.bench-next')
+  const warnings = page.locator('.tw-free-overview details')
   await expect(warnings).toContainText('thiếu điện trở')
   await page.getByRole('tab', { name: /Viết code/ }).click()
   const controls = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Firmware HEX và mạch số Uno' }) })

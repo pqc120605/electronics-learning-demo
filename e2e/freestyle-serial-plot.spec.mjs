@@ -8,7 +8,8 @@ for (const width of [375, 1440]) {
     // Exercise the existing offline-capable interpreter, without compiling or connecting a device.
     await page.route('**/api/local-tools/**', route => route.fulfill({ status: 404, body: 'unavailable' }))
     await page.goto('/build/freestyle')
-    await page.getByRole('radio', { name: /Arduino Uno R3/ }).check()
+    const board = page.getByRole('radio', { name: /Arduino Uno R3/ })
+    await (width === 375 ? board.click() : board.check())
     await page.getByRole('tab', { name: /Viết code & Chạy/ }).click()
     await page.getByLabel('Mã nguồn Arduino C++').fill(`void setup() {
   Serial.begin(9600);
@@ -28,15 +29,17 @@ void loop() {
     await expect(plot.getByRole('button', { name: 'Mở đồ thị Serial' })).toHaveAttribute('aria-expanded', 'false')
     await expect(plot.getByRole('img')).toHaveCount(0)
     await page.locator('.freestyle-work-actions').getByRole('button', { name: '▶ Chạy' }).click()
+    // On a phone, Run returns to the circuit; reopen the readings.
+    if (width === 375) await page.getByRole('tab', { name: /Quan sát/ }).click()
     await expect(monitor).toContainText('temp:7')
     await page.locator('.freestyle-work-actions').getByRole('button', { name: '■ Dừng' }).click()
     const raw = await monitor.textContent()
     const waveformPopout = page.getByRole('region', { name: 'Cửa sổ dạng sóng' })
-    await expect(waveformPopout).toBeVisible()
+    await expect(waveformPopout).toHaveCount(0) // the visible plotter already shows the run
     await plot.getByRole('button', { name: 'Mở đồ thị Serial' }).click()
     await expect(plot.getByRole('img')).toBeVisible()
     await expect(waveformPopout).toHaveCount(0)
-    await expect(plot).toContainText('Trình thông dịch rút gọn')
+    await expect(plot).toContainText('C++ rút gọn')
     await expect(plot).toContainText('không phải thời gian')
     await expect(plot.getByLabel('Chuỗi dữ liệu')).toHaveText('sensorGiá trịtemp')
     await plot.getByText(/Xem bảng giá trị/).click()
@@ -62,12 +65,12 @@ void loop() {
     expect(axe.violations).toEqual([])
     await plot.screenshot({ path: testInfo.outputPath(`serial-plot-${width}.png`) })
     await page.locator('.freestyle-work-actions').getByRole('button', { name: '▶ Chạy' }).click()
+    if (width === 375) await page.getByRole('tab', { name: /Quan sát/ }).click()
     await expect(monitor).toContainText('temp:7')
     await expect(waveformPopout).toHaveCount(0)
     await page.locator('.freestyle-work-actions').getByRole('button', { name: '■ Dừng' }).click()
     await page.getByRole('tab', { name: /Viết code & Chạy/ }).click()
     await page.locator('.freestyle-work-actions').getByRole('button', { name: '▶ Chạy' }).click()
-    await expect(waveformPopout).toBeVisible()
     await page.getByRole('tab', { name: /Quan sát/ }).click()
     await expect(waveformPopout).toHaveCount(0)
     await expect(plot.getByRole('img')).toBeVisible()

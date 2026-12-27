@@ -31,7 +31,7 @@ test('mobile OpenAI is explicit and carries source-bound conversation without pr
   await expect(panel.locator('.guide-results article').first()).toBeVisible()
   expect(statusChecks).toBe(0)
   await panel.getByRole('button', { name: 'Hỏi AI', exact: true }).click()
-  await expect(panel.getByText('Hướng dẫn, tra cứu và hỏi AI', { exact: true })).toBeVisible()
+  await expect(panel.getByText('Hướng dẫn · Tra cứu · AI', { exact: true })).toBeVisible()
   await expect(panel.getByText(/OpenAI xử lý câu hỏi/)).toBeVisible()
   const input = panel.getByRole('textbox', { name: 'Câu hỏi cho Mở AI' })
   const send = panel.getByRole('button', { name: 'Gửi câu hỏi tới AI' })

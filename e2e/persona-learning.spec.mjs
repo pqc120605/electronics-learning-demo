@@ -32,7 +32,7 @@ test('SPICE displays kiloamp model result and explains ideal-source limits witho
 
 test('teacher entry distinguishes current presets from unresolved legacy kit data',async({page})=>{
   await page.goto('/')
-  await page.getByRole('link',{name:/Dành cho giáo viên · Lớp học và chuẩn bị kit/}).click()
+  await page.getByRole('link',{name:/Lớp học & bộ kit/}).click()
   await expect(page).toHaveURL(/\/app\/classroom-kits/)
   await expect(page.locator('.classroom-kit-status').first()).toContainText(/trình duyệt này|thiết bị này/)
   await expect(page.locator('.classroom-kit-page')).not.toContainText('chưa có tài khoản hoặc đồng bộ trực tuyến')
@@ -47,7 +47,9 @@ test('teacher entry distinguishes current presets from unresolved legacy kit dat
   await page.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key,raw:legacyRaw})
   await page.reload()
   await expect(page.getByRole('textbox',{name:'Tên kế hoạch',exact:true})).toHaveValue('Kit cũ chưa rõ trị số')
+  await page.getByRole('navigation',{name:'Chuẩn bị lớp'}).getByRole('link',{name:'Dụng cụ',exact:true}).click()
   await expect(kitWarning).toBeVisible()
+  await page.getByRole('navigation',{name:'Chuẩn bị lớp'}).getByRole('link',{name:'Phiên bản',exact:true}).click()
   await expect(page.locator('.classroom-kit-preset')).toContainText('Legacy v1/v2')
   expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe(legacyRaw)
   const pendingDownload=page.waitForEvent('download')

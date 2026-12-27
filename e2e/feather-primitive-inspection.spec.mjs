@@ -20,10 +20,12 @@ for(const width of [375,1440])for(const board of boards){
   await expect(selector).toBeVisible({timeout:20000})
   for(const ref of board.refs){
    const id='cad-'+ref,target=top.locator(`[data-board-feature-id="${id}"]`)
+   // Some connectors sit on the underside, which has its own view.
+   if(!await target.count())await top.getByRole('button',{name:'Mặt sau',exact:true}).click()
    await expect(target).toHaveCount(1)
    await target.focus()
    await expect(top.locator('.top-board-inspector')).not.toContainText('STEP')
-   await expect(top.locator('.top-board-inspector')).toContainText('chưa kiểm chứng board thật')
+   await expect(top.locator('.top-board-inspector')).toContainText(ref.toUpperCase())
    await target.press('Enter')
    await expect(selector).toHaveValue(id)
   }
@@ -56,8 +58,9 @@ for(const width of [375,1440])for(const board of boards){
    },'cad-'+ref)
    expect(hit,'Real catalog ray for '+ref).toBeTruthy()
    await page.mouse.move(hit.x,hit.y);await page.mouse.click(hit.x,hit.y)
-   await expect(page.locator('.board-cad-details')).not.toContainText('STEP')
-   await expect(page.locator('.board-cad-details')).toContainText('chưa kiểm chứng board thật')
+   // The licence line may name the STEP source; the description may not.
+   await expect(page.locator('.board-cad-details')).not.toContainText(/STEP(?! nguồn: MIT)/)
+   await expect(page.locator('.board-cad-details')).toContainText(ref.toUpperCase())
    await expect(choices.locator('[aria-pressed="true"]')).toHaveCount(1)
    await expect(page.locator('.board-viewer-error')).toHaveCount(0)
    await page.getByRole('button',{name:'Đặt lại góc nhìn',exact:true}).click()
@@ -69,8 +72,10 @@ for(const width of [375,1440])for(const board of boards){
   test.setTimeout(120000)
   await page.setViewportSize({width,height:900})
   await page.goto('/build/freestyle?board='+board.id)
+  await expect(page.locator('[data-board-feature-2d]').first()).toBeAttached({timeout:20000})
   for(const ref of board.refs){
    const target=page.locator(`[data-board-feature-2d="cad-${ref}"]`).first()
+   if(!await target.count())await page.getByRole('button',{name:/^Mặt dưới (board|pad)/}).click()
    await expect(target).toBeVisible({timeout:20000})
    const name=(await target.getAttribute('aria-label')).replace(/^Xem /,'')
    // Top and underside bodies can share the same projected area. Use an actual
@@ -87,7 +92,7 @@ for(const width of [375,1440])for(const board of boards){
    await page.mouse.move(0,0)
    await target.focus();await target.press('Enter')
    await page.getByRole('button',{name:'Lắp mạch 2D',exact:true}).focus()
-   await expect(page.getByRole('status',{name:'Thông tin linh kiện trên board'})).toContainText('chưa kiểm chứng board thật')
+   await expect(page.getByRole('status',{name:'Thông tin linh kiện trên board'})).toContainText(ref.toUpperCase())
   }
   // Observe the real scene for coordinate discovery only. Rendering, picking,
   // hover handlers and selection state run unchanged and receive real events.
@@ -160,7 +165,7 @@ for(const width of [375,1440])for(const board of boards){
    await page.mouse.click(hit.x,hit.y)
    await canvas.hover({position:{x:2,y:2}})
    await expect(choices).toHaveValue('cad-'+ref)
-   await expect(page.locator(`[data-board-feature-3d="cad-${ref}"]`)).toContainText('chưa kiểm chứng board thật')
+   await expect(page.locator(`[data-board-feature-3d="cad-${ref}"]`)).toContainText(ref.toUpperCase())
   }
   expect(await page.locator('body').evaluate(body=>body.scrollWidth>innerWidth+1)).toBe(false)
   await page.screenshot({path:info.outputPath('feather-bench-'+width+'.png'),fullPage:true})

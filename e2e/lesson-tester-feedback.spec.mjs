@@ -43,6 +43,7 @@ test('changing lessons keeps unsupported combinations locked', async ({ page }) 
 
 test('ESP32 lesson offers a direct board change without losing the lesson route', async ({ page }) => {
   await open(page, '/learn/esp32-led?board=esp32-devkit')
+  await page.locator('.tw-lesson-settings > summary').click()
   await page.getByRole('link', { name: 'Chọn lại board', exact: true }).click()
   await page.getByLabel('Board của bạn', { exact: true }).selectOption('arduino-nano-classic')
   await expect(page).toHaveURL(/learn\/blink\?board=arduino-nano-classic$/)

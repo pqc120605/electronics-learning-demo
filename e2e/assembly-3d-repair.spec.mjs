@@ -14,7 +14,7 @@ test('3D endpoint picker rejects both directions of a repeated jumper and 2D dra
   await btn(page,'Dựng mạch mẫu').click()
   const before=await state(page)
   await btn(page,'Lắp mạch 3D').click()
-  await expect(page.getByText('Hình học tham chiếu · không phải mô phỏng điện',{exact:true})).toBeVisible()
+  await expect(page.getByText('Hình tham khảo',{exact:true})).toBeVisible()
   const picker=page.locator('.freestyle-assembly .freestyle-pin-list').first()
   async function begin(){
     await btn(page,'Nối dây 3D').click()
@@ -49,7 +49,7 @@ test('pull a wired loose servo across the actual 3D tabletop, reject the battery
   const canvas=page.locator('.freestyle-assembly canvas'), status=page.locator('[data-assembly-move-preview]')
   await expect(canvas).toBeVisible()
   await btn(page,'Nhìn từ trên').click()
-  await expect(page.getByText('Hình học tham chiếu · không phải mô phỏng điện',{exact:true})).toBeVisible()
+  await expect(page.getByText('Hình tham khảo',{exact:true})).toBeVisible()
   const original=await state(page)
   expect(original.wires).toHaveLength(5)
   const servo=doc=>doc.parts.find(part=>part.id==='servo1')

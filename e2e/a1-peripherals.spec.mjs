@@ -13,6 +13,7 @@ for (const [id, name, initial] of [
     await expect(page.getByRole('tab', { name: 'Viết code & Chạy' })).toHaveAttribute('aria-selected', 'true')
     const load = page.getByRole('button', { name: 'Mở firmware Uno đã biên dịch' })
     await load.click()
+    await page.getByText('Tệp HEX, mã nguồn và giới hạn', { exact: true }).click()
     await expect(page.getByRole('link', { name: 'Tải mã nguồn Arduino' })).toHaveAttribute('href', '/firmware/uno-peripherals-a1/' + id + '.ino')
     const run = page.getByRole('button', { name: 'Chạy HEX cùng mạch' })
     await expect(run).toBeEnabled()
@@ -31,11 +32,11 @@ for (const [id, name, initial] of [
       await keys.selectOption({ label: 'Thả tất cả' })
       await expect(serial).toContainText(/KEY 5[\s\S]*KEY IDLE/)
     } else {
-      await expect(page.getByText(/^LED 7 đoạn · /)).toBeVisible()
+      await expect(page.locator('li').filter({ hasText: /^LED 7 đoạn · / })).toBeVisible()
     }
-    await page.locator('#freestyle-observe-panel').getByRole('button', { name: '■ Dừng' }).click()
+    await page.locator('.freestyle-work-actions').getByRole('button', { name: '■ Dừng' }).click()
     const stopped = await serial.textContent()
-    await expect(page.locator('#freestyle-observe-panel').getByRole('button', { name: '▶ Chạy' })).toBeVisible()
+    await expect(page.locator('.freestyle-work-actions').getByRole('button', { name: '▶ Chạy' })).toBeVisible()
     await page.getByRole('tab', { name: 'Viết code & Chạy' }).click()
     await load.click()
     await run.click()
@@ -48,7 +49,7 @@ for (const [id, name, initial] of [
 test('F401RE C04 shares all 108 header pin anchors across 2D and 3D', async ({ page }) => {
   await page.goto('/boards?board=stm32-nucleo&view=top')
   const top = page.getByRole('region', { name: 'Mặt board 2D' })
-  await expect(top.locator('[data-board-pad]')).toHaveCount(108)
+  await expect(top.locator('[data-board-pad]:not([data-board-pad^="aux-"])')).toHaveCount(108)
   const drop = top.getByLabel('Chân header')
   await drop.selectOption('cn10-18')
   await expect(top.getByRole('heading', { name: 'NC', exact: true })).toBeVisible()

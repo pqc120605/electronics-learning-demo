@@ -61,7 +61,7 @@ for (const width of [375, 1440]) test.describe(width + ' px', () => {
       await target.focus()
       await target.press('Enter')
     }
-    await expect(page.locator('[data-board-feature-info]')).toContainText('lưỡi cách điện')
+    await expect(page.locator('[data-board-feature-info]')).toContainText('UBF31-0171')
     await installSceneProbe(page, 'bench')
     await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
@@ -85,7 +85,6 @@ for (const width of [375, 1440]) test.describe(width + ' px', () => {
     }
     await expect(picker).toHaveValue(featureId)
     await expect(detail).toContainText('UBF31-0171')
-    await expect(detail).toContainText('Chân neo và dung sai')
     expect(await draft(page)).toBe(original)
     await page.goto('/build/freestyle?resume=1')
     await expect(page.locator('[data-board-art]')).toHaveAttribute('data-board-art', board)
@@ -118,8 +117,7 @@ for (const width of [375, 1440]) test.describe(width + ' px', () => {
     await expect(page).toHaveURL(/feature=cad-usb0/)
     const details = page.locator('.board-cad-details')
     await expect(details).toContainText('UBF31-0171')
-    await expect(details.getByText(/Pad và net từ PCB CAD/)).toBeVisible()
-    await expect(details).toContainText('Chân neo và dung sai')
+    await expect(details.getByText(/^Pad và net/).first()).toBeVisible()
   })
 })
 

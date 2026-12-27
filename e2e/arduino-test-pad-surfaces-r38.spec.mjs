@@ -50,7 +50,7 @@ for (const target of targets) {
     }, moduleUrl)
     await switch2d.click()
     await switch3d.click()
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     for (const side of ['front', 'back']) {
       const pins = target.pins.filter(pad => pad.side === side)
       if (!pins.length) continue
@@ -135,10 +135,14 @@ test.describe('R38 project behavior', () => {
     await page.reload()
     await page.getByRole('button', { name: 'Mở bản nháp đã lưu' }).tap()
     const preview = page.getByRole('button', { name: 'Xem trước bản sao với pad R38' })
+    // On a phone the board pocket opens first, then its contact section.
+    await page.getByRole('tab', { name: 'Chọn board' }).tap()
+    await page.getByText('Chi tiết tiếp điểm board', { exact: true }).tap()
     await preview.tap()
     expect(await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))).toBe(saved)
     await expect(page.getByText('Bản sao sẽ có 13 pad R38.', { exact: false })).toBeVisible()
     await page.getByRole('button', { name: 'Lưu bản sao R38' }).tap()
+    await page.locator('.freestyle-bench').getByRole('button', { name: 'Mạch', exact: true }).tap()
     await expect(page.getByRole('button', { name: 'Mặt dưới pad Arduino R38' })).toBeVisible()
     const state = await page.evaluate(original => ({
       copied: JSON.parse(localStorage.getItem('machmo-freestyle-v1') ?? '{}'),

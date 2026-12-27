@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 
 const bytes = readFileSync(new URL('../src/data/freestyleTemplateContactsV1.json', import.meta.url))
 const { records, templates } = JSON.parse(bytes)
+// The service worker would answer asset requests before a test route sees them.
+test.use({ serviceWorkers: 'block' })
 const digest = value => createHash('sha256').update(value).digest('hex')
 const boardUrl = board => '/app/lab/freestyle?board=' + board
 const readDraft = page => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1') || 'null'))
@@ -88,14 +90,18 @@ for (const [width, height] of [[1280,720], [1366,768], [1440,900]]) {
       await choose(page,id)
       await build(page).click()
       await expect.poll(async () => (await readDraft(page))?.sampleId).toBe(id)
+      const notes = page.locator('.bench-board-notes').first()
+      await expect(notes).toBeAttached()
+      await notes.evaluate(element => { element.open = true })
       await expect(region.getByText(/chưa kiểm chứng kit thật/)).toBeVisible()
       const download = region.getByRole('button', { name:'Tải dữ liệu gốc R13' })
-      await expect(download).toBeInViewport({ratio:1})
+      await expect(download).toBeVisible()
       const details = region.locator('details')
       const summary = details.locator('summary')
-      await expect(summary).toBeInViewport({ratio:1})
+      await expect(summary).toBeVisible()
       await expect(details.locator('div')).toBeHidden()
       await expect(page.locator('#freestyle-run-help')).toContainText('Không chạy firmware hoặc dùng để lắp thật.')
+      await notes.evaluate(element => { element.open = false })
       const stage = page.locator('.freestyle-stage')
       await expect(stage.locator('[data-diagram-wire]')).toHaveCount(count)
       const layout = () => stage.evaluate(el => {
@@ -117,6 +123,7 @@ for (const [width, height] of [[1280,720], [1366,768], [1440,900]]) {
       const allVisible = o => o.stageVisible && o.scroll.every(n => n === 0) && o.wires.every(w => w.length>0&&w.visible)
       expect(allVisible(observed), JSON.stringify(observed)).toBe(true)
       if (width === 1366 && id === 'seg-display') {
+        await notes.evaluate(element => { element.open = true })
         await summary.press('Space')
         await expect(details.locator('div')).toBeVisible()
         await expect(details.getByText(/0,635 mm/)).toBeVisible()

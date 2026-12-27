@@ -2,6 +2,8 @@ import {expect,test} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
 test.use({actionTimeout:10000})
 
+// Finished reviews fold back into the board notes; on a phone those are in the Board tab.
+async function showNotes(page){const notes=page.locator('.bench-board-notes').first();if(!await notes.isVisible()&&page.viewportSize().width<720)await page.getByRole('tab',{name:'Chọn board'}).click();await notes.evaluate(notes=>{notes.open=true})}
 async function seedLegacy(page) {
   await page.goto('/build/freestyle')
   const raw=await page.evaluate(async()=>{
@@ -59,6 +61,7 @@ for(const width of [375,1440])test('legacy C3 reviewed editable copy, cancel, ex
   expect(await saved()).toBe(raw)
   await review.getByRole('checkbox').check()
   await review.getByRole('button',{name:'Chấp nhận và lưu bản sao R5'}).click()
+  await showNotes(page)
   await expect(review).toContainText('đã chấp nhận')
   const adopted=JSON.parse(await saved())
   expect(adopted.xiaoC3Upgrade.originalRaw).toBe(raw)
@@ -75,6 +78,7 @@ for(const width of [375,1440])test('legacy C3 reviewed editable copy, cancel, ex
   await expect(page.getByRole('region',{name:'Lắp mạch 3D'}).locator('canvas')).toBeVisible()
   await page.goto('/build/freestyle?resume=1')
   expect(JSON.parse(await saved()).identity).toEqual(adopted.identity)
+  await showNotes(page)
   await expect(review).toContainText('đã chấp nhận')
   const pending=page.waitForEvent('download')
   await review.getByRole('button',{name:'Tải dữ liệu gốc'}).click()
@@ -164,7 +168,7 @@ for(const width of [375,1440])test('all14 approved R5 main pins focus/select in 
   }
 })
 
-test('R5 board/blank/import/restore replacements save valid workspaces and retain review raw archives',async({page})=>{
+test('R5 review blocks a board switch; blank/import/restore replacements save valid workspaces and retain review raw archives',async({page})=>{
   test.setTimeout(120000)
   const read=()=>page.evaluate(async()=>{const fs=await import('/src/lib/freestyle/freestyleCircuit.ts');const raw=localStorage.getItem('machmo-freestyle-v1');return {raw,state:fs.parseFreestyleWorkspace(raw),archives:Object.keys(localStorage).filter(k=>k.startsWith('machmo-freestyle-v1:previous:')).map(k=>localStorage.getItem(k))}})
   let original=await seedLegacy(page)
@@ -173,9 +177,12 @@ test('R5 board/blank/import/restore replacements save valid workspaces and retai
   const open=page.getByRole('button',{name:'Mở bảng thao tác',exact:true})
   if(await open.isVisible())await open.click()
   await page.getByRole('tab',{name:/Chọn board/}).click()
-  await page.locator('input[name="freestyle-board"][value="arduino-uno-r3"]').check()
-  let saved=await read();expect(saved.state.boardId).toBe('arduino-uno-r3');expect(saved.state.xiaoC3Upgrade).toBeUndefined();expect(saved.archives).toContain(original)
-  await page.goto('/build/freestyle?resume=1');await expect(review).toHaveCount(0)
+  // An open review blocks the board switch, says why, and leaves the saved draft alone.
+  const otherBoard=page.locator('input[name="freestyle-board"][value="arduino-uno-r3"]')
+  await otherBoard.click()
+  await expect(otherBoard).not.toBeChecked()
+  await expect(page.getByRole('status').filter({hasText:'Bản sao R5 đang rà soát'}).first()).toBeVisible()
+  let saved=await read();expect(saved.raw).toBe(original)
   original=await seedLegacy(page)
   await review.getByRole('button',{name:'Tạo bản sao R5 để rà soát'}).click()
   await review.getByRole('checkbox').check();await review.getByRole('button',{name:'Chấp nhận và lưu bản sao R5'}).click()

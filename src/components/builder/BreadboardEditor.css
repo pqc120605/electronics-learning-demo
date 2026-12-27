@@ -217,7 +217,9 @@
 @media (min-width:901px) {
   .lab-desk [data-desk-editor] > .breadboard-probe-inline { display:none; }
 }
+/* Stays in sight when the pane is already scrolled down, so there is always a way out. */
 .breadboard-editor .breadboard-probe {
+  position:sticky; inset-block-start:0; z-index:5;
   display:flex; align-items:center; gap:8px; padding:3px 6px; min-width:0;
   background:#ecf9fa; border-inline-start:3px solid #087f9b;
   font-size:13px; line-height:1.35; color:#103c49; order:-7;

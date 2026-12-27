@@ -53,11 +53,11 @@ test('read-only lesson preview never renders wire mutation controls until a loca
   }
   await page.evaluate(value => localStorage.setItem('machmo-builder-session', JSON.stringify(value)), legacyWorkspace)
   await page.reload()
-  await page.getByRole('button', { name: 'Tiếp tục lắp mạch' }).click()
+  await page.locator('.builder-step-actions').getByRole('button', { name: 'Lắp mạch', exact: true }).click()
   await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
   const migrationGate = page.getByRole('region', { name: 'Lưu và chỉnh mạch phiên bản 5' })
   const editor = migrationGate.getByRole('region', { name: 'Lắp mạch trên breadboard' })
-  await expect(editor.getByRole('heading', { name: 'Breadboard và dây nối', exact: true })).toHaveCount(1)
+  await expect(editor).toBeVisible()
   const wire = editor.locator('[data-diagram-wire]').first()
 
   await wire.focus()
@@ -203,7 +203,7 @@ test('CircuitDocV2 breadboard connects a board pin to a real hole and can remove
 
   const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
   await expect(editor.locator('[data-diagram-wire]')).toHaveCount(4)
-  await editor.getByRole('button', { name: 'Chọn chân board-1 3V3', exact: true }).click()
+  await editor.getByRole('button', { name: /^board-1:right-1 · 3V3/ }).press('Enter')
   await editor.locator('.diagram-hole-hit-target[data-circuit-endpoint="bb1:25j"]').click()
 
   await expect(editor.locator('[data-diagram-wire]')).toHaveCount(5)
@@ -285,11 +285,23 @@ for (const width of [375, 1440]) test(`diagnostic pin and LED inspection preserv
   await editor.getByRole('button', { name: 'Xóa dây w-resistor-to-led', exact: true }).click()
   await expect(editor.locator('[data-diagram-wire]')).toHaveCount(3)
   const panel = page.getByRole('region', { name: 'Kiểm tra mạch', exact: true })
+  const openChecks = async () => {
+    if (width === 375) await page.locator('.tw-mobile-tabs').getByRole('button', { name: 'Code', exact: true }).click()
+    await page.getByRole('button', { name: 'Thuộc tính', exact: true }).click()
+  }
+  await openChecks()
+  // A pending click-to-connect must be discarded even when inspection retains this view.
+  const startWire = () => editor.getByRole('button', { name: /^board-1:right-1 · 3V3/ }).press('Enter')
+  if (width === 1440) await startWire()
+  else {
+    // Phones show the circuit and the checks one at a time.
+    await page.locator('.tw-mobile-tabs').getByRole('button', { name: 'Mạch', exact: true }).click()
+    await startWire()
+    await openChecks()
+  }
   const pinFinding = panel.locator('.circuit-gate-diagnostics li').filter({ hasText: 'led-1:anode' })
   const pinAction = pinFinding.getByRole('button', { name: 'Xem chân', exact: true })
   await expect(pinAction).toHaveCount(1)
-  // A pending click-to-connect must be discarded even when inspection retains this view.
-  await editor.getByRole('button', { name: 'Chọn chân board-1 3V3', exact: true }).click()
   const before = await rawDiagnosticStorage(page)
   await pinAction.focus()
   await pinAction.press('Enter')
@@ -306,6 +318,7 @@ for (const width of [375, 1440]) test(`diagnostic pin and LED inspection preserv
   await expect(editor.locator('.diagram-part-pin.is-selected')).toHaveCount(0)
   await expect.poll(() => rawDiagnosticStorage(page)).toEqual(before)
   await page.getByRole('button', { name: 'PCB 2D · đường đồng', exact: true }).click()
+  if (width === 375) await openChecks()
   await pinAction.click()
   await expect(page.getByRole('button', { name: 'Sơ đồ nguyên lý', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.circuit-diagnostic-inspection')).toContainText('PCB tham chiếu')
@@ -322,7 +335,8 @@ for (const width of [375, 1440]) test(`diagnostic pin and LED inspection preserv
 test('read-only diagnostic wire inspection selects its current net without creating a draft', async ({ page }) => {
   // An explicit connected-open declaration produces a target while retaining schema validity.
   await page.goto('/app/lab?lesson=blink&guided=1&board=esp32-devkit')
-  const panel = page.getByRole('region', { name: 'Kiểm tra mạch CircuitDocV2', exact: true })
+  const panel = page.getByRole('region', { name: 'Kiểm tra kết nối mạch', exact: true })
+  await page.getByRole('button', { name: 'Thuộc tính', exact: true }).click()
   await panel.locator('.builder-check-details > summary').click()
   const action = panel.getByRole('button', { name: 'Xem dây', exact: true }).first()
   // Default board presentation has actionable G6 routing warnings; inspection stays read-only.

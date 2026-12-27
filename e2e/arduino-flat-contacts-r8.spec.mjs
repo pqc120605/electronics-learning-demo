@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+// The contact panels sit in a collapsed section of the bench.
+const openContactNotes=page=>page.locator('.bench-board-notes').first().evaluate(notes=>{notes.open=true})
 const plan=JSON.parse(readFileSync('docs/software/2026-11-30-arduino-flat-contacts-r8-proposal.json'))
 const alias=id=>id==='arduino-nano-classic'?'arduino-nano':id==='arduino-mega-2560-r3'?'arduino-mega-2560':id
 test.beforeEach(async({page})=>{
@@ -19,7 +21,7 @@ for(const width of [375,1440])for(const target of plan.targets){
    await expect(marker).toBeVisible()
    await marker.locator('circle').hover()
    await expect(top.locator('.top-board-inspector h3')).toContainText(c.sourceNet)
-   await expect(top.locator('.top-board-inspector')).toContainText('thụ động')
+   await expect(top.locator('.top-board-inspector')).toContainText('Không tự')
    await marker.focus();await marker.press('Enter')
    await expect(page).toHaveURL(new RegExp('pin='+c.pinId))
    await expect(top.locator('.top-board-inspector h3')).toContainText(c.sourceNet)
@@ -32,11 +34,12 @@ for(const width of [375,1440])for(const target of plan.targets){
   for(const c of target.contacts){
    await page.getByRole('button',{name:c.sourceReference+' · '+c.sourceNet,exact:true}).click()
    await canvas.scrollIntoViewIfNeeded()
+   // Choosing a contact turns the board to its face after the click.
+   await expect.poll(()=>page.evaluate(id=>window.__r8Catalog.projectPin(id)?.visible,c.pinId),c.sourceReference+' source surface visibility').toBe(true)
    const point=await page.evaluate(id=>window.__r8Catalog.projectPin(id),c.pinId)
-   expect(point?.visible,c.sourceReference+' source surface visibility').toBe(true)
    await page.mouse.move(point.x,point.y)
    await expect(page.locator('[data-board-contact-hover="'+c.pinId+'"]')).toContainText(c.sourceNet)
-   await expect(page.locator('[data-board-contact-hover="'+c.pinId+'"]')).toContainText('thụ động')
+   await expect(page.locator('[data-board-contact-hover="'+c.pinId+'"]')).toContainText('Không tự')
    await page.mouse.click(point.x,point.y);await expect(page).toHaveURL(new RegExp('pin='+c.pinId))
   }
   await page.screenshot({path:info.outputPath('r8-catalog-'+target.boardId+'-'+width+'.png')})
@@ -46,7 +49,7 @@ for(const width of [375,1440])for(const target of plan.targets){
   await page.goto('/build/freestyle?board='+alias(target.boardId))
   await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
   const panel=page.getByRole('region',{name:'Tiếp điểm Arduino R8'}),svg=page.locator('.breadboard-diagram-svg')
-  await expect(panel).toContainText('R8 · '+target.contacts.length)
+  await openContactNotes(page);await expect(panel).toContainText('R8 · '+target.contacts.length)
   await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')??'null')?.doc.wires.length??0)).toBeGreaterThan(0)
   const initial=await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')))
   const bottom=page.getByRole('button',{name:/Hiện \d+ tiếp điểm mặt dưới R8/})
@@ -91,7 +94,7 @@ for(const width of [375,1440])for(const target of plan.targets){
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')))
   expect(saved.doc.parts.map(p=>p.id)).toEqual(initial.doc.parts.map(p=>p.id));expect(saved.code).toBe(initial.code)
   expect(saved.doc.wires.some(w=>[w.from,w.to].some(e=>e.pinId===site.pinId))).toBe(true)
-  await page.goto('/build/freestyle?resume=1');await expect(panel).toContainText('R8 · '+target.contacts.length)
+  await page.goto('/build/freestyle?resume=1');await openContactNotes(page);await expect(panel).toContainText('R8 · '+target.contacts.length)
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')).doc.wires.length)).toBe(saved.doc.wires.length)
   await page.screenshot({path:info.outputPath('r8-bench-'+target.boardId+'-'+width+'.png')})
  })
@@ -101,14 +104,14 @@ for(const width of [375,1440])test('R8 old draft review cancel/adopt/reload/raw 
  const raw=await page.evaluate(async()=>{const fs=await import('/src/lib/freestyle/freestyleCircuit.ts'),w=fs.defaultFreestyleWorkspace('arduino-uno-r3');for(const p of w.doc.parts)if(p.boardProfile){delete p.boardProfile.sourceContactsRevision;delete p.boardProfile.sourceContactsSha256;delete p.boardProfile.annularContactsRevision;delete p.boardProfile.annularContactsSha256}w.code+='\n// user original';const raw=JSON.stringify(w,null,2);localStorage.setItem('machmo-freestyle-v1',raw);return raw})
  await page.goto('/build/freestyle?resume=1')
  const panel=page.getByRole('region',{name:'Tiếp điểm Arduino R8'}),begin=panel.getByRole('button',{name:'Tạo bản sao R8 để rà soát 18 tiếp điểm',exact:true})
- await begin.click();await expect(panel.locator('tbody tr')).toHaveCount(18)
+ await openContactNotes(page);await begin.click();await expect(panel.locator('tbody tr')).toHaveCount(18)
  await expect(page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy',exact:true})).toBeDisabled()
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
  await panel.getByRole('button',{name:'Hủy bản sao R8',exact:true}).click();expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
- await begin.click();await panel.getByRole('checkbox').check();await panel.getByRole('button',{name:'Chấp nhận và lưu bản sao R8',exact:true}).click()
+ await openContactNotes(page);await begin.click();await panel.getByRole('checkbox').check();await panel.getByRole('button',{name:'Chấp nhận và lưu bản sao R8',exact:true}).click()
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')))
  expect(saved.arduinoR8Upgrade.originalRaw).toBe(raw);expect(saved.arduinoR8Upgrade.state).toBe('adopted');expect(saved.identity.revision).toBe(2)
- await page.goto('/build/freestyle?resume=1');await expect(panel).toContainText('R8 · 18')
+ await page.goto('/build/freestyle?resume=1');await openContactNotes(page);await expect(panel).toContainText('R8 · 18')
  const download=page.waitForEvent('download');await panel.getByRole('button',{name:'Tải dữ liệu gốc R8',exact:true}).click();expect(readFileSync(await(await download).path(),'utf8')).toBe(raw)
 })
 
@@ -148,6 +151,7 @@ test('canceling R8 review keeps a wire bend that only exists in the open tab', a
   await expect(page.getByText(/Chưa lưu vào trình duyệt/).first()).toBeVisible()
   const bentPath = await path.getAttribute('d')
   const panel = page.getByRole('region', { name: 'Tiếp điểm Arduino R8' })
+  await openContactNotes(page)
   await panel.getByRole('button', { name: 'Tạo bản sao R8 để rà soát 18 tiếp điểm', exact: true }).click()
   const download = page.waitForEvent('download')
   await panel.getByRole('button', { name: 'Tải dữ liệu gốc R8', exact: true }).click()

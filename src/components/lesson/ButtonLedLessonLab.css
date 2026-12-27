@@ -95,6 +95,8 @@
 .button-lab-board-notice { margin: 0 0 8px !important; padding: 8px; border-left: 3px solid var(--lab-copper); background: var(--paper-bright); font-size: .83rem; }
 .button-lab-breadboard { position: relative; isolation: isolate; }
 .button-lab-breadboard .breadboard-editor { min-width: 0; margin: 0; }
+/* The board scrolls inside its own frame, so the wire controls below never slide off a phone. */
+.button-lab-breadboard .breadboard-diagram { grid-template-columns: minmax(0, 1fr); }
 .button-lab-breadboard .breadboard-grid-half { grid-template-columns: repeat(30, minmax(24px, 1fr)); gap: 3px; }
 .button-lab-breadboard .breadboard-rail-holes { grid-template-columns: repeat(25, minmax(24px, 1fr)); }
 .button-lab-breadboard .breadboard-hole {

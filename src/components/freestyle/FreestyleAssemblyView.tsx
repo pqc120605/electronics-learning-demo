@@ -645,7 +645,9 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      hoverFrame.current = requestAnimationFrame(publish)
    }
  }
- function clearInspectionHover() {
+ /** Leaving the canvas returns to the selected component. With none selected, the last one stays,
+  * so the pointer can reach its pad table. */
+ function clearInspectionHover(keepFeature = false) {
    wire.clear()
    hoverPointer.current = null
    window.clearTimeout(hoverTimer.current)
@@ -655,7 +657,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    setHoveredPin('')
    setHoveredPartId(undefined)
    setHoveredNc(undefined)
-   setHoveredFeature(undefined)
+   if (!keepFeature || selectedFeature) setHoveredFeature(undefined)
  }
  function cancelCanvasGesture(event: React.PointerEvent<HTMLCanvasElement>) {
    if (partDrag.abort(event)) return
@@ -802,7 +804,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
          drag.current = { pointerId, x, y, moved: false }
          event.currentTarget.setPointerCapture(event.pointerId)
        }}
-       onPointerMove={moveCanvasPointer} onPointerLeave={clearInspectionHover}
+       onPointerMove={moveCanvasPointer} onPointerLeave={() => clearInspectionHover(true)}
        onPointerCancel={cancelCanvasGesture} onLostPointerCapture={cancelCanvasGesture}
        onPointerUp={event => {
          const moved = partDrag.finish(event)
@@ -881,7 +883,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    <details className="freestyle-pin-list"><summary ref={pinPicker}>{movingPart ? 'Chọn lỗ để đặt linh kiện' : wire.active ? 'Chọn chân / lỗ theo tên' : `Chọn chân trong 3D (${pinChoices.length})`}</summary>
      <p>Dùng Tab để xem thông tin chân. Nhấn Enter hoặc phím cách để chọn.</p>
      {plan.grid && <p>Nhập mã lỗ breadboard như 12c{plan.grid.rails.length > 0 ? ' hoặc T+:2' : ''} để chọn lỗ.</p>}
-     <label className="freestyle-filter">{movingPart ? 'Tìm lỗ trên breadboard' : 'Tìm chân 3D'}<input type="search" placeholder={movingPart ? 'Ví dụ 9c' : undefined} value={filter} onFocus={clearInspectionHover} onChange={event=>setFilter(event.target.value)}/></label>
+     <label className="freestyle-filter">{movingPart ? 'Tìm lỗ trên breadboard' : 'Tìm chân 3D'}<input type="search" placeholder={movingPart ? 'Ví dụ 9c' : undefined} value={filter} onFocus={() => clearInspectionHover()} onChange={event=>setFilter(event.target.value)}/></label>
      <div role="group" aria-label="Tất cả chân trong 3D" {...inspectionListPointerHandlers}>
        {pinChoices.map(pin => <button type="button" key={pin.key} data-pin-key={pin.key} aria-pressed={selectedEndpointKey === pin.key}
          {...listPinHover.handlers(pin.key)}
@@ -951,10 +953,10 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
    </details>}
    {inspectionModel&&<details className="freestyle-feature-list"><summary ref={cadPickerSummary}>Linh kiện trên board ({inspectionModel.features.length})</summary>
     <label>Tìm linh kiện trên board
-      <input type="search" value={cadSearch} onFocus={clearInspectionHover} onChange={event => setCadSearch(event.target.value)} />
+      <input type="search" value={cadSearch} onFocus={() => clearInspectionHover()} onChange={event => setCadSearch(event.target.value)} />
     </label>
     <label>Chọn linh kiện hoặc nhóm CAD3D
-      <select ref={cadPicker} aria-describedby={selectedFeatureInfo ? cadSelectionStatusId : undefined} value={selectedFeature} onFocus={clearInspectionHover} onChange={event=>{clearInspectionHover();setSelectedFeature(event.target.value)}}>
+      <select ref={cadPicker} aria-describedby={selectedFeatureInfo ? cadSelectionStatusId : undefined} value={selectedFeature} onFocus={() => clearInspectionHover()} onChange={event=>{clearInspectionHover();setSelectedFeature(event.target.value)}}>
         <option value="">Chọn mục để tra cứu</option>
         {retainedFeature && <optgroup label="Đang chọn ngoài kết quả"><option value={retainedFeature.id}>{retainedFeature.name}</option></optgroup>}
         {catalogOptions}

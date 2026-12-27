@@ -68,7 +68,7 @@ for(const width of [375,1440]){
   await expect(canvas).toBeVisible({timeout:25000});await expect(scene.locator('.freestyle-assembly-meta')).not.toContainText('Đang tải model',{timeout:30000})
   await scene.locator('.freestyle-feature-list summary').click();const selector=scene.getByRole('combobox',{name:'Chọn linh kiện hoặc nhóm CAD3D',exact:true})
   for(const ref of refs){
-   await selector.selectOption('component-'+ref);await expect(scene.locator('[data-board-feature-3d]')).toContainText('tham chiếu');await selector.selectOption('')
+   await selector.selectOption('component-'+ref);await expect(scene.locator('[data-board-feature-3d]')).toContainText('Vishay SMP');await selector.selectOption('')
    await scene.getByRole('button',{name:'Nhìn từ dưới',exact:true}).click();await canvas.scrollIntoViewIfNeeded()
    let hit=null;for(let i=0;i<6&&!hit;i++){hit=await benchHit(page,ref);if(!hit)await scene.getByRole('button',{name:'Xoay phải 3D',exact:true}).click()}
    expect(hit,'actual bench underside surface '+ref).toBeTruthy();await page.mouse.move(hit.x,hit.y);await expect(scene.locator('[data-board-feature-3d]')).toHaveAttribute('data-board-feature-3d','component-'+ref)

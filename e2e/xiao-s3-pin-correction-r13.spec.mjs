@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
+const openContactNotes=page=>page.locator('.bench-board-notes').first().evaluate(notes=>{notes.open=true})
 test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1})));await page.route('**/api/local-tools/**',r=>r.fulfill({status:404}))})
 async function seed(page,{seated=false,legacy=false,led=false}={}){
  await page.goto('/build/freestyle')
@@ -15,7 +16,7 @@ for(const width of [375,1440])for(const seated of [false,true])test(`R13 all14 2
  test.setTimeout(120000);await page.setViewportSize({width,height:900});const raw=await seed(page,{seated});await page.goto('/build/freestyle?resume=1')
  const rows=await page.evaluate(async()=> (await import('/src/data/xiaoS3PinCorrectionR13.json')).default.assignments)
  const svg=page.locator('.breadboard-diagram-svg');await expect(svg.locator('.diagram-board-pin-hit-target')).toHaveCount(14)
- const cancelWire = page.getByRole('button', { name: 'Hủy nối dây', exact: true })
+ const cancelWire = page.getByRole('button', { name: /^Hủy (nối|đầu) dây$/ })
  for (const row of rows) {
    const marker = svg.locator(`[data-diagram-endpoint="board:${row.pinId}"]`)
    await marker.focus()
@@ -53,7 +54,7 @@ for (const width of [375, 1440]) test(`R13 explains a hidden 3D pin marker witho
 
   await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 30_000 })
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 30_000 })
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   await scene.locator('.freestyle-pin-list summary').click()
   const hiddenNote = scene.getByText('Dấu chân đang khuất hoặc nằm ngoài khung 3D.', { exact: false })
@@ -79,9 +80,9 @@ for (const width of [375, 1440]) test(`R13 explains a hidden 3D pin marker witho
 
 for(const width of [375,1440])test('R13 legacy preview cancel adopt LED and exact recovery at '+width,async({page},info)=>{
  test.setTimeout(120000);await page.setViewportSize({width,height:900});const raw=await seed(page,{seated:true,legacy:true,led:true});await page.goto('/build/freestyle?resume=1');const review=page.getByRole('region',{name:'Rà soát ánh xạ XIAO S3 R13'}),run=page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy',exact:true}),saved=()=>page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))
- await expect(run).toBeDisabled();expect(await saved()).toBe(raw);await review.getByRole('button',{name:'Tạo bản sao R13 để rà soát'}).click();await expect(review.locator('tbody tr')).toHaveCount(14);await expect(run).toBeDisabled();expect(await saved()).toBe(raw);await review.getByRole('button',{name:'Hủy bản sao R13'}).click();expect(await saved()).toBe(raw)
- await review.getByRole('button',{name:'Tạo bản sao R13 để rà soát'}).click();await expect(review.getByRole('button',{name:'Chấp nhận và lưu bản sao R13'})).toBeDisabled();await review.getByRole('checkbox').check();await review.getByRole('button',{name:'Chấp nhận và lưu bản sao R13'}).click();await expect(review).toContainText('đã chấp nhận');const adopted=JSON.parse(await saved());expect(adopted.xiaoS3Upgrade.originalRaw).toBe(raw);expect(adopted.identity.id).not.toBe('legacy-s3-browser');expect(adopted.doc.wires).toEqual(JSON.parse(raw).doc.wires);await run.click();await expect(page.locator('[data-diagram-part="led1"]')).toHaveClass(/is-lit/);await page.locator('.freestyle-work-actions').getByRole('button',{name:'■ Dừng',exact:true}).click()
- const pending=page.waitForEvent('download');await review.getByRole('button',{name:'Tải dữ liệu gốc R13'}).click();expect(await readFile(await(await pending).path(),'utf8')).toBe(raw);await page.goto('/build/freestyle?resume=1');await expect(review).toContainText('đã chấp nhận');expect(JSON.parse(await saved()).identity).toEqual(adopted.identity);await page.screenshot({path:info.outputPath('r13-adopted-'+width+'.png')})
+ await expect(run).toBeDisabled();expect(await saved()).toBe(raw);await review.getByRole('button',{name:'Tạo bản sao R13 để rà soát'}).click();await expect(review.locator('tbody tr')).toHaveCount(14);await expect(run).toBeDisabled();expect(await saved()).toBe(raw);await review.getByRole('button',{name:'Hủy bản sao R13'}).click();expect(await saved()).toBe(raw);await openContactNotes(page)
+ await review.getByRole('button',{name:'Tạo bản sao R13 để rà soát'}).click();await expect(review.getByRole('button',{name:'Chấp nhận và lưu bản sao R13'})).toBeDisabled();await review.getByRole('checkbox').check();await review.getByRole('button',{name:'Chấp nhận và lưu bản sao R13'}).click();await openContactNotes(page);await expect(review).toContainText('đã chấp nhận');const adopted=JSON.parse(await saved());expect(adopted.xiaoS3Upgrade.originalRaw).toBe(raw);expect(adopted.identity.id).not.toBe('legacy-s3-browser');expect(adopted.doc.wires).toEqual(JSON.parse(raw).doc.wires);await run.click();await expect(page.locator('[data-diagram-part="led1"]')).toHaveClass(/is-lit/);await page.locator('.freestyle-work-actions').getByRole('button',{name:'■ Dừng',exact:true}).click()
+ const pending=page.waitForEvent('download');await review.getByRole('button',{name:'Tải dữ liệu gốc R13'}).click();expect(await readFile(await(await pending).path(),'utf8')).toBe(raw);await page.goto('/build/freestyle?resume=1');await openContactNotes(page);await expect(review).toContainText('đã chấp nhận');expect(JSON.parse(await saved()).identity).toEqual(adopted.identity);await page.screenshot({path:info.outputPath('r13-adopted-'+width+'.png')})
 })
 
 test('R13 quota and changed-tab adoption preserve original and recoverable review',async({page})=>{
@@ -97,7 +98,7 @@ for(const width of [375,1440])test('R13 catalog14 source-reference markers 2D3D 
  for(const row of rows){const marker=top.locator(`[data-board-pad="${row.pinId}"]`);await marker.focus();await marker.press('Enter');await expect(page).toHaveURL(new RegExp('pin='+row.pinId));await expect(top.locator('.top-board-inspector')).toContainText(row.pinId.slice('xiao-s3-'.length).toUpperCase())}
  await page.evaluate(async()=>{const{BoardScene}=await import('/src/components/board/BoardScene.ts'),create=BoardScene.create;BoardScene.create=function(...args){const s=create.apply(this,args);window.__r13Catalog=s;return s}})
  await page.getByRole('button',{name:'PCB 3D',exact:true}).click();const canvas=page.locator('.board-viewer-canvas');await canvas.scrollIntoViewIfNeeded();await expect(canvas).toBeVisible();await expect(page.locator('.board-viewer-overlay')).toHaveCount(0,{timeout:30000})
- for(const row of rows){await canvas.scrollIntoViewIfNeeded();const point=await page.evaluate(id=>window.__r13Catalog.projectPin(id),row.pinId);expect(point?.visible,row.pinId+' projection').toBe(true);expect(await page.evaluate(p=>window.__r13Catalog.pickPin(p.x,p.y),point)).toBe(row.pinId);await page.mouse.move(point.x,point.y);await expect(page.locator(`[data-board-contact-hover="${row.pinId}"]`)).toContainText('R13');await page.mouse.click(point.x,point.y);await expect(page).toHaveURL(new RegExp('pin='+row.pinId))}
+ for(const row of rows){await canvas.scrollIntoViewIfNeeded();const point=await page.evaluate(id=>window.__r13Catalog.projectPin(id),row.pinId);expect(point?.visible,row.pinId+' projection').toBe(true);expect(await page.evaluate(p=>window.__r13Catalog.pickPin(p.x,p.y),point)).toBe(row.pinId);await page.mouse.move(point.x,point.y);await expect(page.locator(`[data-board-contact-hover="${row.pinId}"]`)).toContainText('Mặt trên');await page.mouse.click(point.x,point.y);await expect(page).toHaveURL(new RegExp('pin='+row.pinId))}
  await page.evaluate(()=>window.__r13Catalog.rotate(0,-3));expect(await page.evaluate(()=>window.__r13Catalog.pins.every(p=>!window.__r13Catalog.projectPin(p.id)?.visible))).toBe(true);await canvas.screenshot({path:info.outputPath('r13-catalog-underside-'+width+'.png')})
 })
 

@@ -11,27 +11,27 @@ test.beforeEach(async({page}) => {
 
 async function sample(page, board, id) {
   await page.goto('/build/freestyle')
-  await page.getByRole('radio',{name:board}).check()
-  await page.getByLabel('Mạch mẫu').selectOption(id)
+  await page.locator(`input[name="freestyle-board"][value="${board}"]`).check()
+  await page.getByRole('combobox',{name:'Mạch mẫu',exact:true}).selectOption(id)
   await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
 }
 
 test('Pico sample runs with the displayed browser engine',async({page})=>{
-  await sample(page,/Raspberry Pi Pico/,'blink')
+  await sample(page,'raspberry-pi-pico','blink')
   await page.getByRole('tab',{name:/Viết code & Chạy/}).click()
   await expect(page.getByLabel('Mã nguồn Arduino C++')).not.toHaveValue('')
   await expect(page.getByLabel('Ngôn ngữ').locator('option[value="micropython"]')).toHaveAttribute('disabled','')
   await page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'}).click()
   await page.getByRole('tab',{name:/Quan sát/}).click()
   await expect(page.getByLabel('Đầu ra Serial')).toContainText('Bat dau nhay LED')
-  await expect(page.locator('.freestyle-engine')).toContainText('Trình thông dịch rút gọn')
+  await expect(page.locator('.freestyle-engine')).toContainText('C++ rút gọn')
 })
 
 test('public Pico MicroPython boots with a locally imported ROM and no local tools', async ({ page }) => {
   test.skip(!process.env.MACHMO_TEST_PICO_BOOTROM, 'This test needs an authorized local B2 file.')
   test.setTimeout(100_000)
   await page.route('**/api/local-tools/rp2040-bootrom', () => { throw new Error('An imported ROM must never use the local service.') })
-  await sample(page, /Raspberry Pi Pico/, 'blink')
+  await sample(page, 'raspberry-pi-pico', 'blink')
   await page.getByRole('tab', { name: /Viết code & Chạy/ }).click()
   const importFile = page.getByLabel('Boot ROM RP2040 B2', { exact: true })
   await importFile.setInputFiles({ name: 'invalid.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(16384) })
@@ -48,13 +48,13 @@ test('public Pico MicroPython boots with a locally imported ROM and no local too
 })
 
 test('input levels are loaded before the first button and ADC reads',async({page})=>{
-  await sample(page,/Arduino Uno R3/,'button-led')
+  await sample(page,'arduino-uno-r3','button-led')
   await page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'}).click()
   await page.getByRole('tab',{name:/Quan sát/}).click()
   await expect.poll(async()=>parseFloat(await page.locator('.freestyle-engine [aria-live]').innerText())).toBeGreaterThan(0.25)
   await expect(page.getByLabel('Đầu ra Serial')).toHaveText('Chưa có dữ liệu Serial.')
   await page.locator('.freestyle-work-actions').getByRole('button',{name:'■ Dừng'}).click()
-  await page.getByLabel('Mạch mẫu').selectOption('pot-dimmer')
+  await page.getByRole('combobox',{name:'Mạch mẫu',exact:true}).selectOption('pot-dimmer')
   await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
   await page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'}).click()
   await expect(page.getByLabel('Đầu ra Serial')).toContainText(/ADC 51[12]/)
@@ -80,12 +80,12 @@ test('robot checklist is restored on reload and admin has its own title',async({
 })
 
 test('ESP32 rebuilt presets use the approved GPIO and a blank bench resets the sample selector', async ({page}) => {
-  await sample(page, /ESP32 DevKit V1/, 'button-led')
+  await sample(page, 'esp32-devkit', 'button-led')
   await page.getByRole('tab', {name:/Viết code & Chạy/}).click()
   await expect(page.getByLabel('Mã nguồn Arduino C++')).toHaveValue(/const int NUT = 19;/)
   await page.getByText('Mạch & tệp', { exact: true }).click()
   await page.getByRole('button', {name:'Bàn trống', exact:true}).click()
-  await expect(page.getByLabel('Mạch mẫu')).toHaveValue('blink')
+  await expect(page.getByRole('combobox',{name:'Mạch mẫu',exact:true})).toHaveValue('blink')
   await expect(page.getByRole('heading',{name:'Bàn của bạn, bắt đầu từ trống'})).toBeVisible()
 })
 
@@ -105,6 +105,8 @@ test('SPICE uses the available Workspace width and exposes one main landmark', a
   await page.setViewportSize({width: 1024, height: 900})
   await page.goto('/app/tools/spice')
   await expect(page.getByRole('main')).toHaveCount(1)
+  const resultTab = page.getByRole('button', {name: 'Kết quả & con trỏ đo', exact: true})
+  if (await resultTab.isVisible()) await resultTab.click()
   const result = page.locator('.spice-output-card')
   await expect(result).toBeVisible()
   expect((await result.boundingBox()).width).toBeGreaterThan(400)

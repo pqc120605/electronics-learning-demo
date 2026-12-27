@@ -30,7 +30,7 @@ test('free 3D: pull the LED body, preview connected wires, reject an occupied st
   await open3D.click()
   await captureAssemblyScene(page,canvas,open2D,open3D)
   await button(page,'Nhìn từ trên').click()
-  await expect(page.getByText(/Hình học tham chiếu · không phải mô phỏng điện/)).toBeVisible()
+  await expect(page.getByText(/Hình tham khảo/)).toBeVisible()
   const before=await free(page)
   expect(before.parts.find(part=>part.id==='led1').mount).toMatchObject({col:12,row:2})
   await canvas.scrollIntoViewIfNeeded()

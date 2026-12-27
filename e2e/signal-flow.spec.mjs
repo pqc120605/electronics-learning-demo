@@ -82,10 +82,10 @@ test('3D view spins the motor with the frame direction', async ({ page }, testIn
 test('3D ultrasonic run labels supply and ECHO wires like the 2D panel', async ({ page }) => {
   await openRunStep(page, 'ultrasonic-distance', 'arduino-uno-r3')
   await page.locator('.builder-view-switch').getByRole('button', { name: 'Lắp mạch · 3D', exact: true }).click()
-  const chips = page.locator('.assembly-chip')
+  const chips = page.locator('.assembly-stage-flow li')
   await expect(chips.first()).toBeVisible({ timeout: 20000 })
   const labels = await chips.allTextContents()
-  expect(labels).toEqual(expect.arrayContaining(['GND']))
+  expect(labels.some(label => /GND/.test(label))).toBe(true)
   expect(labels.some(label => /ECHO|TRIG/.test(label))).toBe(true)
 })
 

@@ -86,7 +86,7 @@ test('a visible Uno D3 body remains inspectable beside the ICSP header in 3D', a
   await page.goto('/build/freestyle?board=arduino-uno-r3')
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 25000 })
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 25000 })
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   await scene.locator('canvas').scrollIntoViewIfNeeded()
   const pinKey = 'board:pin-ICSP1-6'
@@ -124,7 +124,7 @@ test('3D Uno R4 WiFi hover reuses board node names and still picks the R60 body'
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 25000 })
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 25000 })
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   await canvas.scrollIntoViewIfNeeded()
   await expect.poll(async () => Boolean((await screenBody(page, 'R60'))?.hit), { timeout: 15000 }).toBe(true)
@@ -168,7 +168,7 @@ test('ESP32 underside PCB blocks a hidden header pin on the canvas, while the li
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   const raw = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
   const key = 'board:right-2'
   const control = scene.locator(`button[data-pin-key="${key}"]`)
@@ -216,7 +216,7 @@ test('Pico 2 H keeps canvas access to a header anchor recessed in its source con
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   await canvas.scrollIntoViewIfNeeded()
   const hit = await page.evaluate(() => {
@@ -244,7 +244,7 @@ test('3D hover publishes the last point in a burst without polling every frame',
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await scene.getByText(/^Chọn chân trong 3D/).click()
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   await canvas.scrollIntoViewIfNeeded()
@@ -319,7 +319,8 @@ test('3D hover publishes the last point in a burst without polling every frame',
   expect(await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
 })
 
-for (const width of [375, 1440]) test(`expanded 3D bench wraps Tab through its last collapsed section at ${width}px`, async ({ page }) => {
+// The expand control is for desktop layouts; smaller ones already give the bench the whole pane.
+for (const width of [1280, 1440]) test(`expanded 3D bench wraps Tab through its last collapsed section at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 820 })
   await page.goto('/build/freestyle?board=esp32-devkit')
   const bench = page.locator('.freestyle-bench')
@@ -343,6 +344,8 @@ for (const width of [375, 1440]) test(`expanded 3D bench wraps Tab through its l
   await cad.focus()
   await page.keyboard.press('Enter')
   await page.keyboard.press('Tab')
+  await expect(scene.getByRole('searchbox', { name: 'Tìm linh kiện trên board' })).toBeFocused()
+  await page.keyboard.press('Tab')
   const picker = scene.getByRole('combobox', { name: 'Chọn linh kiện hoặc nhóm CAD3D' })
   await expect(picker).toBeFocused()
   await picker.selectOption('board-passives')
@@ -359,12 +362,13 @@ test('moving keyboard focus to a 3D pin clears the stationary canvas preview', a
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await scene.getByText(/^Chọn chân trong 3D/).click()
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   await canvas.scrollIntoViewIfNeeded()
 
-  const hover = await page.evaluate(() => {
+  // The panel can still shift while the board model loads, so measure right before each hover.
+  const measure = () => page.evaluate(() => {
     const renderer = window.__focusScene
     const box = renderer.canvas.getBoundingClientRect()
     const pin = renderer.plan.pinPoints['board:right-2'].map(mm => mm / 1000)
@@ -379,7 +383,11 @@ test('moving keyboard focus to a 3D pin clears the stationary canvas preview', a
   }
   const original = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
 
-  await page.mouse.move(hover.x, hover.y)
+  await expect(async () => {
+    const hover = await measure()
+    await page.mouse.move(hover.x, hover.y)
+    await expect(preview).toContainText('J2.2', { timeout: 2000 })
+  }).toPass()
   await hasPinDetails('right-2')
   // Focus without scrolling the canvas out from under the stationary pointer.
   await option('right-3').evaluate(button => button.focus({ preventScroll: true }))
@@ -393,7 +401,8 @@ test('moving keyboard focus to a 3D pin clears the stationary canvas preview', a
   await hasPinDetails('right-4')
 
   await canvas.scrollIntoViewIfNeeded()
-  await page.mouse.move(hover.x + 1, hover.y)
+  const again = await measure()
+  await page.mouse.move(again.x + 1, again.y)
   await hasPinDetails('right-2')
   await expect(option('right-3')).toHaveAttribute('aria-pressed', 'true')
   await expect(option('right-4')).toHaveAttribute('aria-pressed', 'false')
@@ -408,7 +417,7 @@ for (const width of [375, 1440]) {
     await captureScene(page)
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
     const canvas = scene.locator('canvas')
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     await scene.locator('.freestyle-pin-list summary').filter({ hasText: 'Tra cứu linh kiện rời' }).click()
     await scene.locator('.freestyle-feature-list summary').click()
     await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
@@ -458,7 +467,7 @@ for (const hasTouch of [false, true]) {
       await captureScene(page)
       const scene = page.getByRole('region', { name: 'Lắp mạch 3D' })
       const canvas = scene.locator('canvas')
-      await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+      await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
       await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
 
@@ -507,7 +516,7 @@ test('a burst of small drag movements reaches the final camera angle with one fr
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   await canvas.scrollIntoViewIfNeeded()
   const rect = await canvas.boundingBox()
@@ -576,7 +585,7 @@ for (const board of [
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   const { endpoints } = board
   const findHits = (endpoints) => page.evaluate(endpoints => {
     const renderer = window.__focusScene
@@ -626,7 +635,7 @@ test('all four Feather TFT CONN1 contacts can be selected from their documented 
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await scene.getByRole('button', { name: 'Nhìn từ dưới', exact: true }).click()
   const zoom = scene.getByRole('button', { name: 'Phóng to 3D', exact: true })
   await zoom.click()
@@ -662,7 +671,7 @@ test('Mega canvas selects the current physical pin after rotating, zooming and r
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   const raw = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
   const group = scene.locator('[aria-label="Tất cả chân trong 3D"]')
   expect(await group.locator('button[data-pin-key]').count()).toBeGreaterThan(70)
@@ -732,7 +741,7 @@ for (const width of [375, 1440]) for (const fixture of [
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 20000 })
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 20000 })
   await scene.getByRole('button', { name: 'Nhìn từ dưới', exact: true }).click()
   await canvas.scrollIntoViewIfNeeded()
   const pinInfo = scene.getByRole('status', { name: 'Thông tin chân linh kiện rời', exact: true })
@@ -839,7 +848,7 @@ test('a 3D pad selects its own contact when two source anchors are within the pi
   await page.goto('/build/freestyle?resume=1')
   await captureScene(page)
   const view = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-  await expect(view.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(view.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await view.getByRole('button', { name: 'Nhìn từ dưới', exact: true }).click()
   await view.locator('canvas').scrollIntoViewIfNeeded()
   const point = await page.evaluate(id => {
@@ -896,7 +905,7 @@ test.describe('3D close-up of a loose part', () => {
     await page.goto('/build/freestyle?resume=1')
     await captureScene(page)
     const view = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(view.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(view.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     await view.getByText(/^Tra cứu linh kiện rời/).click()
     const parts = view.getByRole('group', { name: 'Linh kiện rời trong 3D' })
     const choosePart = id => parts.getByRole('button').filter({ hasText: ` · ${id}` })
@@ -976,7 +985,7 @@ for (const width of [375, 1440]) test(`foreground jumper blocks the physical poi
   await page.goto('/build/freestyle?resume=1')
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
   const canvas = scene.locator('canvas')
   await canvas.scrollIntoViewIfNeeded()
@@ -1063,10 +1072,14 @@ for (const width of [375, 1440]) test(`foreground jumper blocks the physical poi
   await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
   await expect(role3D).toHaveValue('power')
   await expect.poll(() => page.evaluate(id => window.__focusScene.wireStyles.get(id).color, fixture.wireId)).toEqual([217 / 255, 75 / 255, 61 / 255])
-  const undoWire = page.getByRole('button', { name: 'Hoàn tác dây', exact: true })
-  await undoWire.click()
+  // In 3D the wire undo sits in the "Mạch & tệp" menu, which closes after each action.
+  const undoWire = async () => {
+    await page.locator('.freestyle-extra-trigger').evaluateAll(menus => menus.forEach(menu => { menu.open = true }))
+    await page.locator('.freestyle-extra-trigger').getByRole('button', { name: 'Hoàn tác dây', exact: true }).click()
+  }
+  await undoWire()
   await expect.poll(savedWires).toEqual([{ ...originalWire, role: 'ground' }])
-  await undoWire.click()
+  await undoWire()
   await expect.poll(savedWires).toEqual([originalWire])
   await scene.getByText('Danh sách dây 3D', { exact: true }).click()
   await wireButton.press('Enter')
@@ -1117,7 +1130,7 @@ for(const width of [375,1440])for(const scenario of [{board:'seeed-xiao-esp32c3'
  expect(after.hit,'nearest actual focused component body').toBeTruthy();await page.mouse.move(after.hit.x,after.hit.y);await expect(scene.locator('[data-board-feature-3d]')).toHaveAttribute('data-board-feature-3d',scenario.feature);await page.mouse.click(after.hit.x,after.hit.y);await expect(select).toHaveValue(scenario.feature);await canvas.screenshot({path:info.outputPath('focus-'+scenario.feature+'-'+width+'.png')})
  await page.mouse.move(0,0);await scene.getByRole('button',{name:'Vừa mạch',exact:true}).click();const reset=await screenBody(page,scenario.node),home=await page.evaluate(()=>({target:window.__focusScene.homeTarget,distance:window.__focusScene.fitDistance}));expect(reset.camera.target).toEqual(home.target);expect(reset.camera.distance).toBe(home.distance);expect(reset.camera.distance).toBeGreaterThan(after.camera.distance)
  await scene.getByRole('button',{name:scenario.seated?'Nhìn từ dưới':'Nhìn từ trên',exact:true}).click();const oppositeBefore=await screenBody(page,scenario.node);await scene.getByRole('button',{name:'Phóng gần linh kiện',exact:true}).click();await canvas.scrollIntoViewIfNeeded();const opposite=await screenBody(page,scenario.node);expect(opposite.camera.elevation).toBe(oppositeBefore.camera.elevation);expect(opposite.hit,'focus must not reveal the component through opposite PCB/breadboard').toBeNull();await scene.getByRole('button',{name:'Vừa mạch',exact:true}).click()
- if(scenario.seated){await select.selectOption('cad-usb0');const button=scene.getByRole('button',{name:'Phóng gần linh kiện',exact:true});await expect(button).toBeDisabled();await expect(scene.locator('[data-board-feature-3d]')).toContainText('chưa có mesh')}
+ if(scenario.seated){await select.selectOption('cad-x4');const button=scene.getByRole('button',{name:'Phóng gần linh kiện',exact:true});await expect(button).toBeEnabled();await expect(scene.locator('[data-board-feature-3d]')).toContainText('X4')}
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
  await page.goto('/build/freestyle?resume=1');expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
 })
@@ -1151,7 +1164,7 @@ test('changing the 3D camera clears a stale component hover and preserves the se
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 30000 })
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 30000 })
   await scene.locator('.freestyle-feature-list summary').click()
   const picker = scene.getByRole('combobox', { name: 'Chọn linh kiện hoặc nhóm CAD3D', exact: true })
   await picker.selectOption('cad-usb0')
@@ -1186,7 +1199,7 @@ for (const width of [375, 1440]) test(`leaving the 3D canvas clears the componen
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
   const meta = scene.locator('.freestyle-assembly-meta')
-  await expect(meta).toContainText('Hình học tham chiếu', { timeout: 30000 })
+  await expect(meta).toContainText('Hình tham khảo', { timeout: 30000 })
   await scene.locator('.freestyle-feature-list summary').click()
   const picker = scene.getByRole('combobox', { name: 'Chọn linh kiện hoặc nhóm CAD3D', exact: true })
   await picker.selectOption('cad-usb0')
@@ -1209,7 +1222,7 @@ test('3D board parts are selected only with the primary mouse button', async ({ 
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
   await scene.locator('.freestyle-feature-list summary').click()
   const picker = scene.getByRole('combobox', { name: 'Chọn linh kiện hoặc nhóm CAD3D', exact: true })
   const actions = scene.locator('[data-selected-feature-actions]')
@@ -1242,7 +1255,7 @@ test.describe('3D multi-touch input', () => {
     await captureScene(page)
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
     const canvas = scene.locator('canvas')
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).tap()
     await canvas.scrollIntoViewIfNeeded()
     const key = 'board:right-2'
@@ -1281,7 +1294,7 @@ test.describe('source body touch versus a nearby terminal', () => {
     await page.goto('/build/freestyle?board=adafruit-qtpy-esp32-c3-5405')
     await captureScene(page)
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 25000 })
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 25000 })
     await scene.getByRole('button', { name: 'Nhìn từ dưới', exact: true }).tap()
     await scene.locator('canvas').scrollIntoViewIfNeeded()
     const target = await screenBody(page, 'C10')
@@ -1302,7 +1315,7 @@ test('DHT11 distinguishes its numbered leads and NC on the 3D model', async ({ p
   await captureScene(page)
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
   const canvas = scene.locator('canvas')
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 25000 })
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 25000 })
   await scene.getByRole('button', { name: 'Nhìn từ dưới', exact: true }).click()
   await canvas.scrollIntoViewIfNeeded()
   for (const [pad, pinId] of [[1, 'vcc'], [2, 'data'], [3, null], [4, 'gnd']]) {

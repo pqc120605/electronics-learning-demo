@@ -30,7 +30,7 @@ for(const width of [375,1440]) {
     await part('led1').press('r')
     await expect(part('led1')).toHaveAttribute('transform',/rotate\(-?180\)/)
     await part('led2').press('Shift+?')
-    await expect(page.getByRole('button',{name:'Phím tắt'})).toHaveAttribute('aria-expanded','true')
+    await expect(page.getByRole('note').filter({hasText:'Shift + kéo vùng'})).toBeVisible()
     await page.screenshot({path:`.tmp/l6g-editor-${width}.png`})
   })
 }

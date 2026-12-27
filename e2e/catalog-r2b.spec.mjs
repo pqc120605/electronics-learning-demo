@@ -96,20 +96,30 @@ test('virtual I²C on the bench sends data to the physically wired PCF8574', asy
   const server = await createServer({ logLevel:'silent', server:{ middlewareMode:true } })
   let workspace
   try {
-    const { addFreestyleWire, blankFreestyleWorkspace, workspaceWithFreestyleBoard } =
+    const { addFreestyleWire, blankFreestyleWorkspace, placePart, withFreestyleBreadboard, workspaceWithFreestyleBoard } =
       await server.ssrLoadModule('/src/lib/freestyle/freestyleCircuit.ts')
+    const { freestylePresentation } = await server.ssrLoadModule('/src/lib/freestyle/freestylePresentation.ts')
+    const { withBoardPinProfile } = await server.ssrLoadModule('/src/lib/boardCircuitPins.ts')
     const base = workspaceWithFreestyleBoard(blankFreestyleWorkspace(),'arduino-uno-r3')
-    const doc = { ...base.doc, parts: [...base.doc.parts,
-      ...[['ic','pcf8574-r2b'],['r1','resistor'],['r2','resistor']].map(([id,type],order) =>
-        ({ id,type,mount:{kind:'bench',lane:'right',order}, ...(type === 'resistor' ? { value:{ohm:4700} } : {}) })),
-    ] }
+    // SDA and SCL sit on A4 and A5, and the DIP chip has to straddle a breadboard.
+    const pinMap = { ...base.pinMap,ledOut:18,input:19 }
+    let doc = withFreestyleBreadboard({ ...base.doc, parts:base.doc.parts.map(part =>
+      part.type === 'board' ? { ...part,boardProfile:undefined } : part) },'400-30')
+    doc = withBoardPinProfile(doc,'arduino-uno-r3',freestylePresentation('arduino-uno-r3',pinMap,doc).pinAnchors)
+    const [ic,r1,r2] = [['pcf8574-r2b',5,5],['resistor',16,1],['resistor',22,1]].map(([type,col,row]) => {
+      const placed = placePart(doc,type,{ col,row })
+      if (!placed.partId) throw Error(placed.error)
+      doc = placed.doc
+      return placed.partId
+    })
+    doc = { ...doc, parts:doc.parts.map(part => part.type === 'resistor' ? { ...part,value:{ohm:4700} } : part) }
     const connections = [
-      ['board','vcc','ic','vcc'], ...['gnd','a0','a1','a2'].map(pin => ['board','gnd','ic',pin]),
-      ['board','ledOut','ic','sda'], ['board','input','ic','scl'],
-      ['ic','sda','r1','a'], ['ic','scl','r2','a'], ['board','vcc','r1','b'], ['board','vcc','r2','b'],
+      ['board','vcc',ic,'vcc'], ...['gnd','a0','a1','a2'].map(pin => ['board','gnd',ic,pin]),
+      ['board','ledOut',ic,'sda'], ['board','input',ic,'scl'],
+      [ic,'sda',r1,'a'], [ic,'scl',r2,'a'], ['board','vcc',r1,'b'], ['board','vcc',r2,'b'],
     ]
     const endpoint = (partId,pinId) => ({kind:'pin',partId,pinId})
-    workspace = { ...base, pinMap:{...base.pinMap,ledOut:18,input:19}, doc:connections.reduce((current,[a,b,c,d]) =>
+    workspace = { ...base, pinMap, doc:connections.reduce((current,[a,b,c,d]) =>
       addFreestyleWire(current,endpoint(a,b),endpoint(c,d)),doc) }
   } finally { await server.close() }
   await page.addInitScript(draft => {

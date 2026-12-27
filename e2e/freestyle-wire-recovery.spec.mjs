@@ -133,9 +133,10 @@ test('wire bends survive view switches, reload and draft export/import with boun
   await expect(wire).toHaveAttribute('d', moved)
   await page.goto('/build/freestyle?resume=1')
   await expect(wire).toHaveAttribute('d', moved)
-  await expect(undo).toBeDisabled()
+  await page.locator('.freestyle-extra-trigger').evaluateAll(menus => menus.forEach(menu => { menu.open = true }))
+  await expect(page.locator('.freestyle-extra-trigger').first()).toBeVisible()
+  await expect(undo.and(page.locator(':enabled'))).toHaveCount(0)
 
-  await page.getByText('Mạch & tệp', { exact: true }).click()
   await page.getByRole('button', { name: 'Bản nháp', exact: true }).click()
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Tải mạch đang mở' }).click()

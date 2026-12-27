@@ -45,7 +45,7 @@ function describe(reference: string | undefined, value: string, footprint: strin
   if ((reference === 'U$7' && footprint === 'PCBFEAT-REV-040') || (['U$54', 'U$9'].includes(reference) && footprint === 'ADAFRUIT_3.5MM')) return {
     name: `${reference === 'U$7' ? 'Dấu in revision PCB' : 'Logo Adafruit'} · ${reference} · silkscreen`,
     plainDescription: `${identity}; package nguồn chỉ có hình in layer21, không có pad SMD, lỗ hàn hoặc lỗ cơ khí. Mặt hiển thị theo element CAD.`,
-    technicalRole: 'Dấu in nhận diện board theo CAD, không phải linh kiện điện tử thiếu thân 3D.',
+    technicalRole: 'Chỉ là dấu in nhận diện board, không phải linh kiện điện tử.',
     connection: 'Không có chân hoặc net điện; không dùng dấu in để nối dây.', roleEvidence: 'source-backed',
   }
   if (/^SW\d+$/.test(reference)) return { name: `Nút nhấn · ${reference}`, plainDescription: `${identity}; CAD xác nhận footprint nút nhấn, nhưng viewer không gán nhãn BOOT/RESET.`, technicalRole: 'Nút nhấn cơ theo CAD board.', connection: 'Không mô phỏng tác động cơ hoặc trạng thái khởi động.', roleEvidence: 'source-backed' }

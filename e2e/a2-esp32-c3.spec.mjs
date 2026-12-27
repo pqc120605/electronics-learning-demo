@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 async function openA2(page) {
   await page.goto('/boards?board=esp32-c3-devkitm-1')
   await page.getByRole('link', { name: /Mở mạch nút nhấn và LED A2/ }).click()
+  await page.getByText('Chạy firmware mẫu A2', { exact: true }).click()
   const panel = page.getByRole('region', { name: 'Firmware và mạch ESP32-C3 A2' })
   await expect(panel).toBeVisible()
   return panel
@@ -94,7 +95,7 @@ test('Feather variants expose their own STEMMA QT signals and top-view pads', as
 
   await page.goto('/boards?board=adafruit-feather-esp32-s3-tft-5483&view=top')
   await page.getByText('SWD, debug và đầu cắm phụ', { exact: true }).click()
-  await expect(page.getByText('CONN1.3 · SDA / GPIO42', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'CONN1.3 · SDA', exact: true })).toBeVisible()
   await expect(page.locator('[data-board-pad^="aux-conn1-"]')).toHaveCount(0)
 })
 

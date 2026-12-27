@@ -7,7 +7,7 @@ const base = proposal.runtime.transport.route
 async function openA8(page, board, inspect = false) {
   await page.goto('/boards?board=' + board.id + '&view=top')
   if (inspect) {
-    await expect(page.locator('[data-board-pad]')).toHaveCount(32)
+    await expect(page.locator('[data-board-pad]:not([data-board-pad^="aux-"])')).toHaveCount(32)
     const header = page.getByRole('combobox', { name: 'Chân header', exact: true })
     for (const pin of Object.values(proposal.commonHeader)) {
       await header.selectOption(pin.pinId)

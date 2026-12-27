@@ -33,17 +33,19 @@ for (const id of ['blink', 'button-led']) {
     const breadboard = await openLesson(page, id)
     await breadboard.click()
     await createDraft(page).first().click()
-    await expect.poll(() => loadDraft(page)).not.toBeNull()
-    const saved = await loadDraft(page)
+    await expect.poll(() => readStandardDraft(page, id)).not.toBeNull()
+    const saved = await readStandardDraft(page, id)
     const draft = JSON.parse(saved)
     expect([draft.lessonId, draft.circuit.lessonId]).toEqual([id, id])
     expect(draft.circuit.parts.some(p => p.type === 'button')).toBe(id === 'button-led')
     expect(draft.circuit.wires).toHaveLength(id === 'blink' ? 4 : 6)
     await expect(await openLesson(page, 'ultrasonic-distance')).toBeEnabled()
-    expect(await loadDraft(page)).toBe(saved)
+    expect(await readStandardDraft(page, id)).toBe(saved)
   })
 }
 
+// Each LED lesson keeps one draft per board; the analog and IR lessons keep one per lesson.
+const readStandardDraft = (page, id) => page.evaluate(key => sessionStorage.getItem(key) ?? localStorage.getItem(key), 'machmo-guided-standard-v5-' + id + '-esp32-devkit')
 const readNewDraft = (page, id) => page.evaluate(key => sessionStorage.getItem(key), 'machmo-guided-workspace-v5-' + id)
 const step = (page, name) => page.getByRole('navigation', { name: 'Các bước thực hành' }).getByRole('button', { name, exact: true }).click()
 

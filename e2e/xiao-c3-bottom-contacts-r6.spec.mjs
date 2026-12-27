@@ -1,6 +1,8 @@
 import {test,expect} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
 const key='machmo-freestyle-v1'
+// Contact-revision notes stay folded until the learner opens them.
+const openContactNotes=page=>page.locator('.bench-board-notes').first().evaluate(notes=>{notes.open=true})
 test.use({actionTimeout:10000})
 
 test('R6 catalog 2D exposes source bottom contacts without a component JSON dataset',async({page})=>{
@@ -56,7 +58,7 @@ async function seedR5(page){
   state.code+='\n// user retained';state.doc.parts.find(p=>p.type==='resistor').value={ohm:470};state.wireLayout={w2:{x:400,y:240}}
   const raw=JSON.stringify(state,null,2);if(!fs.parseFreestyleWorkspace(raw))throw Error('R5 seed invalid');localStorage.setItem('machmo-freestyle-v1',raw);return raw
  })
- await page.goto('/build/freestyle?resume=1');return raw
+ await page.goto('/build/freestyle?resume=1');await openContactNotes(page);return raw
 }
 for(const width of [375,1440])test('R6 22 stablecontacts, honestbottomoverlay and actualundersiderays at '+width,async({page},info)=>{
  test.setTimeout(120000);await page.setViewportSize({width,height:900})
@@ -73,7 +75,7 @@ for(const width of [375,1440])test('R6 22 stablecontacts, honestbottomoverlay an
   const target=svg.locator('[data-diagram-endpoint="board:'+site.id+'"]');await target.focus();await target.press('Enter')
   await expect(target).toHaveAttribute('aria-pressed','true')
   await expect(page.locator('[data-board-pin-info="'+site.id+'"]')).toContainText(site.sourceNet)
-  await expect(page.locator('[data-board-pin-info="'+site.id+'"]')).toContainText('mặt dưới')
+  await expect(page.locator('[data-board-pin-info="'+site.id+'"]')).toContainText('Mặt dưới')
   await expect(target).not.toHaveAttribute('data-seated-hole',/.+/)
   await target.press('Escape')
  }
@@ -122,11 +124,11 @@ for(const width of [375,1440])test('R5 explicitly reviewedR6 copy cancel/adopt/r
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(original)
  await panel.getByRole('button',{name:'Hủy bản sao R6',exact:true}).click()
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(original)
- await panel.getByRole('button',{name:'Tạo bản sao R6 để rà soát 8 tiếp điểm'}).click();await panel.getByRole('checkbox').check();await panel.getByRole('button',{name:'Chấp nhận và lưu bản sao R6'}).click()
+ await openContactNotes(page);await panel.getByRole('button',{name:'Tạo bản sao R6 để rà soát 8 tiếp điểm'}).click();await panel.getByRole('checkbox').check();await panel.getByRole('button',{name:'Chấp nhận và lưu bản sao R6'}).click()
  const adopted=await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-freestyle-v1')))
  expect(adopted.xiaoC3AuxUpgrade.originalRaw).toBe(original);expect(adopted.identity.revision).toBe(2);expect(adopted.xiaoC3AuxUpgrade.state).toBe('adopted')
  expect(adopted.wireLayout.w2).toEqual({x:400,y:240});expect(adopted.code).toBe(JSON.parse(original).code)
- await page.goto('/build/freestyle?resume=1');await expect(panel).toContainText('R6 · 22')
+ await page.goto('/build/freestyle?resume=1');await openContactNotes(page);await expect(panel).toContainText('R6 · 22')
  const pending=page.waitForEvent('download');await panel.getByRole('button',{name:'Tải dữ liệu gốc R6',exact:true}).click();expect(await readFile(await (await pending).path(),'utf8')).toBe(original)
 })
 test('R6 quota, stale-tab and blockedstorage retain original and reviewcopy',async({page})=>{

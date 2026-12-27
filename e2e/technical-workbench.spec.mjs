@@ -304,9 +304,9 @@ test('HEX Stop stays reachable while either real worker starts at 1280', async (
     await expect(stop).toHaveCount(0)
     await expect(start).toBeEnabled()
   }
-  await stopDuringStartup(/\/src\/workers\/avr8js\.worker\.ts(?:\?|$)/,
+  await stopDuringStartup(/\/avr8js\.worker(?:\.ts|-[\w-]+\.js)(?:\?|$)/,
     hex.getByRole('button',{name:'Chạy thử',exact:true}),page.getByRole('button',{name:'Dừng AVR',exact:true}),'AVR')
-  await stopDuringStartup(/\/src\/workers\/rp2040\.worker\.ts(?:\?|$)/,
+  await stopDuringStartup(/\/rp2040\.worker(?:\.ts|-[\w-]+\.js)(?:\?|$)/,
     pico.getByRole('button',{name:'Chạy trên RP2040',exact:true}),pico.getByRole('button',{name:'Dừng',exact:true}),'Pico')
   await expect(page.locator('.firmware-avr-frame')).toHaveCount(0)
   // RP2040 can publish its first 10 ms chunk before it handles the queued stop.

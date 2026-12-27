@@ -20,7 +20,7 @@ for(const width of [375,1440])test('R16 individual source capacitors keep rotate
  test.setTimeout(120000);await page.setViewportSize({width,height:1000});await page.goto('/build/freestyle')
  const fixture=await page.evaluate(async()=>{const f=await import('/src/lib/freestyle/freestyleCircuit.ts'),c=await import('/src/lib/c49BoardMount.ts'),profile=c.getC49R2Profile('raspberry-pi-pico');let w=f.workspaceWithFreestyleBoard(f.blankFreestyleWorkspace(),'raspberry-pi-pico');w={...w,doc:f.withFreestyleBreadboard(w.doc,'adafruit-239-r2c-1')};const seated=f.changeC49BoardSeat(w,profile.placement.defaultColumn);if(seated.error)throw Error(seated.error);w={...w,...seated};const raw=JSON.stringify(w,null,2);if(!f.parseFreestyleWorkspace(raw))throw Error('Invalid approved seat fixture');localStorage.setItem('machmo-freestyle-v1',raw);return{raw,rotation:profile.placement.rotationDeg}})
  await page.goto('/build/freestyle?resume=1');await expect(page.locator('[data-diagram-part="board"]')).toHaveAttribute('data-board-seated','true')
- for(const ref of ['c1','c2']){const target=page.locator(`[data-board-feature-2d="pico-r3-source-${ref}"]`);await expect(target).toBeVisible({timeout:20000});await target.focus();await expect(page.locator('[data-board-feature-info]')).toContainText(ref.toUpperCase());await expect(page.locator('[data-board-feature-info]')).toContainText('47 µF')}
+ for(const ref of ['c1','c2']){const target=page.locator(`[data-board-feature-2d="pico-r3-source-${ref}"]`);await expect(target).toBeVisible({timeout:20000});await target.focus();await expect(page.locator('[data-board-feature-info]')).toContainText(ref.toUpperCase());await expect(page.locator('[data-board-feature-info]')).toContainText('GRM21BR60J476ME01L')}
  await page.locator('[data-board-feature-2d="component-pico-murata"]').first().focus();await expect(page.locator('[data-board-feature-info]')).toContainText('Nhóm C1/C2 gốc được giữ')
  await page.evaluate(async()=>{const text=await fetch('/src/components/freestyle/FreestyleAssemblyView.tsx').then(r=>r.text()),url=[...text.matchAll(/from ["']([^"']+)["']/g)].map(m=>m[1]).find(url=>/\/AssemblyScene\.ts(?:\?|$)/.test(url));if(!url)throw Error('Actual scene dependency missing');const {AssemblyScene}=await import(url),create=AssemblyScene.create;AssemblyScene.create=function(...args){const s=create.apply(this,args);window.__picoScene=s;return s}})
  await page.getByRole('button',{name:'Lắp mạch 3D',exact:true}).click();const scene=page.getByRole('region',{name:'Lắp mạch 3D'}),canvas=scene.locator('canvas');await expect(canvas).toBeVisible();await expect(scene.locator('.freestyle-assembly-meta')).not.toContainText('Đang tải model',{timeout:30000});await scene.locator('.freestyle-feature-list summary').click();const picker=scene.getByRole('combobox',{name:'Chọn linh kiện hoặc nhóm CAD3D',exact:true})
@@ -48,7 +48,7 @@ for(const width of [375,1440])test('Pico R3 source identities by actual2D hover 
   const details=top.locator('.top-board-inspector')
   await expect(details).toContainText(mpn)
   await expect(details).not.toContainText('Vai trò có nguồn đối chiếu')
-  await expect(details).toContainText('PCB R3a')
+  await expect(details).toContainText('Raspberry Pi Pico R3a')
  }
  await top.locator('[data-board-part-ref="C2"]').click()
  await expect(top.getByRole('combobox',{name:'Linh kiện trên board',exact:true})).toHaveValue('C2')

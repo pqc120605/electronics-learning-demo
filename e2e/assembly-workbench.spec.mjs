@@ -50,6 +50,8 @@ for (const [width, height] of [[1366,768], [375,768], [390,844], [768,850], [320
         const visible = await dimensions(page, canvas[kind])
         expect(visible.top).toBeLessThanOrEqual(290)
         expect(visible.height).toBeGreaterThan(175)
+        const shelf = page.getByRole('button',{name:'Linh kiện & bài',exact:true})
+        if (await shelf.getAttribute('aria-expanded') === 'false') await shelf.click()
         await expect(page.locator('.tw-guided-shelf .builder-palette')).toBeInViewport()
         await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
         await expect(page.getByRole('textbox',{name:'Tên project cần lưu'})).toBeInViewport()
@@ -125,6 +127,8 @@ for (const width of [375,1366]) test(`LED wiring, 750/500 signal and exact room 
   await expect(page).toHaveURL(/ledHandoff=/)
   await expect(page.locator('.builder-code textarea').first()).toHaveValue(code)
   await page.getByRole('button',{name:'Viết code'}).click()
+  // Below 900px the step bar moves to the run step before it offers Run.
+  if (width < 900) await page.getByRole('button',{name:'Chạy thử',exact:true}).click()
   await page.getByRole('button',{name:'▶ Chạy mô phỏng'}).click()
   await expect(page.getByRole('button',{name:'Tạm dừng mô phỏng'})).toBeVisible()
   await expect(page.locator('.tw-guided-drawer')).toBeVisible()

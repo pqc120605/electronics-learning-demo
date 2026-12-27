@@ -17,10 +17,11 @@ for(const boardId of boardIds)test(`every registered contact remains selectable 
   const workspaceBoardId=({'arduino-nano-classic':'arduino-nano','arduino-mega-2560-r3':'arduino-mega-2560'})[boardId]??boardId
   await expect(page.locator('[data-board-art]')).toHaveAttribute('data-board-art',workspaceBoardId,{timeout:25000})
   const contacts=catalogFixture ? catalogFixture[boardId] : await page.evaluate(async id=>{
-    const c=await import('/src/lib/boardCatalogModels.ts'),a=await import('/src/lib/boardAuxConnectors.ts'),model=await c.loadLatestBoardCatalogModel(id)
+    const c=await import('/src/lib/boardCatalogModels.ts'),a=await import('/src/lib/boardAuxConnectors.ts'),t=await import('/src/lib/arduinoTestPadSurfacesR38.ts'),model=await c.loadLatestBoardCatalogModel(id)
     const currentIds = new Set(model.pins.map(pin => pin.id))
     const additional = a.getAnchoredAuxPins(id, model.audit?.revision??'').filter(pin => !currentIds.has(pin.id))
-    return [...model.pins,...additional].map(p=>({id:p.id,label:p.label,status:p.catalog?.status??'unresolved',inspectionOnly:p.inspectionOnly??false}))
+    additional.push(...t.arduinoTestPads(id, t.testPadScopeForBoard(id)).filter(pin => !currentIds.has(pin.id) && !additional.some(other => other.id === pin.id)))
+    return [...model.pins,...additional].map(p=>({id:p.id,label:p.label??p.net??'Không có net',status:p.catalog?.status??'unresolved',inspectionOnly:p.inspectionOnly??false}))
   },boardId)
   expect(contacts?.length, `catalog contacts for ${boardId}`).toBeGreaterThan(0)
   // Catalog and bench intentionally format some passive source contacts in
@@ -35,7 +36,7 @@ for(const boardId of boardIds)test(`every registered contact remains selectable 
   try{
     // Some reference contacts exist only on the selected face. Audit the union
     // of the real top/bottom controls, then select every target on its own face.
-    const bottomLayer=page.getByRole('button',{name:/^(Hiện \d+ tiếp điểm mặt dưới|Mặt dưới Nano Every)/})
+    const bottomLayer=page.getByRole('button',{name:/^(Hiện \d+ tiếp điểm mặt dưới|Mặt dưới Nano Every|Mặt dưới pad)/})
     if (boardId === 'arduino-nano-every') await expect(page.locator('[data-nanoevery-r26-geometry]')).toHaveAttribute('data-nanoevery-r26-geometry','ready')
     if (['esp32-c6-devkitc-1','esp32-h2-devkitm-1'].includes(boardId)) await expect(page.locator('[data-j5-live-geometry]')).toHaveAttribute('data-j5-live-geometry','ready')
     const renderedIds=()=>page.locator('svg [data-circuit-endpoint^="board:"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-circuit-endpoint').slice(6)))

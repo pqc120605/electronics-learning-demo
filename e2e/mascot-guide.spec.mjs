@@ -32,7 +32,7 @@ for(const width of [375,1440])test(`guide opens, answers locally and preserves w
 })
 test('mascot uses the approved logo, can be hidden and reopened, and respects reduced motion',async({page})=>{
   await seed(page);await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/')
-  await expect(page.locator('.brand-logo img').first()).toHaveAttribute('src',/mach-mo-logo-concept-v1/)
+  await expect(page.locator('.brand-logo img').first()).toHaveAttribute('src',/mach-mo-wordmark/)
   const panel=await openGuide(page)
   await expect(panel.getByRole('checkbox',{name:'Chuyển động mascot'})).not.toBeChecked()
   await expect(panel.locator('canvas')).toHaveAttribute('data-motion','off')

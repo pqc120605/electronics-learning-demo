@@ -5,7 +5,7 @@ const lab = '/learn/digital-lab'
 
 test('learning opens the catalogue and NAND records all four input combinations', async ({ page }) => {
   await page.goto('/topics')
-  await page.getByRole('link', { name: 'Mở phòng thực hành IC và giao tiếp số' }).click()
+  await page.getByRole('link', { name: 'Mở phòng số' }).click()
   const nav = page.getByRole('navigation', { name: 'Bài thực hành IC và giao tiếp số' })
   await expect(nav.getByRole('link')).toHaveCount(8)
   await expect(nav.getByRole('link', { name: /Cổng NAND/ })).toHaveAttribute('aria-current', 'page')
@@ -102,7 +102,7 @@ test('OLED draws real pixel locations from page writes and rejects wrong address
   await panel.getByLabel('Địa chỉ gửi').selectOption('61')
   await send.click()
   await expect(panel.getByRole('status')).toContainText('NACK tại 0x3D')
-  await expect(canvas).toHaveAccessibleName(/, 0 điểm sáng/)
+  await expect(canvas).toHaveAccessibleName(/1024 điểm sáng/) // NACK: the display keeps its last image
   await panel.getByRole('checkbox', { name: 'Cấp nguồn OLED' }).uncheck()
   await panel.getByRole('button', { name: 'Quét bus I²C ảo' }).click()
   await expect(panel.getByRole('status')).toContainText('không tìm thấy thiết bị')

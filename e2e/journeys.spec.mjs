@@ -501,7 +501,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
     await expect(lab.locator('.circuit-net-line[data-net-key="board-1:input"]')).toHaveAttribute('data-lesson-net-selected', '')
     await expect(lab.locator('.circuit-net-line[data-net-key="board-1:input"]')).toHaveClass(/net-active/)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width)
-    await schematic.locator('summary').click()
+    await schematic.locator('summary').filter({ hasNotText: 'Cách đọc sơ đồ' }).click()
     const listedInputNet = schematic.locator('li[data-net-key="board-1:input"]')
     await expect(listedInputNet).toContainText('board-1:input')
     await expect(listedInputNet).toContainText('button-1:contactA')
@@ -588,25 +588,30 @@ test('beginner follows curriculum into an editable guided lesson', async ({ page
   await page.getByText('Lộ trình và tiến độ đã lưu', { exact: true }).click()
   await page.getByRole('link', { name: 'Bắt đầu bài LED', exact: true }).click()
   await page.getByLabel('Board của bạn', { exact: true }).selectOption('esp32-devkit')
-  await page.getByRole('link', { name: /Thực hành|Bắt đầu thực hành/ }).first().click()
+  await page.getByRole('button', { name: 'Tiếp tục mạch này trong phòng thử' }).click()
   await expect(page).toHaveURL(/\/app\/lab.*lesson=blink/)
   await expect(page.getByRole('heading', { name: 'LED nhấp nháy', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Tự nối dây', exact: true }).click()
-  await expect(page.getByText('Đã tạo bản nháp để chỉnh dây. Bản cũ vẫn có thể khôi phục.')).toBeVisible()
   const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
   await expect(editor).toBeVisible()
   await editor.locator('.breadboard-grid-details > summary').click()
-  const v5Key = 'machmo-builder-session-v5'
-  const before = await page.evaluate(key => JSON.parse(sessionStorage.getItem(key) ?? 'null').circuit.wires.length, v5Key)
-  await editor.getByRole('button', { name: 'Chọn chân board-1 GPIO 23', exact: true }).click()
+  const before = Number.parseInt(await editor.getByText(/^\d+ dây trong mạch$/).textContent(), 10)
+  expect(before).toBeGreaterThan(0)
+  const unlock = page.getByRole('button', { name: 'Tự nối dây', exact: true })
+  if (await unlock.isVisible()) await unlock.click()
+  await editor.getByText('Nối bằng danh sách chân', { exact: true }).click()
+  await editor.locator('.breadboard-pin-picker').getByRole('button', { name: /board-1.*D23/ }).press('Enter')
   await editor.locator('[data-hole-id="bb1:1a"]').click()
-  await expect.poll(() => page.evaluate(key => JSON.parse(sessionStorage.getItem(key) ?? 'null').circuit.wires.length, v5Key)).toBe(before + 1)
+  await expect(editor.getByText(`${before + 1} dây trong mạch`, { exact: true })).toBeVisible()
+  await expect(page.getByText('Đã lưu bản nháp trên thiết bị', { exact: false }).first()).toBeAttached()
 })
 
 test('learner discovers and completes the conceptual robot lesson across narrow and desktop viewports', async ({ page }) => {
   for (const viewport of [{ width: 375, height: 812 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport)
     await page.goto('/app')
+    // Each viewport starts from an unfinished lesson.
+    await page.evaluate(() => localStorage.clear())
+    await page.reload()
     await page.getByText('Công cụ và nội dung thực hành khác', { exact: true }).click()
     await page.getByRole('link', { name: /Bài học robot mô phỏng/ }).click()
     await expect(page.getByRole('heading', { name: 'Khám phá chuyển động của robot', exact: true })).toBeVisible()
@@ -617,6 +622,8 @@ test('learner discovers and completes the conceptual robot lesson across narrow 
     }
     await page.getByRole('button', { name: 'Thử tình huống chướng ngại vật', exact: true }).click()
     await expect(page.getByRole('status', { name: 'Trạng thái robot ảo' })).toContainText(/chướng ngại vật/i)
+    // Phones show one pane at a time; desktops show the steps beside the robot.
+    if (viewport.width === 375) await page.getByRole('button', { name: 'Các bước & giới hạn', exact: true }).click()
     for (const step of ['Quan sát hướng', 'Thử một lệnh', 'Gặp chướng ngại vật']) {
       await page.getByRole('button', { name: `Hoàn thành: ${step}`, exact: true }).click()
       await expect(page.getByRole('button', { name: `Đã hoàn thành: ${step}`, exact: true })).toHaveAttribute('aria-pressed', 'true')
@@ -763,7 +770,7 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   expect(legacyBefore).toBe(legacyRaw)
   await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
   const migrationGate = page.getByRole('region', { name: 'Lưu và chỉnh mạch phiên bản 5' })
-  await expect(migrationGate).toContainText('Có bản schema 4')
+  await expect(migrationGate).toContainText('Đang xem trước bản lưu cũ.')
   expect(await page.evaluate(() => localStorage.getItem('machmo-builder-session-v5'))).toBeNull()
   await migrationGate.getByRole('button', { name: 'Chấp nhận preview và tạo v5', exact: true }).click()
   await expect(page.getByText('Đã tạo bản nháp để chỉnh dây. Bản cũ vẫn có thể khôi phục.')).toBeVisible()
@@ -775,28 +782,28 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   await expect(editor).toBeVisible()
   await expect(page.getByRole('button', { name: '⌁ Nối dây' })).toBeDisabled()
 
-  await editor.getByRole('button', { name: /Chọn chân board-1 3V3/ }).click()
+  await editor.getByRole('button', { name: /^board-1:right-1 · 3V3/ }).press('Enter')
   await editor.locator('.breadboard-grid-details > summary').click()
   await editor.locator('[data-hole-id="bb1:20a"]').click()
   const selectedWire = editor.getByRole('region', { name: /Chỉnh dây wire-v2-/ })
-  await expect(selectedWire).toContainText(/board-1 · 3V3 ↔ Lỗ bb1:20a/)
+  await expect(selectedWire).toContainText(/board-1 · J2\.1 · 3V3 ↔ Lỗ bb1:20a/)
   await editor.getByRole('combobox', { name: 'Đổi loại dây' }).selectOption('power')
   await editor.getByRole('button', { name: /Chỉnh cuối dây wire-v2-/ }).click()
   await editor.locator('[data-hole-id="bb1:22a"]').click()
-  await expect(selectedWire).toContainText(/board-1 · 3V3 ↔ Lỗ bb1:22a/)
+  await expect(selectedWire).toContainText(/board-1 · J2\.1 · 3V3 ↔ Lỗ bb1:22a/)
   expect(await page.evaluate(() => localStorage.getItem('machmo-builder-session'))).toBe(legacyBefore)
-  const exportAttempt = page.waitForEvent('download', { timeout: 1000 }).then(() => true, () => false)
+  const exportAttempt = page.waitForEvent('download').then(() => true, () => false)
   await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await page.getByRole('button', { name: 'Xuất tệp', exact: true }).click()
-  await expect(page.getByText(/Project schema 4 chưa thể biểu diễn CircuitDocV2 đầy đủ/)).toBeVisible()
-  expect(await exportAttempt).toBe(false)
+  await expect(page.getByText('Đã xuất tệp V5 giữ nguyên dây, chân và code.')).toBeVisible()
+  expect(await exportAttempt).toBe(true)
   expect(await page.evaluate(() => localStorage.getItem('machmo-builder-session'))).toBe(legacyBefore)
   await page.reload()
   await page.locator('.builder-step-actions').getByRole('button', { name: 'Lắp mạch', exact: true }).click()
   await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
   const reloadedEditor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
   await reloadedEditor.getByText(/dây trong mạch/).click()
-  const editedWire = reloadedEditor.locator('.breadboard-wire-list button').filter({ hasText: 'board-1 · 3V3' }).filter({ hasText: 'bb1:22a' })
+  const editedWire = reloadedEditor.locator('.breadboard-wire-list button').filter({ hasText: '3V3' }).filter({ hasText: 'bb1:22a' })
   await expect(editedWire).toBeVisible()
   const editedWireId = (await editedWire.innerText()).split(':')[0]
   await editedWire.click()
@@ -812,7 +819,7 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   await reloadedEditor.getByText(/dây trong mạch/).click()
   const breadboardWire = page.locator('.breadboard-wire-list button').filter({ hasText: editedWireId })
   await expect(breadboardWire).toHaveAttribute('aria-pressed', 'true')
-  const reloadedWire = reloadedEditor.getByRole('button', { name: /board-1 · 3V3.*bb1:22a/ })
+  const reloadedWire = reloadedEditor.getByRole('button', { name: /3V3.*bb1:22a/ })
   await expect(reloadedWire).toBeVisible()
   await reloadedWire.click()
   await reloadedEditor.getByRole('button', { name: /Xóa dây wire-v2-/ }).click()
@@ -825,7 +832,7 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   const finalV5 = await page.evaluate(() => JSON.parse(localStorage.getItem('machmo-builder-session-v5') ?? 'null'))
   expect(finalV5.schemaVersion).toBe(5)
   expect(finalV5.circuit.wires.map(wire => wire.id)).toEqual(['w-gpio-to-resistor', 'w-resistor-to-led', 'w-led-to-gnd'])
-  await expect(page.getByRole('button', { name: /board-1 · 3V3.*bb1:22a/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /3V3.*bb1:22a/ })).toHaveCount(0)
   await expect(finalEditor.locator('.breadboard-wire-list').getByRole('button', { name: /w-gpio-to-resistor/ })).toBeVisible()
 })
 
@@ -848,8 +855,7 @@ test('3D lesson preview ignores stale legacy parts and keeps its inventory on th
   }
   await page.evaluate(value => localStorage.setItem('machmo-builder-session', JSON.stringify(value)), legacyWorkspace)
   await page.reload()
-  // 2026-11-15: blink có trace V2 nên bản xem trước đổi tiêu đề (trước: "Đang xem trước topology mạch v5").
-  await expect(page.getByText('Xem thử trace trên mạch bài học')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Lưu và chỉnh mạch phiên bản 5' })).toBeVisible()
   await page.getByRole('button', { name: 'Lắp mạch · 3D', exact: true }).click()
 
   const inventory = page.getByRole('region', { name: 'Danh sách linh kiện trong cảnh' })
@@ -865,9 +871,16 @@ test('lesson code steps highlight the corresponding canonical circuit net and bo
   for (const viewport of [{ width: 375, height: 812 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport)
     await page.goto('/app/learn/esp32-led?board=esp32-devkit')
+    // Each size starts from the lesson code, not from the code typed at the previous size.
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear() })
+    await page.reload()
     const lessonCircuit = page.getByRole('region', { name: 'Mạch bài học dùng CircuitDocV2' })
-    await expect(lessonCircuit).toBeVisible()
+    // On a phone the circuit and its command flow share the wiring tab.
+    await page.getByRole('tab', { name: viewport.width === 375 ? 'Lắp mạch' : 'Code', exact: true }).click()
+    await page.getByText('Xem luồng lệnh từng bước', { exact: true }).click()
     await page.getByRole('button', { name: /Đưa GPIO 23 về mức HIGH/ }).click()
+    await page.getByRole('tab', { name: 'Lắp mạch', exact: true }).click()
+    await expect(lessonCircuit).toBeVisible()
     await expect(lessonCircuit.getByRole('status').filter({ hasText: 'GPIO 23 = HIGH' })).toBeVisible()
     await lessonCircuit.getByRole('tab', { name: 'Schematic' }).click()
     await expect(lessonCircuit.locator('.net-active')).toHaveCount(3)
@@ -888,6 +901,7 @@ test('lesson code steps highlight the corresponding canonical circuit net and bo
 
     const circuitParts = lessonCircuit.getByRole('group', { name: 'Chọn linh kiện trong sơ đồ' })
     const ledPart = circuitParts.getByRole('button', { name: /LED.*led-1/ })
+    if (!await ledPart.isVisible()) await lessonCircuit.getByText('Thuộc tính board và linh kiện', { exact: true }).click()
     await ledPart.click()
     await expect(ledPart).toHaveAttribute('aria-pressed', 'true')
     const infoTabs = lessonCircuit.getByRole('tablist', { name: 'Thông tin linh kiện' })
@@ -905,9 +919,16 @@ test('lesson code steps highlight the corresponding canonical circuit net and bo
     await codeEditor.fill('void setup() {\n  pinMode(23, OUTPUT);\n  analogWrite(23, 128);\n}\nvoid loop() {}')
     await codeEditor.evaluate(element => { element.focus(); element.setSelectionRange(9, 15) })
     const cursor = await codeEditor.evaluate(element => [element.selectionStart, element.selectionEnd])
+    // The circuit and the code share one panel, so go back to the circuit to change its info tab.
+    const lessonTabs = page.getByRole('tablist', { name: 'Các phần của bài' })
+    const showCircuit = () => lessonTabs.getByRole('tab', { name: /Lắp mạch/ }).click()
+    await showCircuit()
     await infoTabs.getByRole('tab', { name: 'Tổng quan' }).click()
     await infoTabs.getByRole('tab', { name: 'Thông số' }).click()
+    await lessonTabs.getByRole('tab', { name: /Code/ }).click()
     expect(await codeEditor.evaluate(element => [element.selectionStart, element.selectionEnd])).toEqual(cursor)
+    // The step-by-step player sits under the circuit.
+    await showCircuit()
     await expect(page.getByRole('status').filter({ hasText: 'Chưa thể phát luồng này' })).toBeVisible()
     await lessonCircuit.getByRole('tab', { name: 'Schematic' }).click()
     await expect(lessonCircuit.locator('.net-active')).toHaveCount(0)
@@ -915,6 +936,7 @@ test('lesson code steps highlight the corresponding canonical circuit net and bo
     await lessonCircuit.getByLabel('Chọn khối chức năng board').selectOption('regulator')
     await page.getByRole('tablist', { name: 'Các phần của bài' }).getByRole('tab', { name: /Board và pinout/ }).click()
     await expect(page.getByRole('group', { name: 'Chọn linh kiện để xem thông tin' }).getByRole('button', { name: /Bộ ổn áp 3,3 V/ })).toHaveAttribute('aria-pressed', 'true')
+    await showCircuit()
     await expect(lessonCircuit.getByText(/U2 · AMS1117-3\.3/)).toBeVisible()
     await expect(lessonCircuit.getByText(/USB \+5 V → D1 → U2 IN/)).toBeVisible()
     await expect(lessonCircuit.getByText('Chi tiết có thể chưa được xác minh trên mọi board clone.')).toBeVisible()
@@ -959,7 +981,7 @@ test('pin focus does not select its part and part shortcuts do not bubble from p
   await page.goto('/build?lesson=analog-potentiometer&guided=1&board=arduino-uno-r3')
   await page.getByRole('button', { name: 'Lắp mạch · 3D', exact: true }).click()
   await expect(page.getByText('Trình duyệt này chưa mở được WebGL 2', { exact: false })).toBeVisible()
-  const selectedAnnouncement = page.locator('.builder-main > p.sr-only')
+  const selectedAnnouncement = page.locator('.tw-guided-detail p.sr-only[aria-live="polite"]')
   const partA = page.locator('.assembly3d-part').first()
   const partB = page.locator('.assembly3d-part').nth(1)
   const partALabel = await partA.locator('strong').innerText()
@@ -1354,7 +1376,6 @@ test('legacy v1 kit in localStorage reloads byte-identically and shows the docum
 
 test('legacy family-level resistor override shows a preview and waits for an explicit variant mapping', async ({ page }) => {
   await page.goto('/app/classroom-kits')
-  const currentTitle = await page.getByLabel('Tên kế hoạch').inputValue()
   const legacy = {
     schemaVersion: 1,
     title: 'Gói override cũ',
@@ -1370,14 +1391,20 @@ test('legacy family-level resistor override shows a preview and waits for an exp
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(legacy)),
   })
-  const preview = page.getByRole('group', { name: 'Cần xác nhận override điện trở trong tệp cũ' })
-  await expect(preview).toBeVisible()
-  expect(await page.getByLabel('Tên kế hoạch').inputValue()).toBe(currentTitle)
-  await preview.getByLabel('Chỉ gán override cho biến thể này').selectOption('resistor:ohm:10000')
-  await preview.getByRole('button', { name: 'Gán riêng cho biến thể đã chọn' }).click()
-  await expect(page.getByLabel('Tên kế hoạch')).toHaveValue('Gói override cũ')
-  const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('mach-mo-classroom-kit-plan-v1')))
-  expect(stored.schemaVersion).toBe(2)
+  const readKit = () => page.evaluate(() => JSON.parse(localStorage.getItem('mach-mo-classroom-kit-plan-v1')))
+  // The import keeps the old plan as it is; the upgrade is a separate, explicit step.
+  await expect.poll(async () => (await readKit())?.title).toBe('Gói override cũ')
+  expect((await readKit()).quantityOverrides).toEqual({ resistor: 5 })
+  await page.getByRole('link', { name: 'Phiên bản', exact: true }).click()
+  await page.getByRole('button', { name: 'Xem trước bản cập nhật' }).click()
+  const preview = page.getByRole('group', { name: /^Tạo bản sao theo / })
+  const adopt = preview.getByRole('button', { name: 'Tạo và dùng bản cập nhật' })
+  await expect(adopt).toBeDisabled()
+  await preview.getByLabel('Xử lý override điện trở cũ').selectOption('resistor:ohm:10000')
+  expect((await readKit()).quantityOverrides).toEqual({ resistor: 5 })
+  await adopt.click()
+  await expect.poll(async () => (await readKit()).schemaVersion).toBe(3)
+  const stored = await readKit()
   expect(stored.quantityOverrides).not.toHaveProperty('resistor')
   expect(stored.variantOverrides['resistor:ohm:10000']).toEqual({ value: 10000, unit: 'ohm', package: 'unknown', quantity: 5 })
 })
@@ -1396,18 +1423,22 @@ test('ambiguous legacy localStorage override is previewed and is not applied bef
     key: 'mach-mo-classroom-kit-plan-v1', value: JSON.stringify(legacy, null, 2),
   })
   await page.goto('/app/classroom-kits')
-  const preview = page.getByRole('group', { name: 'Cần xác nhận override điện trở trong tệp cũ' })
-  await expect(preview).toBeVisible()
-  await expect(page.getByRole('rowheader', { name: /Điện trở 10 kΩ/ })).toBeVisible()
+  await page.getByRole('link', { name: 'Phiên bản', exact: true }).click()
+  await page.getByRole('button', { name: 'Xem trước bản cập nhật' }).click()
+  const preview = page.getByRole('group', { name: /^Tạo bản sao theo / })
+  await expect(preview.getByRole('rowheader', { name: /Điện trở 10 kΩ/ })).toBeVisible()
+  await expect(preview.getByRole('button', { name: 'Tạo và dùng bản cập nhật' })).toBeDisabled()
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mach-mo-classroom-kit-plan-v1')).quantityOverrides.resistor)).toBe(5)
-  await preview.getByRole('button', { name: 'Nhập, giữ mặc định từng biến thể' }).click()
+  await preview.getByLabel('Xử lý override điện trở cũ').selectOption('leave-old')
+  await preview.getByRole('button', { name: 'Tạo và dùng bản cập nhật' }).click()
+  await expect(page.getByText('Bản gốc đã giữ (1)', { exact: true })).toBeVisible()
   const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('mach-mo-classroom-kit-plan-v1')))
   expect(stored.quantityOverrides).not.toHaveProperty('resistor')
-  expect(stored.schemaVersion).toBe(1)
+  expect(stored.schemaVersion).toBe(3)
 })
 
 for (const [label, raw] of [
-  ['future schema', JSON.stringify({ schemaVersion: 3, title: 'Gói tương lai', localData: 'keep-me' })],
+  ['future schema', JSON.stringify({ schemaVersion: 4, title: 'Gói tương lai', localData: 'keep-me' })],
   ['malformed JSON', '{"schemaVersion":1,"title":'],
   ['empty saved value', ''],
 ]) {
@@ -1429,7 +1460,7 @@ for (const [label, raw] of [
     expect(await page.evaluate(() => localStorage.getItem('mach-mo-classroom-kit-plan-v1'))).toBe(raw)
 
     await page.getByRole('alert', { name: 'Gói lớp học đã lưu chưa thể mở' }).getByRole('button', { name: 'Thay gói đã lưu bằng kế hoạch mới' }).click()
-    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('mach-mo-classroom-kit-plan-v1')).schemaVersion)).toBe(1)
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('mach-mo-classroom-kit-plan-v1')).schemaVersion)).toBe(3)
     expect(await page.evaluate(() => localStorage.getItem('mach-mo-classroom-kit-plan-v1'))).not.toBe(raw)
   })
 }

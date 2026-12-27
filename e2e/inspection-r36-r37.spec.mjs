@@ -136,7 +136,7 @@ for (const width of [375,1440]) test.describe(width + 'px approved inspection', 
         const ref = id.slice('cad-source-pcb-'.length).toUpperCase()
         await region.getByRole('group', { name: 'Chọn linh kiện để xem thông tin' }).getByRole('button', { name: new RegExp('^' + ref + ' ·') }).click()
       } else await picker.selectOption(id)
-      await expect(region.locator(catalog ? '.board-cad-details' : '[data-board-feature-3d]')).toContainText(target.sku)
+      await expect(region.locator(catalog ? '.board-cad-details' : '[data-board-feature-3d]')).toContainText('không lắp')
       await expect(region.getByRole('button', { name: catalog ? 'Tập trung vào linh kiện đang chọn' : 'Phóng gần linh kiện', exact: true })).toBeDisabled()
     }
     expect(await saved(page)).toBe(original)

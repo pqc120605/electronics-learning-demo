@@ -9,7 +9,7 @@ for (const board of proposal.boards) {
       test.setTimeout(75_000)
       if (mobile) await page.setViewportSize({ width: 375, height: 812 })
       await page.goto('/boards?board=' + board.id + '&view=top')
-      await expect(page.locator('[data-board-pad]')).toHaveCount(board.padCount)
+      await expect(page.locator('[data-board-pad]:not([data-board-pad^="aux-"])')).toHaveCount(board.padCount)
       await page.getByText('SWD, debug và đầu cắm phụ', { exact: true }).click()
       if (board.id === 'esp32-s2-devkitc-1') {
         await expect(page.getByRole('heading', { name: 'USB native · tín hiệu trên MCU', exact: true })).toBeVisible()

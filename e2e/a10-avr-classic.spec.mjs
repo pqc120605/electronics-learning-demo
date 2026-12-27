@@ -12,7 +12,7 @@ const gpio = panel => panel.getByLabel(/^Mức chân /)
 async function openA10(page, board, inspect = false) {
   await page.goto(`/boards?board=${board.id}&view=top`)
   if (inspect) {
-    await expect(page.locator('[data-board-pad]')).toHaveCount(board.padCount)
+    await expect(page.locator('[data-board-pad]:not([data-board-pad^="aux-"])')).toHaveCount(board.padCount)
     const header = page.getByRole('combobox', { name: 'Chân header', exact: true })
     for (const pin of Object.values(board.pins)) {
       await header.selectOption(pin.id)

@@ -66,7 +66,7 @@
   .lab-desk .tw-freestyle .bench-bars {gap:6px}
   .lab-desk .tw-freestyle .bench-bars .freestyle-title {position:absolute}
   .lab-desk .tw-freestyle .bench-bars .freestyle-title:has(.freestyle-notice,.freestyle-save-status) {position:static}
-  .lab-desk .tw-freestyle .bench-bars:not([data-empty]) .freestyle-head-actions:not([data-extra-open=true]) > :is(.freestyle-sample,.freestyle-note,.freestyle-button:not(.freestyle-extra-trigger)) {display:none}
+  .lab-desk .tw-freestyle .bench-bars:not([data-empty]) .freestyle-head-actions:not([data-extra-open=true]) > :is(.freestyle-sample,.freestyle-note,.freestyle-button:not(.freestyle-extra-trigger,.freestyle-copy-action)) {display:none}
   .lab-desk .tw-freestyle .bench-bars .freestyle-head-actions > .freestyle-exit-action {display:none}
   .lab-desk .tw-freestyle .bench-bars .freestyle-head-actions[data-extra-open=true] > .freestyle-exit-action {display:inline-flex}
   .lab-desk .tw-freestyle .bench-bars .freestyle-head-actions > .freestyle-sample {flex:1 1 60%}

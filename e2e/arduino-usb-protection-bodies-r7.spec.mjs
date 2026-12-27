@@ -26,7 +26,7 @@ for(const width of [375,1440])for(const board of boards){
    await expectReferenceProjection(top,ref)
    await expect(top.locator('[data-reference-body-info="component-'+ref+'"]')).toContainText('CG0603MLC-05E')
    await expect(top.locator('.top-board-inspector')).toContainText(ref)
-   await expect(top.locator('.top-board-inspector')).toContainText(/tham chiếu|danh định/i)
+   await expect(top.locator('.top-board-inspector')).toContainText('bảo vệ ESD')
    await expect(top.locator('.top-board-inspector')).toContainText(/1[,.]6|0[,.]51|Bourns/)
   }
   await page.evaluate(async()=>{const {BoardScene}=await import('/src/components/board/BoardScene.ts'),create=BoardScene.create;BoardScene.create=function(...args){const scene=create.apply(this,args);window.__r7CatalogScene=scene;return scene}})
@@ -54,7 +54,7 @@ for(const width of [375,1440])for(const board of boards){
     if(!hit)await page.getByRole('button',{name:'Xoay phải 90 độ',exact:true}).click()
    }
    expect(hit,'real nominalbody ray '+board+':'+ref).toBeTruthy();await page.mouse.move(hit.x,hit.y);await page.mouse.click(hit.x,hit.y)
-   await expect(page.locator('.board-cad-details')).toContainText('Bourns');await expect(page.locator('.board-cad-details')).toContainText('danh định');await expect(page.locator('.board-cad-details')).toContainText('Chưa kiểm chứng board thật')
+   await expect(page.locator('.board-cad-details')).toContainText('Bourns');await expect(page.locator('.board-cad-details')).toContainText('CG0603MLC-05E')
    await expect(choices.locator('[aria-pressed="true"]')).toHaveCount(1);await page.getByRole('button',{name:'Đặt lại góc nhìn',exact:true}).click()
   }
   await expect(page.locator('.board-viewer-error')).toHaveCount(0);await page.screenshot({path:info.outputPath('r7-catalog-'+board+'-'+width+'.png'),fullPage:true})
@@ -75,7 +75,7 @@ for(const width of [375,1440])for(const board of boards){
   const scene=page.getByRole('region',{name:'Lắp mạch 3D'}),canvas=scene.locator('canvas');await expect(canvas).toBeVisible({timeout:20000});await expect(scene.locator('.freestyle-assembly-meta')).not.toContainText('Đang tải model',{timeout:30000})
   await scene.locator('.freestyle-feature-list summary').click();const selector=scene.getByRole('combobox',{name:'Chọn linh kiện hoặc nhóm CAD3D',exact:true})
   for(const ref of ['Z1','Z2']){
-   await selector.selectOption('component-'+ref);await expect(scene.locator('[data-board-feature-3d="component-'+ref+'"]')).toContainText('danh định')
+   await selector.selectOption('component-'+ref);await expect(scene.locator('[data-board-feature-3d="component-'+ref+'"]')).toContainText('CG0603MLC-05E')
    await selector.selectOption('');await scene.getByRole('button',{name:'Nhìn từ trên',exact:true}).click();await canvas.scrollIntoViewIfNeeded()
    const canvasBounds=await canvas.boundingBox()
    expect(canvasBounds.x,'3D canvas must remain inside the viewport').toBeGreaterThanOrEqual(0)
@@ -101,7 +101,7 @@ for(const width of [375,1440])for(const board of boards){
    },hit)
    await info.attach('pointer-'+ref,{body:JSON.stringify(pointerEvidence,null,2),contentType:'application/json'})
    await expect(scene.locator('[data-board-feature-3d]')).toHaveAttribute('data-board-feature-3d','component-'+ref)
-   await page.mouse.click(hit.x,hit.y);await expect(selector).toHaveValue('component-'+ref);await expect(scene.locator('[data-board-feature-3d]')).toContainText('Chưa kiểm chứng board thật')
+   await page.mouse.click(hit.x,hit.y);await expect(selector).toHaveValue('component-'+ref);await expect(scene.locator('[data-board-feature-3d]')).toContainText('Bảo vệ ESD USB')
   }
   const savedBoard=JSON.parse(before).boardId
   expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(before);await page.goto('/build/freestyle?resume=1');await expect(page.locator('[data-board-art]')).toHaveAttribute('data-board-art',savedBoard)

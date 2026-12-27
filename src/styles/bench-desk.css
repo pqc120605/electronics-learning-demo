@@ -76,6 +76,9 @@
   .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage :is(.breadboard-editor,.breadboard-diagram,.breadboard-workspace) {padding:0;margin:0;border:0;background:none}
   .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-diagram-scroll {block-size:max(180px,calc(100cqb - 64px))}
   .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-board-notes:not([open]) {display:none}
+  /* The circuit view stays clear; the board pocket still leads to the contact notes and their review actions. */
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-mobile=shelf] .bench-board-notes {display:block}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-mobile=shelf] .bench-board-notes > summary {min-block-size:44px;align-content:center}
 }
 
 @media (max-width:900px) {

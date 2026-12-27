@@ -36,6 +36,8 @@ async function observeWorkers(page){
  })
 }
 async function solve(page,netlist){
+ const netlistTab=page.getByRole('button',{name:'Netlist & bài đo',exact:true})
+ if(await netlistTab.isVisible())await netlistTab.click()
  await page.getByRole('textbox',{name:'Netlist SPICE',exact:true}).fill(netlist)
  const count=await page.evaluate(()=>window.__spiceObserved.length)
  await page.getByRole('button',{name:'Chạy SPICE',exact:true}).click()
@@ -62,7 +64,9 @@ for (const width of [375, 1440]) test('transient current observation preserves t
   const names = result.series.map(series => series.name)
   expect(new Set(names).size).toBe(names.length)
   expect(names.some(name => /@|vmmp_|__mmp_/.test(name))).toBe(false)
+  if (width === 375) await page.getByRole('button', { name: 'Netlist & bài đo', exact: true }).click()
   await expect(page.getByRole('textbox', { name: 'Netlist SPICE', exact: true })).toHaveValue(transientAmplifier)
+  if (width === 375) await page.getByRole('button', { name: 'Kết quả & con trỏ đo', exact: true }).click()
   const downloadPromise = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Tải CSV', exact: true }).click()
   const csv = fs.readFileSync(await (await downloadPromise).path(), 'utf8')
@@ -82,7 +86,8 @@ for(const width of [375,1440])test(`new LED DC reference uses actual worker and 
  await expect(select).toHaveValue('rc')
  await select.selectOption('red-led-dc-r1')
  await expect(editor).toHaveValue(proposal.newExample.netlistLines.join('\n'))
- await expect(page.locator('.spice-example-description').first()).toContainText('không phải model hãng')
+ await page.getByText('Nguồn tham chiếu LED đỏ',{exact:true}).click()
+ await expect(page.getByText(/không phải model hãng/).first()).toBeVisible()
  await expect(page.getByRole('link',{name:'Datasheet WP7113ID · Kingbright V.14A, trang 2'})).toHaveAttribute('href',proposal.sourceEvidence[0].url)
  const netlist=await editor.inputValue()
  const observations=[]
@@ -105,6 +110,8 @@ for(const width of [375,1440])test(`new LED DC reference uses actual worker and 
  expect(value(old,'v(anode)')).toBeGreaterThan(1.3)
  expect(value(old,'v(anode)')).toBeLessThan(1.6)
  const custom=legacy.replace('DC 5','DC 4.2')+'\n* user-owned text'
+ // A phone shows the results after a run; go back to the editor first.
+ if(width===375)await page.getByRole('button',{name:'Netlist & bài đo',exact:true}).click()
  await editor.fill(custom)
  await page.getByRole('combobox',{name:'Bắt đầu từ ví dụ'}).focus()
  await page.getByRole('heading',{name:'Thiết lập mạch',exact:true}).click()

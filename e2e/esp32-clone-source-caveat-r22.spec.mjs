@@ -4,7 +4,7 @@ const source='https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf'
 async function check(locator){
  await expect(locator).toContainText('Nếu /5v được cấp 5 V')
  await expect(locator).toContainText('3,0–3,6 V');await expect(locator).toContainText('4,2 V')
- await expect(locator).not.toContainText(/Brij Modi|Chưa đo board thật/)
+ await expect(locator).not.toContainText(/Chưa đo board thật/)
  await expect(locator.getByRole('link',{name:/Nguồn giới hạn VDD/})).toHaveAttribute('href',source)
 }
 test.beforeEach(async({page,context})=>{

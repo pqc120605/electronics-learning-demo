@@ -11,9 +11,9 @@ async function open(page,path='/learn/esp32-led'){
  return page.getByLabel('BOARD ĐANG KHÁM PHÁ',{exact:true})
 }
 async function expectedPins(page,id){return page.evaluate(async id=>{
- const {loadBoardCatalogModel}=await import('/src/lib/boardCatalogModels.ts'),{getAnchoredAuxPins}=await import('/src/lib/boardAuxConnectors.ts')
+ const {loadBoardCatalogModel}=await import('/src/lib/boardCatalogModels.ts'),{getAnchoredAuxPins}=await import('/src/lib/boardAuxConnectors.ts'),{boardFeatureUsefulText}=await import('/src/lib/boardInspectionPresentation.ts')
  const key=id==='esp32-devkit-v1-30pin'?'esp32-devkit':id,m=await loadBoardCatalogModel(key)
- return [...m.pins,...getAnchoredAuxPins(key,m.audit?.revision??'')].map(p=>({id:p.id,label:p.label,technicalRole:p.technicalRole,inspectionOnly:p.inspectionOnly,status:p.catalog?.status}))
+ return [...m.pins,...getAnchoredAuxPins(key,m.audit?.revision??'')].map(p=>({id:p.id,label:p.label,technicalRole:boardFeatureUsefulText(p.technicalRole),inspectionOnly:p.inspectionOnly,status:p.catalog?.status}))
 },id)}
 async function exactList(page,pins){
  const list=panel(page).locator('[data-board-pin-id]')
@@ -51,7 +51,7 @@ for(const width of [375,1440])test('lesson selected pin permits feature preview 
  const pin=pins.find(p=>p.label==='D23');expect(pin).toBeTruthy()
  await panel(page).locator('[data-board-pin-id="'+pin.id+'"]').click()
  await expect(panel(page).locator('.component-details h3')).toHaveText(pin.label)
- const feature=panel(page).getByRole('button',{name:/^Giao tiếp USB–UART /})
+ const feature=panel(page).getByRole('button',{name:/^Giao tiếp USB–UART/})
  await feature.focus();await expect(panel(page).locator('.component-details h3')).toHaveText('Giao tiếp USB–UART')
  await expect(panel(page).locator('.component-details')).toContainText('Nếu /5v được cấp 5 V')
  await expect(panel(page).locator('[data-source-caveat-r22="usb-uart"] a')).toHaveAttribute('href','https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf')

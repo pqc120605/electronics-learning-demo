@@ -13,7 +13,7 @@ const guided = '/app/lab?lesson=blink&guided=1&board=esp32-devkit'
 test('Quick finder is keyboard accessible, distinguishes workspaces and searches Vietnamese without accents', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await open(page, '/app')
-  const trigger = page.getByRole('button', { name: 'Tìm bài và công cụ' })
+  const trigger = page.getByRole('button', { name: 'Tìm nhanh bài và công cụ' })
   await trigger.click()
   const finder = page.getByRole('dialog', { name: 'Tìm bài và công cụ' })
   const input = finder.getByRole('searchbox')
@@ -78,12 +78,12 @@ test('Mobile: unobscured guided controls, project library, comparison and teache
     ['/app/classroom-kits','Thiết lập','classroom-kit-setup-title'],
     ['/app/boards','Xem bảng so sánh','lab-compare'],
     ['/app/tools/calculators', 'Hằng số RC', 'calc-rc-title'],
-    ['/app/tools/sketch','Serial','lab-serial'],
+    ['/app/tools/sketch','Serial, chân & dạng sóng','lab-serial'],
   ]) {
     await open(page, route)
     // The comparison opens only once the learner picks boards.
     if (route === '/app/boards') for (const i of [0, 1]) await page.locator('.board-list .compare-checkbox input').nth(i).check()
-    await page.getByRole('link',{name:label,exact:true}).click()
+    await page.getByRole('link',{name:label,exact:true}).or(page.getByRole('button',{name:label,exact:true})).click()
     await expect(page.locator('#'+id)).toBeInViewport()
     await noOverflow(page)
   }

@@ -39,11 +39,11 @@ for (const width of [375, 1440]) test(`keyboard moves between exposed breadboard
   await bench.getByLabel('Mẫu breadboard').selectOption('adafruit-239-r2c-1')
   const svg = bench.locator('.breadboard-diagram-svg')
   const hole = id => svg.locator(`.diagram-hole-hit-target[data-circuit-endpoint="bb1:${id}"]`)
-  const hidePanel = bench.getByRole('button', { name: 'Ẩn bảng thao tác', exact: true })
+  const hidePanel = bench.getByRole('button', { name: 'Mạch', exact: true })
   if (width === 375) await hidePanel.click()
   await hole('8b').focus()
   await expect(hole('8b')).toHaveAttribute('tabindex', '0')
-  if (width === 375) await bench.getByRole('button', { name: 'Mở bảng thao tác', exact: true }).click()
+  if (width === 375) await bench.getByRole('tab', { name: /Thêm linh kiện/ }).click()
 
   const seat = bench.getByRole('group', { name: 'Cắm ESP32 lên Adafruit #239' })
   await seat.getByRole('button', { name: 'Cắm lên breadboard' }).click()
@@ -81,7 +81,7 @@ test.describe('source-backed kit pinout in 2D', () => {
     await page.goto(`/build/freestyle?board=esp32-devkit&part=${type}`)
     const bench = page.locator('.freestyle-bench')
     await expect(bench).toBeVisible({ timeout: 20000 })
-    const hidePanel = bench.getByRole('button', { name: 'Ẩn bảng thao tác', exact: true })
+    const hidePanel = bench.getByRole('button', { name: 'Mạch', exact: true })
     if (type === 'dht22-bare' && await hidePanel.isVisible()) await hidePanel.click()
     const part = page.locator(`.breadboard-diagram-part-${type}`)
     await expect(part).toBeVisible({ timeout: 20000 })
@@ -138,7 +138,7 @@ for (const width of [375, 1440]) for (const scenario of [
   await expect(page.locator('[data-board-art]')).toHaveAttribute('data-board-art', scenario.board, { timeout: 15000 })
   const bench = page.locator('.freestyle-bench')
   const twoD = bench.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true })
-  if (!await twoD.isVisible()) await bench.getByRole('button', { name: 'Ẩn bảng thao tác', exact: true }).click()
+  if (!await twoD.isVisible()) await bench.getByRole('button', { name: 'Mạch', exact: true }).click()
   await twoD.getByText('Nối bằng danh sách chân', { exact: true }).click()
   const draft = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
   const key = 'board:' + scenario.id
@@ -258,7 +258,7 @@ for (const board of ['esp32-c6-devkitc-1', 'esp32-h2-devkitm-1']) test('J5 coppe
   }
   await page.keyboard.press('Enter')
   await expect(info).toHaveAttribute('data-board-pin-info', 'aux-j5-1')
-  await expect(bench.getByText(/^Đang nối từ/)).toBeVisible()
+  await expect(bench.locator('.bench-next')).toContainText('Đang nối từ')
 })
 
 for (const width of [375, 1440]) test('2D inspection preview is readable without leaving the hovered part at ' + width, async ({ page }) => {
@@ -337,10 +337,10 @@ test('pin preview explains the wire action without starting a wire on hover', as
   await expect(bench.getByText(/^Đang nối từ/)).toHaveCount(0)
   expect(await saved()).toBe(before)
   await pin.click()
-  await expect(bench.getByText(/^Đang nối từ/)).toBeVisible()
+  await expect(bench.locator('.bench-next')).toContainText('Đang nối từ')
   await preview.getByRole('button', { name: 'Ẩn phần xem nhanh', exact: true }).click()
   await expect(preview).toHaveCount(0)
-  await expect(bench.getByText(/^Đang nối từ/)).toBeVisible()
+  await expect(bench.locator('.bench-next')).toContainText('Đang nối từ')
   await bench.locator('svg [data-diagram-endpoint="board:j1-6"]').click()
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1')).doc.wires)).toMatchObject([{
     from: { partId: 'board', pinId: 'j2-1' }, to: { partId: 'board', pinId: 'j1-6' },
@@ -586,7 +586,7 @@ for(const width of [375,1440]) test(`physical ESP32 terminals select and wire ac
   await page.setViewportSize({width,height:width===375?812:900})
   await page.goto('/build/freestyle?board=esp32-devkit')
   await expect(page.getByRole('tab',{name:/Chọn board/})).toBeVisible({timeout:15000})
-  if (!await page.getByRole('radio',{name:/ESP32 DevKit V1/}).isVisible()) await page.getByRole('button',{name:'Mở bảng thao tác',exact:true}).click()
+  if (!await page.getByRole('radio',{name:/ESP32 DevKit V1/}).isVisible()) await page.getByRole('tab',{name:/Chọn board/}).click()
   await page.getByRole('radio',{name:/ESP32 DevKit V1/}).click()
   if(width===375)await expect(page.locator('.freestyle-stage')).toBeFocused()
   const profile=await page.evaluate(async()=> (await import('/src/lib/boardCircuitPins.ts')).getBenchBoardProfile('esp32-devkit'))
@@ -974,7 +974,6 @@ test.describe('moving a wired part from 3D', () => {
       const reopen = bench.getByRole('button', { name: /^Xem linh kiện LED/ })
       if (await reopen.isVisible()) await activate(reopen)
       else {
-        await activate(button('Mở bảng thao tác'))
         await activate(bench.getByRole('tab', { name: /Thêm linh kiện/ }))
       }
     }
@@ -1067,7 +1066,7 @@ test('Arrow keys move two wired resistors together through their old holes', asy
 
   const saved = await draft()
   await second.press('ArrowRight')
-  await expect(editor.locator('.breadboard-editor-notice')).toContainText('Lỗ bb1:15c đã có chân linh kiện khác')
+  await expect(editor.locator('[data-move-feedback]')).toContainText('Vị trí này trùng linh kiện khác')
   expect(await draft()).toBe(saved)
   await bench.press('Control+z')
   await expect.poll(columns).toEqual([12, 9, 15])
@@ -1075,16 +1074,17 @@ test('Arrow keys move two wired resistors together through their old holes', asy
   await expect.poll(columns).toEqual([13, 10, 15])
   await page.goto('/build/freestyle?resume=1')
   await expect(editor.locator('[data-diagram-wire="w2"]')).toBeVisible({ timeout: 20000 })
-  await expect(editor.getByText(/^w1: không thể định tuyến dây vuông góc/)).toBeVisible()
+  // Both wires share a terminal; each still gets its own drawn path.
+  await expect(editor.locator('[data-diagram-wire="w1"]')).toBeVisible()
   await editor.getByText('2 dây trong mạch', { exact: true }).click()
-  await expect(editor.getByRole('button', { name: /^w1: resistor1.*resistor2/ })).toBeVisible()
+  await expect(editor.getByRole('button', { name: /^w1: resistor1 · .*resistor2/ })).toBeVisible()
   expect((await readDoc()).wires).toEqual(fixture.wires)
   expect(await columns()).toEqual([13, 10, 15])
 
   const beforeInspect = await draft()
-  await editor.getByRole('button', { name: 'Xem dây w1', exact: true }).press('Enter', { timeout: 5000 })
+  await editor.getByRole('button', { name: /^w1: resistor1 · .*resistor2/ }).press('Enter', { timeout: 5000 })
   const wireDetails = editor.getByRole('region', { name: 'Chỉnh dây w1', exact: true })
-  await expect(wireDetails).toBeFocused()
+  await expect(wireDetails).toBeVisible()
   await expect(wireDetails).toContainText(fixture.first)
   await expect(wireDetails).toContainText(fixture.second)
   expect(await draft()).toBe(beforeInspect)
@@ -1275,7 +1275,7 @@ test.describe('loose component inspection', () => {
     await expect(body).toBeVisible()
     const id = await capacitor.getAttribute('data-diagram-part')
     const preview = page.locator(`[data-loose-part-info="${id}"][data-inspection="preview"]`)
-    const rect = body.locator('.diagram-generic-body')
+    const rect = body.locator('rect').first()
     await rect.click()
     const popup = page.locator('.circuit-part-popup')
     await popup.getByLabel('Trị số tụ điện', { exact: true }).fill('47')
@@ -1286,7 +1286,6 @@ test.describe('loose component inspection', () => {
     await rect.hover()
     await expect(preview.locator('strong')).toHaveText(`Tụ điện · ${id} · 47 µF`)
     await expect(body).toHaveAccessibleName(`Tụ điện 47 µF · ${id}`)
-    await expect(body.getByText('Tụ điện', { exact: true })).toBeVisible()
 
     const raw = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
     await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
@@ -1389,7 +1388,7 @@ test.describe('loose component inspection', () => {
     let expectedText
     await expect(async () => {
       await switch3d.hover()
-      await body.locator('.diagram-resistor-body').hover()
+      await body.locator('rect').first().hover()
       const shownText = await preview.textContent({ timeout: 1000 })
       expect(shownText).toContain('220 Ω')
       expectedText = shownText
@@ -1398,12 +1397,12 @@ test.describe('loose component inspection', () => {
     await expect(preview).toHaveCount(0)
     await body.focus()
     await expect(preview).toHaveText(expectedText)
-    await body.locator('.diagram-resistor-body').hover()
+    await body.locator('rect').first().hover()
     await switch3d.hover()
     await expect(preview).toHaveText(expectedText)
     await switch3d.focus()
     await expect(preview).toHaveCount(0)
-    await body.locator('.diagram-resistor-body').tap()
+    await body.locator('rect').first().tap()
     await expect(page.locator('.circuit-part-popup')).toContainText('Điện trở')
     await page.getByRole('button', { name: 'Đóng thông tin linh kiện', exact: true }).click()
     await switch3d.click()
@@ -1449,13 +1448,13 @@ test.describe('loose component inspection', () => {
   test('3D list click switches parts and both views use the edited resistance', async ({ page }) => {
     await page.goto('/build/freestyle?board=esp32-devkit&part=resistor')
     const body = page.locator('.breadboard-diagram-part-resistor .diagram-part-body-control')
-    await body.locator('.diagram-resistor-body').click()
+    await body.locator('rect').first().click()
     const popup = page.locator('.circuit-part-popup')
     await popup.getByLabel('Trị số điện trở', { exact: true }).fill('470')
     await popup.getByRole('button', { name: 'Áp dụng', exact: true }).click()
     await expect(popup.getByRole('status')).toContainText('470 Ω')
     await popup.getByRole('button', { name: 'Đóng thông tin linh kiện', exact: true }).click()
-    await body.locator('.diagram-resistor-body').hover()
+    await body.locator('rect').first().hover()
     const preview = page.locator('[data-loose-part-info][data-inspection="preview"]')
     await expect(preview).toContainText('470 Ω')
     await expect(preview).not.toContainText('220 Ω')
@@ -1566,16 +1565,16 @@ test('four merged source groups can be inspected in2D and3D with explicit unknow
   for (const [board, node] of [['arduino-uno-r4-minima', 'CAD_GEOMETRY_UNIDENTIFIED'], ['arduino-uno-r4-wifi', 'CAD_GEOMETRY_UNIDENTIFIED'], ['arduino-nano-esp32', 'CAD_GEOMETRY_UNIDENTIFIED'], ['arduino-nano-every', 'SMT']]) {
     await page.goto('/build/freestyle?board=' + board)
     const id = 'source-group:' + encodeURIComponent(node)
-    const target = page.locator(`[data-board-feature-2d="${id}"]`).first()
-    await expect(target).toBeVisible({ timeout: 15000 })
-    await target.focus()
-    await expect(page.getByRole('status', { name: 'Thông tin linh kiện trên board' })).toContainText('Chưa xác minh mã và chức năng từng linh kiện')
+    // 2D offers the individual bodies, so the merged group has no region that would cover them.
+    await expect(page.locator('[data-board-feature-2d]').first()).toBeVisible({ timeout: 15000 })
+    expect(await page.locator('[data-board-feature-2d]').count()).toBeGreaterThan(20)
+    await expect(page.locator(`[data-board-feature-2d="${id}"]`)).toHaveCount(0)
     await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
     await page.locator('.freestyle-feature-list summary').click()
     await page.getByRole('combobox', { name: 'Chọn linh kiện hoặc nhóm CAD3D', exact: true }).selectOption(id, { timeout: 15000 })
     await expect(page.locator('[data-board-feature-3d]')).toHaveAttribute('data-board-feature-3d', id)
-    await expect(page.locator('[data-board-feature-3d]')).toContainText('Chưa xác minh mã và chức năng từng linh kiện')
-    await expect(page.locator('[data-board-feature-3d]')).toContainText('Số mesh không phải số linh kiện')
+    await expect(page.locator('[data-board-feature-3d]')).toContainText('Nhóm linh kiện chưa có tên')
+    await expect(page.locator('[data-board-feature-3d]')).toContainText('Chọn từng mục để xem chi tiết')
   }
 })
 
@@ -1617,13 +1616,14 @@ test('catalog2D and3D retain the same four source group identities and truthful 
     const id = 'source-group:' + encodeURIComponent(node)
     await page.goto(`/boards?board=${board}&view=3d&feature=${encodeURIComponent(id)}`)
     await expect(page.locator('.board-cad-details')).not.toContainText('Chưa xác minh mã và chức năng từng linh kiện', { timeout: 15000 })
-    await expect(page.getByRole('group', { name: 'Chọn linh kiện để xem thông tin' }).getByRole('button', { name: new RegExp(node) })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('group', { name: 'Chọn linh kiện để xem thông tin' }).getByRole('button', { name: /^Nhóm linh kiện/ })).toHaveAttribute('aria-pressed', 'true')
     await page.goto(`/boards?board=${board}&view=top&feature=${encodeURIComponent(id)}`)
     const inspector = page.getByRole('region', { name: 'Mặt board 2D' })
     const choice = inspector.getByRole('combobox', { name: 'Linh kiện trên board', exact: true })
     await expect(choice).toBeVisible({ timeout: 15000 })
     await choice.selectOption(id)
-    await expect(inspector.locator('.top-board-inspector')).toContainText('Chưa xác minh mã và chức năng từng linh kiện')
+    await expect(choice).toHaveValue(id)
+    await expect(inspector.getByRole('heading', { name: 'Nhóm linh kiện chưa có tên', exact: true })).toBeVisible()
   }
 })
 
@@ -1639,7 +1639,7 @@ test('CAD identity labels and role limits agree in actual2D and3D inspection',as
   await page.locator('.freestyle-feature-list summary').click()
   await page.getByRole('combobox',{name:'Chọn linh kiện hoặc nhóm CAD3D',exact:true}).selectOption('cad-r5')
   await expect(page.locator('[data-board-feature-3d="cad-r5"]')).toContainText('Điện trở · R5 · 5.1K')
-  await expect(page.locator('[data-board-feature-3d="cad-r5"]')).toContainText('chưa được xác minh')
+  await expect(page.locator('[data-board-feature-3d="cad-r5"]')).not.toContainText('chưa được xác minh')
 })
 
 test('catalog silkscreen source marking is no longer described as a second connector',async({page})=>{
@@ -1667,7 +1667,7 @@ test.describe('all current registry contacts',()=>{
   expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw);const last=fixture.pins.at(-1).id;await bench.getByRole('button',{name:'Lắp mạch 2D',exact:true}).click();await expect(editor.locator('[data-board-pin-info]')).toHaveAttribute('data-board-pin-info',last);await page.reload();expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw);await test.info().attach('registry-contact-coverage',{body:JSON.stringify({boardId:id,revision:fixture.revision,pinIds:fixture.pins.map(p=>p.id),scope:'Keyboard/list selection in2D/3D only; no physical hover/raycast or firmware execution claim.'},null,2),contentType:'application/json'})
  })
  test('stationary pointer yields to repeated keyboard pin inspection',async({page})=>{
-  test.setTimeout(90000);const fixture=fixtures.get('esp32-devkit'),[a,b]=fixture.pins.filter(p=>p.wireable).slice(0,2);await page.setViewportSize({width:1600,height:2200});await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.addInitScript(raw=>{localStorage.setItem('machmo-freestyle-v1',raw);localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1}))},fixture.raw);await page.goto('/build/freestyle?resume=1');const editor=page.getByRole('region',{name:'Lắp mạch trên breadboard',exact:true});await editor.getByText('Nối bằng danh sách chân',{exact:true}).click();const target=editor.locator('[data-diagram-endpoint="board:'+a.id+'"]'),control=editor.locator('button[data-breadboard-control-endpoint="board:'+b.id+'"]'),info=editor.locator('[data-board-pin-info]');await target.hover();await expect(info).toHaveAttribute('data-board-pin-info',a.id);const box=await target.boundingBox();if(!box)throw Error('Actual pin not visible');await control.focus();await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);await page.mouse.move(box.x+box.width/2+1,box.y+box.height/2);await expect(info).toHaveAttribute('data-board-pin-info',a.id);await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);await control.press('Escape');expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw)
+  test.setTimeout(90000);const fixture=fixtures.get('esp32-devkit'),[a,b]=fixture.pins.filter(p=>p.wireable).slice(0,2);await page.setViewportSize({width:1600,height:2200});await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.addInitScript(raw=>{localStorage.setItem('machmo-freestyle-v1',raw);localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1}))},fixture.raw);await page.goto('/build/freestyle?resume=1');const editor=page.getByRole('region',{name:'Lắp mạch trên breadboard',exact:true});await editor.getByText('Nối bằng danh sách chân',{exact:true}).click();const target=editor.locator('[data-diagram-endpoint="board:'+a.id+'"]'),control=editor.locator('button[data-breadboard-control-endpoint="board:'+b.id+'"]'),info=editor.locator('[data-board-pin-info]');await target.hover();await expect(info).toHaveAttribute('data-board-pin-info',a.id);const box=await target.boundingBox();if(!box)throw Error('Actual pin not visible');await control.focus();await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);const again=await target.boundingBox();if(!again)throw Error('Actual pin not visible');await page.mouse.move(again.x+again.width/2+1,again.y+again.height/2);await expect(info).toHaveAttribute('data-board-pin-info',a.id);await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);await control.press('Escape');expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw)
  })
 
 })

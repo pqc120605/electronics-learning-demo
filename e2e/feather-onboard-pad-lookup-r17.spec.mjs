@@ -21,7 +21,7 @@ for(const width of [375,1440])for(const model of data.models)test(`R17 catalog2D
  const top=page.getByRole('region',{name:'Mặt board 2D'}),parts=top.getByRole('combobox',{name:'Linh kiện trên board',exact:true}),part=model.records.find(r=>r.reference==='CONN1')
  await expect(parts).toBeVisible({timeout:25000});await parts.selectOption(part.featureId);await checkTable(top,part)
  const next=model.records.find(r=>r.pads.some(p=>p.net===null));await parts.selectOption(next.featureId);await checkTable(top,next)
- const graphic=model.records.find(r=>!r.pads.length);await parts.selectOption(graphic.featureId);const d=await checkTable(top,graphic);await expect(d).toContainText('Dấu in CAD không có pad')
+ const graphic=model.records.find(r=>!r.pads.length);await parts.selectOption(graphic.featureId);const d=await checkTable(top,graphic);await expect(d).toContainText('Không có pad điện')
  // TFT CONN1's rectangular envelope is occluded by Q3; test a real exposed
  // Q3 hit instead of forcing a pointer through that other component.
  const hoverPart=model.records.find(r=>r.reference===(model.boardId.includes('tft')?'Q3':'CONN1'))
@@ -54,7 +54,7 @@ for(const width of [375,1440])for(const model of data.models)test(`R17 bench2D3D
  await expect(page.locator('[data-board-art]')).toHaveAttribute('data-board-art',model.boardId,{timeout:25000});const before=await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))
  const part=model.records.find(r=>r.reference==='CONN1'),next=model.records.find(r=>r.reference==='C6'),target=page.locator(`[data-board-feature-2d="${part.featureId}"]`).first()
  const backConnector=model.boardId==='adafruit-feather-esp32-s3-tft-5483'
- const lowerFace=page.getByRole('button',{name:'Mặt dưới board',exact:true})
+ const lowerFace=page.getByRole('button',{name:/^Mặt dưới (board|pad)/})
  if(backConnector) await lowerFace.click()
  await expect(target).toBeVisible({timeout:25000})
  await target.focus();const panel=page.locator('[data-board-feature-info]');await checkTable(panel,part)

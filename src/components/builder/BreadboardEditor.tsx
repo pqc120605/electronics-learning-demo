@@ -11,7 +11,7 @@ import { boardC49SeatOf } from '../../lib/c49BoardMount'
 import { occupancy } from '../../lib/mountResolve'
 import { createNetIndexV2, type CircuitNetIndexV2 } from '../../lib/circuitNetsV2'
 import { circuitEndpointId as endpointId, type CircuitDocV2, type CircuitEndpointV2 } from '../../lib/circuitDocV2'
-import { breadboardWireRoleOptions, wireEndpointLabel as endpointLabel } from '../../lib/breadboardDiagram'
+import { breadboardWireRoleOptions, wireEndpointLabel } from '../../lib/breadboardDiagram'
 import { BreadboardDiagram, type WireSignalLabel } from './BreadboardDiagram'
 import { CircuitPartInspector, useInspectionListHover } from './CircuitPartInspector'
 import type { BoardFeatureSelection } from '../board/boardSceneTypes'
@@ -96,7 +96,7 @@ function probeReading(probe: NetProbe, index: CircuitNetIndexV2) {
   const board = doc.breadboards[0]
   const label = (point: CircuitEndpointV2) => point.kind === 'hole'
     ? point.holeId.replace(/^bb1:/, '')
-    : endpointLabel(point, doc)
+    : wireEndpointLabel(point, doc)
   if (!first) return 'Chưa xác định điểm đầu.'
   const origin = label(source)
   if (!other) return origin + ' · ' + first.holes.size + ' lỗ, ' + first.wireIds.size + ' dây. Chọn điểm thứ hai để so sánh.'
@@ -120,6 +120,11 @@ function probeReading(probe: NetProbe, index: CircuitNetIndexV2) {
 }
 
 export function BreadboardEditor(props: Props) {
+  const pinLabels = props.presentation?.pinLabels
+  // A lesson board without its own pin map wires supply to the pin the drawing shows (5V on an Uno), not the registry's 3V3.
+  const endpointLabel = (point: CircuitEndpointV2, source: CircuitDocV2) => point.kind === 'pin' && point.pinId === 'vcc' && pinLabels?.vcc
+    && source.parts.some(part => part.id === point.partId && part.type === 'board' && !part.boardProfile)
+    ? `${point.partId} · ${pinLabels.vcc}` : wireEndpointLabel(point, source)
   const { doc, selectedWireId, selectedPartId = null, traceLevel = null, litPartIds = new Set<string>(), wireSignals, selectedEndpointKey = null, highlightedNetKey = null, pendingEndpoint, onSelectEndpoint, onSelectPart, onSelectWire, onCommitWire, onEditWireEndpoint, onSetWireRole, onRemoveWire, notice, lessonWiring, activeWireIds = new Set<string>(), readOnly = false } = props
   const spec = doc.breadboards[0]?.spec
   const r2c = getR2cBreadboard(spec)
@@ -443,7 +448,6 @@ export function BreadboardEditor(props: Props) {
   }
 
   const breadboardSpec = doc.breadboards[0]?.spec
-  const pinLabels = props.presentation?.pinLabels
   const pinButtons = useMemo(() => doc.parts
     .filter(part => part.boardProfile || !boardC49SeatOf(part, breadboardSpec))
     .flatMap(part => boardPartPins(part)

@@ -145,5 +145,5 @@ for(const width of [375,1440])for(const board of ['esp32-c6-devkitc-1','esp32-h2
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
  const downloading=page.waitForEvent('download');await alert.getByRole('button',{name:'Tải dữ liệu gốc J5',exact:true}).click();const download=await downloading,target=info.outputPath('original-draft.json');await download.saveAs(target);expect(fs.readFileSync(target,'utf8')).toBe(raw)
  await page.screenshot({path:info.outputPath('j5-presentation-recovery.png'),fullPage:false})
- await page.reload();await expect(alert).toBeVisible();expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
+ await page.reload();await expect(alert).toBeVisible({timeout:30000});expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
 })

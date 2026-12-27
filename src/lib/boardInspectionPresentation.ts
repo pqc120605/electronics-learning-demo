@@ -29,6 +29,7 @@ export function boardFeatureInspectionFace(feature?: BoardFeature): 'top' | 'bot
 
 const sourceNote = /CAD|mesh|\bBOM\b|STEP|GLB|KiCad|netlist|schematic|sơ đồ nguyên lý|footprint|package|viewer|model|mô hình|mô phỏng|tham chiếu|đối chiếu|xác minh|kiểm chứng|xác nhận|suy (?:ra|đoán)|không suy|revision|clone|designator|danh định|tái dựng|hình học|marker|DNP|populated|nhà sản xuất|giá trị BOM|nguyên trạng|nguyên văn|hồ sơ|danh sách|thân 3D|phân loại nguồn|mục nguồn|bản vẽ|\bR\d+\.\d+\b|firmware|power-path|D\/G\/S|giữ nguyên ID|tọa độ|quy ước|chưa (?:được )?đo|lần đo|PCB v\d|đầu tiếp xúc cáp|\bnet\b|courtyard|Eagle/i
 const voltageAdvice = /(?:mức|logic|chịu|không đưa|không cấp).*\d\s?V(?![\p{L}\d])/iu
+const wiringAdvice = /không phải (?:GPIO|đầu)|không nối dây/iu
 const hardSourceNote = /CAD|mesh|viewer|GLB|KiCad|STEP|BOM|SKU/i
 
 /** Source and modelling remarks stay in the data; people wiring a circuit see only what helps them. */
@@ -37,14 +38,15 @@ export function boardFeatureUsefulText(text?: string): string {
     const sentence = raw.trim()
     if (!sentence) return []
     if (!sourceNote.test(sentence)) return [sentence.replace(/ theo (?:pinout|board design)[^.;]*/i, '')]
-    // A real voltage limit often shares a sentence with a source remark.
-    const advice = sentence.replace(/\.$/, '').split(/;\s*/).filter(clause => voltageAdvice.test(clause) && !hardSourceNote.test(clause))
-    return advice.length ? [advice.join('; ').replace(/ tham chiếu(?= \d)/, '') + '.'] : []
+    // A real voltage limit or wiring warning often shares a sentence with a source remark.
+    const advice = sentence.replace(/\.$/, '').split(/;\s*/).filter(clause => (voltageAdvice.test(clause) || wiringAdvice.test(clause)) && !hardSourceNote.test(clause))
+    const kept = advice.join('; ').replace(/ tham chiếu(?= \d)/, '')
+    return kept ? [kept[0].toUpperCase() + kept.slice(1) + '.'] : []
   }).join(' ')
 }
 
 export function boardFeatureDisplayName(feature: Pick<BoardFeature, 'name'>): string {
-  const parts = feature.name.trim().replace(/^Hình học CAD chưa định danh/, 'Linh kiện chưa có tên').replace(/^(Linh kiện|Nhóm linh kiện) CAD\b/, '$1').split(' · ')
+  const parts = feature.name.trim().replace(/\(DNP\)/i, '(không lắp)').replace(/^Hình học CAD chưa định danh/, 'Linh kiện chưa có tên').replace(/^Nhóm linh kiện CAD nguồn/, 'Nhóm linh kiện chưa có tên').replace(/^(Linh kiện|Nhóm linh kiện) CAD\b/, '$1').split(' · ')
   return parts.filter((part, index) => index === 0 || !/tham chiếu|danh định|footprint|^mesh\b|package|chưa định danh|\bCAD\b|\bR\d+\.\d+\b/i.test(part)).join(' · ')
 }
 

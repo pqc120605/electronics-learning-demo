@@ -39,7 +39,7 @@ for(const width of [375,1440])test(`R18 all46source records in catalog2D at${wid
   expect(rows).toEqual(record.pads.map(p=>[p.number,p.padKind,p.net??'Không có net trong hai nguồn',p.schematicPins.length?p.schematicPins.map(s=>`${s.gate}.${s.pin}`).join(', '):'Không có pin schematic được gán']));total+=rows.length
   if(!record.existingFeature)await expect(host.locator(`[data-board-feature-id="${record.featureId}"]`)).toHaveCount(0)
  }
- expect(total).toBe(164);await picker.selectOption('cad-u-12');await expect(host).toContainText('mặt dưới');await expect(host).toContainText('MR0')
+ expect(total).toBe(164);await picker.selectOption('cad-u-12');await expect(host).toContainText(/Mặt\s*Dưới/);await expect(host).toContainText('U$12')
  await host.locator('[data-cad-pad-lookup-r18] summary').click();const d=host.locator('[data-cad-pad-lookup-r18]'),b=await d.boundingBox();expect(b.x+b.width).toBeLessThanOrEqual(width+1)
  expect(await page.locator('body').evaluate(b=>b.scrollWidth>innerWidth+1)).toBe(false);await d.screenshot({path:info.outputPath('r18-source.png')})
 })
@@ -48,6 +48,6 @@ for(const width of [375,1440])test(`R18 bench2D3D source and list-only selection
  const target=page.locator('[data-board-feature-2d="cad-c8"]').first();await expect(target).toBeAttached({timeout:25000});const before=await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'));await target.focus()
  const d=page.locator('[data-board-feature-info] [data-cad-pad-lookup-r18]');await expect(d).toHaveAttribute('data-reference','C8');await d.locator('summary').click();await expect(d.locator('tbody tr')).toHaveCount(2)
  await page.getByRole('button',{name:'Lắp mạch 3D',exact:true}).click();const host=page.getByRole('region',{name:'Lắp mạch 3D'});await expect(host.locator('canvas')).toBeVisible();await expect(host.locator('.freestyle-assembly-meta')).not.toContainText('Đang tải model',{timeout:30000});await host.locator('.freestyle-feature-list summary').click()
- const picker=host.getByRole('combobox',{name:'Chọn linh kiện hoặc nhóm CAD3D',exact:true});await picker.selectOption('cad-u-3');const lookup=host.locator('[data-cad-pad-lookup-r18]');await expect(lookup).toHaveAttribute('data-reference','U$3');await lookup.locator('summary').click();await expect(lookup).toContainText('lớp 200');await expect(lookup.locator('tbody tr')).toHaveCount(0)
+ const picker=host.getByRole('combobox',{name:'Chọn linh kiện hoặc nhóm CAD3D',exact:true});await picker.selectOption('cad-u-3');const lookup=host.locator('[data-cad-pad-lookup-r18]');await expect(lookup).toHaveAttribute('data-reference','U$3');await lookup.locator('summary').click();await expect(lookup).toContainText('Không có pad điện');await expect(lookup.locator('tbody tr')).toHaveCount(0)
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(before)
 })

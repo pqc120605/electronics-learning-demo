@@ -38,6 +38,8 @@ test('lesson panel tabs show one section at a time and keep the circuit stage vi
   await expect(page.getByRole('tabpanel', { name: /Chuẩn bị/ })).toBeHidden()
   await expect(stage).toBeVisible()
   await tabs.getByRole('tab', { name: /Code/ }).press('ArrowRight')
+  await expect(tabs.getByRole('tab', { name: /Đo xung/ })).toHaveAttribute('aria-selected', 'true')
+  await tabs.getByRole('tab', { name: /Đo xung/ }).press('ArrowRight')
   await expect(tabs.getByRole('tab', { name: /Kiểm tra/ })).toHaveAttribute('aria-selected', 'true')
 })
 
@@ -46,6 +48,7 @@ test('lesson wires show the trace level only while a HIGH/LOW action is selected
   await page.goto('/app/learn/esp32-led?board=esp32-devkit')
   const stage = page.getByRole('region', { name: 'Mạch bài học dùng CircuitDocV2' })
   await expect(stage.locator('.diagram-level-pill')).toHaveCount(0)
+  await page.getByText('Xem luồng lệnh từng bước', { exact: true }).click()
   await page.getByRole('button', { name: /Đưa GPIO 23 về mức HIGH/ }).click()
   await expect(stage.locator('.diagram-level-pill.is-high').first()).toBeAttached()
   await expect(stage.locator('.breadboard-diagram-part-led.is-lit')).toHaveCount(1)

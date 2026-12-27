@@ -6,7 +6,9 @@ async function dismissInvitation(page) {
 }
 async function blink(page) {
   await page.goto('/build/freestyle')
-  await page.getByRole('radio', { name: /^ESP32 DevKit V1/ }).check()
+  // On a phone the board pocket closes as soon as a board is picked.
+  await page.getByRole('radio', { name: /^ESP32 DevKit V1/ }).click()
+  await expect(page.locator('[data-board-art="esp32-devkit"]').first()).toBeAttached()
   await dismissInvitation(page)
   await page.locator('.freestyle-sample select').selectOption('blink')
   await page.getByRole('button', { name: 'Dựng mạch mẫu', exact: true }).click()
@@ -60,10 +62,12 @@ test('invalid kit station count stays visible with an error and does not overwri
 test('mobile working zoom keeps endpoints usable inside a pannable canvas without page overflow', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await blink(page)
-  const hidePanel = page.getByRole('button', { name: 'Ẩn bảng thao tác', exact: true })
-  if (await hidePanel.isVisible()) await hidePanel.click()
-  await expect(page.getByRole('button', { name: 'Mở bảng thao tác', exact: true })).toBeVisible()
+  const circuit = page.locator('.freestyle-bench').getByRole('button', { name: 'Mạch', exact: true })
+  await circuit.click()
+  await expect(circuit).toHaveAttribute('aria-pressed', 'true')
   const svg = page.locator('.breadboard-diagram-svg')
+  // The whole circuit is shown first; one zoom step gives a finger-sized working view.
+  await page.getByRole('button', { name: 'Phóng to mạch 2D', exact: true }).click()
   const hole = page.locator('[data-circuit-endpoint="bb1:3a"]')
   await hole.scrollIntoViewIfNeeded()
   expect((await hole.boundingBox()).width).toBeGreaterThanOrEqual(24)

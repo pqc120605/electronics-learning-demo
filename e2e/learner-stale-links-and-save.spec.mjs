@@ -81,34 +81,48 @@ test('guided project updates the open item only, while saving a copy preserves i
   expect((await saved()).find(item => item.id === cloned.id).name).toBe('Dự án giả B')
 })
 
-const unoModelModule = url => /\/arduinoBoardModels(?:-[\w-]+\.js|\.ts)$/.test(url.pathname)
+test.use({ serviceWorkers: 'block' })
+// The ESP32 inspection data is still a request of its own in the production bundle. The
+// module that loads it shares its name there, and the page cannot start without that one.
+const boardDataModule = url => /\/esp32IndividualInspectionR19(?:-[\w-]+\.js|\.json)$/.test(url.pathname)
+const isLoaderModule = async route => {
+  if (new URL(route.request().url()).pathname.endsWith('.json')) return false
+  return /import\(/.test(await (await route.fetch()).text())
+}
 
 test('do not mark a valid board link invalid while its model is still loading', async ({page}) => {
   let started = false
   let release
   const hold = new Promise(resolve => { release = resolve })
-  await page.route(unoModelModule, async route => {
+  await page.route(boardDataModule, async route => {
+    if (await isLoaderModule(route)) return route.continue()
     started = true
     await hold
     await route.continue()
   })
   try {
-    await page.goto('/boards?board=arduino-uno-r3&view=pins&pin=pin-1', {waitUntil:'domcontentloaded'})
+    await page.goto('/boards?board=esp32-devkit&view=pins&pin=right-1', {waitUntil:'domcontentloaded'})
     await expect.poll(() => started).toBe(true)
     await expect(page.getByRole('status').filter({hasText:/Đang tải dữ liệu board/})).toBeVisible()
     await expect(page.getByText('Không tìm thấy chân trong liên kết này.')).toHaveCount(0)
     await expect(page.getByRole('button', {name:'Bỏ chân khỏi liên kết'})).toHaveCount(0)
   } finally { release() }
-  await expect(page.locator('.board-selected-pin-details')).toContainText('Net / tên pad trong CAD')
+  await expect(page.locator('.board-selected-pin-details')).toContainText('3V3')
   await expect(page.getByText('Không tìm thấy chân trong liên kết này.')).toHaveCount(0)
-  await expect(page).toHaveURL(/pin=pin-1$/)
+  await expect(page).toHaveURL(/pin=right-1$/)
 })
 
-test('board model failure is distinct from a missing link and keeps its query', async ({page}) => {
-  await page.route(unoModelModule, route => route.abort('failed'))
-  await page.goto('/boards?board=arduino-uno-r3&view=pins&pin=pin-1')
-  await expect(page.getByRole('status').filter({hasText:'Không tải được dữ liệu board.'})).toBeVisible()
+test('failed board inspection data keeps the linked pin and its query', async ({page}) => {
+  let failed = false
+  await page.route(boardDataModule, async route => {
+    if (await isLoaderModule(route)) return route.continue()
+    failed = true
+    await route.abort('failed')
+  })
+  await page.goto('/boards?board=esp32-devkit&view=pins&pin=right-1')
+  await expect.poll(() => failed).toBe(true)
+  await expect(page.locator('.board-selected-pin-details')).toContainText('3V3')
   await expect(page.getByText('Không tìm thấy chân trong liên kết này.')).toHaveCount(0)
   await expect(page.getByRole('button', {name:'Bỏ chân khỏi liên kết'})).toHaveCount(0)
-  await expect(page).toHaveURL(/pin=pin-1$/)
+  await expect(page).toHaveURL(/pin=right-1$/)
 })

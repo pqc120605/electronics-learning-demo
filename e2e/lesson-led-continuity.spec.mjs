@@ -83,7 +83,7 @@ test('E2 broken handoff does not substitute the sample or mutate the existing bu
   await expect(page.getByRole('link',{name:/Mở phòng theo bài, không dùng bản chuyển/})).toBeVisible()
 })
 test('UX3 accentless search opens canonical model and catalog entries', async ({page}) => {
-  const trigger=page.getByRole('button',{name:'Tìm bài và công cụ'})
+  const trigger=page.getByRole('button',{name:'Tìm nhanh bài và công cụ'})
   for(const [query,title,id] of [
     ['banh rang',/Cặp bánh răng ngoài/,'gear'], ['PWM',/Biến trở → ADC → PWM/,'pot-dimmer'],
     ['encoder',/Encoder vuông pha/,'encoder'], ['hc sr04',/HC-SR04 →/,'ultrasonic'], ['nut nhan',/Nút nhấn kéo lên/,'button-led'],

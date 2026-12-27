@@ -14,7 +14,7 @@ test.beforeEach(async ({ page, context }) => {
 
 async function confirmR20(region) {
   const table = region.locator('[data-cad-pad-lookup-additional="R20"]')
-  await expect(region).toContainText('không lắp')
+  await expect(region).toContainText('(không lắp)')
   if (await table.getAttribute('open') === null) await table.locator('summary').click()
   await expect(table.locator('tbody tr')).toHaveCount(2)
   await expect(table.getByRole('cell', { name: 'TX_UPDI', exact: true })).toBeVisible()
@@ -120,7 +120,7 @@ test('shows R32 artwork and source lookup in both catalog views', async ({ page 
     await expect(page.locator('[data-cad-pad-lookup-additional="' + part.reference + '"]')).toBeVisible()
   }
   await page.getByRole('button', { name: /Hiện thêm \d+ footprint không có mesh/ }).click()
-  await list.getByRole('button', { name: /R20.+DNP/ }).click()
+  await list.getByRole('button', { name: /R20.+(?:DNP|không lắp)/ }).click()
   await confirmR20(page.locator('[data-cad-pad-lookup-additional="R20"]').locator('..'))
 })
 

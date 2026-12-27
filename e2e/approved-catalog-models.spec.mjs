@@ -44,7 +44,7 @@ for (const [id, pin, label, count] of [
     await page.goto('/boards?board=' + id + '&view=top')
     const top = page.getByRole('region', { name: 'Mặt board 2D' })
     await expect(top.locator('image')).toHaveAttribute('href', '/board-reference/topview/' + id + '.png')
-    await expect(top.locator('[data-board-pad]')).toHaveCount(count)
+    await expect(top.locator('[data-board-pad]:not([data-board-pad^="aux-"])')).toHaveCount(count)
     const drop = top.getByLabel('Chân header')
     await drop.selectOption(pin)
     await expect(top.getByRole('heading', { name: label, exact: true })).toBeVisible()

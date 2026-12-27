@@ -27,7 +27,7 @@ for (const width of [1440, 375]) for (const profile of workingProfiles) {
     const choice = page.locator(`input[name="freestyle-board"][value="${profile.workspaceBoardId}"]`)
     await choice.press('Space', { timeout: 25_000 })
     await expect(choice).toBeChecked()
-    await page.getByRole('button', { name: 'Tiếp theo: Thêm linh kiện' }).click()
+    await page.getByRole('tab', { name: /Thêm linh kiện/ }).click()
     await page.getByLabel('Mẫu breadboard').selectOption(config.breadboard.spec)
 
     const seat = page.locator('[aria-label^="Cắm "][aria-label$=" lên Adafruit #239"]')
@@ -51,9 +51,11 @@ for (const width of [1440, 375]) for (const profile of workingProfiles) {
     await expect(board).toHaveAttribute('data-board-seated', 'true')
     await expect(svg.locator('[data-seated-hole]')).toHaveCount(profile.contacts.length)
     await expect(endpoint('board:' + c.outputPinId)).toHaveAttribute('data-exposed-hole', c.defaultOutputHole)
-    const art = board.locator('image')
+    const art = board.locator('image').first()
     await expect(art).toBeVisible()
-    await expect(art).toHaveAttribute('href', profile.model.topImagePath.slice('public'.length))
+    // The Pico workspace art is the approved higher-contrast copy of its reference image.
+    await expect(art).toHaveAttribute('href', profile.workspaceBoardId === 'raspberry-pi-pico'
+      ? '/board-reference/workspace/pico-r3-contrast.png' : profile.model.topImagePath.slice('public'.length))
     // Rotation is inherited from the board-art group, not duplicated on the image.
     const basis = await art.evaluate(image => { const m=image.getCTM(); if(!m)throw Error('Image transform unavailable');const x=Math.hypot(m.a,m.b),y=Math.hypot(m.c,m.d);return [m.a/x,m.b/x,m.c/y,m.d/y] })
     const radians = ((360-p.rotationDeg)%360)*Math.PI/180
@@ -113,7 +115,7 @@ for (const width of [1440, 375]) for (const profile of workingProfiles) {
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D' })
     await expect(scene.locator('canvas')).toBeVisible({ timeout: 15_000 })
     await expect(scene.locator('[data-board-seat-3d]')).toHaveAttribute('data-board-seat-3d', String(p.defaultColumn))
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 15_000 })
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 15_000 })
     await expect(scene.getByText('Nguồn hình học và 0 dây chưa có tọa độ')).toBeVisible()
     await scene.getByRole('button', { name: 'Nhìn từ trên' }).click({ timeout: 5000 })
     await scene.getByRole('button', { name: 'Phóng to 3D' }).click({ timeout: 5000 })
@@ -124,6 +126,7 @@ for (const width of [1440, 375]) for (const profile of workingProfiles) {
     await page.getByLabel('Mã nguồn Arduino C++').fill(
       `void setup() { pinMode(${sketch}, OUTPUT); }\nvoid loop() { digitalWrite(${sketch}, HIGH); delay(950); digitalWrite(${sketch}, LOW); delay(950); }`,
     )
+    if (width === 375) await page.locator('.freestyle-bench').getByRole('button', { name: 'Mạch', exact: true }).click()
     await view2d.click()
     const actions = page.locator('.freestyle-work-actions')
     const run = () => actions.getByRole('button', { name: '▶ Chạy' }).click()

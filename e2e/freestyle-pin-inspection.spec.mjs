@@ -59,7 +59,7 @@ for (const width of [375, 1440]) {
     await expect(page.locator('[data-pin-key="board:ledOut"]')).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     // The example's installed jumper can occlude the marker on the canvas.
     // The wire action still names the selected endpoint regardless of angle.
     await expect(scene.getByRole('button', { name: 'Nối dây tại D13', exact: true })).toBeEnabled()

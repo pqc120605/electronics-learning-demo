@@ -572,7 +572,7 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
   .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform {display:flex;flex-direction:column;gap:4px;padding:5px;margin:0}
   .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > header {order:-5;margin:0}
   .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > p {order:-4;margin:0;font-size:11px;line-height:1.25}
-  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-axis {order:-3;margin:0}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-axis {order:-3;margin:0 0 0 84px}
   .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-channel {order:-2;margin:0}
   .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-channel svg {min-block-size:42px}
 }
@@ -766,4 +766,15 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
   }
   .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-code-step > :not(.freestyle-code-toolbar,.freestyle-editor) {order:2}
   .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-editor textarea {min-block-size:0;block-size:100%;overflow:auto}
+}
+@media(max-width:600px) {
+  .lab-desk .site-scroll:has(> main > .lesson-page.tw-lesson) > main > .mm-tour-invite {display:none}
+}
+
+/* The graph comes before its controls, so opening the waveform shows the signal. */
+@media(max-width:900px) {
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform {display:flex;flex-direction:column}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > header {order:-4}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-axis {order:-3}
+  .lab-desk .tw-freestyle .tw-free-trace .freestyle-waveform > .freestyle-wave-channel {order:-2}
 }

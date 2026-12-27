@@ -140,7 +140,6 @@ test('catalog filter, part scope, conceptual link and original catalog back stat
   await page.getByRole('link',{name:/Quay lại kho linh kiện/}).click()
   await expect(page.locator('.parts-card')).toHaveCount(12)
   await page.locator('.parts-card[href*="component=servo"]').click()
-  await expect(evidence).toContainText('3/3')
-  await expect(evidence).toContainText('Ký hiệu chung')
+  await expect(evidence).toContainText('Hình và chân để lắp')
   await expect(evidence).toContainText('Chỉ xét hành vi trong bài')
 })

@@ -10,11 +10,19 @@ async function start(page,width=1440){
  await page.reload()
 }
 async function sample(page){await page.getByRole('radio',{name:/Arduino Uno R3/}).click();await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()}
+// Phones replace the sample menu with the sample explorer once a circuit is on the bench.
+async function replaceSample(page,value){
+ const title=await page.locator(`.freestyle-sample option[value="${value}"]`).evaluate(option=>option.textContent.trim())
+ await page.getByText('Mạch & tệp',{exact:true}).click()
+ await page.getByRole('button',{name:'Khám phá mạch mẫu'}).click()
+ await page.getByRole('button',{name:`Chọn mẫu ${title}`}).click()
+ await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
+}
 test('fresh home and room have no implicit board, circuit, code, or saved replacement',async({page})=>{
  await start(page)
  for(const url of ['/','/build/freestyle']){
   await page.goto(url)
-  if(url==='/')await page.locator('.hero-actions').getByRole('link',{name:'Mở bàn lắp mạch'}).click()
+  if(url==='/')await page.locator('.hero-actions').getByRole('link',{name:'Lắp tự do'}).click()
   await expect(bench(page).getByRole('radio',{checked:true})).toHaveCount(0)
   await expect(page.locator('[data-diagram-part],[data-board-art]')).toHaveCount(0)
   await expect(page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'})).toBeDisabled()
@@ -48,7 +56,7 @@ test('board selection changes 2D art, accessible pins, schematic and correct 3D 
  await expect(page.locator('.freestyle-assembly-meta')).not.toContainText('Đang tải model')
  await page.locator('.freestyle-assembly canvas').screenshot({path:`${root}/uno-3d.png`})
  await page.getByRole('button',{name:'Nhìn từ trên',exact:true}).click()
- await page.getByRole('button',{name:'Mở bảng thao tác',exact:true}).click()
+ await page.getByRole('tab',{name:/Chọn board/}).click()
  await page.locator('input[name="freestyle-board"][value="raspberry-pi-pico"]').check()
  await expect.poll(()=>loaded.some(url=>url.includes('raspberry-pi-pico.glb'))).toBe(true)
  await expect(page.locator('.freestyle-assembly-meta')).toContainText('Raspberry Pi Pico')
@@ -65,7 +73,7 @@ test('draft is opt-in and byte-preserved until resumed or safely backed up',asyn
  await expect(page.locator('[data-board-art]')).toHaveCount(0)
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
  await page.goto('/')
- await page.locator('.hero-actions').getByRole('link',{name:'Mở bàn lắp mạch'}).click()
+ await page.locator('.hero-actions').getByRole('link',{name:'Lắp tự do'}).click()
  await expect(page).toHaveURL(/\/#ban-lap-mach$/)
  await expect(page.locator('[data-board-art]')).toHaveCount(0)
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
@@ -136,7 +144,7 @@ test('switching board during a pending compile rejects the stale completion and 
  finish()
  await expect(page.locator('[data-board-art="esp32-s3-devkitc-1"]')).toBeVisible()
  await page.getByRole('tab',{name:/Quan sát/}).click()
- await expect(page.locator('.freestyle-engine strong')).toHaveText('Trình thông dịch rút gọn')
+ await expect(page.locator('.freestyle-engine strong')).toHaveText('C++ rút gọn')
  await expect(page.locator('#freestyle-error')).toHaveCount(0)
  await expect(page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'})).toBeVisible()
 })
@@ -167,7 +175,7 @@ test('stopping after the first runtime frame flushes Serial and waveform before 
  await page.getByRole('tab',{name:/Viết code & Chạy/}).click()
  await page.getByLabel('Mã nguồn Arduino C++').fill('void setup(){Serial.begin(9600);pinMode(13,OUTPUT);digitalWrite(13,HIGH);Serial.println("TAIL");}\nvoid loop(){delay(1000);}')
  await page.getByRole('tab',{name:/Quan sát/}).click()
- await expect(page.locator('.freestyle-engine strong')).toHaveText('Trình thông dịch rút gọn')
+ await expect(page.locator('.freestyle-engine strong')).toHaveText('C++ rút gọn')
  await page.evaluate(()=>new Promise(resolve=>{document.querySelector('.freestyle-work-actions .freestyle-run-button').click();requestAnimationFrame(()=>{document.querySelector('.freestyle-work-actions .freestyle-run-button').click();resolve()})}))
  await expect(page.getByLabel('Đầu ra Serial')).toContainText('TAIL')
  await page.getByRole('button',{name:'Dạng sóng',exact:true}).click()
@@ -177,12 +185,18 @@ for(const width of [375,1440])test(`workspace stays legible, keyboard reachable 
  await start(page,width);await sample(page)
  await page.getByRole('button',{name:'Lắp mạch 2D',exact:true}).click()
  const stage=await page.locator('.freestyle-stage').boundingBox()
- expect(stage.width).toBeGreaterThan(width===375?300:1000)
+ // The parts shelf and the side panel share the row with the drawing on a desktop.
+ expect(stage.width).toBeGreaterThan(width===375?300:800)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.screenshot({path:`${root}/bench-${width}.png`})
- await page.getByRole('button',{name:'Mở rộng bàn',exact:true}).click()
- await expect(page.getByRole('button',{name:'Thu gọn bàn',exact:true})).toBeVisible()
- await page.getByRole('button',{name:'Thu gọn bàn',exact:true}).click()
+ if(width!==375){
+  await page.getByRole('button',{name:'Mở rộng bàn',exact:true}).click()
+  await expect(page.getByRole('button',{name:'Thu gọn bàn',exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'Thu gọn bàn',exact:true}).click()
+ }else{
+  // A phone already gives the whole width to the bench, so there is nothing to expand.
+  await expect(page.getByRole('button',{name:'Mở rộng bàn',exact:true})).toBeHidden()
+ }
  await page.getByRole('tab',{name:/Chọn board/}).click()
  await page.getByRole('radio',{name:/Arduino Uno R3/}).focus()
  await page.keyboard.press('ArrowDown')
@@ -191,8 +205,7 @@ for(const width of [375,1440])test(`workspace stays legible, keyboard reachable 
 test('mobile virtual controls stay with the visible circuit and release on blur or pointer cancel',async({page})=>{
  await page.route('**/api/local-tools/**',r=>r.fulfill({status:404,body:'not available'}))
  await start(page,375);await sample(page)
- await page.getByLabel('Mạch mẫu').selectOption('button-led')
- await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
+ await replaceSample(page,'button-led')
  await page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'}).click()
  await page.getByRole('button',{name:'Lắp mạch 2D',exact:true}).click()
  const press=page.locator('.freestyle-input-dock').getByRole('button',{name:/Giữ nút nhấn/})
@@ -215,7 +228,7 @@ test('mobile virtual controls stay with the visible circuit and release on blur 
 test('mobile knob changes are usable beside the waveform without restarting the runtime',async({page})=>{
  await page.route('**/api/local-tools/**',r=>r.fulfill({status:404,body:'not available'}))
  await start(page,375);await sample(page)
- await page.getByLabel('Mạch mẫu').selectOption('pot-dimmer');await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
+ await replaceSample(page,'pot-dimmer')
  await page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'}).click()
  await page.getByRole('button',{name:'Dạng sóng',exact:true}).click()
  const slider=page.locator('.freestyle-input-dock').getByRole('slider')
@@ -229,8 +242,10 @@ test('short landscape keeps controls reachable without horizontal page overflow'
  await start(page);await page.setViewportSize({width:812,height:375});await sample(page)
  await page.getByRole('button',{name:'Lắp mạch 2D',exact:true}).click()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
- await page.getByRole('button',{name:'Mở rộng bàn',exact:true}).click()
- await expect(page.getByRole('button',{name:'Thu gọn bàn',exact:true})).toBeVisible()
- await page.keyboard.press('Escape')
- await expect(page.getByRole('button',{name:'Mở rộng bàn',exact:true})).toBeFocused()
+ await expect(page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'})).toBeInViewport({ratio:1})
+ await expect(page.locator('.freestyle-stage')).toBeInViewport()
+ for(const name of ['Sơ đồ (Schematic)','Lắp mạch 2D']){
+  const view=page.getByRole('button',{name,exact:true})
+  await expect(view).toBeInViewport({ratio:1});await view.click();await expect(view).toHaveAttribute('aria-pressed','true')
+ }
 })

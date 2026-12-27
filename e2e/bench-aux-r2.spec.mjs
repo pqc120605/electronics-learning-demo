@@ -183,8 +183,8 @@ for (const width of [375,1440]) test(`${revision} ${boardId} debug identities, s
     await expect(info).toContainText(signal)
     await expect(info).toContainText(pad)
     await expect(info).not.toContainText('Giữ nguyên ID')
-    await expect(info).toContainText('không phải GPIO')
-    if(revision==='R4')await expect(info).toContainText('pad hàn')
+    // The only mention allowed is the warning that this pad is not a GPIO.
+    await expect(info).not.toContainText(/(?<!không phải )GPIO/)
   }
   await page.getByRole('button',{name:'Lắp mạch 3D',exact:true}).click()
   await page.locator('.freestyle-pin-list summary').click()

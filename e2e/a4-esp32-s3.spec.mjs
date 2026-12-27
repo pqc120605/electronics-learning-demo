@@ -136,6 +136,7 @@ test('A4 switches C3 and flash profiles and keeps the original local draft', asy
   }, { key, previous })
   await page.goto('/boards?board=esp32-c3-devkitm-1')
   await page.getByRole('link', { name: /Mở mạch nút nhấn và LED A2/ }).click()
+  await page.getByText('Chạy firmware mẫu A2', { exact: true }).click()
   const c3 = page.getByRole('region', { name: /^Firmware và mạch .* A2$/ })
   await c3.getByRole('button', { name: /^Chạy firmware / }).click()
   await expect(c3.getByLabel(/^Mức chân /)).toContainText('GPIO4 HIGH')
