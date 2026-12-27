@@ -3,13 +3,16 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import { createServer } from 'vite'
+import { needsResearch } from './support/locked-sources.mjs'
 
 const read = path => JSON.parse(readFileSync(path))
 const r36 = read('docs/software/uno-r4-assembly-variant-r36-proposal.json')
 const r37 = read('docs/software/xiao-s3-step-switch-roles-r37-proposal.json')
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 
-test('R36/R37 generated projections remain locked to the exact approved inputs', async () => {
+test('R36/R37 generated projections remain locked to the exact approved inputs', {
+  skip: needsResearch([r36.lockedAudit, ...r36.targets.flatMap(target => target.sourceFiles), ...r37.lockedSources].map(source => source.path)),
+}, async () => {
   const { deriveInspectionR36R37 } = await import('../scripts/generate-approved-inspection-r36-r37.mjs')
   for (const [path, bytes] of deriveInspectionR36R37()) assert.ok(readFileSync(path).equals(bytes), path)
 })

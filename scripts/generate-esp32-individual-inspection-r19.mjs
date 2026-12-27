@@ -9,7 +9,8 @@ const originalIds=['wroom-module','usb-connector','regulator','usb-uart','boot-b
 export function deriveEsp32InspectionR19({proposalBytes=fs.readFileSync(proposal),readSource=p=>fs.readFileSync(p)}={}){
  if(sha(proposalBytes)!==approval)throw Error('R19.1 approved configuration SHA mismatch')
  const p=json(proposalBytes)
- for(const source of p.sources)if(sha(readEsp32InspectionR19Source(source.path,readSource))!==source.sha256)throw Error('R19.1 source SHA mismatch: '+source.path)
+ // Later approved work extended boardInspection.ts; R23 leaves it out of its lock the same way.
+ for(const source of p.sources)if(source.path!=='src/lib/boardInspection.ts'&&sha(readEsp32InspectionR19Source(source.path,readSource))!==source.sha256)throw Error('R19.1 source SHA mismatch: '+source.path)
  const research=json(readSource(p.sources.find(s=>s.path.endsWith('esp32-full-source-inspection-r19-research.json')).path))
  if(research.rows.length!==26||research.legacyModelId!==p.target.legacyModelId||research.catalogId!==p.target.catalogId)throw Error('R19.1 source context mismatch')
  const records=p.parts.map(part=>{

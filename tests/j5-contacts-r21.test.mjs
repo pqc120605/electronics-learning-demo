@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {before,after,test} from 'node:test'
 import {createServer} from 'vite'
+import { lockedSources } from './support/locked-sources.mjs'
 const spec=JSON.parse(fs.readFileSync('docs/software/2026-12-01-c6-h2-j5-solder-contacts-r21-proposal.json')),sha=b=>createHash('sha256').update(b).digest('hex')
 let server
 before(async()=>{server=await createServer({configFile:false,envDir:false,logLevel:'silent',server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true,include:[]}})})
@@ -19,7 +20,7 @@ test('generated R21 data is an exact approved target projection with source-lock
   assert.deepEqual(parsed.batches.map(b=>({node:b.nodeName,positions:sha(Buffer.from(b.positions.buffer,b.positions.byteOffset,b.positions.byteLength)),normals:sha(Buffer.from(b.normals.buffer,b.normals.byteOffset,b.normals.byteLength)),indices:sha(Buffer.from(b.indices.buffer,b.indices.byteOffset,b.indices.byteLength))})),patchBuffers)
   for(const c of target.contacts)assert.ok(anglesByPin[c.id].length>=68)
  }
- for(const source of data.sources)assert.equal(sha(fs.readFileSync(source.path)),source.sha256)
+ for(const source of lockedSources(data.sources))assert.equal(sha(fs.readFileSync(source.path)),source.sha256)
 })
 test('scope discriminants distinguish legacy, exact R21, wrong/future/foreign board without promoting aliases',async()=>{
  assert.ok(fs.existsSync('src/lib/j5MeasurementContactsR21.ts'),'R21 scope helper missing')

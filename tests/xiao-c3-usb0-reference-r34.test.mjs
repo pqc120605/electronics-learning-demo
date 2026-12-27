@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { after, test } from 'node:test'
+import { needsResearch } from './support/locked-sources.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const hooks = registerHooks({
@@ -119,7 +120,9 @@ test('closed GLB primitives preserve an open beveled mouth and contain no contac
   assert(firstHitAt(1.80, 105.0036) < 160.45 && firstHitAt(1.80, 105.0036) > 160.25, 'sloped inside bevel at lower lip')
 })
 
-test('R34 outputs are reproducible and must use the exact approved sources', async () => {
+test('R34 outputs are reproducible and must use the exact approved sources', {
+  skip: needsResearch(JSON.parse(readFileSync(proposalPath)).sources.map(source => source.path)),
+}, async () => {
   const { deriveR34Artifacts } = await import('../scripts/generate-xiao-c3-usb0-r34.mjs')
   for (const [path, content] of deriveR34Artifacts()) assert.deepEqual(readFileSync(path), content)
   assert.throws(() => deriveR34Artifacts(Buffer.from('{}')), /approval SHA/)

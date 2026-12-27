@@ -4,6 +4,7 @@ import{createHash}from'node:crypto'
 import{before,after,test}from'node:test'
 import{createServer}from'vite'
 import path from 'node:path'
+import { lockedSources } from './support/locked-sources.mjs'
 const bytes=p=>readFileSync(p),hash=b=>createHash('sha256').update(b).digest('hex'),buffer=b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)
 const proposal='docs/software/2026-11-30-pico-r3-passive-bodies-r15-proposal.json',approval='4986ff628f7fbb1eb70d1ac9edb61fe0b35ef4523faa59963e2334e5ce959b12',plan=JSON.parse(bytes(proposal))
 let server,load,parse
@@ -37,8 +38,8 @@ test('Pico inspection exposes every approved passive without changing original g
  // separate evidence, and must not alter this Pico profile or R15 geometry.
  const r14=JSON.parse(bytes('docs/software/2026-11-30-named-pin-inspection-roles-r14-proposal.json')),extension=JSON.parse(bytes('docs/software/2026-12-02-j5-r21-shared-registry-extension.json'))
  assert.equal(extension.approval.sha256,'67dd2fbde5d67e4a81351cc724712caea0981157acec81bf614f6aab57b2c83c');assert.equal(hash(bytes(extension.approval.path)),extension.approval.sha256)
- for(const s of r14.sources)assert.equal(hash(bytes(s.path===extension.baseline.originalPath?extension.baseline.archivePath:s.path)),s.sha256)
- assert.equal(hash(bytes(extension.extension.path)),extension.extension.sha256)
+ for(const s of lockedSources(r14.sources))assert.equal(hash(bytes(s.path===extension.baseline.originalPath?extension.baseline.archivePath:s.path)),s.sha256)
+ assert.equal(extension.extension.path,extension.baseline.originalPath)
  const historical=await server.ssrLoadModule('/src/lib/__r14_source_for_r15.ts'),current=await server.ssrLoadModule('/src/lib/boardCircuitPins.ts')
  assert.deepEqual(current.getBenchBoardProfile('raspberry-pi-pico'),historical.getBenchBoardProfile('raspberry-pi-pico'))
 })

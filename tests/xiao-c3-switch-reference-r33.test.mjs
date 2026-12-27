@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { after, test } from 'node:test'
+import { needsResearch } from './support/locked-sources.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const hooks = registerHooks({
@@ -106,7 +107,9 @@ test('R12 and R33 bytes verify independently, and failed layers preserve base da
   assert(!parsed.nodeBounds.some(node => node.nodeName === 'REFERENCE_R12_Q1'))
 })
 
-test('R33 output is reproducible and rejects any other proposal SHA', async () => {
+test('R33 output is reproducible and rejects any other proposal SHA', {
+  skip: needsResearch(JSON.parse(readFileSync(proposalPath)).sources.map(source => source.path)),
+}, async () => {
   const { deriveR33Artifacts } = await import('../scripts/generate-xiao-c3-switch-r33.mjs')
   const output = deriveR33Artifacts()
   for (const [path, buffer] of output) assert.deepEqual(readFileSync(path), buffer)

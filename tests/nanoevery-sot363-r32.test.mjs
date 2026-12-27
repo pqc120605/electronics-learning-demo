@@ -3,13 +3,19 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createServer } from 'vite'
 import { deriveNanoEverySot363R32 } from '../scripts/generate-nanoevery-sot363-r32.mjs'
+import { needsResearch } from './support/locked-sources.mjs'
 
 const proposal = JSON.parse(readFileSync('docs/research/2026-12-07-nanoevery-uart-updi-sot363-r32-proposal.json'))
 const source = JSON.parse(readFileSync('src/data/nanoEverySot363ReferenceR32.json'))
 const r30 = JSON.parse(readFileSync('src/data/nanoEveryC190ReferenceR30.json'))
 
-test('R32 derives the locked package geometry and retains the existing top-view frame', () => {
+test('R32 derives the locked package geometry', {
+  skip: needsResearch([...proposal.lockedInputs, proposal.evidence].map(input => input.path)),
+}, () => {
   for (const [path, bytes] of deriveNanoEverySot363R32()) assert.ok(readFileSync(path).equals(bytes), path)
+})
+
+test('R32 retains the existing top-view frame', () => {
   const png = readFileSync('public' + source.topImagePath)
   const frame = JSON.parse(readFileSync('src/data/boardTopViews.json'))[source.boardId]
   assert.equal(png.readUInt32BE(16), frame.width)

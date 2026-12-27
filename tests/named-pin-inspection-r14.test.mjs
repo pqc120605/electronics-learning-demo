@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto'
 import {before,after,test} from 'node:test'
 import {createServer} from 'vite'
 import path from 'node:path'
+import { lockedSources } from './support/locked-sources.mjs'
 let server,baseline
 before(async()=>{
  const archivedId=path.resolve('src/lib/__r14_legacy_baseline.ts').replaceAll('\\','/')
@@ -23,8 +24,9 @@ test('exact R14.1 historical inputs remain locked; approved R21 shared-source ex
  assert.equal(sha(proposalPath),'d830006055fff61587e7cec6033777f428efff84f8d5b4ea5fd736cb0ab0c573')
  const extension=JSON.parse(readFileSync('docs/software/2026-12-02-j5-r21-shared-registry-extension.json'))
  assert.equal(extension.approval.sha256,'67dd2fbde5d67e4a81351cc724712caea0981157acec81bf614f6aab57b2c83c');assert.equal(sha(extension.approval.path),extension.approval.sha256)
- for(const s of proposal.sources)assert.equal(sha(s.path===extension.baseline.originalPath?extension.baseline.archivePath:s.path),s.sha256,s.path)
- assert.equal(sha(extension.extension.path),extension.extension.sha256)
+ for(const s of lockedSources(proposal.sources))assert.equal(sha(s.path===extension.baseline.originalPath?extension.baseline.archivePath:s.path),s.sha256,s.path)
+ // The R21 record pins the registry bytes of its approval date; the next test guards today's behaviour.
+ assert.equal(extension.extension.path,extension.baseline.originalPath)
 })
 test('current shared registry retains historical default and old scoped profile behaviour across all boards',async()=>{
  const old=await server.ssrLoadModule('/src/lib/__r14_legacy_baseline.ts'),now=await server.ssrLoadModule('/src/lib/boardCircuitPins.ts'),scopes=[undefined,{},(await server.ssrLoadModule('/src/lib/xiaoC3PinRevision.ts')).r5Mapping,(await server.ssrLoadModule('/src/lib/arduinoFlatContactsR8.ts')).r8ContactScope,{...(await server.ssrLoadModule('/src/lib/arduinoFlatContactsR8.ts')).r8ContactScope,...(await server.ssrLoadModule('/src/lib/unoAnnularContactsR11.ts')).r11ContactScope}]

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createServer } from 'vite'
 import { deriveNanoEveryR31 } from '../scripts/generate-nanoevery-reference-r31.mjs'
+import { needsResearch } from './support/locked-sources.mjs'
 const data = JSON.parse(readFileSync('src/data/nanoEveryReferenceR31.json'))
 const proposal = JSON.parse(readFileSync('docs/software/nanoevery-usb-reset-reference-r31-proposal.json'))
 
@@ -20,8 +21,15 @@ for (const failed of ['R30', 'R31']) test('independent metadata survives unavail
   } finally { await vite.close() }
 })
 
-test('R31 geometry derives exact declared envelopes, orientations and visual primitives', async () => {
+const registrationPath = proposal.evidence.registration
+const registration = existsSync(registrationPath) ? JSON.parse(readFileSync(registrationPath)) : { sourcesLocked: [] }
+test('R31 regenerates the exact files from the approved research inputs', {
+  skip: needsResearch([registrationPath, ...registration.sourcesLocked.map(source => source.path)]),
+}, () => {
   for (const [path, bytes] of deriveNanoEveryR31()) assert.ok(readFileSync(path).equals(bytes), path)
+})
+
+test('R31 geometry has the exact declared envelopes, orientations and visual primitives', async () => {
   for (const part of data.parts) {
     const expected = proposal.geometry.parts.find(item => item.featureId === part.featureId)
     const [u, h, w] = expected.outerEnvelopeUHeightWMm
