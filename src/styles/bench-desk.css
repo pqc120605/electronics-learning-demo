@@ -1,0 +1,113 @@
+/* Free bench: one toolbar, one line with the panel tabs and the next step, then the circuit. */
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-extra-trigger {order:2}
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-exit-action {display:none}
+.popover-panel .freestyle-import-draft {position:relative;display:flex;align-items:center;min-block-size:40px;padding:6px 12px;border:1px solid var(--mm-line);border-radius:8px;font-weight:600;cursor:pointer}
+.popover-panel .freestyle-import-draft input {position:absolute;inset:0;min-block-size:0;opacity:0;cursor:pointer}
+.popover-panel .freestyle-import-draft:focus-within {outline:2px solid var(--focus-ring);outline-offset:2px}
+
+.breadboard-diagram-scroll {border-radius:10px}
+.freestyle-engine-note > summary {cursor:pointer}
+
+@media (min-width:901px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars {flex-wrap:nowrap}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars:has(.freestyle-notice,.freestyle-save-status,.freestyle-input-dock,.freestyle-workbar > .freestyle-note) {flex-wrap:wrap}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-view-tabs {order:3;margin-inline:auto;display:flex;flex:none;gap:2px;padding:3px;border:0;border-radius:10px;background:color-mix(in srgb,var(--mm-ink) 7%,transparent)}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-view-tabs button {min-block-size:32px;padding:4px 14px;border:0;border-radius:8px;background:none;white-space:nowrap}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-view-tabs button[aria-pressed=true] {background:var(--mm-ink);color:var(--mm-surface)}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-wire-actions {order:4;margin:0;gap:4px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-wire-actions .freestyle-button {inline-size:36px;padding:0;font-size:19px;line-height:1}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-work-actions {order:5;margin:0;flex:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .tw-shelf-toggle {display:inline-flex}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-run-button {min-block-size:40px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task {display:flex;align-items:center;gap:8px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .tw-free-nav {flex:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .freestyle-steps {display:flex;gap:2px;flex:none;margin:0;padding:0;border:0;background:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .freestyle-steps button {flex:none;min-block-size:36px;padding:4px 14px;border:0;border-radius:8px;background:none;font-size:14px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .freestyle-steps button[aria-selected=true] {background:#fff1b8;box-shadow:none;color:#15283b}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task :is(.freestyle-step-index,.tw-return-circuit) {display:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .bench-next {flex:1 1 auto;min-inline-size:0;block-size:38px;border-radius:8px}
+}
+@media (max-width:900px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task {position:static}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .tw-free-nav {
+    display:flex;position:absolute;inset:auto 0 0;z-index:6;gap:2px;block-size:54px;padding:4px;
+    background:var(--mm-surface);border-block-start:1px solid var(--mm-line-strong);
+  }
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .tw-free-nav .tw-return-circuit {display:flex;align-items:center;justify-content:center;flex:0 0 20%;margin:0;padding:2px;font-size:13px;min-block-size:44px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .tw-free-nav .freestyle-steps {flex:1 1 0;min-width:0;margin:0;border:0;padding:0}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .tw-free-nav .freestyle-steps button {min-block-size:44px;padding:2px;font-size:13px;line-height:1.15}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .freestyle-step-index {display:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-mobile=circuit] .bench-task .freestyle-steps button[aria-selected=true] {background:none;box-shadow:none;border-color:transparent}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-extra-trigger {order:-1}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-extra-trigger .popover-panel {inset-inline:0 auto}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-wire-actions,
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars:not(:has(.freestyle-head-actions[data-extra-open=true])) .freestyle-wire-actions {display:flex;order:-1;flex:none;inline-size:auto;gap:4px;margin:0}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-wire-actions .freestyle-button {inline-size:40px;padding:0;font-size:19px}
+}
+
+/* The drawing takes the whole stage; reference rows sit below it and scroll into view. */
+@media (min-width:901px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage {container-type:size}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-diagram-scroll {block-size:max(150px,calc(100cqb - 60px))}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-diagram-svg:not([style*="; width:"]) {inline-size:100%;block-size:100%;max-block-size:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-layout {grid-template-columns:minmax(170px,15%) minmax(0,1fr) minmax(280px,25%)}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-shelf-collapsed] .freestyle-layout {grid-template-columns:0 minmax(0,1fr) minmax(280px,25%)}
+  /* Bench messages sit in the free space of the zoom row, so they never move or cover the drawing. */
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage {position:relative}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage [data-desk-editor] {position:static}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-editor-notice {position:absolute;z-index:3;inset-block-start:calc(100cqb - 46px);inset-inline:222px 142px;inline-size:auto;max-block-size:36px;margin:0;padding:0 10px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;border:0;border-inline-start:3px solid var(--mm-primary-strong,#006E70);border-radius:0;background:none;color:var(--mm-ink);font-size:13px;line-height:18px;pointer-events:none}
+  @container (max-width:620px) {
+    .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-editor-notice {inset-block-start:calc(100cqb - 104px);inset-inline:12px;padding:0 10px;background:var(--mm-surface);box-shadow:0 0 0 1px var(--mm-line)}
+  }
+}
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .breadboard-diagram-scroll {background:#f1f3f2}
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-observe:not([hidden]) {display:flex;flex-direction:column;gap:8px}
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-observe > * {flex:none}
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-observe > .freestyle-engine-note {order:9}
+.freestyle-board-help {display:none}
+
+
+@media (max-width:900px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars {align-items:center;gap:6px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-work-actions {order:0;flex:1 0 auto;inline-size:auto;min-inline-size:0;margin:0;justify-content:flex-end}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-extra-trigger > summary {min-block-size:44px;padding:4px 10px;font-size:13px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .mm-run-capability {max-inline-size:92px;overflow:hidden;text-overflow:ellipsis;padding-inline:8px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage {container-type:size}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage :is(.breadboard-editor,.breadboard-diagram,.breadboard-workspace) {padding:0;margin:0;border:0;background:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-diagram-scroll {block-size:max(180px,calc(100cqb - 64px))}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-board-notes:not([open]) {display:none}
+}
+
+@media (max-width:900px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-head-actions > .freestyle-sample {flex:1 1 60%;min-inline-size:0}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-head-actions > .freestyle-button {flex:0 1 auto}
+}
+
+/* The editor keeps its light palette in the dark theme, so its surface must stay light too. */
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .breadboard-editor.mm-keep-light {background:#fff;color:#20334a}
+
+/* The bar hides its full-screen link on phones, so the menu carries it there. */
+@media (min-width:901px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-extra-trigger .phone-only {display:none}
+}
+
+/* Same bar on the public route, which lacks the workspace chrome rules. */
+@media (min-width:901px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-wire-actions {flex:0 0 auto;inline-size:auto;margin-inline:0 auto}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-head-actions > .freestyle-button {flex:0 0 auto;white-space:nowrap}
+}
+.lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-steps button {text-transform:none;letter-spacing:0;font-family:inherit}
+
+/* The next-step line already says how to wire, so the idle hint must not cover the zoom row. */
+.lab-desk.lab-desk.lab-desk .tw-freestyle .tw-editor-tools:not(:has(button)):has(.tw-editor-status[data-idle-hint]) {display:none}
+
+/* Board contact notes: one line each; details open upwards so the notes frame never clips them. */
+@media (min-width:900px) {
+  .lab-desk .tw-freestyle .bench-board-notes[open]:not([data-action]) {overflow:visible;max-block-size:none}
+  .lab-desk .bench-board-notes > .freestyle-contact-summary.freestyle-mapping-review {position:relative;display:flex;align-items:center;gap:12px;padding:3px 8px}
+  .lab-desk .bench-board-notes > .freestyle-contact-summary > .freestyle-contact-state {flex:1}
+  .lab-desk .tw-freestyle .bench-board-notes:not([data-action]) .freestyle-contact-detail-body {
+    position:absolute;z-index:8;inset-inline-end:0;inset-block:auto calc(100% + 4px);inline-size:min(760px,100%);
+    max-block-size:min(46dvh,360px);overflow:auto;padding:9px 10px;background:#fff8e8;color:#302512;border:1px solid #bd7a2b;border-radius:6px;box-shadow:0 5px 15px #30251233;
+  }
+}

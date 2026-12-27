@@ -32,7 +32,7 @@ for(const width of [375,1440]){
   await top.getByRole('button',{name:'Mặt sau',exact:true}).click()
   for(const ref of refs){
    await projection(top,ref);const target=top.locator('[data-board-part-ref="'+ref+'"]');await target.locator(':scope > rect').hover()
-   await expect(top.locator('[data-reference-body-info="component-'+ref+'"]')).toContainText('STEP Vishay')
+   await expect(top.locator('[data-reference-body-info="component-'+ref+'"]')).toContainText('SS1P3L')
    await expect(top.locator('.top-board-inspector')).toContainText('SS1P3L-M3/84A')
    await target.focus();await target.press('Enter');await expect(page).toHaveURL(new RegExp('part='+ref))
   }
@@ -44,7 +44,7 @@ for(const width of [375,1440]){
    await choices.getByRole('button',{name:new RegExp('^'+ref+' · Vishay')}).click();await page.getByRole('button',{name:'Tập trung vào linh kiện đang chọn',exact:true}).click();await canvas.scrollIntoViewIfNeeded()
    let hit=null;for(let i=0;i<4&&!hit;i++){hit=await catalogHit(page,ref);if(!hit)await page.getByRole('button',{name:'Xoay phải 90 độ',exact:true}).click()}
    expect(hit,'nearest actual source-body triangle '+ref).toBeTruthy();await page.mouse.move(hit.x,hit.y);await page.mouse.click(hit.x,hit.y)
-   await expect(page.locator('.board-cad-details')).toContainText('Vishay');await expect(page.locator('.board-cad-details')).toContainText('Chưa kiểm chứng board thật')
+   await expect(page.locator('.board-cad-details')).toContainText('Vishay');await expect(page.locator('.board-cad-details')).not.toContainText(/STEP|Chưa kiểm chứng/)
    await canvas.screenshot({path:info.outputPath('r10-'+ref+'-actual-bottom-3d-'+width+'.png')})
    await page.getByRole('button',{name:'Đặt lại góc nhìn',exact:true}).click()
    expect(await catalogHit(page,ref),'hidden bottom body must not be picked through source PCB').toBeNull()
@@ -59,7 +59,7 @@ for(const width of [375,1440]){
   await page.getByRole('button',{name:'Hiện 2 tiếp điểm mặt dưới R8',exact:true}).click()
   for(const ref of refs){
    await projection(svg,ref);const target=svg.locator('[data-board-feature-2d="component-'+ref+'"]');await expect(target).toHaveCount(1);await target.hover()
-   const panel=page.getByRole('status',{name:'Thông tin linh kiện trên board'});await expect(panel).toContainText('Vishay');await target.focus();await target.press('Enter');await expect(panel).toContainText('Chưa kiểm chứng board thật');await panel.getByRole('button',{name:'Đóng thông tin trên board',exact:true}).click()
+   const panel=page.getByRole('status',{name:'Thông tin linh kiện trên board'});await expect(panel).toContainText('Vishay');await target.focus();await target.press('Enter');await expect(panel).not.toContainText(/STEP|Chưa kiểm chứng/);await panel.getByRole('button',{name:'Đóng thông tin trên board',exact:true}).click()
   }
   await page.getByRole('button',{name:'Vừa khung 2D',exact:true}).click()
   await page.screenshot({path:info.outputPath('r10-bench-2d-'+width+'.png'),fullPage:true})

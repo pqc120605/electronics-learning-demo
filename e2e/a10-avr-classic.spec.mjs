@@ -146,7 +146,7 @@ test('A10 preserves the previous draft and clears results when the circuit chang
   await start(panel).click()
   await expect(gpio(panel)).toContainText('D2 HIGH')
   await expect(await readDc(panel, 'released')).toContainText('5.0000 V')
-  await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+  await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
   const button = page.getByRole('button', { name: /^Chọn .* a10-button$/ })
   await button.press('Enter')
   await expect(button).toHaveAttribute('aria-pressed', 'true')

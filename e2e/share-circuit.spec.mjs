@@ -6,6 +6,7 @@ for (const width of [375, 1440]) {
     await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
     await page.goto('/app/lab/freestyle?board=arduino-uno-r3')
     await page.getByRole('button', { name: 'Dựng mạch mẫu' }).click()
+    await page.getByText('Mạch & tệp', { exact: true }).click()
     await page.getByRole('button', { name: 'Chia sẻ mạch', exact: true }).click()
     const link = page.getByRole('textbox', { name: 'Liên kết chỉ đọc' })
     await expect(link).toHaveValue(/#s=1\./)

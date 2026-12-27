@@ -30,11 +30,10 @@ export function withoutLibraryWorkspaceMetadata<T extends object>(workspace: T):
 }
 
 export function getBrowserStorage(kind: 'localStorage' | 'sessionStorage'): Storage {
-  try {
-    return window[kind]
-  } catch {
-    return volatileStores[kind] ??= createVolatileStorage()
-  }
+  let storage: Storage | null | undefined
+  // Some embedded browsers throw here, others hand back nothing at all.
+  try { storage = window[kind] } catch { /* use the in-memory store below */ }
+  return storage ?? (volatileStores[kind] ??= createVolatileStorage())
 }
 
 function storageKeys(storage: Storage): string[] {
@@ -76,4 +75,15 @@ export function listWorkspaceRecoveryEntries(...stores: Storage[]): Array<{ key:
   return stores.flatMap((storage) => storageKeys(storage)
     .filter((key) => key.startsWith('machmo-') && (key.includes(RECOVERY_MARKER) || key.includes('-damaged-')))
     .map((key) => ({ key, value: storage.getItem(key) ?? '' })))
+}
+
+/** Short facts about the free-bench draft, or null when there is nothing to continue. */
+export function readBenchDraft() {
+  try {
+    const value = JSON.parse(getBrowserStorage('localStorage').getItem('machmo-freestyle-v1') ?? 'null')
+    const parts = Array.isArray(value?.doc?.parts) ? value.doc.parts.filter((part: { type?: string }) => part?.type !== 'board').length : 0
+    const wires = Array.isArray(value?.doc?.wires) ? value.doc.wires.length : 0
+    if (value?.version !== 1 || (!parts && !value.boardId)) return null
+    return { parts, wires, boardId: typeof value.boardId === 'string' ? value.boardId : '' }
+  } catch { return null }
 }

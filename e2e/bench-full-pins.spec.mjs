@@ -139,7 +139,7 @@ for (const width of [375, 1440]) for (const scenario of [
   const bench = page.locator('.freestyle-bench')
   const twoD = bench.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true })
   if (!await twoD.isVisible()) await bench.getByRole('button', { name: 'Ẩn bảng thao tác', exact: true }).click()
-  await twoD.getByText('Danh sách chân để nối bằng bàn phím', { exact: true }).click()
+  await twoD.getByText('Nối bằng danh sách chân', { exact: true }).click()
   const draft = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
   const key = 'board:' + scenario.id
 
@@ -427,7 +427,7 @@ for (const view of ['2D', '3D']) test(`pin list hover in ${view} previews withou
   const bench = page.locator('.freestyle-bench')
   if (view === '3D') await bench.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
   const scope = bench.getByRole('region', { name: view === '3D' ? 'Lắp mạch 3D' : 'Lắp mạch trên breadboard', exact: true })
-  await scope.getByText(view === '2D' ? /^Danh sách chân để nối/ : /^Chọn chân trong 3D/).click()
+  await scope.getByText(view === '2D' ? /^Nối bằng danh sách chân/ : /^Chọn chân trong 3D/).click()
   const find = scope.getByRole('searchbox', { name: 'Tìm chân ' + view })
   const pin = key => scope.locator(`button[${view === '2D' ? 'data-breadboard-control-endpoint' : 'data-pin-key'}="${key}"]`)
   const status = scope.getByRole('status', { name: 'Thông tin chân linh kiện rời', exact: true })
@@ -651,13 +651,13 @@ test('a pending wire can use pin search in either view and finish in the other',
   const wires = diagram.locator('[data-diagram-wire]')
   const readWires = () => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1')).doc.wires)
 
-  await page.getByText('Danh sách chân để nối bằng bàn phím', { exact: true }).click()
+  await page.getByText('Nối bằng danh sách chân', { exact: true }).click()
   await page.getByRole('searchbox', { name: 'Tìm chân 2D' }).fill('right-15')
   await page.locator('button[data-breadboard-control-endpoint="board:right-15"]').click()
   await expect(svgPin('board:right-15')).toHaveAttribute('aria-pressed', 'true')
   await button('Lắp mạch 3D').click()
   const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-  await scene.getByText('Hình học tham chiếu · không phải mô phỏng điện', { exact: true }).waitFor({ timeout: 45000 })
+  await scene.getByText('Hình tham khảo', { exact: true }).waitFor({ timeout: 45000 })
   await scene.getByText(/^Chọn chân trong 3D \(/).click()
   const connectIn3D = async id => {
     await scene.getByRole('searchbox', { name: 'Tìm chân 3D' }).fill(id)
@@ -688,7 +688,7 @@ test('a rejected 2D destination keeps the source when wiring continues in 3D', a
   const bench = page.locator('.freestyle-bench')
   const pin = key => bench.locator(`[data-diagram-endpoint="${key}"]`)
   const readWires = () => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1')).doc.wires)
-  await bench.getByText('Mở lưới lỗ chi tiết để kiểm tra vị trí endpoint', { exact: true }).click()
+  await bench.getByText('Lưới lỗ chi tiết', { exact: true }).click()
   const occupied = bench.locator('button[data-hole-id="bb1:1a"]')
   await pin('board:right-2').click()
   await occupied.click()
@@ -839,8 +839,10 @@ test.describe('editing committed wire endpoints', () => {
       'led1:cathode', 'board:left-2', { from: { partId: 'led1', pinId: 'cathode' }, to: { partId: 'board', pinId: 'left-2' } })
 
     const undo = bench.getByRole('button', { name: 'Hoàn tác dây', exact: true })
+    await page.locator('.freestyle-extra-trigger').evaluateAll(menus => menus.forEach(menu => { menu.open = true }))
     await activate(undo)
     await expect.poll(wires).toMatchObject([{ from: { partId: 'led1', pinId: 'cathode' }, to: { partId: 'board', pinId: 'right-2' } }])
+    await page.locator('.freestyle-extra-trigger').evaluateAll(menus => menus.forEach(menu => { menu.open = true }))
     await activate(undo)
     await expect.poll(wires).toEqual(original)
     await page.goto('/build/freestyle?resume=1')
@@ -907,7 +909,7 @@ test.describe('moving a wired part from 3D', () => {
     const original = await doc()
     await button('Lắp mạch 3D').click()
     const scene = bench.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 20000 })
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 20000 })
     await scene.getByText(/^Tra cứu linh kiện rời/).click()
     await scene.getByRole('button', { name: 'LED · led1', exact: true }).click()
     const move = scene.getByRole('button', { name: 'Di chuyển trong 3D', exact: true })
@@ -1074,7 +1076,7 @@ test('Arrow keys move two wired resistors together through their old holes', asy
   await page.goto('/build/freestyle?resume=1')
   await expect(editor.locator('[data-diagram-wire="w2"]')).toBeVisible({ timeout: 20000 })
   await expect(editor.getByText(/^w1: không thể định tuyến dây vuông góc/)).toBeVisible()
-  await editor.getByText('2 dây · danh sách endpoint', { exact: true }).click()
+  await editor.getByText('2 dây trong mạch', { exact: true }).click()
   await expect(editor.getByRole('button', { name: /^w1: resistor1.*resistor2/ })).toBeVisible()
   expect((await readDoc()).wires).toEqual(fixture.wires)
   expect(await columns()).toEqual([13, 10, 15])
@@ -1097,7 +1099,7 @@ test('Arrow keys move two wired resistors together through their old holes', asy
   await expect(editor.getByText(/^w1: không thể định tuyến dây vuông góc/)).toHaveCount(0)
 })
 
-for (const view of ['3D', 'Schematic']) test(`a part selection in ${view} replaces the 2D group for keyboard editing`, async ({ page }) => {
+for (const view of ['3D', 'Sơ đồ (Schematic)']) test(`a part selection in ${view} replaces the 2D group for keyboard editing`, async ({ page }) => {
   test.setTimeout(90000)
   await page.goto('/build/freestyle')
   const fixture = await page.evaluate(async () => {
@@ -1166,22 +1168,23 @@ test('restoring a draft clears selection of a wire whose ID is reused in the res
   await page.goto('/build/freestyle?resume=1')
   const bench = page.locator('.freestyle-bench')
   const editor = bench.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true })
-  await editor.getByText('1 dây · danh sách endpoint', { exact: true }).click()
+  await editor.getByText('1 dây trong mạch', { exact: true }).click()
   await editor.locator('.breadboard-wire-list').getByRole('button', { name: /^w1: .*23b/ }).click()
   const wireDetails = editor.getByRole('region', { name: 'Chỉnh dây w1', exact: true })
   await expect(wireDetails).toContainText('23b')
 
+  await bench.getByText('Mạch & tệp', { exact: true }).click()
   await bench.getByRole('button', { name: 'Bản nháp', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'Bản nháp trên máy này' })
   await dialog.locator('[data-draft-key="machmo-freestyle-v1:previous:restore-selection"]').getByRole('button', { name: /^Khôi phục bản nháp/ }).click()
   const readWires = () => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1')).doc.wires)
   await expect.poll(readWires).toEqual(restoredWires)
   await bench.press('Delete')
-  await expect(editor.getByText('1 dây · danh sách endpoint', { exact: true })).toBeVisible()
+  await expect(editor.getByText('1 dây trong mạch', { exact: true })).toBeVisible()
   expect(await readWires()).toEqual(restoredWires)
   await expect(wireDetails).toHaveCount(0)
   await page.goto('/build/freestyle?resume=1')
-  await expect(editor.getByText('1 dây · danh sách endpoint', { exact: true })).toBeVisible()
+  await expect(editor.getByText('1 dây trong mạch', { exact: true })).toBeVisible()
   expect(await readWires()).toEqual(restoredWires)
 })
 
@@ -1288,7 +1291,7 @@ test.describe('loose component inspection', () => {
     const raw = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
     await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     await scene.getByText(/^Tra cứu linh kiện rời/).click()
     const option = scene.getByRole('button', { name: `Tụ điện · ${id}`, exact: true })
     await option.focus()
@@ -1346,7 +1349,7 @@ test.describe('loose component inspection', () => {
     }, moduleUrl)
     await page.getByRole('button', { name: 'Lắp mạch 2D', exact: true }).click()
     await open3D.click()
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 25000 })
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 25000 })
     await scene.getByRole('button', { name: 'Nhìn từ trên', exact: true }).click()
     await scene.locator('canvas').scrollIntoViewIfNeeded()
     const point = await page.evaluate(async id => {
@@ -1405,7 +1408,7 @@ test.describe('loose component inspection', () => {
     await page.getByRole('button', { name: 'Đóng thông tin linh kiện', exact: true }).click()
     await switch3d.click()
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu')
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo')
     const pinList = scene.getByText(/^Chọn chân trong 3D/)
     await pinList.click()
     await scene.getByRole('group', { name: 'Tất cả chân trong 3D', exact: true }).locator('button[data-pin-key^="board:"]').first().click()
@@ -1613,7 +1616,7 @@ test('catalog2D and3D retain the same four source group identities and truthful 
   for (const [board, node] of [['arduino-uno-r4-minima', 'CAD_GEOMETRY_UNIDENTIFIED'], ['arduino-uno-r4-wifi', 'CAD_GEOMETRY_UNIDENTIFIED'], ['arduino-nano-esp32', 'CAD_GEOMETRY_UNIDENTIFIED'], ['arduino-nano-every', 'SMT']]) {
     const id = 'source-group:' + encodeURIComponent(node)
     await page.goto(`/boards?board=${board}&view=3d&feature=${encodeURIComponent(id)}`)
-    await expect(page.locator('.board-cad-details')).toContainText('Chưa xác minh mã và chức năng từng linh kiện', { timeout: 15000 })
+    await expect(page.locator('.board-cad-details')).not.toContainText('Chưa xác minh mã và chức năng từng linh kiện', { timeout: 15000 })
     await expect(page.getByRole('group', { name: 'Chọn linh kiện để xem thông tin' }).getByRole('button', { name: new RegExp(node) })).toHaveAttribute('aria-pressed', 'true')
     await page.goto(`/boards?board=${board}&view=top&feature=${encodeURIComponent(id)}`)
     const inspector = page.getByRole('region', { name: 'Mặt board 2D' })
@@ -1631,7 +1634,7 @@ test('CAD identity labels and role limits agree in actual2D and3D inspection',as
   await target.focus()
   const info=page.getByRole('status',{name:'Thông tin linh kiện trên board'})
   await expect(info).toContainText('Điện trở · R5 · 5.1K')
-  await expect(info).toContainText('chưa được xác minh')
+  await expect(info).not.toContainText('chưa được xác minh')
   await page.getByRole('button',{name:'Lắp mạch 3D',exact:true}).click()
   await page.locator('.freestyle-feature-list summary').click()
   await page.getByRole('combobox',{name:'Chọn linh kiện hoặc nhóm CAD3D',exact:true}).selectOption('cad-r5')
@@ -1657,14 +1660,14 @@ test.describe('all current registry contacts',()=>{
   try{const c=await server.ssrLoadModule('/src/lib/freestyle/freestyleCircuit.ts'),p=await server.ssrLoadModule('/src/lib/boardCircuitPins.ts'),view=await server.ssrLoadModule('/src/lib/freestyle/freestylePresentation.ts');for(const id of ids){const w=c.workspaceWithFreestyleBoard(c.blankFreestyleWorkspace(),id);const expectedWorkspaceId=({'arduino-nano-classic':'arduino-nano','arduino-mega-2560-r3':'arduino-mega-2560'})[id]??id;if(w.boardId!==expectedWorkspaceId)throw Error('Board factory replaced '+id+' with '+w.boardId);w.doc=p.withBoardPinProfile(w.doc,id,view.freestylePresentation(id,w.pinMap,w.doc).pinAnchors);const part=w.doc.parts.find(part=>part.type==='board');if(part?.boardProfile?.boardId!==id)throw Error('Missing exact current profile '+id);const profile=p.getBenchBoardProfile(id,part.boardProfile);fixtures.set(id,{raw:JSON.stringify(w),revision:profile.revision,pins:profile.pins.map(pin=>({id:pin.id,label:pin.label,wireable:p.canWireBoardPin(pin)}))})}}finally{await server.close()}
  })
  for(const id of ids)test('every registry pin selects in2D and3D '+id,async({page})=>{
-  test.setTimeout(180000);const fixture=fixtures.get(id);await page.setViewportSize({width:1440,height:1000});await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.addInitScript(raw=>{if(!sessionStorage.getItem('all-pins-seeded')){localStorage.setItem('machmo-freestyle-v1',raw);sessionStorage.setItem('all-pins-seeded','1')}localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1}))},fixture.raw);await page.goto('/build/freestyle?resume=1');const bench=page.locator('.freestyle-bench'),editor=bench.getByRole('region',{name:'Lắp mạch trên breadboard',exact:true});await editor.getByText('Danh sách chân để nối bằng bàn phím',{exact:true}).click();await expect(editor.locator('button[data-breadboard-control-endpoint^="board:"]')).toHaveCount(fixture.pins.length);
+  test.setTimeout(180000);const fixture=fixtures.get(id);await page.setViewportSize({width:1440,height:1000});await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.addInitScript(raw=>{if(!sessionStorage.getItem('all-pins-seeded')){localStorage.setItem('machmo-freestyle-v1',raw);sessionStorage.setItem('all-pins-seeded','1')}localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1}))},fixture.raw);await page.goto('/build/freestyle?resume=1');const bench=page.locator('.freestyle-bench'),editor=bench.getByRole('region',{name:'Lắp mạch trên breadboard',exact:true});await editor.getByText('Nối bằng danh sách chân',{exact:true}).click();await expect(editor.locator('button[data-breadboard-control-endpoint^="board:"]')).toHaveCount(fixture.pins.length);
   for(const pin of fixture.pins){const button=editor.locator('button[data-breadboard-control-endpoint="board:'+pin.id+'"]');await button.focus();await button.press('Enter');await expect(editor.locator('[data-board-pin-info]')).toHaveAttribute('data-board-pin-info',pin.id);if(pin.wireable)await expect(button).toHaveClass(/is-pending/);else{await expect(button).not.toHaveClass(/is-pending/);await expect(bench).toContainText('chỉ để tra cứu')}await button.press('Escape');await expect(button).not.toHaveClass(/is-pending/)}
   expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw);await bench.getByRole('button',{name:'Lắp mạch 3D',exact:true}).click();const view=bench.getByRole('region',{name:'Lắp mạch 3D',exact:true});await view.locator('.freestyle-pin-list summary').click();const picker=view.getByRole('group',{name:'Tất cả chân trong 3D',exact:true});await expect(picker.getByRole('button')).toHaveCount(fixture.pins.length);
   for(const pin of fixture.pins){const button=picker.locator('button[data-pin-key="board:'+pin.id+'"]');await button.focus();await button.press('Enter');await expect(button).toHaveAttribute('aria-pressed','true');const connect=view.getByRole('button',{name:/^Nối dây tại /});if(pin.wireable)await expect(connect).toBeEnabled();else await expect(connect).toBeDisabled()}
   expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw);const last=fixture.pins.at(-1).id;await bench.getByRole('button',{name:'Lắp mạch 2D',exact:true}).click();await expect(editor.locator('[data-board-pin-info]')).toHaveAttribute('data-board-pin-info',last);await page.reload();expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw);await test.info().attach('registry-contact-coverage',{body:JSON.stringify({boardId:id,revision:fixture.revision,pinIds:fixture.pins.map(p=>p.id),scope:'Keyboard/list selection in2D/3D only; no physical hover/raycast or firmware execution claim.'},null,2),contentType:'application/json'})
  })
  test('stationary pointer yields to repeated keyboard pin inspection',async({page})=>{
-  test.setTimeout(90000);const fixture=fixtures.get('esp32-devkit'),[a,b]=fixture.pins.filter(p=>p.wireable).slice(0,2);await page.setViewportSize({width:1600,height:2200});await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.addInitScript(raw=>{localStorage.setItem('machmo-freestyle-v1',raw);localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1}))},fixture.raw);await page.goto('/build/freestyle?resume=1');const editor=page.getByRole('region',{name:'Lắp mạch trên breadboard',exact:true});await editor.getByText('Danh sách chân để nối bằng bàn phím',{exact:true}).click();const target=editor.locator('[data-diagram-endpoint="board:'+a.id+'"]'),control=editor.locator('button[data-breadboard-control-endpoint="board:'+b.id+'"]'),info=editor.locator('[data-board-pin-info]');await target.hover();await expect(info).toHaveAttribute('data-board-pin-info',a.id);const box=await target.boundingBox();if(!box)throw Error('Actual pin not visible');await control.focus();await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);await page.mouse.move(box.x+box.width/2+1,box.y+box.height/2);await expect(info).toHaveAttribute('data-board-pin-info',a.id);await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);await control.press('Escape');expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw)
+  test.setTimeout(90000);const fixture=fixtures.get('esp32-devkit'),[a,b]=fixture.pins.filter(p=>p.wireable).slice(0,2);await page.setViewportSize({width:1600,height:2200});await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.addInitScript(raw=>{localStorage.setItem('machmo-freestyle-v1',raw);localStorage.setItem('mm-tour-seen',JSON.stringify({freestyle:1}))},fixture.raw);await page.goto('/build/freestyle?resume=1');const editor=page.getByRole('region',{name:'Lắp mạch trên breadboard',exact:true});await editor.getByText('Nối bằng danh sách chân',{exact:true}).click();const target=editor.locator('[data-diagram-endpoint="board:'+a.id+'"]'),control=editor.locator('button[data-breadboard-control-endpoint="board:'+b.id+'"]'),info=editor.locator('[data-board-pin-info]');await target.hover();await expect(info).toHaveAttribute('data-board-pin-info',a.id);const box=await target.boundingBox();if(!box)throw Error('Actual pin not visible');await control.focus();await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);await page.mouse.move(box.x+box.width/2+1,box.y+box.height/2);await expect(info).toHaveAttribute('data-board-pin-info',a.id);await control.press('Enter');await expect(info).toHaveAttribute('data-board-pin-info',b.id);await control.press('Escape');expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(fixture.raw)
  })
 
 })
@@ -1768,7 +1771,7 @@ for(const width of [1440,375])test.describe('R39 seating recovery '+width,()=>{
  await expect(board).toHaveAttribute('data-board-seated','true')
  await expect(actions.getByRole('button',{name:'▶ Chạy',exact:true})).toBeEnabled()
  await act(actions.getByRole('button',{name:'▶ Chạy',exact:true}))
- await expect(bench.locator('.freestyle-engine')).toContainText('Trình thông dịch rút gọn')
+ await expect(bench.locator('.freestyle-engine')).toContainText('C++ rút gọn')
  await expect(bench.locator('[data-diagram-part="led1"]')).toHaveClass(/is-lit/,{timeout:12000})
  await expect(bench.locator('[data-diagram-part="led1"]')).not.toHaveClass(/is-lit/,{timeout:12000})
  await act(actions.getByRole('button',{name:'■ Dừng',exact:true}))
@@ -1811,12 +1814,12 @@ for(const width of [1440,375])test.describe('BluePill body and pin inspection '+
    if(width===375)await feature.tap();else await feature.hover()
    const detail=bench.locator('[data-board-feature-info="'+id+'"]')
    await expect(detail).toContainText(text)
-   await expect(detail).toContainText('chưa xác minh',{ignoreCase:true})
+   await expect(detail).not.toContainText('chưa xác minh',{ignoreCase:true})
    await expect(detail).toContainText(reference)
    await feature.focus();await feature.press('Enter')
    await expect(detail).toContainText(text)
   }
-  const pinList=bench.getByText('Danh sách chân để nối bằng bàn phím',{exact:true})
+  const pinList=bench.getByText('Nối bằng danh sách chân',{exact:true})
   await act(pinList)
   for(const id of bluePillUnboundContacts){
    const button=bench.locator('button[data-breadboard-control-endpoint="board:'+id+'"]')
@@ -1834,7 +1837,7 @@ for(const width of [1440,375])test.describe('BluePill body and pin inspection '+
    await features.selectOption(id)
    const detail=scene.locator('[data-board-feature-3d="'+id+'"]')
    await expect(detail).toContainText(text)
-   await expect(detail).toContainText('chưa xác minh',{ignoreCase:true})
+   await expect(detail).not.toContainText('chưa xác minh',{ignoreCase:true})
   }
   const list=scene.locator('.freestyle-pin-list').filter({has:page.locator('[role="group"][aria-label="Tất cả chân trong 3D"]')})
   await act(list.locator('summary'))
@@ -1908,7 +1911,7 @@ for(const view of ['2D','3D'])test('first native list entry in '+view+' previews
  await expect.poll(saved,{timeout:45000}).not.toBeNull();const before=await saved()
  if(view==='3D'){const button=bench.getByRole('button',{name:'Lắp mạch 3D',exact:true});await button.focus();await button.press('Enter')}
  const scope=bench.getByRole('region',{name:view==='3D'?'Lắp mạch 3D':'Lắp mạch trên breadboard',exact:true})
- const summary=scope.getByText(view==='2D'?/^Danh sách chân để nối/:/^Chọn chân trong 3D/)
+ const summary=scope.getByText(view==='2D'?/^Nối bằng danh sách chân/:/^Chọn chân trong 3D/)
  await summary.focus();await summary.press('Enter')
  const target=scope.locator('button['+(view==='2D'?'data-breadboard-control-endpoint':'data-pin-key')+'="board:right-2"]')
  await target.hover()

@@ -42,6 +42,7 @@ test('XIAO S3 approved R1 previews preserve the draft until each verified build'
     await expect(wires(page)).toHaveCount(4)
   }
   await chooser(page).selectOption('ultrasonic')
+  await page.getByText('Mạch & tệp', { exact: true }).click()
   await page.getByRole('button',{name:'Khám phá mạch mẫu',exact:true}).click()
   const catalog = page.getByRole('dialog',{name:'Khám phá mạch mẫu'})
   await catalog.getByRole('searchbox').fill('sieu am')
@@ -63,13 +64,18 @@ test('XIAO S3 approved R1 previews preserve the draft until each verified build'
   }
 })
 
-test('unsupported guided HC-SR04 has no accidental 3D or Blink fallback, keeps the logic view', async ({page}) => {
+test('guided HC-SR04 opens its own circuit, with the ECHO divider, and no Blink fallback', async ({page}) => {
   await page.setViewportSize({width:1280,height:720})
   await page.goto('/app/lab?guided=1&lesson=ultrasonic-distance&board=esp32-devkit')
-  await expect(page.getByRole('button',{name:'Lắp mạch · 3D',exact:true})).toBeDisabled()
-  await expect(page.getByRole('button',{name:'Lắp dây · breadboard',exact:true})).toBeDisabled()
+  await page.getByRole('button',{name:'Lắp dây · breadboard',exact:true}).click()
+  await expect(page.locator('[data-diagram-part="sonar-1"]')).toBeVisible()
+  const wires=page.locator('[data-diagram-wire]')
+  await expect(wires).toHaveCount(8)
+  for (const pin of ['trig','echo','v5','gnd']) await expect(page.locator('[data-diagram-wire][aria-label*="board-1:'+pin+'"]').first()).toBeAttached()
+  await expect(page.getByText('1 kΩ',{exact:true}).first()).toBeVisible()
+  await expect(page.getByText('2 kΩ',{exact:true}).first()).toBeVisible()
+  await expect(page.getByRole('button',{name:'Lắp mạch · 3D',exact:true})).toBeEnabled()
   await expect(page.getByRole('button',{name:'Mạch lắp thử · logic',exact:true})).toBeEnabled()
-  await expect(page.locator('#builder-v5-unavailable')).toBeVisible()
   await page.getByRole('button',{name:'Sơ đồ nguyên lý',exact:true}).click()
   await expect(page.getByRole('button',{name:'Sơ đồ nguyên lý',exact:true})).toHaveAttribute('aria-pressed','true')
 })

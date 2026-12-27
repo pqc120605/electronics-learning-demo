@@ -150,7 +150,7 @@ export function useAssemblyStageFit(stageRef:RefObject<HTMLDivElement|null>, var
   useLayoutEffect(()=>{
     const stage=stageRef.current, pane=stage?.closest<HTMLDivElement>('.lab-desk .freestyle-stage')
     if (!stage || !pane) {setHeight(undefined);return}
-    const desktop=window.matchMedia('(min-width:1050px)')
+    const desktop=window.matchMedia('(min-width:901px)')
     function measure(){
       if (!stage || !pane || !stage.getClientRects().length) return
       if (!desktop.matches) {setHeight(undefined);return}

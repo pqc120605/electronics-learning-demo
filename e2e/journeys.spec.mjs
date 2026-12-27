@@ -591,7 +591,7 @@ test('beginner follows curriculum into an editable guided lesson', async ({ page
   await page.getByRole('link', { name: /Thực hành|Bắt đầu thực hành/ }).first().click()
   await expect(page).toHaveURL(/\/app\/lab.*lesson=blink/)
   await expect(page.getByRole('heading', { name: 'LED nhấp nháy', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Tạo bản nháp để chỉnh sửa', exact: true }).click()
+  await page.getByRole('button', { name: 'Tự nối dây', exact: true }).click()
   await expect(page.getByText('Đã tạo bản nháp để chỉnh dây. Bản cũ vẫn có thể khôi phục.')).toBeVisible()
   const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
   await expect(editor).toBeVisible()
@@ -629,6 +629,7 @@ test('learner discovers and completes the conceptual robot lesson across narrow 
 test('real pointer drag creates exactly one wire and undo restores the circuit', async ({ page }, testInfo) => {
   // The analog lesson still uses the legacy editor; blink now uses CircuitDocV2.
   await page.goto('/build?lesson=analog-potentiometer&guided=1&board=arduino-uno-r3')
+  await page.getByRole('button', { name: 'Linh kiện & bài', exact: true }).click()
   await page.getByRole('button', { name: 'Tự nối dây từ đầu', exact: true }).waitFor()
   page.once('dialog', dialog => dialog.accept())
   await page.getByRole('button', { name: 'Tự nối dây từ đầu', exact: true }).click()
@@ -658,6 +659,7 @@ test('real pointer drag creates exactly one wire and undo restores the circuit',
 async function prepareKeyboardWiring(page, viewName) {
   await page.goto('/build?lesson=analog-potentiometer&guided=1&board=arduino-uno-r3')
   const startWiring = page.getByRole('button', { name: 'Tự nối dây từ đầu', exact: true })
+  await page.getByRole('button', { name: 'Linh kiện & bài', exact: true }).click()
   await startWiring.waitFor()
   page.once('dialog', dialog => dialog.accept())
   await startWiring.click()
@@ -756,7 +758,7 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   }
   const legacyRaw = JSON.stringify(legacyWorkspace)
   await page.evaluate(raw => localStorage.setItem('machmo-builder-session', raw), legacyRaw)
-  await page.getByRole('button', { name: 'Tiếp tục lắp mạch', exact: true }).click()
+  await page.locator('.builder-step-actions').getByRole('button', { name: 'Lắp mạch', exact: true }).click()
   const legacyBefore = await page.evaluate(() => localStorage.getItem('machmo-builder-session'))
   expect(legacyBefore).toBe(legacyRaw)
   await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
@@ -784,15 +786,16 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   await expect(selectedWire).toContainText(/board-1 · 3V3 ↔ Lỗ bb1:22a/)
   expect(await page.evaluate(() => localStorage.getItem('machmo-builder-session'))).toBe(legacyBefore)
   const exportAttempt = page.waitForEvent('download', { timeout: 1000 }).then(() => true, () => false)
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await page.getByRole('button', { name: 'Xuất tệp', exact: true }).click()
   await expect(page.getByText(/Project schema 4 chưa thể biểu diễn CircuitDocV2 đầy đủ/)).toBeVisible()
   expect(await exportAttempt).toBe(false)
   expect(await page.evaluate(() => localStorage.getItem('machmo-builder-session'))).toBe(legacyBefore)
   await page.reload()
-  await page.getByRole('button', { name: 'Tiếp tục lắp mạch', exact: true }).click()
+  await page.locator('.builder-step-actions').getByRole('button', { name: 'Lắp mạch', exact: true }).click()
   await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
   const reloadedEditor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
-  await reloadedEditor.getByText(/dây · danh sách endpoint/).click()
+  await reloadedEditor.getByText(/dây trong mạch/).click()
   const editedWire = reloadedEditor.locator('.breadboard-wire-list button').filter({ hasText: 'board-1 · 3V3' }).filter({ hasText: 'bb1:22a' })
   await expect(editedWire).toBeVisible()
   const editedWireId = (await editedWire.innerText()).split(':')[0]
@@ -806,7 +809,7 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   const assemblyWire = assemblyWires.getByRole('button', { name: new RegExp(editedWireId) })
   await expect(assemblyWire).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
-  await reloadedEditor.getByText(/dây · danh sách endpoint/).click()
+  await reloadedEditor.getByText(/dây trong mạch/).click()
   const breadboardWire = page.locator('.breadboard-wire-list button').filter({ hasText: editedWireId })
   await expect(breadboardWire).toHaveAttribute('aria-pressed', 'true')
   const reloadedWire = reloadedEditor.getByRole('button', { name: /board-1 · 3V3.*bb1:22a/ })
@@ -814,10 +817,10 @@ test('accepting a v4 migration preview keeps source bytes while v5 jumpers and c
   await reloadedWire.click()
   await reloadedEditor.getByRole('button', { name: /Xóa dây wire-v2-/ }).click()
   await page.reload()
-  await page.getByRole('button', { name: 'Tiếp tục lắp mạch', exact: true }).click()
+  await page.locator('.builder-step-actions').getByRole('button', { name: 'Lắp mạch', exact: true }).click()
   await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
   const finalEditor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
-  await finalEditor.getByText(/dây · danh sách endpoint/).click()
+  await finalEditor.getByText(/dây trong mạch/).click()
   expect(await page.evaluate(() => localStorage.getItem('machmo-builder-session'))).toBe(legacyRaw)
   const finalV5 = await page.evaluate(() => JSON.parse(localStorage.getItem('machmo-builder-session-v5') ?? 'null'))
   expect(finalV5.schemaVersion).toBe(5)
@@ -873,7 +876,7 @@ test('lesson code steps highlight the corresponding canonical circuit net and bo
 
     await lessonCircuit.getByRole('tab', { name: 'Breadboard và dây' }).click()
     const lessonEditor = lessonCircuit.getByRole('region', { name: 'Lắp mạch trên breadboard' })
-    await lessonEditor.getByText(/dây · danh sách endpoint/).click()
+    await lessonEditor.getByText(/dây trong mạch/).click()
     await lessonEditor.locator('.breadboard-wire-list').getByRole('button', { name: /w-gpio-to-resistor/ }).click()
     await lessonEditor.getByRole('button', { name: 'Xóa dây w-gpio-to-resistor' }).click()
     await expect(lessonCircuit.getByRole('status').filter({ hasText: 'Đường mạch chưa đủ kết nối theo các net kỳ vọng' })).toBeVisible()
@@ -1027,6 +1030,7 @@ test('SPICE solves its RC example and exports solver data', async ({ page }) => 
 
 test('saved project can be opened and exported/imported without losing circuit or drafts', async ({ page }) => {
   await page.goto('/app/lab?lesson=blink&guided=1&board=esp32-devkit')
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await page.getByRole('textbox',{name:'Tên project cần lưu'}).fill('E2E mạch LED')
   await page.getByRole('button',{name:'Lưu project',exact:true}).click()
   await page.goto('/app/projects')
@@ -1042,8 +1046,10 @@ test('saved project can be opened and exported/imported without losing circuit o
   const importing=page.waitForEvent('load')
   await page.getByLabel('Chọn tệp project Mạch Mở để nhập',{exact:true}).setInputFiles({name:'project.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(original))})
   await importing
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await expect(page.getByRole('textbox',{name:'Tên project cần lưu'})).toHaveValue('E2E mạch LED')
   const exporting=page.waitForEvent('download')
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await page.getByRole('button',{name:'Xuất tệp',exact:true}).click()
   const restored=JSON.parse(await readFile(await (await exporting).path(),'utf8'))
   const { exportedAt: originalTime, ...originalDocument } = original
@@ -1056,6 +1062,7 @@ test('saved project can be opened and exported/imported without losing circuit o
 test('file import preserves portable identity and conflicting drafts without serializing branch defaults', async ({ page }) => {
   const exportBundle = async () => {
     const downloading = page.waitForEvent('download')
+    await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
     await page.getByRole('button', { name: 'Xuất tệp', exact: true }).click()
     return JSON.parse(await readFile(await (await downloading).path(), 'utf8'))
   }
@@ -1091,7 +1098,10 @@ test('library identity round trip updates only the opened entry and keeps the po
     await button.click()
     return JSON.parse(await readFile(await (await downloading).path(), 'utf8'))
   }
-  const builderExport = () => exportFrom(page.getByRole('button', { name: 'Xuất tệp', exact: true }))
+  const builderExport = async () => {
+    await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
+    return exportFrom(page.getByRole('button', { name: 'Xuất tệp', exact: true }))
+  }
   const file = bundle => ({ name: 'identity.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(bundle)) })
   await page.goto('/build?board=esp32-devkit')
   const source = await builderExport()
@@ -1123,9 +1133,12 @@ test('library identity round trip updates only the opened entry and keeps the po
   page.once('dialog', dialog => dialog.accept())
   await card.getByRole('button', { name: 'Mở', exact: true }).click()
   const update = page.getByRole('button', { name: 'Cập nhật bản đã lưu', exact: true })
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await expect(update).toBeVisible()
   await page.reload()
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await expect(update).toBeVisible()
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await expect(page.getByRole('textbox', { name: 'Tên project cần lưu' })).toHaveValue(second.name)
   const opened = await builderExport()
   const { exportedAt: _originalTime, ...originalDocument } = source
@@ -1133,10 +1146,11 @@ test('library identity round trip updates only the opened entry and keeps the po
   expect(openedDocument).toEqual(originalDocument)
   expect((await readWorkspace()).libraryEntryId).toBe(second.id)
 
-  await page.getByRole('button', { name: 'Tiếp tục lắp mạch', exact: true }).click()
+  await page.locator('.builder-step-actions').getByRole('button', { name: 'Lắp mạch', exact: true }).click()
   await page.getByRole('navigation', { name: 'Các bước thực hành' }).getByRole('button', { name: 'Viết code', exact: true }).click()
   const editor = page.getByRole('textbox', { name: 'Code Arduino C++', exact: true })
   await editor.fill('// bản sửa chỉ thuộc mục hai')
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await update.click()
   const after = await readLibrary()
   expect(after.find(item => item.id === first.id)).toEqual(first)
@@ -1154,6 +1168,7 @@ test('library identity round trip updates only the opened entry and keeps the po
       return original.call(this, entry, value)
     }
   }, savedKey)
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await update.click()
   await expect(page.getByRole('alert').filter({ hasText: 'Không lưu được' })).toBeVisible()
   await expect(page.getByText(/Đã lưu “Mục thứ hai”/)).toHaveCount(0)
@@ -1165,6 +1180,7 @@ test('library identity round trip updates only the opened entry and keeps the po
   expect(savedExport).toEqual(updated.bundle)
   page.once('dialog', dialog => dialog.accept())
   await card.getByRole('button', { name: 'Mở', exact: true }).click()
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await expect(update).toBeVisible()
   const reopened = await builderExport()
   expect(reopened.workspace.code).toBe(updated.bundle.workspace.code)
@@ -1174,11 +1190,14 @@ test('library identity round trip updates only the opened entry and keeps the po
   const imported = page.waitForEvent('load')
   await page.getByLabel('Chọn tệp project Mạch Mở để nhập', { exact: true }).setInputFiles(file(savedExport))
   await imported
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await expect(page.getByRole('button', { name: 'Lưu vào thư viện', exact: true })).toBeVisible()
   expect((await builderExport()).workspace.projectId).toBe('portable-P')
   expect(await readLibrary()).toEqual(after)
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await page.getByRole('textbox', { name: 'Tên project cần lưu' }).fill('Mục nhập từ Builder')
   await page.getByRole('button', { name: 'Lưu vào thư viện', exact: true }).click()
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await expect(update).toBeVisible()
   const third = (await readLibrary()).find(item => item.name === 'Mục nhập từ Builder')
   expect(third.id).not.toBe(second.id)
@@ -1188,6 +1207,7 @@ test('library identity round trip updates only the opened entry and keeps the po
     const items = JSON.parse(localStorage.getItem(key))
     localStorage.setItem(key, JSON.stringify(items.filter(item => item.id !== id)))
   }, { key: savedKey, id: third.id })
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await update.click()
   await expect(page.getByRole('alert').filter({ hasText: 'Không tìm thấy bản đã lưu' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Lưu thành mục mới', exact: true })).toBeVisible()
@@ -1198,15 +1218,18 @@ test('library identity round trip updates only the opened entry and keeps the po
 for (const acceptImport of [true, false]) {
   test(`slow Builder import preserves the latest linked draft when ${acceptImport ? 'confirmed' : 'cancelled'}`, async ({ page }) => {
     await page.goto('/build?board=esp32-devkit')
+    await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
     const label = page.getByRole('textbox', { name: 'Tên project cần lưu' })
     await label.fill('Mục đang sửa')
     await page.getByRole('button', { name: 'Lưu vào thư viện', exact: true }).click()
     const update = page.getByRole('button', { name: 'Cập nhật bản đã lưu', exact: true })
-    await expect(update).toBeVisible()
+    await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
+  await expect(update).toBeVisible()
     const downloading = page.waitForEvent('download')
+    await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
     await page.getByRole('button', { name: 'Xuất tệp', exact: true }).click()
     const input = JSON.parse(await readFile(await (await downloading).path(), 'utf8'))
-    await page.getByRole('button', { name: 'Tiếp tục lắp mạch', exact: true }).click()
+    await page.locator('.builder-step-actions').getByRole('button', { name: 'Lắp mạch', exact: true }).click()
     await page.getByRole('navigation', { name: 'Các bước thực hành' }).getByRole('button', { name: 'Viết code', exact: true }).click()
     await page.getByRole('button', { name: 'Tự viết C++', exact: true }).click()
     const editor = page.getByRole('textbox', { name: 'Code Arduino C++', exact: true })
@@ -1264,6 +1287,7 @@ for (const acceptImport of [true, false]) {
 test('supplied and learner-edited branch drafts survive reload including empty drafts', async ({ page }) => {
   const exportBundle = async () => {
     const downloading = page.waitForEvent('download')
+    await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
     await page.getByRole('button', { name: 'Xuất tệp', exact: true }).click()
     return JSON.parse(await readFile(await (await downloading).path(), 'utf8'))
   }
@@ -1296,6 +1320,7 @@ test('supplied and learner-edited branch drafts survive reload including empty d
 
 test('classroom kit includes station accessories in the downloaded CSV', async ({ page }) => {
   await page.goto('/app/classroom-kits')
+  await page.getByRole('link', { name: 'Dụng cụ', exact: true }).click()
   await expect(page.getByRole('rowheader',{name:/Dây jumper cắm thử/})).toBeVisible()
   await expect(page.getByRole('rowheader',{name:/Cáp USB dữ liệu/})).toBeVisible()
   const downloading=page.waitForEvent('download')
@@ -1317,10 +1342,12 @@ test('legacy v1 kit in localStorage reloads byte-identically and shows the docum
   const canonical = JSON.stringify(bundle, null, 2)
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: 'mach-mo-classroom-kit-plan-v1', value: canonical })
   await page.goto('/app/classroom-kits')
+  await page.getByRole('link', { name: 'Dụng cụ', exact: true }).click()
   await expect(page.getByRole('rowheader', { name: /Điện trở 10 kΩ/ })).toBeVisible()
   await expect(page.getByRole('rowheader', { name: /Điện trở 220 Ω/ })).toHaveCount(0)
   await expect.poll(() => page.evaluate(() => localStorage.getItem('mach-mo-classroom-kit-plan-v1'))).toBe(canonical)
   await page.reload()
+  await page.getByRole('link', { name: 'Dụng cụ', exact: true }).click()
   await expect(page.getByRole('rowheader', { name: /Điện trở 10 kΩ/ })).toBeVisible()
   await expect.poll(() => page.evaluate(() => localStorage.getItem('mach-mo-classroom-kit-plan-v1'))).toBe(canonical)
 })

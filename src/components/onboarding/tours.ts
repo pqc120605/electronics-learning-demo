@@ -31,7 +31,7 @@ const freestyleSteps: readonly TourStep[] = [
   { target: ['.freestyle-head-actions .freestyle-sample', '.freestyle-head-actions'], title: 'Chưa biết lắp gì? Dùng mạch mẫu', body: 'Chọn một mạch mẫu và bấm “Dựng mạch mẫu”: linh kiện, dây và code được dựng sẵn để bạn chạy thử ngay.' },
   { target: ['.freestyle-stage'], title: 'Breadboard', body: 'Kéo linh kiện thả vào lỗ cắm. Nối dây: bấm một chân hoặc lỗ, rồi bấm điểm đích.' },
   { target: ['.freestyle-run-button'], title: 'Bấm Chạy', body: 'Code chạy trên board mô phỏng: LED sáng, dây tín hiệu đổi màu và Serial Monitor hiện dữ liệu.' },
-  { target: ['.freestyle-observe'], title: 'Quan sát kết quả', body: 'Cột này cho thấy đầu vào, trạng thái từng linh kiện, Serial và luồng tín hiệu. Đây là mô phỏng logic, không phải đo trên mạch thật.' },
+  { target: ['.freestyle-observe', '#freestyle-step-observe'], title: 'Quan sát kết quả', body: 'Thẻ Quan sát cho thấy đầu vào, trạng thái từng linh kiện, Serial và luồng tín hiệu. Đây là mô phỏng logic, không phải đo trên mạch thật.' },
 ]
 
 export const TOURS: Readonly<Record<TourId, TourDefinition>> = {
@@ -49,8 +49,8 @@ export const TOURS: Readonly<Record<TourId, TourDefinition>> = {
     id: 'library', label: 'Thư viện board và linh kiện', publicPath: '/boards', appPath: '/app/boards',
     invite: 'Tìm board hoặc linh kiện, xem chân kết nối và chuyển sang lắp thử.',
     steps: [
-      { target: ['.catalog-page-heading'], title: 'Tra cứu trước khi lắp', body: 'Mỗi hồ sơ nêu phiên bản, nguồn tài liệu và giới hạn mô phỏng. Board tham chiếu 3D có thể chưa hỗ trợ chạy code.' },
-      { target: ['.catalog-filters', '.component-filters', '.board-list', '.component-grid'], title: 'Tìm phần bạn cần', body: 'Lọc theo tên hoặc nhóm. Chọn một mục để xem cấu tạo, chân kết nối và tài liệu.' },
+      { target: ['.catalog-page-heading', '.parts-header'], title: 'Tra cứu trước khi lắp', body: 'Mỗi hồ sơ nêu phiên bản, nguồn tài liệu và giới hạn mô phỏng. Board tham chiếu 3D có thể chưa hỗ trợ chạy code.' },
+      { target: ['.catalog-filters', '.parts-controls', '.board-list'], title: 'Tìm phần bạn cần', body: 'Lọc theo tên hoặc nhóm. Chọn một mục để xem cấu tạo, chân kết nối và tài liệu.' },
       { target: ['.board-freestyle-link', '.component-freestyle-link'], title: 'Lắp thử trên bàn tự do', body: 'Liên kết này mang board hoặc linh kiện được hỗ trợ sang bàn lắp mạch. Nếu chưa có trong bàn, bạn vẫn xem được hồ sơ ở đây.' },
       helpStep,
     ],
@@ -83,10 +83,10 @@ export const TOURS: Readonly<Record<TourId, TourDefinition>> = {
     id: 'lab', label: 'Phòng lắp mạch theo bài', publicPath: '/build', appPath: '/app/lab',
     invite: 'Phòng lắp mạch dựng sẵn mạch theo bài. Xem cách đi qua các bước.',
     steps: [
-      { target: ['.circuit-builder-page .catalog-page-heading h1'], title: 'Phòng lắp mạch theo bài', body: 'Chọn một bài mẫu để nạp sẵn mạch, code và luồng tín hiệu. Muốn tự lắp từ đầu, dùng Bàn lắp mạch tự do trong menu Lắp mạch.' },
+      { target: ['.lesson-title-row', '.circuit-builder-page .catalog-page-heading h1'], title: 'Phòng lắp mạch theo bài', body: 'Chọn một bài mẫu để nạp sẵn mạch, code và luồng tín hiệu. Muốn tự lắp từ đầu, dùng Bàn lắp mạch tự do trong menu Lắp mạch.' },
       { target: ['#builder-stepper', '.builder-stepper', '.builder-choose-panel'], title: 'Đi theo từng bước', body: 'Thanh bước cho biết bạn đang ở đâu: chọn bài, lắp mạch, viết code, chạy và quan sát.' },
       { target: ['.builder-main', '.builder-workbench'], title: 'Khu làm việc', body: 'Breadboard, sơ đồ và 3D nằm ở đây. Bấm linh kiện để xem chân và lưu ý an toàn.' },
-      { target: ['.builder-guide', '.builder-inspector'], title: 'Hướng dẫn và kiểm tra', body: 'Cột bên phải giải thích bước hiện tại và báo lỗi nối dây trước khi chạy.' },
+      { target: ['.lesson-task-row', '.builder-guide', '.builder-inspector'], title: 'Việc cần làm', body: 'Dòng này nói việc cần làm ở bước hiện tại. Nút “Chỉ cho tôi” đưa bạn tới đúng chỗ trên mạch, nút “Gợi ý” giải thích thêm.' },
       helpStep,
     ],
   },
@@ -96,7 +96,7 @@ export const TOURS: Readonly<Record<TourId, TourDefinition>> = {
     steps: [
       { target: ['.lesson-heading', '.lesson-intro'], title: 'Mục tiêu bài học', body: 'Tên bài, cấp độ và điều bạn sẽ làm được sau khi học xong.' },
       { target: ['.lesson-studio-tabs'], title: 'Các phần của bài', body: 'Chuyển giữa phần đọc hiểu, lắp mạch và code bằng các thẻ này. Dùng phím mũi tên khi đang ở thẻ.' },
-      { target: ['.lesson-stage'], title: 'Mạch đang học', body: 'Mạch, sơ đồ và mô phỏng hiển thị ở đây và cập nhật theo phần bạn chọn.' },
+      { target: ['.lesson-stage', '.lesson-studio-tabs'], title: 'Mạch đang học', body: 'Mạch, sơ đồ và mô phỏng cập nhật theo thẻ bạn chọn. Trên điện thoại, mở thẻ lắp mạch để thấy mạch.' },
       { target: ['.lesson-studio-dock'], title: 'Bước tiếp theo', body: 'Thanh dưới cùng cho biết bạn đang ở bước nào và nút đi tiếp, gồm nút mở mạch để chạy.' },
       helpStep,
     ],

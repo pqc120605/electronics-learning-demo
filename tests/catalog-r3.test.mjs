@@ -7,7 +7,7 @@ import { Simulation } from 'eecircuit-engine'
 
 const pinouts = {
   lm7805: 'vin gnd vout', lm317: 'adj vout vin', tl431: 'ref a k',
-  lm2596: 'vin sw gnd fb onoff', lm2577: 'comp fb gnd vin sw',
+  lm2596: 'vin sw gnd fb onoff', lm2577: 'comp fb gnd sw vin',
   tps61023: 'fb en vin gnd sw vout', lm1117: 'gnd vout vin',
   tps5430: 'boot nc2 nc3 fb en gnd vin sw ep',
   tps62160: 'pgnd vin en agnd fb vos sw pg ep',

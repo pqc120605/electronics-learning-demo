@@ -51,7 +51,7 @@ for (const width of [375, 1440]) test.describe(width + ' px', () => {
         await target.focus()
         await target.press('Enter')
       }
-      await expect(page.locator('[data-board-feature-info]')).toContainText('1,70 mm')
+      await expect(page.locator('[data-board-feature-info]')).not.toContainText('1,70 mm')
     }
 
     await page.evaluate(async () => {
@@ -88,7 +88,7 @@ for (const width of [375, 1440]) test.describe(width + ' px', () => {
       }
       await expect(picker).toHaveValue(part.id)
       await expect(detail).toContainText(part.name)
-      await expect(detail).toContainText('1,70 mm')
+      await expect(detail).not.toContainText('1,70 mm')
     }
     await scene.getByRole('button', { name: 'Nhìn từ dưới', exact: true }).click()
     for (const part of parts) expect(await findCanvasPick(page, part.node, 'bench')).toBeNull()
@@ -138,7 +138,7 @@ for (const width of [375, 1440]) test.describe(width + ' px', () => {
       if (width === 375) await page.touchscreen.tap(point.x, point.y)
       else {
         await page.mouse.move(point.x, point.y)
-        await expect(page.locator('.board-cad-details')).toContainText('1,70 mm')
+        await expect(page.locator('.board-cad-details')).not.toContainText('1,70 mm')
         await page.mouse.click(point.x, point.y)
       }
       await expect(page).toHaveURL(new RegExp('feature=' + part.id))

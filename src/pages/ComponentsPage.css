@@ -118,3 +118,5 @@
 .parts-library .component-freestyle-link,.parts-library .parts-card-status[data-active="true"] {color:#0b6266}
 .parts-detail .component-capability summary {font-weight:650;cursor:pointer;padding-block:3px}
 .parts-card-status small {font-size:inherit;font-weight:550;color:#3d5057}
+:root[data-theme="dark"] .parts-library .component-freestyle-link,:root[data-theme="dark"] .parts-library .parts-card-status[data-active="true"] {color:var(--mm-signal)}
+:root[data-theme="dark"] .parts-library .parts-card-status small {color:var(--ink-soft)}

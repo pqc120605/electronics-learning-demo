@@ -82,7 +82,7 @@ export function CommunityNewPostPage() {
             <p className="community-form-note">{access.note}</p>
             <p className="community-form-note">Bản nháp tự lưu chữ trên thiết bị này. Cần chọn lại tệp nếu tải lại trang.</p>
             <p className="community-form-note">{remote ? 'Bấm Đăng bài online để người khác thấy bài trong Cộng đồng.' : 'Bài lưu tại đây chỉ xem được trên trình duyệt này.'}</p>
-            {draftNotice && <p role="alert">{draftNotice}</p>}
+            {draftNotice && !submitError && <p role="alert">{draftNotice}</p>}
             <div className="community-field">
               <label htmlFor={ids.title}>Tiêu đề</label>
               <input id={ids.title} value={title} maxLength={POST_LIMITS.titleMax} aria-invalid={Boolean(errors.title)} aria-describedby={errors.title ? `${ids.title}-error` : undefined} placeholder="vd: ESP32 không nhận cảm biến DHT22" onChange={(event) => setTitle(event.target.value)} />

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 const draft = page => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1') ?? 'null'))
 const keyOf = end => end.kind === 'hole' ? end.holeId : end.partId + ':' + end.pinId
 
-for (const width of [375, 1440]) test('unrouted Pico seven-segment terminals stay identifiable across views and restore at ' + width, async ({ page }) => {
+for (const width of [375, 1440]) test('Pico seven-segment sample draws every wire across views and after restore at ' + width, async ({ page }) => {
   test.setTimeout(90000)
   await page.setViewportSize({ width, height: 900 })
   await page.addInitScript(() => localStorage.setItem('mm-tour-seen', JSON.stringify({ freestyle: 1 })))
@@ -12,35 +12,23 @@ for (const width of [375, 1440]) test('unrouted Pico seven-segment terminals sta
   await page.getByRole('button', { name: 'Dựng mạch mẫu', exact: true }).click()
   await expect.poll(async () => (await draft(page))?.doc.wires.some(w => w.id === 'w5')).toBe(true)
   const saved = (await draft(page)).doc
-  const issue = saved.wires.find(w => w.id === 'w5')
-  const marker = page.locator('[data-unrouted-wire="w5"]')
   const routed = page.locator('[data-diagram-wire]')
-  const assertMarkers = async () => {
-    await expect(routed).toHaveCount(saved.wires.length - 1)
-    await expect(page.locator('[data-diagram-wire="w5"]')).toHaveCount(0)
-    await expect(marker.locator('path, line, polyline')).toHaveCount(0)
-    await expect(marker.locator('[data-unrouted-end]')).toHaveCount(2)
-    for (const end of [issue.from, issue.to]) {
-      const terminal = marker.locator('[data-unrouted-end="' + keyOf(end) + '"]')
-      await expect(terminal).toBeVisible()
-      expect(await terminal.evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none')
-    }
-    await expect(page.locator('.breadboard-diagram-diagnostic').filter({ hasText: 'w5:' })).toContainText('Hai đầu dây')
+  const assertRouted = async () => {
+    await expect(routed).toHaveCount(saved.wires.length)
+    await expect(page.locator('[data-unrouted-wire]')).toHaveCount(0)
   }
-  await assertMarkers()
-  await page.getByRole('button', { name: 'Xem dây w5', exact: true }).click()
-  await expect(marker).toHaveAttribute('data-selected', 'true')
+  await assertRouted()
   const view = name => page.getByRole('button', { name, exact: true }).click()
-  await view('Schematic')
+  await view('Sơ đồ (Schematic)')
   await expect(page.getByRole('group', { name: 'Sơ đồ nguyên lý của mạch' })).toBeVisible()
   expect((await draft(page)).doc).toEqual(saved)
   await view('Lắp mạch 3D')
   await expect(page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })).toBeVisible()
   expect((await draft(page)).doc).toEqual(saved)
   await view('Lắp mạch 2D')
-  await assertMarkers()
+  await assertRouted()
   await page.goto('/build/freestyle?resume=1')
-  await assertMarkers()
+  await assertRouted()
   expect((await draft(page)).doc).toEqual(saved)
 })
 
@@ -56,7 +44,7 @@ for (const width of [375, 1440]) test('servo has five real 2D routes and restore
   const routed = () => page.locator('[data-diagram-wire]')
   await expect(routed()).toHaveCount(5)
   await expect(page.locator('[data-unrouted-wire]')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+  await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
   await expect(page.getByRole('group', { name: 'Sơ đồ nguyên lý của mạch' })).toBeVisible()
   expect((await draft(page)).doc).toEqual(saved)
   await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
@@ -81,7 +69,7 @@ for (const [type, label, pinId] of [
   await page.getByRole('button', { name: 'Thêm ' + label, exact: true }).click()
   await expect.poll(async () => (await draft(page))?.doc.parts.some(p => p.type === type)).toBe(true)
   const id = (await draft(page)).doc.parts.find(p => p.type === type).id
-  const list = page.getByText('Danh sách chân để nối bằng bàn phím', { exact: true })
+  const list = page.getByText('Nối bằng danh sách chân', { exact: true })
   await list.click()
   await page.locator('[data-breadboard-control-endpoint="' + id + ':' + pinId + '"]').press('Enter')
   await page.locator('.breadboard-diagram-svg [data-circuit-endpoint="bb1:1a"]').press('Enter')

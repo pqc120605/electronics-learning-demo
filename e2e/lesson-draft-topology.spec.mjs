@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 const draftKey = 'machmo-builder-session-v5'
 const loadDraft = page => page.evaluate(key => sessionStorage.getItem(key), draftKey)
-const createDraft = page => page.getByRole('button', { name: /^Tạo bản nháp (v5|để chỉnh sửa)$/ })
+const createDraft = page => page.getByRole('button', { name: /^Tạo bản nháp (v5|để chỉnh sửa)$|^Tự nối dây$/ })
 
 async function openLesson(page, id, boardId = 'esp32-devkit') {
   await page.goto('/build?lesson=' + id + '&guided=1&board=' + boardId)
@@ -17,11 +17,10 @@ test.beforeEach(async ({ page }) => {
 for (const id of ['ultrasonic-distance', 'mosfet-switch', 'seven-segment-counter']) {
   test('a guided lesson never offers a Blink draft for ' + id, async ({ page }) => {
     const breadboard = await openLesson(page, id)
-    await expect(breadboard).toBeDisabled()
-    await expect(breadboard).toHaveAccessibleDescription(/chưa có mạch breadboard v5/)
-    await expect(page.getByText(/chưa có mạch breadboard v5/)).toBeVisible()
+    // The lesson shows its own sample wiring, read-only: there is no editable copy to create.
+    await expect(breadboard).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true }).locator('[data-diagram-wire]').first()).toBeVisible()
     await expect(createDraft(page)).toHaveCount(0)
-    await expect(page.getByRole('button', { name: 'Mạch lắp thử · logic', exact: true })).toBeEnabled()
     const schematic = page.getByRole('button', { name: 'Sơ đồ nguyên lý', exact: true })
     await schematic.click()
     await expect(schematic).toHaveAttribute('aria-pressed', 'true')
@@ -40,7 +39,7 @@ for (const id of ['blink', 'button-led']) {
     expect([draft.lessonId, draft.circuit.lessonId]).toEqual([id, id])
     expect(draft.circuit.parts.some(p => p.type === 'button')).toBe(id === 'button-led')
     expect(draft.circuit.wires).toHaveLength(id === 'blink' ? 4 : 6)
-    await expect(await openLesson(page, 'ultrasonic-distance')).toBeDisabled()
+    await expect(await openLesson(page, 'ultrasonic-distance')).toBeEnabled()
     expect(await loadDraft(page)).toBe(saved)
   })
 }
@@ -63,7 +62,7 @@ for (const [boardId, id, component, wires, input] of [
   await page.setViewportSize({ width: id === 'analog-potentiometer' ? 375 : 1440, height: 900 })
   const breadboard = await openLesson(page, id, boardId)
   await expect(breadboard).toBeEnabled()
-  await expect(page.getByRole('button', { name: 'Mạch lắp thử · logic', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true })).toHaveAttribute('aria-pressed', 'true')
   const oldDraft = await loadDraft(page)
   expect(await readNewDraft(page, id)).toBeNull()
   await step(page, 'Viết code')
@@ -74,10 +73,7 @@ for (const [boardId, id, component, wires, input] of [
   await step(page, 'Lắp mạch')
   await breadboard.click()
   const diagram = page.getByRole('region', { name: 'Lắp mạch trên breadboard', exact: true })
-  await expect(diagram.locator('[data-diagram-wire]')).toHaveCount(wires)
-  await expect(page.getByText(/không chạy luồng trên bản tự chỉnh/)).toBeVisible()
-  await page.getByRole('button', { name: 'Quay lại mạch logic', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Mạch lắp thử · logic', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(diagram.locator('[data-diagram-wire]').first()).toBeVisible()
   expect(await readNewDraft(page, id)).toBeNull()
   await breadboard.click()
   await createDraft(page).first().click()
@@ -96,7 +92,7 @@ for (const [boardId, id, component, wires, input] of [
   await expect(page.locator('.assembly-stage-view canvas')).toBeVisible()
   expect(JSON.parse(await readNewDraft(page, id)).circuit).toEqual(saved.circuit)
   if (id === 'analog-potentiometer' && boardId === 'esp32-devkit') {
-    await expect(await openLesson(page, 'ultrasonic-distance')).toBeDisabled()
+    await expect(await openLesson(page, 'ultrasonic-distance')).toBeEnabled()
     expect(JSON.parse(await readNewDraft(page, id)).circuit).toEqual(saved.circuit)
     await openLesson(page, id)
   } else {
@@ -110,10 +106,10 @@ for (const [boardId, id, component, wires, input] of [
   await expect(editor).toHaveValue(userCode)
 })
 
-test('unqualified Nano LDR still offers the original guided logic but not V5', async ({ page }) => {
+test('unqualified Nano LDR shows the sample breadboard and the original guided logic but not V5', async ({ page }) => {
   await page.goto('/build?lesson=analog-ldr&guided=1&board=arduino-nano-classic')
   await step(page, 'Lắp mạch')
-  await expect(page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true })).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Mạch lắp thử · logic', exact: true })).toBeEnabled()
   await expect(createDraft(page)).toHaveCount(0)
   expect(await readNewDraft(page, 'analog-ldr')).toBeNull()

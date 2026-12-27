@@ -148,7 +148,7 @@ test('A9 saves by part and pin IDs and clears serial and readings when the circu
   await start(panel).click()
   await expect(dc(panel)).toBeEnabled({ timeout: 32_000 })
   await expect(await readDc(panel, 'released')).toContainText('PA10 3.3000 V')
-  await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+  await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
   const button = page.getByRole('button', { name: /^Chọn .* a9-button$/ })
   await button.press('Enter')
   await expect(button).toHaveAttribute('aria-pressed', 'true')

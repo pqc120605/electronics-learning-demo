@@ -15,7 +15,7 @@ after(async () => { await server?.close() })
 const boardId = 'arduino-uno-r3'
 const pin = (partId, pinId) => ({ kind: 'pin', partId, pinId })
 
-test('new parts use sourced pin labels and add only 2D geometry', () => {
+test('new parts use sourced pin labels and appear in 2D, schematic and 3D', () => {
   for (const type of ['dht11', 'dht22-bare', 'keypad-4x4', 'seven-segment-anode']) {
     const profile = profiles.getKitPartProfile(type)
     assert.match(profile.url, /^https:\/\//)
@@ -26,7 +26,7 @@ test('new parts use sourced pin labels and add only 2D geometry', () => {
     assert.deepEqual(issues.filter(issue => issue.severity === 'error'), [])
     assert.equal(diagram.buildBreadboardDiagram(doc).parts.find(part => part.id === partId).pins.length, profile.pins.length)
     assert.equal(schematic.layoutSchematicV2(doc).parts.find(part => part.partId === partId).symbolKind, 'kit-module')
-    assert.ok(!assembly.freestyleAssembly(doc, boardId, circuits.getFreestyleBoard(boardId).defaultPins).placements.some(part => part.partId === partId))
+    assert.ok(assembly.freestyleAssembly(doc, boardId, circuits.getFreestyleBoard(boardId).defaultPins).placements.some(part => part.partId === partId))
   }
   assert.deepEqual(profiles.getKitPartProfile('dht11').pins.map(pin => pin.physicalPin), [1, 2, 4])
   assert.deepEqual(profiles.getKitPartProfile('dht22-bare').pins.map(pin => pin.physicalPin), [1, 2, 4])

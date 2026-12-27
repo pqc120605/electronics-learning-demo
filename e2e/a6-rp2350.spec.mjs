@@ -155,7 +155,7 @@ test('A6 preserves the RP2040 draft, reopens its own circuit and invalidates rea
   expect(backup?.doc).toEqual(prior.doc)
   await start(panel).click()
   await expect(await readDc(panel, 'latest')).toContainText('GP14 3.3000 V')
-  await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+  await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
   const button = page.getByRole('button', { name: /^Chọn .* a6-button$/ })
   await button.press('Enter')
   await expect(button).toHaveAttribute('aria-pressed', 'true')

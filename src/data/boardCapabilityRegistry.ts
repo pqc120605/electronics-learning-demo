@@ -121,7 +121,7 @@ export function getBoardSupportSummary(boardId: string) {
   const remaining = getRemainingBoardAsset(boardId)
   return {
     model: remaining ? 'Có mặt trên 2D và mô hình 3D tham chiếu cho ' + remaining.orderCode + '.'
-      : capability.modelStatus === 'cad-reference' ? 'Có mô hình CAD tham chiếu 3D; không đại diện mọi clone hay revision.' : 'Chưa có mô hình 3D; chỉ có thông tin tra cứu.',
+      : capability.modelStatus === 'cad-reference' ? 'Có mô hình 3D để xem.' : 'Chưa có mô hình 3D; chỉ có thông tin tra cứu.',
     pinout: remaining ? remaining.pins.length + ' chân header chọn được trên mô hình theo ' + (boardId.startsWith('stm32-') ? 'UM1724 Rev 17.' : 'tài liệu đúng phiên bản.')
       : boardId === 'esp32-s3-devkitc-1' ? '44 pad header J1/J3 chọn được trên model; tên/chức năng theo guide Espressif V1.1, vị trí pad từ PADS import. Chưa xác minh trên board vật lý; dữ liệu net CAD không thay schematic/netlist đã kiểm chứng.'
       : raspberryPiPicoPinoutIds.has(boardId) ? boardId === 'raspberry-pi-pico-2' || boardId === 'raspberry-pi-pico-2-h'

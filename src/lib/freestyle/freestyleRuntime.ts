@@ -28,7 +28,7 @@ export type RuntimeCallbacks = {
   onError: (message: string, line?: number) => void
   onStopped: (reason: string) => void
 }
-export type RuntimeController = { engine: FreestyleEngine; setDigital(pin: number, level: boolean): void; setAnalog(pin: number, ratio: number): void; setPeripherals?(inputs: readonly SketchPeripheral[]): void; setCircuitStimuli?(values: CircuitStimuli): void; stop(): void }
+export type RuntimeController = { engine: FreestyleEngine; setDigital(pin: number, level: boolean): void; setAnalog(pin: number, ratio: number): void; setPeripherals?(inputs: readonly SketchPeripheral[]): void; setCircuitStimuli?(values: CircuitStimuli): void; sendSerial?(text: string): number; stop(): void }
 
 const API = '/api/local-tools'
 const hostedApi = '/api/tools/arduino'
@@ -224,5 +224,6 @@ export async function startFreestyleRun(options: { boardId: string; language: Fr
     setDigital: (pin, level) => run.setDigitalInput(pin, level),
     setAnalog: (pin, ratio) => run.setAnalogInput(pin, ratio),
     setPeripherals: inputs => run.setPeripherals(inputs),
+    sendSerial: text => run.sendSerial(text),
   }
 }

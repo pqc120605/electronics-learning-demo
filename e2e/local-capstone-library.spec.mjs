@@ -17,6 +17,7 @@ for (const width of [375, 1440]) {
     await page.getByLabel('Ghi lại lỗi đã thấy và cách bạn sửa').fill('Đang sửa riêng')
     await page.goto('/app/projects')
     const library = page.getByRole('region', { name: 'Thư viện mini-project' })
+    await page.getByText('Thư viện mini-project đèn cảnh báo', { exact: true }).click()
     await expect(library.getByRole('heading', { name: 'Ngưỡng 50', exact: true })).toBeVisible()
     await library.getByRole('button', { name: 'Tạo bản sao độc lập Ngưỡng 50', exact: true }).click()
     const saved = await entries(page)

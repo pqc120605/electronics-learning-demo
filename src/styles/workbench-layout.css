@@ -582,7 +582,7 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
 /* Laptop desks open as workspaces, not as content pages with a permanent navigation column. */
 .lab-desk .workspace-top-actions .lab-desk-navigation,
 .tw-guided-run,.tw-editor-tools {display:none}
-@media(min-width:1050px) {
+@media (min-width:901px) {
   .app-workspace-frame:has(> .site-scroll > main > .technical-workbench, > .site-scroll > main > .freestyle-page > .tw-freestyle) > .workspace-topbar {
     block-size:52px;min-block-size:52px;flex:none;padding-block:4px;
   }
@@ -672,19 +672,19 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
 
 
 
-@media(min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk [data-desk-editor] > .freestyle-wire-actions {display:none}
 }
 
 
 
-@media(min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk .tw-guided .builder-code:not([hidden]) {display:flex;flex-direction:column}
 }
 
 
 
-@media(min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk .tw-guided .builder-main {container-type:size}
   .lab-desk .tw-guided .builder-content[data-tw-meter=true] .builder-main .breadboard-diagram-svg:not([style*="; width:"]) {
     max-block-size:max(112px,calc(100cqh - 109px));
@@ -694,7 +694,7 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
 
 
 
-@media(min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk .site-scroll:has(> main > .tw-lesson) > main > .mm-tour-invite {display:none}
   .lab-desk .lesson-page.mm-fit.tw-lesson .lesson-studio-tabs {
     display:flex;flex-flow:row nowrap;overflow-x:auto;gap:3px;margin:0;padding:3px;
@@ -715,7 +715,7 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
 
 
 
-@media(min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk .tw-guided .tw-guided-shelf .builder-palette {display:flex;flex-direction:column;align-items:stretch}
   .lab-desk .tw-guided .tw-guided-shelf .builder-palette > button {inline-size:100%}
   .lab-desk .tw-guided .builder-content[data-tw-meter=true] .builder-main .breadboard-diagram-svg:not([style*="; width:"]) {
@@ -738,7 +738,7 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
 }
 .freestyle-contact-detail-body {font-size:13px;line-height:1.4;padding:6px}
 .freestyle-contact-detail-body > p {margin:0 0 6px}
-@media (min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk .freestyle-page > .tw-freestyle.has-mapping-review:has(> .freestyle-contact-summary),
   .lab-desk .tw-freestyle.is-expanded.has-mapping-review:has(> .freestyle-contact-summary) {overflow:hidden}
   .lab-desk .tw-freestyle.has-mapping-review:has(> .freestyle-contact-summary) > .freestyle-layout {
@@ -758,7 +758,7 @@ body:has(.site-frame > .site-scroll > main > .freestyle-page > .tw-freestyle) {o
   }
 }
 
-@media(min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .tw-free-overview > :is(h3,p) {margin:2px 0;font-size:12px;line-height:1.3}
   .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-code-step {min-block-size:0;gap:4px}
   .lab-desk .tw-freestyle:has(> .freestyle-contact-summary) .freestyle-code-step > .freestyle-editor {

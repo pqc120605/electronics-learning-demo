@@ -6,11 +6,11 @@ import { useProductRoute } from '../lib/useProductRoute'
 import { CapabilityBadge } from './CapabilityBadge'
 import './LearningPath.css'
 
-type Props = { lastLessonId?: string; startedLessonIds?: string[]; completedLessonIds?: string[]; headingLevel?: 'h2' | 'h3' }
+type Props = { lastLessonId?: string; startedLessonIds?: string[]; completedLessonIds?: string[]; ranLessonIds?: string[]; headingLevel?: 'h2' | 'h3' }
 
 const lessonById = new Map<string, CurriculumLesson>(curriculumLessons.map((lesson) => [lesson.id, lesson]))
 
-export function LearningPath({ lastLessonId, startedLessonIds = [], completedLessonIds = [], headingLevel = 'h2' }: Props) {
+export function LearningPath({ lastLessonId, startedLessonIds = [], completedLessonIds = [], ranLessonIds = [], headingLevel = 'h2' }: Props) {
   const productRoute = useProductRoute()
   const completed = new Set(completedLessonIds)
   const started = new Set(startedLessonIds)
@@ -51,8 +51,15 @@ export function LearningPath({ lastLessonId, startedLessonIds = [], completedLes
                 {marker && <b>{marker}</b>}
                 {completed.has(id) && <b className="learning-path-self-reported">Tự xác nhận hoàn thành</b>}
                 {!completed.has(id) && <span className="learning-path-status">{started.has(id) ? (id === lastLessonId ? 'Đang học' : 'Đã bắt đầu') : 'Chưa bắt đầu'}</span>}
+                {ranLessonIds.includes(id) && <span className="learning-path-status">Đã chạy mô phỏng</span>}
               </span>
             </Link>
+            <details className="learning-path-more">
+              <summary aria-label={`Cần biết và thử thách: ${lesson.title}`}>Cần biết và thử thách</summary>
+              <p><b>Bạn sẽ làm được:</b> {lesson.objectives.join('; ')}.</p>
+              <p><b>Cần biết trước:</b> {lesson.prerequisites.length ? lesson.prerequisites.join('; ') : 'không cần'}.</p>
+              <p><b>Thử thách:</b> {lesson.debugChallenge}</p>
+            </details>
           </li>
         })}
       </ol>

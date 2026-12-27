@@ -102,7 +102,7 @@ test('custom netlist selector and textarea retain an accessible description and 
   assert.match(source, /aria-describedby=\{runState === 'error' && inspection\.errors\.length \? 'spice-netlist-help spice-netlist-error' : 'spice-netlist-help'\}/)
   assert.match(source, /<option value="custom">Netlist tùy chỉnh<\/option>/)
   assert.match(source, /const WORKER_TIMEOUT_MS = 30_000/)
-  assert.match(source, /engine WASM khoảng 6,1 MB/)
+  assert.match(source, /WASM khoảng 6,1 MB/)
 })
 
 test('supported components missing a value are reported by name and line', () => {

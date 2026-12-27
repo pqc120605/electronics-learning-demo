@@ -24,7 +24,7 @@ for(const width of [375,1440])for(const board of boards){
    // The group also includes its label/pin-one circle; hover the painted land rectangle.
    await expect(target).toHaveCount(1);await target.locator(':scope > rect').hover();await target.focus();await target.press('Enter')
    await expectReferenceProjection(top,ref)
-   await expect(top.locator('[data-reference-body-info="component-'+ref+'"]')).toContainText('1,60 × 0,85 × 0,51 mm')
+   await expect(top.locator('[data-reference-body-info="component-'+ref+'"]')).toContainText('CG0603MLC-05E')
    await expect(top.locator('.top-board-inspector')).toContainText(ref)
    await expect(top.locator('.top-board-inspector')).toContainText(/tham chiếu|danh định/i)
    await expect(top.locator('.top-board-inspector')).toContainText(/1[,.]6|0[,.]51|Bourns/)
@@ -66,7 +66,7 @@ for(const width of [375,1440])for(const board of boards){
    const target=page.locator('[data-board-feature-2d="component-'+ref+'"]').first();await expect(target).toBeVisible({timeout:25000});await target.hover()
    const panel=page.getByRole('status',{name:'Thông tin linh kiện trên board'})
    if(await panel.getAttribute('data-board-feature-info')==='overlap')await panel.getByRole('button',{name:new RegExp('^'+ref+' · Bourns')}).click()
-   await target.focus();await target.press('Enter');await expect(panel).toContainText('danh định');await expect(panel).toContainText('Chưa kiểm chứng board thật');await panel.getByRole('button',{name:'Đóng thông tin trên board',exact:true}).click()
+   await target.focus();await target.press('Enter');await expect(panel).toContainText('Bảo vệ ESD USB');await expect(panel).not.toContainText(/danh định|Chưa kiểm chứng/);await panel.getByRole('button',{name:'Đóng thông tin trên board',exact:true}).click()
   }
   const pins=page.locator('.breadboard-diagram-svg .diagram-board-pin-hit-target');expect(await pins.count()).toBeGreaterThan(20);await pins.first().focus();await expect(page.locator('[data-board-pin-info]')).toBeVisible()
   const before=await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))

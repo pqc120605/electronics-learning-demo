@@ -27,21 +27,37 @@ export function boardFeatureInspectionFace(feature?: BoardFeature): 'top' | 'bot
   return footprint?.has3dBody ? (footprint.side === 'back' ? 'bottom' : 'top') : undefined
 }
 
-/** Presentation only: retain source fields while avoiding repeated generated labels. */
+const sourceNote = /CAD|mesh|\bBOM\b|STEP|GLB|KiCad|netlist|schematic|sơ đồ nguyên lý|footprint|package|viewer|model|mô hình|mô phỏng|tham chiếu|đối chiếu|xác minh|kiểm chứng|xác nhận|suy (?:ra|đoán)|không suy|revision|clone|designator|danh định|tái dựng|hình học|marker|DNP|populated|nhà sản xuất|giá trị BOM|nguyên trạng|nguyên văn|hồ sơ|danh sách|thân 3D|phân loại nguồn|mục nguồn|bản vẽ|\bR\d+\.\d+\b|firmware|power-path|D\/G\/S|giữ nguyên ID|tọa độ|quy ước|chưa (?:được )?đo|lần đo|PCB v\d|đầu tiếp xúc cáp|\bnet\b|courtyard|Eagle/i
+const voltageAdvice = /(?:mức|logic|chịu|không đưa|không cấp).*\d\s?V(?![\p{L}\d])/iu
+const hardSourceNote = /CAD|mesh|viewer|GLB|KiCad|STEP|BOM|SKU/i
+
+/** Source and modelling remarks stay in the data; people wiring a circuit see only what helps them. */
+export function boardFeatureUsefulText(text?: string): string {
+  return (text ?? '').split(/(?<=[.!?])\s+/).flatMap(raw => {
+    const sentence = raw.trim()
+    if (!sentence) return []
+    if (!sourceNote.test(sentence)) return [sentence.replace(/ theo (?:pinout|board design)[^.;]*/i, '')]
+    // A real voltage limit often shares a sentence with a source remark.
+    const advice = sentence.replace(/\.$/, '').split(/;\s*/).filter(clause => voltageAdvice.test(clause) && !hardSourceNote.test(clause))
+    return advice.length ? [advice.join('; ').replace(/ tham chiếu(?= \d)/, '') + '.'] : []
+  }).join(' ')
+}
+
+export function boardFeatureDisplayName(feature: Pick<BoardFeature, 'name'>): string {
+  const parts = feature.name.trim().replace(/^Hình học CAD chưa định danh/, 'Linh kiện chưa có tên').replace(/^(Linh kiện|Nhóm linh kiện) CAD\b/, '$1').split(' · ')
+  return parts.filter((part, index) => index === 0 || !/tham chiếu|danh định|footprint|^mesh\b|package|chưa định danh|\bCAD\b|\bR\d+\.\d+\b/i.test(part)).join(' · ')
+}
+
+/** Name, part value, purpose and real electrical advice. No provenance text. */
 export function boardFeatureDisplayDescription(feature: BoardFeature): string {
-  const name = feature.name.trim()
-  const description = feature.plainDescription.trim()
+  const name = boardFeatureDisplayName(feature)
+  const value = feature.cadFootprint?.value?.trim().replace(/\(DNP\)/i, '(không lắp)')
   const designator = feature.designator?.trim()
-  const role = feature.technicalRole.trim()
-  const head = description === name || description.startsWith(name + ' trên ') ? description : name
-  const fields = [
-    head,
-    designator && head !== designator && !head.startsWith(designator + ' · ') ? designator : '',
-    feature.cadFootprint?.value,
-    description,
-    role !== name && role !== description ? role : '',
-    feature.roleEvidence === 'source-backed' ? 'Vai trò có nguồn đối chiếu.' : 'Vai trò chưa được xác minh độc lập.',
-    feature.safetyNote,
-  ]
-  return [...new Set(fields.filter((field): field is string => typeof field === 'string').map(field => field.trim()).filter(Boolean))].join(' · ')
+  const head = [name, designator, value].filter((text, index) => text && (index === 0 || !name.includes(text))).join(' · ')
+  const plain = boardFeatureUsefulText(feature.plainDescription)
+  const role = boardFeatureUsefulText(feature.technicalRole)
+  const safety = boardFeatureUsefulText(feature.safetyNote)
+  const details = [plain, role, safety].filter((text, index, all) => text && !head.includes(text)
+    && !text.startsWith(name + ' trên ') && all.findIndex(other => other.includes(text)) === index)
+  return [head, ...details].join(' · ')
 }

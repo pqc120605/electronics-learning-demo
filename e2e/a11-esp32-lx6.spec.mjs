@@ -149,7 +149,7 @@ test('A11 preserves the DevKit V1 draft and clears DC after editing the circuit'
   await start(panel).click()
   await expect(gpio(panel)).toContainText('GPIO25 HIGH', { timeout: 23_000 })
   await expect(await readDc(panel, 'released')).toContainText('3.3000 V')
-  await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+  await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
   const button = page.getByRole('button', { name: /^Chọn .* a11-button$/ })
   await button.press('Enter')
   await button.press('Delete')

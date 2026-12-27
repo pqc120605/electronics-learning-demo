@@ -70,7 +70,7 @@ export const catalogR3Parts = [
     "Buck 5 V cố định. ON/OFF mức thấp bật. Mô hình trung bình DC.", 'vin:v sw:o gnd:g fb:i onoff:i', {"gnd":"GND · tab","onoff":"ON/OFF"}),
   define('lm2577', 'LM2577T-ADJ/LF03', 'Texas Instruments', 'TO220-5 · NDH', 'to220StaggeredR3',
     "LM2577 Rev D", "https://www.ti.com/lit/ds/symlink/lm2577.pdf", 3,
-    "Boost điều chỉnh 5 V lên khoảng 12 V ở mức tải thử. Mô hình trung bình DC.", 'comp:i fb:i gnd:g vin:v sw:o', {"gnd":"GND · tab"}),
+    "Boost điều chỉnh 5 V lên khoảng 12 V ở mức tải thử. Mô hình trung bình DC.", 'comp:i fb:i gnd:g sw:o vin:v', {"gnd":"GND · tab"}),
   define('tps61023', 'TPS61023DRLR', 'Texas Instruments', 'SOT563 · DRL', 'sot563R3',
     "TPS61023 Rev B", "https://www.ti.com/lit/ds/symlink/tps61023.pdf", 3,
     "Boost đồng bộ. Ca thử gồm ngắt đầu ra qua EN. Mô hình trung bình DC.", 'fb:i en:i vin:v gnd:g sw:b vout:o'),

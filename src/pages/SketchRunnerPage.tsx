@@ -1,3 +1,4 @@
+import { SerialSender } from '../components/freestyle/SerialSender'
 import { TechnicalPanes } from '../components/TechnicalPanes'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DigitalWaveform } from '../components/builder/DigitalWaveform'
@@ -83,6 +84,24 @@ void loop() {
 void loop() {
   digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
   delay(250);
+}
+` },
+  { id: 'serial-led', name: 'Uno · Gửi 1 hoặc 0 để bật tắt LED', board: 'arduino-uno-r3', code: `// Gửi 1 để bật, 0 để tắt LED ở chân 13.
+const int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Gui 1 de bat, 0 de tat LED");
+}
+
+void loop() {
+  while (Serial.available() > 0) {
+    int c = Serial.read();
+    if (c == '1') { digitalWrite(ledPin, HIGH); Serial.println("LED: BAT"); }
+    if (c == '0') { digitalWrite(ledPin, LOW); Serial.println("LED: TAT"); }
+  }
+  delay(20);
 }
 ` },
 ]
@@ -221,6 +240,7 @@ export function SketchRunnerPage() {
         <div className="sketch-card sketch-serial-card">
           <h2 id="lab-serial">Serial Monitor</h2>
           <pre ref={serialRef} className="sketch-serial" aria-label="Đầu ra Serial" tabIndex={0}>{frame?.serial || 'Chưa có dữ liệu Serial.'}{frame?.serialTruncated ? '\n… đã cắt bớt' : ''}</pre>
+          <SerialSender running={running} onSend={text => runRef.current?.sendSerial(text) ?? 0} />
         </div>
 
         <div className="sketch-card">

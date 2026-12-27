@@ -47,7 +47,9 @@ function boardPinsMm(lessonId: string): Record<string, number[]> {
   }
   const pins: Record<string, number[] | undefined> = {
     ledOut: byGpio(target.codePin), input: byGpio(input), trig: byGpio(input), echo: byGpio(input + 1),
-    vcc: byLabel('3V3'), gnd: byLabel('GND'),
+    vcc: byLabel('3V3'), gnd: byLabel('GND'), 
+    // The LED lesson never uses 5 V. Leaving the pin out keeps 5 V away from a GPIO there.
+    v5: lessonId === 'blink' ? undefined : byLabel('5V'),
     ...Object.fromEntries((target.sevenSegmentPins ?? []).map((gpio, index) => [`seg${index}`, byGpio(gpio)])),
   }
   return Object.fromEntries(Object.entries(pins).filter((entry): entry is [string, number[]] => Array.isArray(entry[1])))
@@ -209,7 +211,7 @@ export function canMount(part: CircuitPartV2, mount: CircuitMountV2, doc: Circui
   if (mount.kind === 'breadboard') {
     if (geometry.mount !== 'breadboard') return mountFailure('G2', `Linh kiện “${part.type}” không được manifest cho phép cắm breadboard.`)
     if (!geometry.legsMm.length) return mountFailure('G2', `Linh kiện “${part.type}” thiếu legsMm để cắm vào lỗ.`)
-    if (geometry.legsMm.some(leg => !definition.pins.some(pin => pin.id === leg.pinId))) return mountFailure('G2', `Linh kiện “${part.type}” có legsMm trỏ tới pin không tồn tại trong registry.`)
+    if (geometry.legsMm.some(leg => !leg.pinId.startsWith('nc-') && !definition.pins.some(pin => pin.id === leg.pinId))) return mountFailure('G2', `Linh kiện “${part.type}” có legsMm trỏ tới pin không tồn tại trong registry.`)
     const breadboard = doc.breadboards?.find(board => board.id === mount.board)
     if (!breadboard) return mountFailure('G2', `Không tìm thấy breadboard “${mount.board}” trong tài liệu.`)
     const candidate = footprintHoles({ ...part, mount }, registry, breadboard.spec)

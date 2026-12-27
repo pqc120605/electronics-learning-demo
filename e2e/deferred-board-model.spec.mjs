@@ -16,5 +16,6 @@ test('library loads a board mesh only after opening PCB 3D', async ({ page }) =>
   await page.getByRole('button', { name: 'PCB 3D', exact: true }).click()
   await stage.scrollIntoViewIfNeeded()
   await expect.poll(() => requested.length).toBe(1)
-  expect(requested[0]).toContain('/models/optimized/arduino-uno-r3.meshopt.glb')
+  // The Uno has a verified primitive map, so the loader must use the original, hash-checked mesh.
+  expect(new URL(requested[0]).pathname).toBe('/models/arduino-uno-r3.glb')
 })

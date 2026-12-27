@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises'
 test('guided LDR palette remains focused with full parts one explicit choice away',async({page})=>{
   await page.goto('/app/lab?lesson=analog-ldr&guided=1&board=esp32-devkit')
   await page.getByRole('button',{name:'Lắp mạch',exact:true}).click()
+  await page.getByRole('button',{name:'Linh kiện & bài',exact:true}).click()
   const palette=page.getByRole('region',{name:'Thư viện linh kiện'})
   const all=palette.getByRole('checkbox',{name:'Tất cả linh kiện'})
   await expect(all).not.toBeChecked()

@@ -67,3 +67,7 @@
 @media (max-width: 900px) {
   .top-board-layout { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 901px) {
+  /* Fixed height: hovering a pin must not resize the page and move the board under the pointer. */
+  .top-board-inspector { height: 60vh; overflow: auto; }
+}

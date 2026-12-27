@@ -70,7 +70,7 @@ test('drag the free LED, preserve attached and stationary ends, reject collision
   await page.goto('/app/lab/freestyle?resume=1')
   await expect(body(page,'led1')).toBeVisible()
   await expect.poll(()=>pinLocation(page,'led1')).toContain('bb1:21h')
-  await button(page,'Schematic').click()
+  await button(page,'Sơ đồ (Schematic)').click()
   await expect(page.getByRole('group',{name:'Sơ đồ nguyên lý của mạch'})).toBeVisible()
   await button(page,'Lắp mạch 3D').click()
   await expect(page.locator('.freestyle-assembly canvas')).toBeVisible()
@@ -81,7 +81,7 @@ test('drag the free LED, preserve attached and stationary ends, reject collision
 
 test('guided V5 placement is editable only after creating draft; no extra board metadata; undo and reload',async({page},info)=>{
   await page.goto('/app/lab?lesson=blink&guided=1&board=esp32-devkit')
-  await page.locator('.builder-view-switch button').nth(1).click()
+  await page.locator('.builder-view-switch').getByText('Breadboard', { exact: true }).click()
   await expect(body(page,'res-1')).toHaveCount(0)
   await page.locator('.circuit-v2-preview-banner button').first().click()
   await expect(page.locator('[data-diagram-wire]')).toHaveCount(4)

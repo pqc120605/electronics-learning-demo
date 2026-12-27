@@ -542,7 +542,7 @@ test.describe('XIAO S3 R27 physical picking', () => {
         const target = page.locator('[data-board-feature-2d="source-switch-step-149"]').first()
         await expect(target).toBeVisible({timeout: 25_000})
         await target.tap()
-        await expect(page.locator('[data-board-feature-info]')).toContainText('vị trí STEP 1')
+        await expect(page.locator('[data-board-feature-info]')).not.toContainText('STEP')
       }
       await installSceneProbe(page)
       await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()

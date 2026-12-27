@@ -74,7 +74,7 @@ test('catalog scope uses part identity, not a shared package or MCU alias', () =
   assert.equal(all.filter(r => r.placement).length, 108)
   assert.equal(all.filter(r => r.board).length, 14)
   assert.equal(all.filter(r => r.breadboard).length, 2)
-  assert.equal(all.filter(r => r.symbol === 'generic').length, 20)
+  assert.deepEqual(all.filter(r => r.symbol === 'generic' || r.symbol === 'unsupported').map(r => r.id), []) // every placeable part now has its own symbol
   assert.equal(all.filter(r => r.scope === 'reference' || r.scope === 'visual-only').length, 22)
   for (const r of all) {
     assert.ok(r.geometry && r.use && r.source && r.id)

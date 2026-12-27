@@ -42,22 +42,22 @@ test('a saved legacy simBoard opens the known selected board without rewriting i
  await page.evaluate(()=>localStorage.setItem('machmo-builder-session',JSON.stringify({simBoard:'arduino-uno-r3',lesson:'blink',placed:[{id:'board-1',type:'board',x:10,y:20}],wires:[],code:'// existing user draft',codeMode:'cpp'})))
  await page.reload()
  await expect(page.locator('.lesson-board-chooser')).toHaveCount(0)
- await page.getByRole('button',{name:'Lắp mạch',exact:true}).click()
+ await page.getByRole('button', { name: 'Lắp mạch', exact: true }).first().click()
  await page.getByRole('button',{name:'Lắp dây · breadboard',exact:true}).click()
  await expect(page.locator('[data-board-art]')).toHaveAttribute('data-board-art','arduino-uno-r3')
 })
 test('saved v5 alias keeps the selected board, circuit and user code on recovery',async({page})=>{
  await quiet(page);await page.goto('/build?board=arduino-nano-classic')
- await page.getByRole('button',{name:'Lắp mạch',exact:true}).click()
+ await page.getByRole('button', { name: 'Lắp mạch', exact: true }).first().click()
  await page.getByRole('button',{name:'Lắp dây · breadboard',exact:true}).click()
- await page.getByRole('button',{name:/Tạo bản nháp (v5|để chỉnh sửa)/}).first().click()
+ await page.getByRole('button',{name:/Tạo bản nháp (v5|để chỉnh sửa)|^Tự nối dây$/}).first().click()
  const original=await page.evaluate(()=>{
   const key='machmo-builder-session-v5',doc=JSON.parse(localStorage.getItem(key))
   doc.boardId='arduino-nano';doc.workspaceFields.code='// preserved user code'
   localStorage.setItem(key,JSON.stringify(doc));return doc.circuit
  })
  await page.goto('/build')
- await page.getByRole('button',{name:'Lắp mạch',exact:true}).click()
+ await page.getByRole('button', { name: 'Lắp mạch', exact: true }).first().click()
  await page.getByRole('button',{name:'Lắp dây · breadboard',exact:true}).click()
  await expect(page.locator('[data-board-art]')).toHaveAttribute('data-board-art','arduino-nano-classic')
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('machmo-builder-session-v5')))

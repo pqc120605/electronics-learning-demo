@@ -1,4 +1,5 @@
 import { componentRegistry } from '../data/componentRegistry'
+import { getBenchBoardProfile } from './boardCircuitPins'
 import { freestyleBoards } from './freestyle/freestyleBoards'
 
 const boardAliases: Readonly<Record<string, string>> = {
@@ -16,4 +17,15 @@ export function getFreestylePartId(catalogId: string): string | undefined {
 export function getFreestyleBoardId(catalogId: string): string | undefined {
   const id = boardAliases[catalogId] ?? catalogId
   return freestyleBoards.find((board) => board.id === id)?.id
+}
+
+/** The reverse: a lab link such as `arduino-nano` opens the library page of the same physical board. */
+export function getCatalogBoardId(id: string, knownIds: ReadonlySet<string>): string {
+  if (knownIds.has(id)) return id
+  return Object.entries(boardAliases).find(([catalogId, benchId]) => (benchId === id || catalogId === id) && (knownIds.has(catalogId) || knownIds.has(benchId)))?.find(value => knownIds.has(value)) ?? id
+}
+
+/** Every board the free bench can place, including those it can only wire and inspect. */
+export function getBenchBoardId(catalogId: string): string | undefined {
+  return getFreestyleBoardId(catalogId) ?? (getBenchBoardProfile(catalogId) ? catalogId : undefined)
 }

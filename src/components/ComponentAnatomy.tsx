@@ -1,3 +1,4 @@
+import { boardFeatureUsefulText } from '../lib/boardInspectionPresentation'
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { AnatomyPart, ComponentAnatomy as Anatomy } from '../data/componentAnatomy'
 import './ComponentAnatomy.css'
@@ -51,7 +52,7 @@ export function ComponentAnatomy({ anatomy }: { anatomy: Anatomy }) {
   const choose = (event: KeyboardEvent<SVGGElement>, id: string) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedId(id) } }
 
   return <figure className="component-anatomy">
-    <figcaption><strong>Cấu tạo mạch · {anatomy.title}</strong><span>Bấm vào từng linh kiện trên board để xem vai trò. Sơ đồ vẽ lại theo bản phổ biến, không phải ảnh hay CAD của hãng.</span></figcaption>
+    <figcaption><strong>Cấu tạo mạch · {anatomy.title}</strong><span>Bấm vào từng linh kiện trên board để xem vai trò.</span></figcaption>
     <div className="component-anatomy-body">
       <svg className="mm-keep-light" viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`Sơ đồ cấu tạo ${anatomy.title}`}>
         <g transform={`translate(${ox} ${oy})`}>
@@ -79,8 +80,8 @@ export function ComponentAnatomy({ anatomy }: { anatomy: Anatomy }) {
       <aside className="component-anatomy-info" aria-live="polite">
         {selected && <><p className="eyebrow">{selected.label}</p><h3>{selected.name}</h3><p>{selected.role}</p></>}
         <dl className="component-anatomy-pins">{anatomy.pins.map(pin => <div key={pin.label}><dt style={{ color: PIN_COLORS[pin.kind] }}>{pin.label}</dt><dd>{pin.role}</dd></div>)}</dl>
-        <p className="component-anatomy-note">{anatomy.note}</p>
-        <p className="component-anatomy-source">Nguồn đối chiếu: {anatomy.sources.join(' · ')}</p>
+        {boardFeatureUsefulText(anatomy.note) && <p className="component-anatomy-note">{boardFeatureUsefulText(anatomy.note)}</p>}
+        <p className="component-anatomy-source">Nguồn: {anatomy.sources.join(' · ')}</p>
       </aside>
     </div>
   </figure>

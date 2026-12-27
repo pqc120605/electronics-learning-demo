@@ -61,6 +61,7 @@ test('edit and run an ESP32 circuit from a blank breadboard without creating a s
   await expect(part('resistor1')).toHaveCount(1)
   await expect(part('resistor1')).toHaveAttribute('aria-label', /1 kΩ/)
   await expect(wires).toHaveCount(1)
+  await page.getByText('Mạch & tệp', { exact: true }).click()
   await page.getByRole('button', { name: 'Hỏi Mở về mạch này' }).click()
   const guide = page.getByRole('dialog', { name: 'Mở — bạn đồng hành học điện tử' })
   await guide.getByRole('button', { name: 'Tìm câu trả lời' }).click()

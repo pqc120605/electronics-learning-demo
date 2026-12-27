@@ -11,7 +11,7 @@ test('sample schematics expose real named terminals, no placeholder, no draft mu
     const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-freestyle-v1')).doc)
     await expect.poll(async () => (await stored()).parts.some(p => p.type === symbols[0])).toBe(true)
     const before = await stored()
-    await page.getByRole('button',{name:'Schematic',exact:true}).click()
+    await page.getByRole('button',{name:'Sơ đồ (Schematic)',exact:true}).click()
     const view = page.locator('.freestyle-stage .circuit-schematic-v2')
     await expect(view).toBeVisible()
     await expect(view.locator('.circuit-symbol-unsupported')).toHaveCount(0)

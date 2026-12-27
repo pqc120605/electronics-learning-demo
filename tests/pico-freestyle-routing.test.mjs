@@ -109,6 +109,27 @@ for (const [board, sample, count, dx] of samples) {
     const before = snapshot(w)
     captured.length = 0
     const diagram = buildBreadboardDiagram(w.doc, presentation)
+    if (sample === 'seg-display') {
+      // The digit body now lies between its two leg rows, so the first pass already places every wire.
+      assert.equal(captured.length, 1, 'no retry needed')
+      assert.deepEqual(captured[0].result.errors, [])
+      assert.equal(diagram.wires.length, count)
+      assert.equal(diagram.unroutedWires.length, 0)
+      independentlyCheckRenderedGeometry(diagram, captured[0])
+      assert.deepEqual(snapshot(w), before, 'document, nets, firmware text, pin map and 3D wire endpoints')
+      return
+    }
+    if (sample === 'relay-led') {
+      // The relay body now reaches both terminal rows, so the general retry may reorder the wires around it.
+      assert.ok(captured.length <= 4, 'retries stay bounded')
+      assert.deepEqual(captured.at(-1).result.errors, [])
+      assert.deepEqual(diagram.wires.map(wire => wire.id), w.doc.wires.map(wire => wire.id))
+      assert.equal(diagram.unroutedWires.length, 0)
+      assert.equal(diagram.diagnosticWireIds.size, 0)
+      independentlyCheckRenderedGeometry(diagram, captured[0])
+      assert.deepEqual(snapshot(w), before, 'document, nets, firmware text, pin map and 3D wire endpoints')
+      return
+    }
     assert.equal(captured.length, 2, 'exactly one bounded stock retry')
     const [baseline, alternate] = captured
     assert.deepEqual(baseline.result.errors.map(e => e.wireId), ['w5'], 'previous failure really reproduced')
@@ -134,10 +155,11 @@ for (const [board, sample, count, dx] of samples) {
 test('manual bends, seat previews, and stock edits are not redirected', () => {
   const w = freshFreestyleSampleWorkspace(boards[0], 'ultrasonic')
   const presentation = freestylePresentation(w.boardId, w.pinMap, w.doc)
-  const build = (doc, preview, options) => {
+  const build = (doc, preview, options, retries = false) => {
     captured.length = 0
     const diagram = buildBreadboardDiagram(doc, presentation, preview, options)
-    assert.equal(captured.length, 1, 'untouched generic router only')
+    if (retries) assert.ok(captured.length > 1, 'a stock edit may use the general retry')
+    else assert.equal(captured.length, 1, 'untouched generic router only')
     return diagram
   }
   const manual = build(w.doc, undefined, {wireLayout:{w1:{x:80,y:146}}})
@@ -146,10 +168,10 @@ test('manual bends, seat previews, and stock edits are not redirected', () => {
   assert.deepEqual(build(w.doc, 4).unroutedWires.map(wire => wire.id), ['w5'])
   const changedValue = structuredClone(w.doc)
   changedValue.parts.find(part => part.id === 'resistor1').value.ohm = 2400
-  assert.deepEqual(build(changedValue).unroutedWires.map(wire => wire.id), ['w5'])
+  assert.deepEqual(build(changedValue, undefined, undefined, true).unroutedWires, [])
   const moved = structuredClone(w.doc)
   moved.parts.find(part => part.id === 'ultrasonic1').mount.col++
-  build(moved)
+  assert.deepEqual(build(moved, undefined, undefined, true).unroutedWires, [])
 })
 
 process.on('exit', () => { delete globalThis.__picoRouteCapture; hook.deregister() })

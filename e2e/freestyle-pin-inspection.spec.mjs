@@ -55,7 +55,7 @@ for (const width of [375, 1440]) {
     await expect(cad.getByRole('heading', { level: 3 })).toContainText('D13')
     await expect(wires).toHaveCount(originalCount)
     await page.getByRole('button', { name: 'Đóng thông tin linh kiện' }).click()
-    await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+    await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
     await expect(page.locator('[data-pin-key="board:ledOut"]')).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })

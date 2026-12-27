@@ -1,13 +1,14 @@
+import { flushSync } from 'react-dom'
 import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { appNavigationGroups, productFeatureRegistry } from '../data/productFeatureRegistry'
 import { PRODUCT_ROUTES as R } from '../data/productRoutes'
 import { motionModels } from '../data/motionSignalModels'
-import { partsGallery } from '../data/partsGallery'
 import { matchesCatalogSearch } from '../lib/catalogSearch'
 import './BenchFocus.css'
 
 const terms: Partial<Record<keyof typeof productFeatureRegistry, string>> = {
+  tools: 'dụng cụ máy tính tools',
   calculators: 'điện trở LED ADC RC I2C chia áp',
   freestyle: 'breadboard nối dây sơ đồ tự do',
   sketch: 'Arduino C++ Pico ESP32 Serial',
@@ -17,6 +18,7 @@ const terms: Partial<Record<keyof typeof productFeatureRegistry, string>> = {
   components: 'cảm biến động cơ điện trở',
   spice: 'ngspice đo analog',
 }
+type PartsGallery = typeof import('../data/partsGallery').partsGallery
 const clean = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim()
 
 /** A native modal keeps the active lesson mounted, including code and unsaved wire edits. */
@@ -28,6 +30,13 @@ export function LabNavigator({ app = false }: { app?: boolean }) {
   const [focused, setFocused] = useState(false)
   const [navExpanded, setNavExpanded] = useState(false)
   const [hints, setHints] = useState(false)
+  // The gallery pulls in every board model, so it loads when the finder opens and never blocks app startup.
+  const [gallery, setGallery] = useState<PartsGallery | 'loading' | 'failed'>('loading')
+  const loadGallery = () => {
+    if (typeof gallery !== 'string') return
+    setGallery('loading')
+    import('../data/partsGallery').then(module => setGallery(module.partsGallery), () => setGallery('failed'))
+  }
   const assemblyDesk = app
   const onBench = [R.appLab, R.publicLab, R.appFreestyle, R.publicFreestyle].some(path => path === pathname)
   const groups = appNavigationGroups.map(group => {
@@ -49,27 +58,28 @@ export function LabNavigator({ app = false }: { app?: boolean }) {
   const models = query.trim() ? motionModels.filter(model => matchesCatalogSearch([
     model.id, model.title, model.domain, model.formula, ...model.parts, ...model.ports.flat(), ...model.controls.map(control => control.name),
   ].join(' '), query)) : []
-  const components = query.trim() ? partsGallery.filter(({ part, variant }) => matchesCatalogSearch([part.id, part.name, variant?.mpn, ...part.tags].join(' '), query)).slice(0, 8) : []
+  const components = query.trim() && typeof gallery !== 'string' ? gallery.filter(({ part, variant }) => matchesCatalogSearch([part.id, part.name, variant?.mpn, ...part.tags].join(' '), query)).slice(0, 8) : []
   const close = () => panel.current?.close()
   return <>
-    {assemblyDesk && <button type="button" className="lab-desk-navigation lab-widen" aria-expanded={navExpanded} onClick={() => {
+    {assemblyDesk && <button type="button" className="lab-desk-navigation lab-widen" aria-expanded={navExpanded}
+      aria-label={navExpanded ? 'Ẩn điều hướng' : 'Hiện điều hướng'} title={navExpanded ? 'Ẩn điều hướng' : 'Hiện điều hướng'} onClick={() => {
       if (!navExpanded) setFocused(false)
       setNavExpanded(!navExpanded)
-    }}>{navExpanded ? 'Ẩn điều hướng' : 'Hiện điều hướng'}</button>}
+    }}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>}
     {app && (onBench || pathname === R.appLesson) && <button type="button" className="bench-guide-toggle"
-      aria-expanded={hints} aria-controls="main-content"
+      aria-label={hints ? 'Ẩn gợi ý' : 'Hiện gợi ý'} aria-expanded={hints} aria-controls="main-content"
       title={hints ? 'Thu gọn chú thích và hướng dẫn trên bàn' : 'Hiện chú thích và hướng dẫn trên bàn'}
       onClick={() => setHints(value => !value)}>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
         <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14" />
       </svg>
-      {hints ? 'Ẩn gợi ý' : 'Hiện gợi ý'}
     </button>}
-    {onBench && <button type="button" className="lab-widen" aria-label="Tập trung vào bàn mạch" aria-pressed={focused} onClick={() => { if (!focused) setNavExpanded(false); setFocused(!focused) }}>
-      {focused ? 'Thoát tập trung' : 'Tập trung'}
+    {onBench && <button type="button" className="lab-widen" aria-label="Tập trung vào bàn mạch" title={focused ? 'Thoát tập trung' : 'Tập trung vào bàn mạch'} aria-pressed={focused} onClick={() => { if (!focused) setNavExpanded(false); setFocused(!focused) }}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
     </button>}
-    <button type="button" className="lab-find" aria-haspopup="dialog" aria-label="Tìm bài và công cụ" title="Tìm bài và công cụ" onClick={() => {
+    <button type="button" className="lab-find" aria-haspopup="dialog" aria-label="Tìm nhanh bài và công cụ" title="Tìm bài và công cụ" onClick={() => {
       setQuery('')
+      loadGallery()
       panel.current?.showModal()
       field.current?.focus()
     }}>
@@ -91,14 +101,16 @@ export function LabNavigator({ app = false }: { app?: boolean }) {
         {models.length > 0 && <section><h3>Mô hình và tín hiệu</h3>{models.map(model => <Link key={model.id} to={catalogPath + '?lab=motion&model=' + encodeURIComponent(model.id)} onClick={close}>{model.title}<span aria-hidden="true">↗</span></Link>)}</section>}
         {components.length > 0 && <section><h3>Linh kiện khớp</h3>{components.map(({ part }) => <Link key={part.id} to={catalogPath + '?component=' + encodeURIComponent(part.id)} onClick={close}>{part.name}<span aria-hidden="true">↗</span></Link>)}
           <Link to={catalogPath + '?q=' + encodeURIComponent(query.trim())} onClick={close}>Xem tất cả trong kho ↗</Link></section>}
-        {!groups.length && !models.length && !components.length && <p role="status">Không tìm thấy. Thử tên công cụ hoặc từ khóa khác.</p>}
+        {query.trim() && gallery === 'loading' && <p role="status">Đang tìm trong kho linh kiện…</p>}
+        {query.trim() && gallery === 'failed' && <p role="alert">Chưa tải được kho linh kiện nên kết quả có thể thiếu. Tải lại trang để thử lại.</p>}
+        {!groups.length && !models.length && !components.length && typeof gallery !== 'string' && <p role="status">Không tìm thấy. Thử tên công cụ hoặc từ khóa khác.</p>}
       </div>
     </dialog>
   </>
 }
 
-export function LabJump({ title, items }: { title: string; items: [string, string][] }) {
+export function LabJump({ title, items, current, onSelect }: { title: string; items: [string, string][]; current?: string; onSelect?: (id: string) => void }) {
   return <nav className="lab-jump" aria-label={title}>
-    {items.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+    {items.map(([id, label]) => <a key={id} href={'#' + id} aria-current={current === id || undefined} onClick={onSelect && (() => flushSync(() => onSelect(id)))}>{label}</a>)}
   </nav>
 }

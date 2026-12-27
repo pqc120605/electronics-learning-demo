@@ -46,7 +46,7 @@ export const catalogR5Parts = [
     'ena:i:1,2EN in1:i:1A out1:o:1Y gnd:g gnd5:g:GND out2:o:2Y in2:i:2A vcc2:v enb:i:3,4EN in3:i:3A out3:o:3Y gnd12:g:GND gnd13:g:GND out4:o:4Y in4:i:4A vcc1:v',
     'Hai cầu H, chiều quay, Hi-Z và phanh. Dòng khóa trục theo sụt áp của mô hình.'),
   define('drv8833', 'DRV8833PWPR', 'HTSSOP-16 PWP0016C', ti('drv8833'), 3,
-    'aisen aout2:o bout2:o bisen bout1:o fault:o:/FAULT bin1:i bin2:i vcp vm:v gnd:g vint ain2:i ain1:i sleep:i:/SLEEP aout1:o ep:g',
+    'sleep:i:/SLEEP aout1:o aisen aout2:o bout2:o bisen bout1:o fault:o:/FAULT bin1:i bin2:i vcp vm:v gnd:g vint ain2:i ain1:i ep:g',
     'Hai cầu H độc lập, chế độ ngủ và ngưỡng dòng xác định bởi hai điện trở sense.'),
   define('drv8825', 'DRV8825PWPR', 'HTSSOP-28 PWP0028V', ti('drv8825'), 3,
     'cp1 cp2 vcp vma:v aout1:o isena aout2:o bout2:o isenb bout1:o vmb:v avref:v bvref:v gnd:g v3p3out reset:i:/RESET sleep:i:/SLEEP fault:o:/FAULT decay:i dir:i disable:i:/ENBL step:i nc23 m0:i:MODE0 m1:i:MODE1 m2:i:MODE2 home:o:/HOME gnd28:g:GND ep:g',

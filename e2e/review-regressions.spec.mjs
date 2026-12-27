@@ -83,6 +83,7 @@ test('ESP32 rebuilt presets use the approved GPIO and a blank bench resets the s
   await sample(page, /ESP32 DevKit V1/, 'button-led')
   await page.getByRole('tab', {name:/Viết code & Chạy/}).click()
   await expect(page.getByLabel('Mã nguồn Arduino C++')).toHaveValue(/const int NUT = 19;/)
+  await page.getByText('Mạch & tệp', { exact: true }).click()
   await page.getByRole('button', {name:'Bàn trống', exact:true}).click()
   await expect(page.getByLabel('Mạch mẫu')).toHaveValue('blink')
   await expect(page.getByRole('heading',{name:'Bàn của bạn, bắt đầu từ trống'})).toBeVisible()

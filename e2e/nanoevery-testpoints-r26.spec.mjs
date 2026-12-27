@@ -99,7 +99,7 @@ test('missing R26 geometry leaves source board visible and refuses new pad wirin
   await expect(bench.locator('[data-nanoevery-r26-geometry]')).toHaveAttribute('data-nanoevery-r26-geometry','unavailable')
   await bench.getByRole('button',{name:'Mặt dưới Nano Every',exact:true}).click()
   await expect(bench.locator('[data-nanoevery-r26-pad]')).toHaveCount(0)
-  await bench.getByText('Danh sách chân để nối bằng bàn phím',{exact:true}).click()
+  await bench.getByText('Nối bằng danh sách chân',{exact:true}).click()
   await bench.locator('[data-breadboard-control-endpoint="board:aux-usb-d-plus"]').click()
   await expect(bench).toContainText('Pad mặt dưới chưa tiếp cận được')
   missing=false

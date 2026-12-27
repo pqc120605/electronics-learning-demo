@@ -47,7 +47,7 @@ for(const width of [375,1440])test('Pico R3 source identities by actual2D hover 
   await expect(marker).toBeVisible({timeout:25000});await marker.hover()
   const details=top.locator('.top-board-inspector')
   await expect(details).toContainText(mpn)
-  await expect(details).toContainText('Vai trò có nguồn đối chiếu')
+  await expect(details).not.toContainText('Vai trò có nguồn đối chiếu')
   await expect(details).toContainText('PCB R3a')
  }
  await top.locator('[data-board-part-ref="C2"]').click()
@@ -89,7 +89,7 @@ for(const width of [375,1440])test('Pico R3 source identities by actual2D hover 
   await page.mouse.move(0,0);await page.mouse.move(hit.x,hit.y)
   await expect(scene.locator('[data-board-feature-3d]')).toHaveAttribute('data-board-feature-3d',feature)
   await expect(scene.locator('[data-board-feature-3d]')).toContainText(mpn)
-  await expect(scene.locator('[data-board-feature-3d]')).toContainText('Vai trò có nguồn đối chiếu')
+  await expect(scene.locator('[data-board-feature-3d]')).not.toContainText('Vai trò có nguồn đối chiếu')
   await page.mouse.click(hit.x,hit.y);await expect(picker).toHaveValue(feature)
  }
  await scene.locator('[data-board-feature-3d]').screenshot({path:info.outputPath('pico-r3-source-details-3d-'+width+'.png')})

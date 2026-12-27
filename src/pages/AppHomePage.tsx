@@ -1,4 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
+import { boards } from '../data/boards'
+import { readBenchDraft } from '../lib/workspaceStorage'
 import { LabSpotlight } from '../components/LabSpotlight'
 import { BeginnerResumeCard } from '../components/learning/BeginnerResumeCard'
 import { Link } from 'react-router-dom'
@@ -63,6 +65,7 @@ const workspaceLinks = [
   },
 ]
 
+/** Light summary of the bench draft. Full validation happens when the bench opens it. */
 const exploreLinks = [
   { title: 'Linh kiện', description: 'Tìm hiểu công dụng và cách nhận biết.', to: R.appComponents, icon: 'Ω' },
   { title: 'Chủ đề học', description: 'Xem các nhóm kiến thức đang có.', to: R.appLearn, icon: '◎' },
@@ -74,6 +77,7 @@ export function AppHomePage() {
   const [studioOpened, setStudioOpened] = useState(false)
   const [courseOpened, setCourseOpened] = useState(false)
   const progress = useLearningProgress()
+  const [benchDraft] = useState(readBenchDraft)
   const resume = getLearningResume(progress.lastLessonId, progress.selfReportedCompletedLessonIds)
   const resumeLesson = curriculumLessons.find((lesson) => lesson.id === resume.lessonId)
   const resumeNote = {
@@ -86,9 +90,25 @@ export function AppHomePage() {
 
   return (
     <div className="app-home-page">
+      {(benchDraft || resumeLesson && resume.state !== 'new') && <section className="app-continue" aria-labelledby="app-continue-title">
+        <h2 id="app-continue-title">Tiếp tục</h2>
+        <ul>
+          {benchDraft && <li>
+            <div><strong>Mạch đang làm trên bàn tự do</strong>
+              <p>{[boards.find(board => board.id === benchDraft.boardId)?.name, `${benchDraft.parts} linh kiện`, `${benchDraft.wires} dây`, 'lưu trên máy này'].filter(Boolean).join(' · ')}</p></div>
+            <Link className="button-primary" to={`${R.appFreestyle}?resume=1`}>Tiếp tục mạch</Link>
+          </li>}
+          {resumeLesson && resume.state !== 'new' && <li>
+            <div><strong>{resume.state === 'next' ? 'Bài tiếp theo' : 'Bài vừa mở'}: {resumeLesson.title}</strong>
+              {resume.state === 'in-progress' && progress.lastOpenedAt && !Number.isNaN(Date.parse(progress.lastOpenedAt))
+                && <p>Mở lần cuối {new Date(progress.lastOpenedAt).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</p>}</div>
+            <Link className={benchDraft ? 'button-secondary' : 'button-primary'} to={toAppRoute(resume.route)}>{resume.label}</Link>
+          </li>}
+        </ul>
+      </section>}
       <LabSpotlight />
       <nav className="app-home-entry" aria-label="Lối vào không gian học">
-        <Link to={resume.state === 'new' ? R.appLearn : toAppRoute(resume.route)}>{resume.state === 'in-progress' || resume.state === 'next' ? resume.label : 'Chọn bài khác'}</Link>
+        <Link to={R.appLearn}>Chọn bài khác</Link>
         <Link to={R.appBoards}>Tra cứu board</Link>
         <Link to={R.appProjects}>Mở dự án mẫu</Link>
       </nav>
@@ -168,11 +188,6 @@ export function AppHomePage() {
       </section>
       </details>
 
-      <section className="app-home-capability-note" aria-label="Giới hạn mô phỏng hiện tại">
-        <span aria-hidden="true">i</span>
-        <p><strong>Về mô phỏng:</strong> bài học dùng parser giáo dục giới hạn hoặc kịch bản khái niệm. Bạn có thể chuyển phần mạch analog được hỗ trợ từ bàn lắp sang SPICE; GPIO và firmware không được chuyển. Chế độ HEX riêng chạy Uno R3/Nano classic ATmega328P và quan sát D13/UART0; các MCU khác chưa chạy firmware.</p>
-        <Link to={`${R.publicHome}?surface=web`}>Tìm hiểu về Mạch Mở</Link>
-      </section>
     </div>
   )
 }

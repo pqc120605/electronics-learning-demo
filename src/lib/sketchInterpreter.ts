@@ -363,6 +363,8 @@ export type SketchRun = {
   setDigitalInput(pin: number, level: boolean): void
   setAnalogInput(pin: number, raw: number): void
   setPeripherals(inputs: readonly SketchPeripheral[]): void
+  /** Queues bytes for Serial.read(); returns how many fit in the 64-byte receive buffer. */
+  sendSerial(text: string): number
   stop(): void
   snapshot(): SketchSnapshot
 }
@@ -390,6 +392,8 @@ function createRun(program: ReturnType<typeof parse>, board: SketchBoard): Sketc
   const events: SketchSnapshot['events'] = {}
   const digitalInputs = new Map<number, boolean>()
   const analogInputs = new Map<number, number>()
+  const received: number[] = []
+  const takeText = (count: number) => new TextDecoder().decode(new Uint8Array(received.splice(0, count)))
   let peripherals: readonly SketchPeripheral[] = []
   const pulses = new Map<number, { rise: number; period: number; fall?: number; width?: number }>()
   const usedTriggerFall = new Map<string, number>()
@@ -657,8 +661,23 @@ function createRun(program: ReturnType<typeof parse>, board: SketchBoard): Sketc
     if (callee.k === 'member' && callee.object.k === 'id' && /^Serial\d?$/.test(callee.object.name)) {
       switch (callee.name) {
         case 'begin': case 'flush': case 'setTimeout': return 0
-        case 'available': return 0
-        case 'read': return -1
+        case 'available': return received.length
+        case 'read': return received.shift() ?? -1
+        case 'peek': return received[0] ?? -1
+        case 'readString': return takeText(received.length)
+        case 'readStringUntil': {
+          const end = received.indexOf(typeof args[0] === 'string' ? args[0].charCodeAt(0) : Number(args[0]))
+          const text = takeText(end < 0 ? received.length : end)
+          if (end >= 0) received.shift()
+          return text
+        }
+        case 'parseInt': case 'parseFloat': {
+          // Like the Arduino library: skip to the first digit or minus sign, stop at the first other byte.
+          while (received.length && !/[-\d]/.test(String.fromCharCode(received[0]))) received.shift()
+          const digits = String.fromCharCode(...received).match(callee.name === 'parseInt' ? /^-?\d*/ : /^-?\d*\.?\d*/)?.[0] ?? ''
+          received.splice(0, digits.length)
+          return Number(digits) || 0
+        }
         case 'print': print(formatNumber(args[0] ?? '', args[1] === undefined ? undefined : Number(args[1]), argFloat(0))); return 0
         case 'println': print(`${args.length ? formatNumber(args[0], args[1] === undefined ? undefined : Number(args[1]), argFloat(0)) : ''}\r\n`); return 0
         case 'printf': {
@@ -874,6 +893,11 @@ function createRun(program: ReturnType<typeof parse>, board: SketchBoard): Sketc
     setDigitalInput(pin, level) { digitalInputs.set(pin, level) },
     setAnalogInput(pin, raw) { analogInputs.set(pin, raw) },
     setPeripherals(inputs) { peripherals = inputs },
+    sendSerial(text) {
+      const bytes = new TextEncoder().encode(text).subarray(0, Math.max(0, 64 - received.length))
+      received.push(...bytes)
+      return bytes.length
+    },
     stop() { phase = 'stopped' },
     snapshot,
   }

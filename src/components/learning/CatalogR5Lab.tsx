@@ -1,3 +1,4 @@
+import { boardFeatureUsefulText } from '../../lib/boardInspectionPresentation'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getR5PartByType, type R5Part } from '../../data/catalogR5Parts'
@@ -112,7 +113,7 @@ export function R5CircuitControls({ doc, selectedId }: { doc: CircuitDocV2; sele
   if (!part) return null
   return <section className="part-r1-practice" aria-label="Điều khiển mạch R5">
     <h3>Đo {part.mpn}</h3>
-    <p>{part.scope}</p>
+    {boardFeatureUsefulText(part.scope) && <p>{boardFeatureUsefulText(part.scope)}</p>}
     <div className="part-r1-tabs" role="group" aria-label="Kích thích mạch">
       {r5Modes[part.catalogId].map(([mode, label]) =>
         <button type="button" key={mode} aria-pressed={active?.mode === mode}

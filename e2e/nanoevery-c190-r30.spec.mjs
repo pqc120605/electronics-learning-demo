@@ -71,7 +71,7 @@ test('unavailable R30 retains lookup and never exposes invented targets', async 
   await page.getByText('Tra cứu linh kiện trên board', { exact: true }).click({ timeout: 25_000 })
   const picker = page.getByRole('combobox', { name: /Chọn linh kiện hoặc nhóm CAD trong 2D/ })
   await picker.selectOption(parts[0].featureId)
-  await expect(page.locator('[data-board-feature-info]')).toContainText('Chỉ tra cứu footprint')
+  await expect(page.locator('[data-board-feature-info]')).not.toContainText('Chỉ tra cứu footprint')
   await expect(page.locator('[data-nanoevery-reference]')).toHaveCount(0)
   await expect(page.locator(`[data-board-feature-2d="${parts[0].featureId}"]`)).toHaveCount(0)
   await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).click()

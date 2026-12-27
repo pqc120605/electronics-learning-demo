@@ -29,7 +29,7 @@ import { boardC49SeatOf, c49Contacts, c49Position } from '../../lib/c49BoardMoun
 import { boardContactInspectionFace, boardPartPins, getBenchBoardProfile, boardPinConnectionIssue, boardPinInspectionReason, createCircuitPinSearch } from '../../lib/boardCircuitPins'
 import { boardFeatureAtNode, boardFeatureById, boardFeatureNodeNames, loadBoardPinDetails } from '../../lib/boardInspection'
 import { isFeatherTftBottomConnector } from '../../lib/boardAuxConnectors'
-import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureInspectionFace, findBoardInspectionFeatures } from '../../lib/boardInspectionPresentation'
+import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureDisplayName, boardFeatureInspectionFace, boardFeatureUsefulText, findBoardInspectionFeatures } from '../../lib/boardInspectionPresentation'
 import type { BoardFeature, BoardFeatureSelection, BoardPin, BoardModelManifest } from '../board/boardSceneTypes'
 import { CircuitPartInspector, CircuitPartPinPreview, CircuitPartPreview, loosePartPin, useInspectionListHover } from '../builder/CircuitPartInspector'
 import { breadboardDiagramWireColor, breadboardWireRoleOptions, circuitPartLabel, wireEndpointLabel, type DiagramWire } from '../../lib/breadboardDiagram'
@@ -775,8 +775,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
  }}>
    <div className="freestyle-assembly-meta">
      <strong>{presentation?.name??'Bàn chưa chọn board'}</strong>
-     <span>{loading?'Đang tải model…':failed?'Một model chưa tải được':error?'3D không khả dụng':'Hình học tham chiếu · không phải mô phỏng điện'}</span>
-     {presentation?.model.audit?.status==='educational-reconstruction'&&<span>Tái dựng giáo dục; bố trí linh kiện phụ còn ước lượng, chưa xác nhận board thật.</span>}
+     <span>{loading?'Đang tải model…':failed?'Một model chưa tải được':error?'3D không khả dụng':'Hình tham khảo'}</span>
      {boardSeat && <span className="freestyle-assembly-seat" data-board-seat-3d={boardSeat.column}>Đã cắm {contacts.length} chân lên Adafruit #239 tại cột {boardSeat.column}.</span>}
    </div>
    {onConnectEndpoint && <AssemblyWireToolbar tool={wire} pendingLabel={pendingLabel}
@@ -862,12 +861,10 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      <span id={cadSelectionStatusId}>{selectedFeatureInfo ? boardFeatureDescription(selectedFeatureInfo) : ''}</span>
    </p>
    {inspectedFeature && <aside role="status" aria-live="off" className="freestyle-inspection-info" data-board-feature-3d={inspectedFeature.id}>{boardFeatureDescription(inspectedFeature)}
-    {inspectedFeature.cadFootprint&&<p>{inspectedFeature.cadFootprint.reference} · {inspectedFeature.cadFootprint.value||'Chưa ghi trị số'} · {inspectedFeature.cadFootprint.footprint}</p>}
-    {!error&&!loading&&!hasFeatureMesh(inspectedFeature)&&<p>Chỉ tra cứu: chưa có mesh của mục này trên board đang hiển thị; không đặt marker ước lượng.</p>}
     <BoardCadPadTable feature={inspectedFeature} boardId={inspectionModel?.id??''}/>
    </aside>}
    {selectedFeatureInfo&&<div className="freestyle-feature-actions" role="group" aria-label="Thao tác linh kiện đang chọn" data-selected-feature-actions={selectedFeatureInfo.id}>
-    <span>Đang chọn: {selectedFeatureInfo.name}</span>
+    <span>Đang chọn: {boardFeatureDisplayName(selectedFeatureInfo)}</span>
     <button type="button" disabled={loading > 0 || !canFocusFeature} title={canFocusFeature ? 'Căn camera theo mesh của mục đang chọn, giữ mặt đang nhìn' : 'Mục đang chọn chưa có mesh để phóng gần'} onClick={() => {
       if (boardPart && inspectionModel) scene.current?.focusFeature(boardPart.id, boardFeatureNodeNames(inspectionModel, selectedFeatureInfo.id))
     }}>Phóng gần linh kiện</button>
@@ -914,16 +911,16 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
        pinPicker.current?.focus({ preventScroll: true })
      }}>Hủy nối dây</button>
    </div>}
-   {underside&&<p role="note">Đang nhìn từ dưới: mặt bàn được ẩn để tra cứu model. Tư thế cắm và đường dây được giữ nguyên; breadboard vẫn có thể che mặt dưới board.</p>}
+   {underside&&<p role="note">Đang nhìn từ dưới. Breadboard có thể che mặt dưới board.</p>}
    <aside role="status" className={pinInfo ? 'freestyle-inspection-info' : 'sr-only'}>
      {pinInfo && <>
        <strong>{pinInfo.label} · {pinInfo.header}.{pinInfo.pad}</strong>
        <div id={pinDescriptionId}>
          {pinDetail ? <>
-           <p>{pinDetail.plainDescription} {pinDetail.technicalRole}</p>
+           <p>{[...new Set([pinDetail.plainDescription, pinDetail.technicalRole].map(boardFeatureUsefulText))].filter(Boolean).join(' · ')}</p>
            <p>{pinDetail.functions.join(' · ')}</p>
-           <p>{pinDetail.safetyNote}</p>
-         </> : inspectedTestPad ? <p>{inspectedTestPad.assetGeometry ? 'Net ' + inspectedTestPad.net + ' theo PCB và sơ đồ Adafruit.' : inspectedTestPad.artworkVerified ? 'Vị trí đối chiếu từ đồng và mask Gerber.' : 'Vị trí tham chiếu từ PCB nguồn.'} {inspectedTestPad.net ? 'Nối dây thụ động.' : 'Chỉ tra cứu.'}</p> : <p>{pinDetails?.identity === pinIdentity && pinDetails.failed ? 'Chưa tải được mô tả chân; định danh và dây vẫn được giữ nguyên.' : 'Đang tải thông tin chân theo board đã chọn…'}</p>}
+           {boardFeatureUsefulText(pinDetail.safetyNote) && <p>{boardFeatureUsefulText(pinDetail.safetyNote)}</p>}
+         </> : inspectedTestPad ? <p>{inspectedTestPad.net ? 'Net ' + inspectedTestPad.net + ' · nối dây thụ động.' : 'Chỉ tra cứu.'}</p> : <p>{pinDetails?.identity === pinIdentity && pinDetails.failed ? 'Chưa tải được mô tả chân; định danh và dây vẫn được giữ nguyên.' : 'Đang tải thông tin chân theo board đã chọn…'}</p>}
          {pinInspectionReason && <p>{pinInspectionReason}</p>}
          {showHiddenPinNote && <p>Dấu chân đang khuất hoặc nằm ngoài khung 3D. Xoay hoặc thu nhỏ để tìm dấu.</p>}
        </div>
@@ -952,7 +949,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      </button>)}</div>
      {focusedPart && !hoveredPart && <CircuitPartPreview part={focusedPart} />}
    </details>}
-   {inspectionModel&&<details className="freestyle-feature-list"><summary ref={cadPickerSummary}>Linh kiện và nhóm CAD trong3D ({inspectionModel.features.length})</summary>
+   {inspectionModel&&<details className="freestyle-feature-list"><summary ref={cadPickerSummary}>Linh kiện trên board ({inspectionModel.features.length})</summary>
     <label>Tìm linh kiện trên board
       <input type="search" value={cadSearch} onFocus={clearInspectionHover} onChange={event => setCadSearch(event.target.value)} />
     </label>
@@ -964,9 +961,8 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
       </select>
     </label>
     {cadSearch.trim() && <p role="status">{matchingFeatures.length ? `${matchingFeatures.length} mục phù hợp` : 'Không tìm thấy linh kiện phù hợp.'}</p>}
-    <p>Nhóm CAD có thể chứa nhiều thân linh kiện. Vai trò chưa có nguồn vẫn được ghi rõ; mục không có mesh chỉ xem trong danh sách.</p>
    </details>}
-   {hasR6Auxiliary(boardPart?.boardProfile)&&<p role="note">8 tiếp điểm hàn · Mặt dưới theo CAD v1.3; không phải chân cắm breadboard. VBAT/EN chưa chạy nguồn/reset. Breadboard có thể che mặt dưới khi board đang cắm.</p>}
+   {hasR6Auxiliary(boardPart?.boardProfile)&&<p role="note">Mặt dưới có 8 tiếp điểm hàn, không cắm được vào breadboard.</p>}
    {hasR8Contacts(boardPart?.boardProfile)&&<p role="note">R8 · {r8SourceNote} Breadboard có thể che mặt dưới khi board đang cắm.</p>}
    {hasR11Contacts(boardPart?.boardProfile)&&<p role="note">{r11SourceNote}</p>}
    {selectedConnectionIssue && selectedConnectionIssue !== pinInspectionReason && <p role="note">{selectedConnectionIssue}</p>}

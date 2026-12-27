@@ -38,7 +38,7 @@ test('Chromium exposes the confirmed component details through a stable status i
     await picker.selectOption('model-sw1')
     const boot = await readAccessibility(pickerSelector)
     expect(boot.role).toBe('combobox')
-    expect(boot.description).toMatch(/Nút BOOT.*Vai trò có nguồn đối chiếu/)
+    expect(boot.description).toMatch(/^Nút BOOT(?!.*Vai trò có nguồn)/)
     await expect(status).toContainText('Nút BOOT')
     await picker.selectOption('model-sw2')
     const reset = await readAccessibility(pickerSelector)
@@ -277,7 +277,7 @@ for (const width of [375, 1440]) test(`footprints without a body can be looked u
     await expect(aside).toHaveAttribute('data-board-feature-info', id)
     await expect(aside).toContainText(reference)
     await expect(aside).toContainText(value)
-    await expect(aside).toContainText('Chưa có thân 3D trong model nguồn')
+    await expect(aside).not.toContainText('Chưa có thân 3D trong model nguồn')
     await expect(diagram.locator(`[data-board-feature-2d="${id}"]`)).toHaveCount(0)
   }
   const optionIds = picker => picker.locator('option').evaluateAll(options => options.map(option => option.value).filter(Boolean).sort())

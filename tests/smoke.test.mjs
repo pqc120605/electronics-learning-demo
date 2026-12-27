@@ -187,7 +187,8 @@ test('board evidence panel explains publication status and keeps preview-only bo
   }
   assert.match(panel, /licenseName/)
   assert.match(panel, /sourceUrl/)
-  assert.match(panel, /unresolvedIssues/)
+  assert.match(panel, /noticeUrl/)
+  assert.doesNotMatch(panel, /confidenceNote|unresolvedIssues/)
   assert.match(panel, /preview-only/)
   const catalog = await import('node:fs/promises').then(({ readFile }) => readFile(fileURLToPath(new URL('../src/pages/BoardCatalogPage.tsx', import.meta.url)), 'utf8'))
   const lesson = await import('node:fs/promises').then(({ readFile }) => readFile(fileURLToPath(new URL('../src/pages/LessonPage.tsx', import.meta.url)), 'utf8'))
@@ -413,7 +414,7 @@ test('AVR firmware runner requires an explicit ATmega328P target confirmation', 
   const page = await import('node:fs/promises').then(({ readFile }) => readFile(fileURLToPath(new URL('../src/pages/FirmwareHexToolPage.tsx', import.meta.url)), 'utf8'))
   assert.match(page, /Tôi xác nhận.*ATmega328P/i)
   assert.match(page, /Chọn board đích/)
-  assert.match(page, /disabled=\{!avrRunning && !canRunAtmega328pFirmware/)
+  assert.match(page, /disabled=\{avrRunning \|\| !hexSource \|\| !canRunAtmega328pFirmware\(targetId, targetConfirmed\)\}/)
 })
 
 test('AVR8js ATmega328P spike executes bounded firmware instructions and traces Uno D13 GPIO', async () => {

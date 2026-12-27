@@ -1,3 +1,4 @@
+import { boardFeatureUsefulText } from '../lib/boardInspectionPresentation'
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getCatalogPart } from '../data/catalogParts'
@@ -121,7 +122,7 @@ export function CatalogPartExplorer({ id, pinId, onPinSelect, describeNet, inclu
       {part.catalogId === 'seven-segment-anode' && <Link to={route('/tools/spice?lab=a1-sa56-segment-dc')}>Đo dòng một đoạn bằng ngspice</Link>}
     </div>}
     {includePractice && part.revision !== 'IC-1' && part.revision !== 'KIT-1' && <section className="part-r1-practice" aria-label="Bài thử điện theo datasheet">
-      <h2>Bài thử điện</h2><p>{part.scope}</p>
+      <h2>Bài thử điện</h2>{boardFeatureUsefulText(part.scope) && <p>{boardFeatureUsefulText(part.scope)}</p>}
       {part.revision === 'R5' ? <CatalogR5Lab part={part} />
         : part.revision === 'R4' ? <CatalogR4Lab part={part} />
         : part.revision === 'R2B' && !spiceLabs.length ? <CatalogR2bLab part={part} />

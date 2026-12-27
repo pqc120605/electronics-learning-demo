@@ -14,7 +14,8 @@ import './MotionSignalLab.css'
 
 const KinematicInspector = lazy(() => import('./KinematicInspector'))
 
-const number = (n: number | string) => typeof n === 'string' ? n : n.toLocaleString('vi-VN', { maximumFractionDigits: 3 })
+// Rounding first keeps a tiny negative angle from printing as “-0”.
+const number = (n: number | string) => typeof n === 'string' ? n : (Math.round(n * 1000) / 1000 + 0).toLocaleString('vi-VN', { maximumFractionDigits: 3 })
 const boardName = (id: string) => id === 'arduino-uno-r3' ? 'Arduino Uno R3' : 'ESP32 DevKit V1'
 const ink = '#181917', accent = '#ffe372'
 const rad = (angle: number) => angle * Math.PI / 180

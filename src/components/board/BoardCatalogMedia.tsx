@@ -1,3 +1,4 @@
+import { boardFeatureUsefulText } from '../../lib/boardInspectionPresentation'
 import { useState } from 'react'
 import type { BoardSummary } from '../../data/boards'
 import { getBoardCatalogImage, type BoardCatalogImage } from '../../lib/boardCatalogMedia'
@@ -21,7 +22,7 @@ export function BoardCatalogMedia({ board, image = getBoardCatalogImage(board), 
     </div>
     {!thumbnail && available && <p className="board-catalog-credit">
       <strong>{image.label}</strong>
-      {image.note && <span>{image.note}</span>}
+      {boardFeatureUsefulText(image.note) && <span>{boardFeatureUsefulText(image.note)}</span>}
       {image.creditUrl && <a href={image.creditUrl} target="_blank" rel="noreferrer">Nguồn ảnh</a>}
     </p>}
   </div>

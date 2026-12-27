@@ -29,6 +29,7 @@ const ElectronicsCalculatorsPage = lazy(() => import('./pages/ElectronicsCalcula
 const FreestyleLabPage = lazy(() => import('./pages/FreestyleLabPage').then(module => ({ default: module.FreestyleLabPage })))
 const SketchRunnerPage = lazy(() => import('./pages/SketchRunnerPage').then(module => ({ default: module.SketchRunnerPage })))
 const SpiceWorkbenchPage = lazy(() => import('./pages/SpiceWorkbenchPage').then(module => ({ default: module.SpiceWorkbenchPage })))
+const ToolsPage = lazy(() => import('./pages/ToolsPage').then(module => ({ default: module.ToolsPage })))
 const FeedbackPage = lazy(() => import('./pages/FeedbackPage').then(module => ({ default: module.FeedbackPage })))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(module => ({ default: module.PrivacyPage })))
 const LoginPage = lazy(() => import('./pages/LoginPage').then(module => ({ default: module.LoginPage })))
@@ -170,6 +171,8 @@ export default function App() {
       <Route path={R.appLab} element={<CircuitBuilderRoute variant="app" />} />
       <Route path={R.appProjects} element={shell(<ProjectsPage />)} />
       <Route path={R.appClassroomKit} element={shell(<ClassroomKitPage />)} />
+      <Route path={R.appTools} element={shell(<ToolsPage />)} />
+      <Route path={R.publicTools} element={shell(<ToolsPage />)} />
       <Route path={R.appCalculators} element={shell(<ElectronicsCalculatorsPage />)} />
       <Route path={R.appSpice} element={shell(<SpiceWorkbenchPage />)} />
       <Route path={R.appSketch} element={shell(<SketchRunnerPage />)} />

@@ -19,6 +19,6 @@ export function getBoardModelStats(manifest: Pick<BoardModelManifest, 'features'
 }
 
 export function formatBoardModelStats({ withMesh, withoutMesh, otherGroups }: ReturnType<typeof getBoardModelStats>) {
-  if (!withMesh && !withoutMesh) return `${otherGroups} nhóm mesh CAD`
-  return [`${withMesh} designator có mesh`, `${withoutMesh} footprint không có mesh`, otherGroups ? `${otherGroups} nhóm PCB/mesh riêng` : ''].filter(Boolean).join(' · ')
+  const total = withMesh + withoutMesh + otherGroups
+  return `${total} mục linh kiện`
 }

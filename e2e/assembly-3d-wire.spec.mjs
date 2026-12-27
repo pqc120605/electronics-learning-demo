@@ -24,7 +24,7 @@ async function enter3D(page,kind) {
   const canvas=page.locator(kind==='free'?'.freestyle-assembly canvas':'.assembly-stage canvas')
   await page.setViewportSize({width:1366,height:768})
   await page.goto(kind==='free'?free:guided)
-  await button(page,kind==='free'?'Dựng mạch mẫu':'Tạo bản nháp để chỉnh sửa').click()
+  await button(page,kind==='free'?'Dựng mạch mẫu':'Tự nối dây').click()
   const open3D=button(page,kind==='free'?'Lắp mạch 3D':'Lắp mạch · 3D')
   const open2D=button(page,kind==='free'?'Lắp mạch 2D':'Lắp dây · breadboard')
   await open3D.click()
@@ -102,13 +102,15 @@ for(const kind of ['free','guided']){
     await expect(lines).toHaveCount(5)
     await expect(lines.last()).toHaveAttribute('aria-label',new RegExp(source.key+' nối '+dest.key))
     if(kind==='guided'){
+      await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
       await page.getByRole('textbox',{name:'Tên project cần lưu'}).fill('Dây 3D · 23c')
       await button(page,'Lưu project').click()
-      await expect(page.locator('.builder-project-tools')).toContainText('Đã lưu bản sao')
+      await expect(page.locator('.lesson-file-menu')).toContainText('Đã lưu bản sao')
     }
-    await button(page,kind==='free'?'Schematic':'Sơ đồ nguyên lý').click()
+    await button(page,kind==='free'?'Sơ đồ (Schematic)':'Sơ đồ nguyên lý').click()
     await expect(page.locator('.circuit-schematic-net-list')).toContainText(dest.key)
     await button(page,kind==='free'?'Lắp mạch 2D':'Lắp dây · breadboard').click()
+    await page.locator('.freestyle-extra-trigger').evaluateAll(menus => menus.forEach(menu => { menu.open = true }))
     await button(page,'Hoàn tác dây').click()
     await expect(lines).toHaveCount(4)
     if(kind==='guided'){

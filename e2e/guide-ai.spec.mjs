@@ -152,7 +152,7 @@ async function loadGuideFixture(page, sample) {
 }
 async function openCurrentCircuitAi(page) {
   const open = page.getByRole('button', { name: 'Hỏi Mở về mạch này', exact: true })
-  if (!await open.isVisible()) await page.getByRole('button', { name: 'Thao tác', exact: true }).click()
+  if (!await open.isVisible()) await page.getByText('Mạch & tệp', { exact: true }).click()
   await open.click()
   const panel = page.getByRole('dialog', { name: 'Mở — bạn đồng hành học điện tử' })
   await panel.getByRole('button', { name: 'Hỏi AI', exact: true }).click()

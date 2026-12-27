@@ -81,7 +81,7 @@ test('pull a wired loose servo across the actual 3D tabletop, reject the battery
   await expect.poll(()=>state(page)).toEqual(moved)
   await btn(page,'Lắp mạch 2D').click()
   await expect(page.locator('[data-diagram-wire]')).toHaveCount(5)
-  await btn(page,'Schematic').click()
+  await btn(page,'Sơ đồ (Schematic)').click()
   await expect(page.getByRole('group',{name:'Sơ đồ nguyên lý của mạch'})).toBeVisible()
   expect(await state(page)).toEqual(moved)
 })

@@ -9,7 +9,7 @@ test.beforeEach(async({page,context})=>{
 async function checkTable(host,record){
  const d=host.locator('[data-cad-pad-lookup-r17]');await expect(d).toHaveAttribute('data-reference',record.reference)
  await expect(d).not.toHaveAttribute('open','');await d.locator('summary').click();await expect(d).toHaveAttribute('open','')
- await expect(d).toContainText('không thêm chân nối dây');await expect(d.locator('tbody tr')).toHaveCount(record.pads.length)
+ await expect(d).not.toContainText('không thêm chân nối dây');await expect(d.locator('tbody tr')).toHaveCount(record.pads.length)
  const bounds=await d.evaluate(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,viewport:innerWidth,notes:[...el.querySelectorAll('p')].map(p=>({client:p.clientWidth,scroll:p.scrollWidth,right:p.getBoundingClientRect().right}))}))
  expect(bounds.left).toBeGreaterThanOrEqual(0);expect(bounds.right).toBeLessThanOrEqual(bounds.viewport+1)
  for(const note of bounds.notes){expect(note.scroll).toBeLessThanOrEqual(note.client+1);expect(note.right).toBeLessThanOrEqual(bounds.right+1)}

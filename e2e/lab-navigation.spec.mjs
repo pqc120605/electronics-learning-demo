@@ -51,6 +51,7 @@ test('Desk gives the board room without losing the sample, tools or selected boa
   await expect(page.locator('.freestyle-steps [role="tab"]')).toHaveCount(4)
   await focus.click()
   await expect(stage.locator('.breadboard-diagram-svg').first()).toBeVisible()
+  await page.getByText('Mạch & tệp', { exact: true }).click()
   for (const name of ['Bản nháp', 'Công cụ', 'Chia sẻ mạch']) await expect(page.getByRole('button', { name, exact: true }).first()).toBeVisible()
   await noOverflow(page)
 })
@@ -80,6 +81,8 @@ test('Mobile: unobscured guided controls, project library, comparison and teache
     ['/app/tools/sketch','Serial','lab-serial'],
   ]) {
     await open(page, route)
+    // The comparison opens only once the learner picks boards.
+    if (route === '/app/boards') for (const i of [0, 1]) await page.locator('.board-list .compare-checkbox input').nth(i).check()
     await page.getByRole('link',{name:label,exact:true}).click()
     await expect(page.locator('#'+id)).toBeInViewport()
     await noOverflow(page)

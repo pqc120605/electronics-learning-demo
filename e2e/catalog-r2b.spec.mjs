@@ -77,14 +77,14 @@ for (const [id, mpn, pads, footprintPrefix, exercise] of cases) {
     const placed = (await draft()).parts.find(part => part.type === type)
     expect(placed.mount.kind).toBe(footprintPrefix.startsWith('DIP') ? 'breadboard' : 'bench')
     if (id === 'ads1115' || id === 'mcp23017') {
-      await page.getByText('Danh sách chân để nối bằng bàn phím',{exact:true}).click()
+      await page.getByText('Nối bằng danh sách chân',{exact:true}).click()
       await page.locator('[data-breadboard-control-endpoint="' + placed.id + ':sda"]').click()
       await page.locator('[data-breadboard-control-endpoint="' + placed.id + ':scl"]').click()
       await expect.poll(async () => (await draft())?.wires.length).toBe(1)
       const original = (await draft()).wires[0]
       await page.reload()
       await page.getByRole('button',{name:'Mở bản nháp đã lưu',exact:true}).click()
-      await page.getByRole('button',{name:'Schematic',exact:true}).click()
+      await page.getByRole('button',{name:'Sơ đồ (Schematic)',exact:true}).click()
       await expect(page.locator('[data-pin-key="' + placed.id + ':sda"]')).toBeVisible()
       await expect(page.locator('[data-pin-key="' + placed.id + ':scl"]')).toBeVisible()
       expect((await draft()).wires[0]).toEqual(original)

@@ -3,6 +3,17 @@ import { expect, test } from '@playwright/test'
 test('parts gallery groups all 147 unique entries and restores filters from the detail page', async ({ page }) => {
   await page.goto('/components')
   const cards = page.locator('.parts-card')
+  // Each group starts with one row; the button under it opens the rest.
+  const openGroups = async () => {
+    const more = page.getByRole('button', { name: /^Xem cả \d+ linh kiện$/ })
+    for (let left = await more.count(); left > 0; left--) {
+      await more.first().click()
+      await expect(more).toHaveCount(left - 1)
+    }
+  }
+  await expect(cards.first()).toBeVisible()
+  expect(await cards.count()).toBeLessThan(147)
+  await openGroups()
   await expect(cards).toHaveCount(147)
   expect(new Set(await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href')))).size).toBe(147)
   await expect(page.locator('.parts-results output')).toHaveText('147 linh kiện')
@@ -18,6 +29,8 @@ test('parts gallery groups all 147 unique entries and restores filters from the 
   await expect(page.getByRole('searchbox', { name: 'Tìm linh kiện' })).toHaveValue('74hc86')
   await expect(page.getByRole('combobox', { name: 'Nhóm linh kiện' })).toHaveValue('IC logic')
   await page.getByRole('button', { name: 'Xóa bộ lọc' }).click()
+  await expect(page.locator('.parts-results output')).toHaveText('147 linh kiện')
+  await openGroups()
   await expect(cards).toHaveCount(147)
   const practice = page.getByRole('checkbox', { name: 'Có bài thực hành' })
   await practice.click()
@@ -26,12 +39,12 @@ test('parts gallery groups all 147 unique entries and restores filters from the 
   await expect(page.locator('.parts-results output')).toHaveText(/^[1-9]\d* \/ 147 linh kiện$/)
 })
 
-test('mobile gallery displays two columns, loads its thumbnails and keeps direct links', async ({ page }) => {
+test('mobile gallery displays one compact row per part, loads its thumbnails and keeps direct links', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/components?component=missing-test-part')
   await expect(page.getByText('Không tìm thấy linh kiện trong liên kết.')).toBeVisible()
   const columns = await page.locator('.parts-group ul').first().evaluate((grid) => getComputedStyle(grid).gridTemplateColumns)
-  expect(columns.trim().split(/\s+/)).toHaveLength(2)
+  expect(columns.trim().split(/\s+/)).toHaveLength(1)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 
   const broken = await page.locator('.parts-thumbnail img').evaluateAll(async (images) => {

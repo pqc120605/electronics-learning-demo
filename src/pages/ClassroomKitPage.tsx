@@ -28,9 +28,13 @@ import {
   type ClassroomKitBundle,
 } from '../lib/classroomKit'
 import { LESSON_PRESET_REVISION, LESSON_PRESET_LIMITS } from '../data/lessonPresetRevision'
+import { LessonPackEditor } from '../components/learning/LessonPackEditor'
+import { resolveSimulationProvider } from '../lib/simulationProviders'
 import './ClassroomKitPage.css'
 
 const STORAGE_KEY = CLASSROOM_KIT_STORAGE_KEY
+// The label follows what the guided lab can run, not the catalog's publishing state.
+const runnableLessons = new Map(boards.map(board => [board.id, curriculumLessons.filter(lesson => resolveSimulationProvider(board.id, lesson.id).available).length]))
 
 function readSavedState() {
   try {
@@ -55,11 +59,18 @@ function readSavedState() {
   }
 }
 
+const kitParts: Record<string, string> = {
+  'classroom-kit-setup-title': 'setup', 'classroom-kit-lessons-title': 'setup', 'lesson-pack-title': 'pack',
+  'classroom-kit-inventory-title': 'tools', 'classroom-kit-safety-title': 'safety', 'kit-preset-title': 'version',
+}
+
 export function ClassroomKitPage() {
   const [initial] = useState(readSavedState)
   const [bundle, setBundle] = useState(initial.bundle)
   const [stationInput, setStationInput] = useState(String(initial.bundle.stationCount))
   const [stationError, setStationError] = useState('')
+  // One part at a time on screen; print styles bring every part back.
+  const [part, setPart] = useState('setup')
   const [message, setMessage] = useState('')
   const [componentToAdd, setComponentToAdd] = useState('')
   const [upgradePreview, setUpgradePreview] = useState<ReturnType<typeof previewClassroomKitUpgrade> | null>(null)
@@ -303,17 +314,17 @@ export function ClassroomKitPage() {
   }
 
   return (
-    <div className="classroom-kit-page">
+    <div className="classroom-kit-page" data-kit-part={part}>
       <header className="classroom-kit-hero">
         <div>
           <p className="eyebrow">LỚP HỌC · CHUẨN BỊ KIT</p>
           <h1>Lên kế hoạch lớp thực hành</h1>
           {selfHostedOAuthEnabled && <ClassroomOnlinePanel bundle={bundle} />}
-          <p className="classroom-kit-intro">Chọn board, bài học và số trạm để tính danh sách dụng cụ dùng lại qua các buổi. Lưu trên thiết bị hoặc xuất gói để chia sẻ thủ công.</p>
+          <p className="classroom-kit-intro">Chọn board, bài học và số trạm để có danh sách dụng cụ.</p>
         </div>
         <p className="lab-kit-count" aria-live="polite"><strong>{bundle.stationCount} trạm</strong> · {bundle.lessonIds.length} bài · {inventory.length} loại dụng cụ</p>
-        <LabJump title="Chuẩn bị lớp" items={[
-          ['classroom-kit-setup-title','Thiết lập'], ['classroom-kit-lessons-title','Chọn bài'],
+        <LabJump title="Chuẩn bị lớp" current={Object.keys(kitParts).find(id => kitParts[id] === part)} onSelect={id => { if (kitParts[id]) setPart(kitParts[id]) }} items={[
+          ['classroom-kit-setup-title','Thiết lập'], ['classroom-kit-lessons-title','Chọn bài'], ['lesson-pack-title','Gói bài học'],
           ['classroom-kit-inventory-title','Dụng cụ'], ['classroom-kit-safety-title','An toàn'],
           ['lab-kit-file','In, nhập và xuất'], ['kit-preset-title','Phiên bản'],
         ]} />
@@ -345,7 +356,7 @@ export function ClassroomKitPage() {
         </div>
       </section>}
 
-      <div className="classroom-kit-grid">
+      <div className="classroom-kit-grid" data-part="setup">
         <section className="classroom-kit-card" aria-labelledby="classroom-kit-setup-title">
           <p className="eyebrow">01 · THIẾT LẬP</p>
           <h2 id="classroom-kit-setup-title">Thông tin buổi thực hành</h2>
@@ -357,7 +368,7 @@ export function ClassroomKitPage() {
           </label>
           <label className="classroom-kit-field">Board chính
             <select value={bundle.boardId} onChange={event => updateBundle({ boardId: event.target.value })}>
-              {boards.map(board => <option key={board.id} value={board.id}>{board.name}{board.availability === 'preview' ? ' · tham khảo' : ''}</option>)}
+              {boards.map(board => <option key={board.id} value={board.id}>{board.name} · {runnableLessons.get(board.id) ? `chạy được ${runnableLessons.get(board.id)} bài` : 'chỉ tham khảo'}</option>)}
             </select>
           </label>
           <label className="classroom-kit-field">Số trạm thực hành
@@ -391,7 +402,9 @@ export function ClassroomKitPage() {
         </section>
       </div>
 
-      <section className="classroom-kit-card classroom-kit-preset" aria-labelledby="kit-preset-title">
+      <div data-part="pack"><LessonPackEditor boardId={bundle.boardId} /></div>
+
+      <section data-part="version" className="classroom-kit-card classroom-kit-preset" aria-labelledby="kit-preset-title">
         <h2 id="kit-preset-title">Revision điện trở bài học</h2>
         <p>{bundle.schemaVersion === 3 ? bundle.presetRevision : 'Legacy v1/v2 · giữ nguyên trị số chưa rõ và các override cũ'}</p>
         {bundle.schemaVersion === 3 && <p className="classroom-kit-hash">SHA-256: {bundle.configurationSHA256}<br />Kế hoạch: {bundle.planId} · revision {bundle.planRevision}</p>}
@@ -425,7 +438,7 @@ export function ClassroomKitPage() {
         {originals.length > 0 && <details><summary>Bản gốc đã giữ ({originals.length})</summary><div className="classroom-kit-actions">{originals.map((raw, index) => <button key={index} type="button" className="secondary" onClick={() => exportOriginal(raw, index)}>Tải nguyên trạng bản gốc {index + 1}</button>)}</div></details>}
       </section>
 
-      <section className="classroom-kit-privacy" aria-labelledby="classroom-kit-privacy-title">
+      <section data-part="version" className="classroom-kit-privacy" aria-labelledby="classroom-kit-privacy-title">
         <span aria-hidden="true">i</span>
         <div><strong id="classroom-kit-privacy-title">Kế hoạch cục bộ, không chứa hồ sơ học sinh</strong>
           <p>Tệp không tự tải lên máy chủ. Lớp học trực tuyến là luồng riêng cần đăng nhập.</p>
@@ -435,9 +448,9 @@ export function ClassroomKitPage() {
         </div>
       </section>
 
-      <LearningProgressReportImport />
+      <div data-part="pack"><LearningProgressReportImport /></div>
 
-      <section className="classroom-kit-card classroom-kit-inventory" aria-labelledby="classroom-kit-inventory-title">
+      <section data-part="tools" className="classroom-kit-card classroom-kit-inventory" aria-labelledby="classroom-kit-inventory-title">
         <div className="classroom-kit-section-heading">
           <div><p className="eyebrow">03 · DANH SÁCH DỤNG CỤ</p><h2 id="classroom-kit-inventory-title">Kit cần chuẩn bị</h2><p>Ước lượng cho bài có nhu cầu lớn nhất, không cộng dồn các buổi học. Bạn có thể sửa số lượng trước khi xuất.</p></div>
           <span className="classroom-kit-count">{inventory.length} loại · {bundle.stationCount} trạm</span>
@@ -470,7 +483,7 @@ export function ClassroomKitPage() {
         </div>
       </section>
 
-      <section className="classroom-kit-card classroom-kit-safety" aria-labelledby="classroom-kit-safety-title">
+      <section data-part="safety" className="classroom-kit-card classroom-kit-safety" aria-labelledby="classroom-kit-safety-title">
         <p className="eyebrow">04 · CHECKLIST TRƯỚC BUỔI HỌC</p>
         <h2 id="classroom-kit-safety-title">Lưu ý cho board và các bài đã chọn</h2>
         <ul>

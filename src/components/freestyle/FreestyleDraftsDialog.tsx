@@ -7,11 +7,19 @@ import {downloadBlob} from '../../lib/communityAttachments'
 import {backupFileLimit,freestyleBomCsv,restoreFreestyleBackup,serializeFreestyleBackup,serializeFreestyleProject} from '../../lib/freestyle/freestyleTransfer'
 
 type DraftProps = {
-  open: boolean; onClose: () => void; onRestore: (draft: FreestyleWorkspace) => void; current: FreestyleWorkspace
+  open: boolean; onClose: () => void; onBackup?: (raw: string) => void; onRestore: (draft: FreestyleWorkspace) => void; current: FreestyleWorkspace
   drawing?: { kind: 'breadboard' | 'schematic'; get: () => SVGSVGElement | null }
 }
 
-export function FreestyleDraftsDialog({open,onClose,onRestore,current,drawing}:DraftProps){
+/** Draft times are stored in UTC; learners read the clock on their own device. */
+function localTime(value: string) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return 'không rõ thời gian'
+  const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('vi-VN', options).format(date)
+  return `${part({ hour: '2-digit', minute: '2-digit' })}, ${part({ day: '2-digit', month: '2-digit', year: 'numeric' })}`
+}
+
+export function FreestyleDraftsDialog({open,onClose,onRestore,onBackup,current,drawing}:DraftProps){
  const dialog=useRef<HTMLDialogElement>(null),[drafts,setDrafts]=useState<SavedFreestyleDraft[]>([]),[error,setError]=useState('')
  const [status,setStatus]=useState(''),[exporting,setExporting]=useState(false)
  useEffect(()=>{if(open){setStatus('');try{setDrafts(listFreestyleDrafts(getBrowserStorage('localStorage')));setError('')}catch{setError('Không đọc được bộ nhớ trình duyệt. Không có bản nháp nào bị xóa.')}dialog.current?.showModal()}else dialog.current?.close()},[open])
@@ -53,7 +61,7 @@ export function FreestyleDraftsDialog({open,onClose,onRestore,current,drawing}:D
   <div className="freestyle-tools-body"><p>Nháp được lưu trong trình duyệt này, chưa đồng bộ hay sao lưu lên máy chủ. Xóa dữ liệu trình duyệt sẽ mất các bản này; hãy tải file để giữ riêng.</p>
    <section aria-label="Sao lưu mạch đang mở"><h3>Mạch đang mở</h3><p>Bao gồm thay đổi chỉ có trong phiên, kể cả khi chưa ghi được vào trình duyệt.</p>
     <div className="freestyle-transfer-actions">
-     <button className="freestyle-button" onClick={()=>download(JSON.stringify(current,null,2))}>Tải mạch đang mở</button>
+     <button className="freestyle-button" onClick={()=>{download(JSON.stringify(current,null,2));onBackup?.(JSON.stringify(current))}}>Tải mạch đang mở</button>
      <button className="freestyle-button" onClick={()=>save(serializeFreestyleProject(current),'mach-mo-freestyle.machmo.json')}>Xuất dự án .machmo.json</button>
      <button className="freestyle-button" disabled={!current.doc.parts.length&&!current.doc.breadboards.length} onClick={()=>save(freestyleBomCsv(current),'mach-mo-bom.csv','text/csv;charset=utf-8')}>Xuất BOM CSV</button>
      <button className="freestyle-button" disabled={current.language!=='cpp'||!current.code.trim()} onClick={()=>{const file=arduinoSourceFile(current.code,current.boardId);save(file.contents,file.fileName,'text/plain')}}>Tải sketch .ino</button>
@@ -69,7 +77,7 @@ export function FreestyleDraftsDialog({open,onClose,onRestore,current,drawing}:D
     </div>
    </section>
    {status&&<p role="status">{status}</p>}{error&&<p role="alert">{error}</p>}{!error&&!drafts.length&&<p>Chưa có bản nháp đã lưu.</p>}
-   <ol>{drafts.map((draft,i)=><li key={draft.key} data-draft-key={draft.key}><strong>{draft.key.includes(':previous:')?'Bản trước khi thay mạch':'Bản lưu hiện tại'} · {draft.workspace?.boardId?getFreestyleBoard(draft.workspace.boardId).name:'Chưa chọn board'}</strong><span>{draft.workspace?`${draft.workspace.doc.parts.length} linh kiện · ${draft.workspace.doc.wires.length} dây · ${draft.workspace.updatedAt}`:'File chưa đọc được; vẫn có thể tải nguyên bản.'}</span><div>{draft.workspace&&<button className="freestyle-button" onClick={()=>onRestore(draft.workspace!)} aria-label={`Khôi phục bản nháp ${i+1}`}>Khôi phục</button>}<button className="freestyle-button" onClick={()=>download(draft.raw)} aria-label={`Tải nguyên bản nháp ${i+1}`}>Tải file gốc</button>{draft.key.includes(':previous:')&&<button className="freestyle-button" onClick={()=>removeArchive(draft)} aria-label={`Xóa bản lưu cũ ${i+1}`}>Xóa bản cũ</button>}</div></li>)}</ol>
+   <ol>{drafts.map((draft,i)=><li key={draft.key} data-draft-key={draft.key}><strong>{draft.key.includes(':previous:')?'Bản trước khi thay mạch':'Bản lưu hiện tại'} · {draft.workspace?.boardId?getFreestyleBoard(draft.workspace.boardId).name:'Chưa chọn board'}</strong><span>{draft.workspace?`${draft.workspace.doc.parts.length} linh kiện · ${draft.workspace.doc.wires.length} dây · ${localTime(draft.workspace.updatedAt)}`:'File chưa đọc được; vẫn có thể tải nguyên bản.'}</span><div>{draft.workspace&&<button className="freestyle-button" onClick={()=>onRestore(draft.workspace!)} aria-label={`Khôi phục bản nháp ${i+1}`}>Khôi phục</button>}<button className="freestyle-button" onClick={()=>download(draft.raw)} aria-label={`Tải nguyên bản nháp ${i+1}`}>Tải file gốc</button>{draft.key.includes(':previous:')&&<button className="freestyle-button" onClick={()=>removeArchive(draft)} aria-label={`Xóa bản lưu cũ ${i+1}`}>Xóa bản cũ</button>}</div></li>)}</ol>
   </div>
  </dialog>
 }

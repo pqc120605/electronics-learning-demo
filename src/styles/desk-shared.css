@@ -1,0 +1,57 @@
+/* Rules for every desk (free bench, guided room, lesson page). They live here, not in bench-desk.css,
+   because that file only loads with the free bench. */
+/* App header: tools are icons, their names stay in the tooltip and for screen readers. */
+.lab-desk .workspace-top-actions :is(.lab-desk-navigation,.bench-guide-toggle,.lab-widen) {inline-size:40px;min-inline-size:40px;padding:0;align-items:center;justify-content:center}
+/* The navigation button only shows where the sidebar is folded away; see workbench-layout.css. */
+@media (min-width:901px) {.lab-desk .workspace-top-actions :is(.bench-guide-toggle,.lab-widen:not(.lab-desk-navigation)) {display:inline-flex}}
+.lab-desk .workspace-top-actions .workspace-web-label {display:none}
+@media (max-width:900px) {
+  .lab-desk .workspace-top-actions :is(.lab-desk-navigation,.bench-guide-toggle,.lab-widen) {display:none}
+}
+.lab-desk .diagram-bench {fill:#f1f3f2}
+
+/* Picking the first pin must not move the drawing, or the second click misses its hole. */
+.lab-desk.lab-desk.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-editor > :is(.tw-editor-tools,.breadboard-probe-inline) {order:1;position:sticky;inset-block-end:0;z-index:4;background:var(--mm-surface)}
+.lab-desk.lab-desk.lab-desk :is(.tw-freestyle,.tw-guided,.tw-lesson) .breadboard-editor > .breadboard-pin-details {order:2}
+.lab-desk.lab-desk.lab-desk .tw-guided .breadboard-diagram-scroll {background:#f1f3f2}
+@media (max-width:900px) {
+  .lab-desk.lab-desk.lab-desk .tw-guided .builder-main :is(.circuit-v2-gate,.breadboard-editor,.breadboard-diagram,.breadboard-workspace) {padding:0;margin:0;border:0;background:none;box-shadow:none}
+}
+@media (max-width:900px) {
+  .lab-desk.lab-desk.lab-desk .tw-guided .breadboard-diagram-scroll {display:flex}
+  .lab-desk.lab-desk.lab-desk .tw-guided .breadboard-diagram-scroll > svg {margin:auto;flex:none}
+}
+:root[data-theme="dark"] .lab-desk.lab-desk.lab-desk .breadboard-editor.mm-keep-light.mm-keep-light .breadboard-diagram .freestyle-view-controls.freestyle-view-controls button {background:#fff;color:#20334a;border-color:#c3ccd4}
+.lab-desk .breadboard-editor > details > summary {min-block-size:28px;padding-block:4px}
+/* Guided room on phones: "Tự nối dây" sits above the drawing, and a new row below it never scrolls the drawing. */
+.lab-desk .tw-guided .builder-main {overflow-anchor:none}
+@media (max-width:900px) {
+  .lab-desk.lab-desk.lab-desk .tw-guided .builder-main > .builder-view-switch {order:-5}
+  .lab-desk.lab-desk.lab-desk .tw-guided .builder-main > .circuit-v2-preview-banner {order:-4;display:flex;flex-flow:row nowrap;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:4px 8px}
+  .lab-desk.lab-desk.lab-desk .tw-guided .builder-main > .circuit-v2-preview-banner button {min-block-size:44px;inline-size:auto;flex:none}
+}
+
+/* Narrow laptops and landscape tablets: nothing in the two toolbars may overlap or leave the screen. */
+@media (min-width:901px) and (max-width:1240px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-sample {flex:none;font-size:0;gap:0}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-sample select {inline-size:128px;max-inline-size:128px;font-size:13px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .tw-shelf-toggle + .freestyle-button[aria-pressed=false] {display:none}
+  .lab-desk.lab-desk.lab-desk .tw-guided .tw-guided-bars {flex-wrap:nowrap}
+  .lab-desk.lab-desk.lab-desk .tw-guided .tw-guided-bars .lesson-title-row {flex:0 1 auto;min-inline-size:90px}
+  .lab-desk.lab-desk.lab-desk .tw-guided .tw-guided-bars .lesson-title-row h1 {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lab-desk.lab-desk.lab-desk .tw-guided .tw-guided-bars .builder-topline {flex:1 1 0;min-inline-size:0;order:0}
+  .lab-desk.lab-desk.lab-desk .tw-guided .tw-guided-bars .builder-stepper button:not(.builder-step-current) > span:last-child {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (min-width:901px) and (max-width:1060px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .tw-shelf-toggle {display:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-view-tabs button {padding-inline:5px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-sample select {inline-size:104px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-run-button {min-inline-size:0;padding-inline:12px}
+  .lab-desk.lab-desk.lab-desk .tw-guided .tw-guided-bars .tw-meter-toggle {display:none}
+}
+@media (min-width:901px) and (max-width:980px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .mm-run-capability {max-inline-size:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-view-tabs button {padding-inline:3px;font-size:12px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-sample select {inline-size:76px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-run-button {padding-inline:8px}
+}

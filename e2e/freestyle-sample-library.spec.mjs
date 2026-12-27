@@ -2,6 +2,16 @@ import {expect,test} from '@playwright/test'
 
 const readDraft = page => page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
 
+// Phones replace the sample menu with the sample explorer once a circuit is on the bench.
+async function pickSample(page, id) {
+  const menu = page.getByRole('combobox', {name: 'Mạch mẫu', exact: true})
+  if (await menu.isVisible()) return menu.selectOption(id)
+  const title = await page.locator(`.freestyle-sample option[value="${id}"]`).evaluate(option => option.textContent.trim())
+  await page.getByText('Mạch & tệp', {exact: true}).click()
+  await page.getByRole('button', {name: 'Khám phá mạch mẫu'}).click()
+  await page.getByRole('button', {name: `Chọn mẫu ${title}`}).click()
+}
+
 for(const width of [375,1440]) {
   test(`finds a sample without replacing the draft at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 850})
@@ -13,6 +23,7 @@ for(const width of [375,1440]) {
     await expect.poll(async () => JSON.parse(await readDraft(page) || '{}').sampleId).toBe('blink')
     const draft = await readDraft(page)
 
+    await page.getByText('Mạch & tệp', { exact: true }).click()
     await page.getByRole('button', {name: 'Khám phá mạch mẫu'}).click()
     const explorer = page.getByRole('dialog', {name: 'Khám phá mạch mẫu'})
     await expect(explorer.getByRole('status')).toHaveText('12 mạch mẫu')
@@ -44,7 +55,7 @@ for(const width of [375,1440]) {
     const examples=page.getByRole('combobox',{name:'Mạch mẫu',exact:true})
     const toolbar=page.locator('.freestyle-work-actions')
     await expect(examples.locator('option')).toHaveCount(12)
-    await examples.selectOption('keypad-five')
+    await pickSample(page, 'keypad-five')
     await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
     await toolbar.getByRole('button',{name:'▶ Chạy'}).click()
     await page.getByRole('combobox',{name:/Phím bàn phím 4×4/}).selectOption('5')
@@ -52,7 +63,7 @@ for(const width of [375,1440]) {
     await page.getByRole('combobox',{name:/Phím bàn phím 4×4/}).selectOption('6')
     await expect(page.locator('[data-diagram-part="led1"]')).not.toHaveClass(/is-lit/)
     await toolbar.getByRole('button',{name:'■ Dừng'}).click()
-    await examples.selectOption('ultrasonic')
+    await pickSample(page, 'ultrasonic')
     await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
     await page.getByRole('slider',{name:'Khoảng cách vật cản'}).fill('42')
     await toolbar.getByRole('button',{name:'▶ Chạy'}).click()
@@ -60,7 +71,7 @@ for(const width of [375,1440]) {
     await expect(page.getByLabel('Đầu ra Serial')).toContainText('42.00')
     await toolbar.getByRole('button',{name:'■ Dừng'}).click()
     await page.screenshot({path:`.tmp/l6f-samples-${width}.png`})
-    await examples.selectOption('dht-demo')
+    await pickSample(page, 'dht-demo')
     await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
     await page.getByRole('slider',{name:'Nhiệt độ môi trường'}).fill('31')
     await page.getByRole('slider',{name:'Độ ẩm môi trường'}).fill('64')
@@ -68,7 +79,7 @@ for(const width of [375,1440]) {
     await page.getByRole('tab',{name:/Quan sát/}).click()
     await expect(page.getByLabel('Đầu ra Serial')).toContainText('31.00 C, 64.00 %RH')
     await toolbar.getByRole('button',{name:'■ Dừng'}).click()
-    await examples.selectOption('servo-pulse')
+    await pickSample(page, 'servo-pulse')
     await page.getByRole('button',{name:'Dựng mạch mẫu',exact:true}).click()
     await toolbar.getByRole('button',{name:'▶ Chạy'}).click()
     await page.getByRole('tab',{name:/Quan sát/}).click()

@@ -25,10 +25,10 @@ export function keypadContact(index: number) {
 export const kitPartProfiles = {
   dht11: { title: 'Cảm biến DHT11', model: 'ASAIR DHT11 rời, 4 chân', revision: '2022-12, mục 4',
     url: 'https://www.aosong.com/userfiles/files/media/DHT11%E6%B8%A9%E6%B9%BF%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E8%AF%B4%E6%98%8E%E4%B9%A6%EF%BC%88%E4%B8%AD%EF%BC%89%20A0-1208.pdf', pins: dhtPins,
-    example: 'Cấp nguồn VCC và GND, nối DATA với điện trở kéo lên về cùng mức logic. Chân 3 (NC) để hở. Thử thay đổi nhiệt độ và độ ẩm giả lập bên dưới.' },
+    example: 'Cấp nguồn VCC và GND, nối DATA với điện trở kéo lên về cùng mức logic. Chân 3 (NC) để hở.' },
   'dht22-bare': { title: 'Cảm biến DHT22 rời', model: 'ASAIR AM2302/DHT22 rời, 4 chân', revision: 'V1.0 · 2019-03, bảng 4',
     url: 'https://aosong.com/uploadfiles/2025/04/20250417105409216.pdf', pins: dhtPins,
-    example: 'Cấp nguồn VDD/GND, kéo DATA lên mức logic phù hợp. Chân 3 (NC) để hở. Điều chỉnh giá trị nhiệt độ và độ ẩm giả lập để xem đầu ra.' },
+    example: 'Cấp nguồn VDD/GND, kéo DATA lên mức logic phù hợp. Chân 3 (NC) để hở.' },
   'keypad-4x4': { title: 'Bàn phím ma trận 4 × 4', model: 'Adafruit PID 3844', revision: 'Pinouts · 2024-03-08',
     url: 'https://learn.adafruit.com/matrix-keypad/pinouts',
     pins: Array.from({ length: 8 }, (_, index) => ({ id: `${index < 4 ? 'c' : 'r'}${index % 4 + 1}`, physicalPin: index + 1, name: `${index < 4 ? 'C' : 'R'}${index % 4 + 1}`, role: 'passive' as const })),

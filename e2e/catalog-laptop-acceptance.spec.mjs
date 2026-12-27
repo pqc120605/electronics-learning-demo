@@ -25,7 +25,7 @@ for (const [width,height] of [[1280,720],[1366,768],[1440,900]]) {
    await page.mouse.click(start.x,start.y);await page.mouse.click(end.x,end.y)
    await expect.poll(async()=>(await stored(page))?.wires.length).toBe(1)
    const graph=await stored(page)
-   await page.getByRole('button',{name:'Schematic',exact:true}).click()
+   await page.getByRole('button',{name:'Sơ đồ (Schematic)',exact:true}).click()
    await expect(activeView(page)).toBeVisible()
    const region=await sheet(page).boundingBox()
    const block=await page.locator('.schematic-part-v2').boundingBox()

@@ -15,7 +15,7 @@ const MODEL_PARAMETERS: Readonly<Record<string, ReadonlySet<string>>> = {
 
 function validSource(source: string): boolean {
   const value = `(${NUMBER})`
-  if (new RegExp(`^DC\\s+${NUMBER}$`, 'i').test(source)) return true
+  if (new RegExp(`^DC\\s+${NUMBER}(?:\\s+AC\\s+${NUMBER}(?:\\s+${NUMBER})?)?$`, 'i').test(source)) return true
   if (new RegExp(`^AC\\s+${NUMBER}(?:\\s+${NUMBER})?$`, 'i').test(source)) return true
   const args = `${NUMBER}(?:\\s+${NUMBER})*`
   const pulse = new RegExp(`^PULSE\\s*\\(\\s*${args}\\s*\\)$`, 'i').exec(source)
@@ -82,6 +82,8 @@ export function spiceNumberValue(source: string): number | undefined {
 
 export type SpiceNetlistInspection = {
   errors: string[]
+  /** The solver may still print numbers, but they do not describe a complete circuit. */
+  notices: string[]
   maxAnalysisPoints: number
   analysis: 'op' | 'tran' | 'ac' | 'dc' | undefined
   elementCount: number
@@ -116,6 +118,44 @@ export function normalizeSpiceNetlistForEngine(source: string): string {
   return lines.join('\n')
 }
 
+type SpiceBranch = { name: string; kind: string; nodes: string[] }
+
+function nodeSets() {
+  const parent = new Map<string, string>()
+  const find = (node: string): string => { const up = parent.get(node) ?? node; return up === node ? node : find(up) }
+  return { find, join: (a: string, b: string) => { parent.set(find(a), find(b)) } }
+}
+
+/** Ideal voltage sources in a closed loop have no unique solution and stall the solver. */
+function voltageLoop(branches: SpiceBranch[]): string | undefined {
+  const { find, join } = nodeSets(), seen: string[] = []
+  for (const { name, kind, nodes: [a, b] } of branches) {
+    if (kind !== 'V') continue
+    if (find(a) === find(b)) return seen.length
+      ? `${name}: nguồn áp này tạo vòng kín chỉ gồm nguồn áp (${[...seen, name].join(', ')}), nên hai điện áp mâu thuẫn hoặc dòng không xác định. Bỏ một nguồn, hoặc thêm điện trở nối tiếp.`
+      : `${name}: hai cực nguồn áp nối vào cùng một nút, tức là nguồn bị nối tắt.`
+    join(a, b); seen.push(name)
+  }
+  return undefined
+}
+
+function connectionNotices(branches: SpiceBranch[]): string[] {
+  if (!branches.length) return []
+  const uses = new Map<string, number>(), dc = nodeSets()
+  for (const { kind, nodes } of branches) {
+    for (const node of nodes) uses.set(node, (uses.get(node) ?? 0) + 1)
+    // Capacitors, current sources and MOSFET gates carry no DC reference.
+    const path = kind === 'C' || kind === 'I' ? [] : kind === 'M' ? [nodes[0], nodes[2], nodes[3]] : nodes
+    for (const node of path.slice(1)) dc.join(path[0], node)
+  }
+  if (!uses.has('0')) return ['Mạch chưa có nút 0 (GND). Mọi điện áp dưới đây không có mốc nên chưa dùng được. Nối một điểm của mạch vào nút 0.']
+  const notices: string[] = [], open = [...uses].filter(([node, count]) => node !== '0' && count < 2).map(([node]) => node.toUpperCase())
+  if (open.length) notices.push(`Nút ${open.join(', ')} chỉ có một đầu linh kiện, nên đoạn đó đang hở và không có dòng.`)
+  const floating = [...uses.keys()].filter(node => dc.find(node) !== dc.find('0')).map(node => node.toUpperCase()).filter(node => !open.includes(node))
+  if (floating.length) notices.push(`Nút ${floating.join(', ')} không có đường một chiều về nút 0, nên điện áp ở đó không xác định trong mạch thật.`)
+  return notices
+}
+
 /** Conservative netlist gate for a local learning tool: no shell, file, include, or control directives. */
 export function inspectSpiceNetlist(source: string): SpiceNetlistInspection {
   const errors: string[] = []
@@ -130,6 +170,7 @@ export function inspectSpiceNetlist(source: string): SpiceNetlistInspection {
 
   // Match the engine: consume the physical title before discarding body comments.
   const body = lines.slice(1).map(line => line.trim()).filter(line => line && !line.startsWith('*'))
+  const branches: SpiceBranch[] = []
   const analyses: Array<{ kind: 'op' | 'tran' | 'ac' | 'dc'; maxPoints: number }> = []
   let elementCount = 0
   let boundedDc = false
@@ -231,11 +272,16 @@ export function inspectSpiceNetlist(source: string): SpiceNetlistInspection {
       continue
     }
 
+    branches.push({ name, kind: prefix!, nodes: tokens.slice(1, terminalCount - 1).map(node => node.toLowerCase() === 'gnd' ? '0' : node.toLowerCase()) })
     if (['R', 'C', 'L'].includes(prefix!)) {
       const value = spiceNumberValue(tokens[3])
       if (tokens.length !== 4 || !value || value < 0) errors.push(`${name}: trị số cần là số SPICE dương hữu hạn.`)
     } else if (prefix === 'V' || prefix === 'I') {
-      if (!validSource(tokens.slice(3).join(' '))) errors.push(`${name}: chỉ hỗ trợ nguồn DC, AC, PULSE, SIN hoặc EXP với trị số số học.`)
+      if (!validSource(tokens.slice(3).join(' '))) {
+        const bare = tokens.length === 4 && SPICE_NUMBER.test(tokens[3])
+        errors.push(bare ? `${name} (dòng ${index + 2}): ghi rõ loại nguồn, ví dụ “${tokens.slice(0, 3).join(' ')} DC ${tokens[3]}”.`
+          : `${name} (dòng ${index + 2}): chỉ hỗ trợ nguồn DC, AC, PULSE, SIN hoặc EXP với trị số số học, ví dụ “${tokens.slice(0, 3).join(' ')} DC 5” hoặc “DC 0 AC 1”.`)
+      }
     } else if (prefix === 'D') {
       if (tokens.length !== 4 || !/^[A-Za-z][\w$.-]*$/.test(tokens[3])) errors.push(`${name}: diode cần đúng hai nút và tên model.`)
     } else if (prefix === 'Q') {
@@ -252,7 +298,14 @@ export function inspectSpiceNetlist(source: string): SpiceNetlistInspection {
   if (boundedAudio && !/^(?:\.tran) 5u 12m 0 5u$/im.test(source)) errors.push('Mô hình audio R5 dùng .tran 5u 12m 0 5u.')
   if (!elementCount) errors.push('Netlist cần ít nhất một linh kiện được hỗ trợ.')
 
+  // SPICE always reads line 1 as a title, so a part typed there silently vanishes.
+  const firstPart = lines[0].trim().match(/^(?=[RCLVI]\w*\d|[RCLVI]\w*\s+\S+\s+(?:0|gnd)\s)([RCLVI]\w*)\s+\S+\s+\S+\s+(?:DC\b|AC\b|PULSE\b|SIN\b|EXP\b|[-+.]?\d)/i)?.[1]
+  if (firstPart) errors.push(`Dòng 1 luôn là tiêu đề nên ${firstPart.toUpperCase()} ở đó sẽ bị bỏ qua. Thêm một dòng tên mạch phía trên ${firstPart.toUpperCase()}.`)
+
+  const loop = voltageLoop(branches)
+  if (loop) errors.push(loop)
   return {
+    notices: boundedDc || boundedAudio ? [] : connectionNotices(branches),
     errors: [...new Set(errors)],
     maxAnalysisPoints: analyses.reduce((maximum, item) => Math.max(maximum, item.maxPoints), 0),
     analysis: analyses.length === 1 ? analyses[0].kind : undefined,

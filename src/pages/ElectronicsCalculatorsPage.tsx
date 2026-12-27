@@ -16,8 +16,17 @@ import { createCalculatorSpiceHandoff, serializeCalculatorSpiceHandoff, type Cal
 import './ElectronicsCalculatorsPage.css'
 
 const number = (value: number, digits = 3) => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: digits }).format(value)
-const ohms = (value: number) => value >= 1_000_000 ? `${number(value / 1_000_000)} MΩ` : value >= 1_000 ? `${number(value / 1_000)} kΩ` : `${number(value, 1)} Ω`
-const power = (milliwatts: number) => milliwatts >= 1_000 ? `${number(milliwatts / 1_000, 2)} W` : `${number(milliwatts, 2)} mW`
+const prefixes = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']] as const
+/** Picks a prefix that keeps the number readable, so a tiny value never prints as 0. */
+function scaled(value: number, unit: string, digits = 3): string {
+  if (value === 0) return `0 ${unit}`
+  const size = Math.abs(value) * (1 + 1e-9), [scale, prefix] = prefixes.find(([limit]) => size >= limit) ?? prefixes[prefixes.length - 1]
+  const shown = value / scale
+  if (Math.abs(shown) >= 1e6 || Math.abs(shown) < 1e-3) return `${shown.toExponential(2).replace('.', ',')} ${prefix}${unit}`
+  return `${number(shown, digits)} ${prefix}${unit}`
+}
+const ohms = (value: number) => scaled(value, 'Ω', value >= 1_000 ? 3 : 1)
+const power = (milliwatts: number) => scaled(milliwatts / 1_000, 'W', 2)
 
 // Preserve the typed string and caret. A number input can silently turn “2,2” into “22”.
 // Use the same validated decimal for field errors, recommendations and SPICE.
@@ -94,7 +103,7 @@ export function ElectronicsCalculatorsPage() {
             <Field id="calc-led-current" label="Dòng mục tiêu" value={ledInput.current} unit="mA" error={ledErrors.current} onChange={current => setLed({ ...ledInput, current })} />
           </div>
           {Number(led.current) > 20 && <p className="electronics-error" role="status">Dòng mục tiêu vượt 20 mA. Kiểm tra datasheet của LED cụ thể trước khi lắp.</p>}
-          {ledResult.value && !Object.keys(ledErrors).length ? <div className="electronics-result" aria-live="polite" aria-atomic="true"><small>Điện trở E24 đề xuất</small><strong>{ohms(ledResult.value.standardOhms)}</strong><p>Dòng ước tính {number(ledResult.value.actualCurrentMilliAmps, 2)} mA · Công suất trên R {power(ledResult.value.resistorPowerMilliwatts)}</p><button className="electronics-spice-action" type="button" onClick={() => openInSpice('led', { supplyVolts: Number(led.supply), forwardVolts: Number(led.vf), currentMilliAmps: Number(led.current) })}>Mô phỏng giá trị này trong SPICE</button></div> : <p className="electronics-error" role="alert">{Object.keys(ledErrors).length ? FIELD_ERROR_SUMMARY : ledResult.error}</p>}
+          {ledResult.value && !Object.keys(ledErrors).length ? <div className="electronics-result" aria-live="polite" aria-atomic="true"><small>Điện trở E24 đề xuất</small><strong>{ohms(ledResult.value.standardOhms)}</strong><p>Dòng ước tính {scaled(ledResult.value.actualCurrentMilliAmps / 1_000, 'A', 2)} · Công suất trên R {power(ledResult.value.resistorPowerMilliwatts)}</p><button className="electronics-spice-action" type="button" onClick={() => openInSpice('led', { supplyVolts: Number(led.supply), forwardVolts: Number(led.vf), currentMilliAmps: Number(led.current) })}>Mô phỏng giá trị này trong SPICE</button></div> : <p className="electronics-error" role="alert">{Object.keys(ledErrors).length ? FIELD_ERROR_SUMMARY : ledResult.error}</p>}
           <p className="electronics-formula">Dùng cho mạch DC đến 30 V. Kiểm tra dòng liên tục tối đa của LED và công suất cho phép của điện trở theo linh kiện thực tế.</p>
           <p className="electronics-formula">R = (V nguồn − Vf) / I · Chọn giá trị E24 bằng hoặc lớn hơn giá trị tính.</p>
         </section>
@@ -106,7 +115,7 @@ export function ElectronicsCalculatorsPage() {
             <Field id="calc-adc-maximum" label="Giới hạn ADC" value={adcInput.maximum} unit="V" error={adcErrors.maximum} onChange={maximum => setAdc({ ...adcInput, maximum })} />
             <Field id="calc-adc-lower" label="Điện trở dưới (R2)" value={adcInput.lower} unit="kΩ" error={adcErrors.lower} onChange={lower => setAdc({ ...adcInput, lower })} />
           </div>
-          {adcResult.value ? <div className="electronics-result" aria-live="polite" aria-atomic="true"><small>Điện trở trên tối thiểu theo E24</small><strong>{ohms(adcResult.value.standardR1Ohms)}</strong><p>Vout ước tính {number(adcResult.value.outputAtMaxVolts)} V · Dòng qua cầu chia {number(adcResult.value.inputCurrentMicroAmps)} µA</p><button className="electronics-spice-action" type="button" onClick={() => openInSpice('adc-divider', { inputMaxVolts: Number(adc.input), adcMaxVolts: Number(adc.maximum), lowerResistorKOhms: Number(adc.lower) })}>Mô phỏng giá trị này trong SPICE</button></div> : <p className="electronics-error" role="alert">{Object.keys(adcErrors).length ? FIELD_ERROR_SUMMARY : adcResult.error}</p>}
+          {adcResult.value ? <div className="electronics-result" aria-live="polite" aria-atomic="true"><small>Điện trở trên tối thiểu theo E24</small><strong>{ohms(adcResult.value.standardR1Ohms)}</strong><p>Vout ước tính {number(adcResult.value.outputAtMaxVolts)} V · Dòng qua cầu chia {scaled(adcResult.value.inputCurrentMicroAmps / 1e6, 'A')}</p><button className="electronics-spice-action" type="button" onClick={() => openInSpice('adc-divider', { inputMaxVolts: Number(adc.input), adcMaxVolts: Number(adc.maximum), lowerResistorKOhms: Number(adc.lower) })}>Mô phỏng giá trị này trong SPICE</button></div> : <p className="electronics-error" role="alert">{Object.keys(adcErrors).length ? FIELD_ERROR_SUMMARY : adcResult.error}</p>}
           <p className="electronics-formula">Vout = Vin × R2 / (R1 + R2) · Kiểm tra giới hạn ADC và trở kháng nguồn trong datasheet.</p>
         </section>
 
@@ -128,7 +137,7 @@ export function ElectronicsCalculatorsPage() {
             <Field id="calc-rc-resistance" label="Điện trở" value={rcInput.resistance} unit="kΩ" error={rcErrors.resistance} onChange={resistance => setRc({ ...rcInput, resistance })} />
             <Field id="calc-rc-capacitance" label="Tụ điện" value={rcInput.capacitance} unit="µF" error={rcErrors.capacitance} onChange={capacitance => setRc({ ...rcInput, capacitance })} />
           </div>
-          {rcResult.value ? <div className="electronics-result" aria-live="polite" aria-atomic="true"><small>Hằng số thời gian (τ)</small><strong>{number(rcResult.value.timeConstantMs)} ms</strong><p>Đạt 63,2% sau 1τ · tần số cắt −3 dB khoảng {number(rcResult.value.cutoffHz)} Hz</p><button className="electronics-spice-action" type="button" onClick={() => openInSpice('rc', { resistanceKOhms: Number(rc.resistance), capacitanceMicroFarads: Number(rc.capacitance) })}>Mô phỏng giá trị này trong SPICE</button></div> : <p className="electronics-error" role="alert">{Object.keys(rcErrors).length ? FIELD_ERROR_SUMMARY : rcResult.error}</p>}
+          {rcResult.value ? <div className="electronics-result" aria-live="polite" aria-atomic="true"><small>Hằng số thời gian (τ)</small><strong>{scaled(rcResult.value.timeConstantMs / 1_000, 's')}</strong><p>Đạt 63,2% sau 1τ · tần số cắt −3 dB khoảng {scaled(rcResult.value.cutoffHz, 'Hz')}</p><button className="electronics-spice-action" type="button" onClick={() => openInSpice('rc', { resistanceKOhms: Number(rc.resistance), capacitanceMicroFarads: Number(rc.capacitance) })}>Mô phỏng giá trị này trong SPICE</button></div> : <p className="electronics-error" role="alert">{Object.keys(rcErrors).length ? FIELD_ERROR_SUMMARY : rcResult.error}</p>}
           <p className="electronics-formula">τ = R × C · Mốc phần trăm giả định bước điện áp và mạch RC lý tưởng bậc một.</p>
         </section>
       </div>

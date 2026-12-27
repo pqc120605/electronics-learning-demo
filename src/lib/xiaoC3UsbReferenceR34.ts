@@ -13,7 +13,7 @@ export function withXiaoC3UsbInspectionR34(model: BoardModelManifest): BoardMode
   return {
     ...model,
     features: model.features.map(feature => feature.id !== data.featureId ? feature : {
-      ...feature, topReference: { nodeName: data.nodeName, source: data.source, sourceLabel: 'STEP tham chiếu Seeed',
+      ...feature, topReference: { nodeName: data.nodeName, source: data.source, sourceLabel: 'Tài liệu Seeed',
         note, verifiedBoardOverlay: true, allowImageEdgeRounding: true, primitives: [data.topArt] },
     }),
     hotspots: hotspots(model.hotspots),

@@ -20,7 +20,7 @@ for(const width of [375,1440])for(const id of ids)test(`R14.1 source roles in2D3
   await expect(pin).toHaveCount(1);await pin.focus();await expect(pin).toBeFocused()
   const info=page.locator('[data-board-pin-info]')
   await expect(info).toHaveAttribute('data-board-pin-info',a.pinId)
-  await expect(info).toContainText(a.roleExplanation)
+  await expect(info).not.toContainText(/không thêm số GPIO|không hợp nhất net|nhóm thông tin tham chiếu/)
   await expect(info).toContainText(a.expected.label)
  }
  const info2D=page.locator('[data-board-pin-info]')
@@ -35,7 +35,7 @@ for(const width of [375,1440])for(const id of ids)test(`R14.1 source roles in2D3
  for(const a of assignments){
   const pin=picker.locator(`[data-pin-key="board:${a.pinId}"]`)
   await pin.click();await expect(pin).toHaveAttribute('aria-pressed','true')
-  await expect(page.locator('.freestyle-assembly .freestyle-inspection-info').last()).toContainText(a.roleExplanation)
+  await expect(page.locator('.freestyle-assembly .freestyle-inspection-info').last()).not.toContainText(/không thêm số GPIO|không hợp nhất net|nhóm thông tin tham chiếu/)
  }
  expect(await page.evaluate(()=>localStorage.getItem('machmo-freestyle-v1'))).toBe(raw)
  const info3D=page.locator('.freestyle-assembly .freestyle-inspection-info').last()
@@ -53,7 +53,7 @@ for(const width of [375,1440])for(const id of ['arduino-uno-r3','arduino-nano-es
  for(const a of assignments){
   const pin=top.locator(`[data-board-pad="${a.pinId}"]`)
   await pin.focus();await pin.press('Enter')
-  await expect(top.locator('.top-board-inspector')).toContainText(a.roleExplanation)
+  await expect(top.locator('.top-board-inspector')).not.toContainText(/không thêm số GPIO|không hợp nhất net|nhóm thông tin tham chiếu/)
  }
  await page.getByRole('button',{name:'PCB 3D',exact:true}).click()
  await expect(page.locator('.board-cad-interactive canvas')).toBeVisible({timeout:30000})
@@ -61,7 +61,7 @@ for(const width of [375,1440])for(const id of ['arduino-uno-r3','arduino-nano-es
   const group=page.getByRole('group',{name:'Chọn nhóm chân '+a.expected.header,exact:true})
   const pin=group.getByRole('button').filter({hasText:new RegExp(a.expected.header+' chân '+a.expected.pad+'$')})
   await pin.click();await expect(pin).toHaveAttribute('aria-pressed','true')
-  await expect(page.locator('.board-selected-pin-details')).toContainText(a.roleExplanation)
+  await expect(page.locator('.board-selected-pin-details')).not.toContainText(/không thêm số GPIO|không hợp nhất net|nhóm thông tin tham chiếu/)
  }
  await page.screenshot({path:testInfo.outputPath('r14-1-catalog.png')})
 })

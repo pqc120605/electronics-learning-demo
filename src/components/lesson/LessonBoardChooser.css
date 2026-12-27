@@ -14,3 +14,13 @@
  .lesson-page.mm-fit>.lesson-breadcrumb{grid-row:1}
  .lesson-page.mm-fit>.lesson-heading{grid-row:2}
 }
+
+.lesson-board-chooser{margin-block:clamp(12px,3vw,28px);padding:clamp(16px,3vw,28px)}
+.lesson-board-chooser h1{font-size:clamp(24px,3vw,32px);margin:14px 0 6px}
+.lesson-board-chooser label{margin-block-start:16px}
+.lesson-board-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-block-start:14px}
+.lesson-board-quick button{display:grid;align-content:center;gap:2px;min-block-size:60px;padding:10px 14px;text-align:start;border:1px solid var(--mm-line);border-radius:10px;background:var(--mm-surface);color:var(--mm-ink);font:inherit;cursor:pointer}
+.lesson-board-quick button:first-child{border:2px solid var(--v2-teal)}
+.lesson-board-quick button:hover{border-color:var(--v2-teal);background:var(--mm-surface-sunken)}
+.lesson-board-quick small{color:var(--v2-teal);font-size:13px}
+@media(max-width:600px){.lesson-board-quick{grid-template-columns:1fr 1fr}}

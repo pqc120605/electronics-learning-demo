@@ -280,7 +280,7 @@ export function CircuitSchematicV2({ doc, boardLabel, boardPinLabels, selectedKe
     </svg></div>
     <div className="schematic-mini-guide">
       {useFocus && <span role="status">Đang xem linh kiện {focusId}. Dùng “Vừa mạch” để xem toàn bộ.</span>}
-      <details><summary>Cách đọc sơ đồ</summary><p>● Nhánh nối. Cầu vượt không nối. Nguồn và GND theo vai trò dây. Khung tên nằm trong bản xuất, tờ 1/1; chưa chạy ERC. Kéo vùng trống hoặc dùng phím mũi tên để di chuyển, +/− thu phóng, Home vừa mạch.</p></details>
+      <details><summary>Cách đọc sơ đồ</summary><p>● Nhánh nối. Cầu vượt không nối. Nguồn và GND theo vai trò dây. Khung tên nằm trong bản xuất, tờ 1/1; đây là kết nối đã khai báo, không phải kết quả ERC hay mô phỏng điện. Kéo vùng trống hoặc dùng phím mũi tên để di chuyển, +/− thu phóng, Home vừa mạch.</p></details>
     </div>
     <details className="circuit-schematic-net-list"><summary>{layout.nets.length} net · danh sách đầu nối và điểm breadboard</summary><p>Nhãn lỗ dưới đây thuộc cùng net; vị trí trên sơ đồ không phải tọa độ cắm.</p><ol>{layout.nets.map((net, i) => <li key={net.key} data-net-key={net.key}><button type="button" onClick={() => selectNet(net.key, net.wireIds)}><strong>Net {i + 1} · {net.key}</strong><span>{net.endpoints.join(' · ') || 'Không có chân linh kiện'}</span><small>{net.wireIds.length} dây{net.role ? ` · ${net.role}` : ''}</small></button><div className="schematic-net-holes">{net.holes.map(hole => <span key={hole} data-hole-id={hole}>{hole}</span>)}</div></li>)}</ol></details>
     {layout.diagnostics.filter(item=>item.code!=='UNSUPPORTED_SYMBOL').map((item, i) => <p className="schematic-diagnostic" key={`${item.code}-${i}`} role="note">{item.message}</p>)}

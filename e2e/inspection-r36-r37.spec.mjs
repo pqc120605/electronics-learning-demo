@@ -57,11 +57,11 @@ for (const width of [375,1440]) test.describe(width + 'px approved inspection', 
       }
       else {
         await target.hover()
-        await expect(detail).toContainText(part.text); await expect(detail).toContainText(group.note)
+        await expect(detail).toContainText(part.text); await expect(detail).not.toContainText(group.note)
         await target.focus(); await target.press('Enter')
       }
       await expect(detail).toContainText(part.text)
-      await expect(detail).toContainText(group.note)
+      await expect(detail).not.toContainText(group.note)
       if (catalog) await expect(page).toHaveURL(new RegExp('feature=' + part.id))
     }
     await hookScene(page, catalog)
@@ -96,11 +96,11 @@ for (const width of [375,1440]) test.describe(width + 'px approved inspection', 
       if (width === 375) await page.touchscreen.tap(point.x, point.y)
       else {
         await page.mouse.move(point.x, point.y)
-        await expect(detail).toContainText(part.text); await expect(detail).toContainText(group.note)
+        await expect(detail).toContainText(part.text); await expect(detail).not.toContainText(group.note)
         if (catalog) await expect(detail.locator(':scope > .eyebrow')).toHaveText('ĐANG DI CHUỘT LÊN')
         await page.mouse.click(point.x, point.y)
       }
-      await expect(detail).toContainText(part.text); await expect(detail).toContainText(group.note)
+      await expect(detail).toContainText(part.text); await expect(detail).not.toContainText(group.note)
       if (catalog) await expect(page).toHaveURL(new RegExp('feature=' + part.id))
       else await expect(picker).toHaveValue(part.id)
     }
@@ -122,7 +122,7 @@ for (const width of [375,1440]) test.describe(width + 'px approved inspection', 
     for (const id of target.featureIds) {
       await picker.selectOption(id)
       const detail = region.locator(catalog ? '.top-board-inspector' : '[data-board-feature-info]')
-      await expect(detail).toContainText('DNP'); await expect(detail).toContainText(target.sku)
+      await expect(detail).toContainText('không lắp')
       await expect(region.locator('[' + (catalog ? 'data-board-feature-id' : 'data-board-feature-2d') + '="' + id + '"]')).toHaveCount(0)
     }
     await page.getByRole('button', { name: catalog ? 'PCB 3D' : 'Lắp mạch 3D', exact: true }).click()

@@ -43,26 +43,6 @@ export function ExplorePage() {
         </Link></li>)}
       </ul>
     </section>
-    <section className="home-world" aria-labelledby="home-world-title">
-      <div className="home-section-heading"><p className="eyebrow">THẾ GIỚI ĐIỆN TỬ</p><h2 id="home-world-title">Một thiết bị thông minh hoạt động ra sao?</h2><p>Từ tín hiệu đầu vào đến hành động đầu ra, mỗi phần đảm nhiệm một vai trò.</p></div>
-      <div className="home-signal-flow" aria-label="Cảm biến gửi tín hiệu đến vi điều khiển, rồi vi điều khiển điều khiển thiết bị đầu ra">
-        <article><span className="home-flow-number">01 · NHẬN BIẾT</span><div className="home-flow-icon" aria-hidden="true">⌁</div><h3>Cảm biến</h3><p>Nút nhấn, ánh sáng hay khoảng cách tạo tín hiệu từ môi trường.</p></article>
-        <span className="home-flow-arrow" aria-hidden="true">→</span>
-        <article><span className="home-flow-number">02 · XỬ LÝ</span><div className="home-flow-icon" aria-hidden="true">µC</div><h3>Vi điều khiển</h3><p>Board đọc tín hiệu và chạy chương trình để quyết định điều gì sẽ xảy ra.</p></article>
-        <span className="home-flow-arrow" aria-hidden="true">→</span>
-        <article><span className="home-flow-number">03 · PHẢN HỒI</span><div className="home-flow-icon" aria-hidden="true">↗</div><h3>Thiết bị</h3><p>LED, còi hay động cơ phản hồi theo lệnh của chương trình.</p></article>
-      </div>
-      <p className="home-world-note">Khi các board kết nối mạng và trao đổi dữ liệu, đó là một trong những nền tảng của IoT.</p>
-    </section>
-    <section className="home-features" id="tinh-nang" aria-labelledby="home-features-title">
-      <div className="home-section-heading"><p className="eyebrow">KHÁM PHÁ MẠCH MỞ</p><h2 id="home-features-title">Năm khu vực của Mạch Mở</h2><p>Cùng thứ tự với menu trên cùng.</p></div>
-      <div className="home-links" aria-label="Các khu vực của Mạch Mở">
-        <Link to="/topics"><span>HỌC</span><strong>Chủ đề và dự án</strong><small>Lộ trình theo chủ đề, bài hướng dẫn từng bước và dự án thực hành.</small><span className="home-link-action">Duyệt chủ đề ↗</span></Link>
-        <Link to="/build"><span>LẮP MẠCH</span><strong>Phòng lắp mạch theo bài</strong><small>Mạch dựng sẵn theo bài mẫu, có sơ đồ, 3D và trace tín hiệu.</small><span className="home-link-action">Vào phòng lắp mạch ↗</span></Link>
-        <Link to="/boards"><span>THƯ VIỆN</span><strong>Board và linh kiện</strong><small>So sánh vi điều khiển, xem chân, mức logic và lưu ý an toàn.</small><span className="home-link-action">Mở thư viện board ↗</span></Link>
-        <Link to="/tools/sketch"><span>CÔNG CỤ</span><strong>Chạy code, SPICE, bộ tính</strong><small>Chạy sketch Arduino, mô phỏng mạch analog, tính điện trở LED.</small><span className="home-link-action">Mở công cụ ↗</span></Link>
-      </div>
-      <div className="home-path-links"><span>CỘNG ĐỒNG</span><p>Có câu hỏi về mạch hay code?</p><Link to="/community">Hỏi cộng đồng ↗</Link><Link to="/projects">Xem dự án ↗</Link></div>
-    </section>
+    <p className="home-ask">Có câu hỏi về mạch hay code? <Link to="/community">Hỏi cộng đồng</Link> · <Link to="/projects">Xem dự án</Link></p>
   </>
 }

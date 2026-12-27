@@ -39,7 +39,7 @@ test('private ESP32 LED V5 exposes all real pads, safely saves one new wire and 
   await expect(summary(page)).toContainText('4 dây')
   const prior=await state(page)
   expect(prior.circuit.parts.find(p=>p.type==='board').boardProfile).toBeUndefined()
-  await button(page,'Chạy và quan sát →').click()
+  await button(page,'Chạy thử').click()
   await button(page,'▶ Chạy mô phỏng').click()
   await expect(button(page,'Tạm dừng mô phỏng')).toBeVisible()
   await expect(page.getByText(/0,8 Hz/).first()).toBeVisible()
@@ -66,6 +66,7 @@ test('private ESP32 LED V5 exposes all real pads, safely saves one new wire and 
 
   async function add() {
     const target=page.locator('button[data-breadboard-control-endpoint="board-1:right-14"]')
+    await target.evaluate(element => { const list = element.closest('details'); if (list) list.open = true })
     await target.focus()
     await target.press('Enter')
     await expect(page.locator('[data-guided-esp32-selection]')).toContainText('D22')
@@ -83,6 +84,7 @@ test('private ESP32 LED V5 exposes all real pads, safely saves one new wire and 
     boardId:'esp32-devkit',aliases:{ledOut:'right-15',gnd:'left-2'},
   })
   await expect(page.locator('[data-diagram-wire="'+serial+'"]')).toHaveCount(1)
+  await page.locator('.freestyle-extra-trigger').evaluateAll(menus => menus.forEach(menu => { menu.open = true }))
   await button(page,'Hoàn tác dây').click()
   expect((await state(page)).circuit).toEqual(prior.circuit)
 
@@ -100,8 +102,9 @@ test('private ESP32 LED V5 exposes all real pads, safely saves one new wire and 
   await expect(page.locator('.circuit-v2-assembly-wires summary')).toContainText('5 dây')
   expect(reactDepth).toEqual([])
 
-  await button(page,'Dự án').click()
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await page.getByRole('textbox',{name:'Tên project cần lưu'}).fill('LED V5 có dây D22')
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   const [download]=await Promise.all([page.waitForEvent('download'),button(page,'Xuất tệp').click()])
   expect(await download.failure()).toBeNull()
   const native=JSON.parse(await readFile(await download.path(),'utf8'))
@@ -121,7 +124,7 @@ test('private ESP32 LED V5 exposes all real pads, safely saves one new wire and 
   await expect(page).toHaveURL(/v5Copy=/)
   await expect(summary(page)).toContainText('5 dây')
   expect((await state(page)).circuit).toEqual(native.workspace.circuit)
-  await button(page,'Chạy và quan sát →').click()
+  await button(page,'Chạy thử').click()
   await button(page,'▶ Chạy mô phỏng').click()
   await expect(page.getByText(/0,8 Hz/).first()).toBeVisible()
 })

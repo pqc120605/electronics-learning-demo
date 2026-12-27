@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import preview from '../assets/esp32-dev-kit-upright.png'
+import { HeroLedCircuit } from './HeroLedCircuit'
 import { useProductRoute } from '../lib/useProductRoute'
 import { useBeginnerResume } from './learning/BeginnerResumeCard'
 import { beginnerResumeUrl } from '../lib/beginnerRepair'
@@ -33,7 +34,9 @@ export function LabJourneyLinks() {
 }
 
 export function LabSpotlight({ onOpenBench }: { onOpenBench?: () => void }) {
-  const [view, setView] = useState<'board' | 'pins' | 'code'>('board')
+  const [view, setView] = useState<'circuit' | 'board' | 'pins' | 'code'>('circuit')
+  const [closed, setClosed] = useState(false)
+  const [beat, setBeat] = useState(1000)
   const route = useProductRoute()
   const foundation = useBeginnerResume()
   const evidence = getBoardModelEvidence('esp32-devkit')
@@ -43,25 +46,28 @@ export function LabSpotlight({ onOpenBench }: { onOpenBench?: () => void }) {
       <div className="lab-instrument">
         <div className="lab-instrument-head"><span><i aria-hidden="true" /> MẠCH MỞ <b>/</b> {inApp ? 'BÀN HỌC' : 'PHÒNG THỰC HÀNH'}</span>
           <div role="group" aria-label="Xem trước bài ESP32">
-            {(['board', 'pins', 'code'] as const).map((id, i) => <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>{['Board', 'Chân', 'Code'][i]}</button>)}
+            {(['circuit', 'board', 'pins', 'code'] as const).map((id, i) => <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>{['Mạch', 'Board', 'Chân', 'Code'][i]}</button>)}
           </div>
         </div>
         <div className="lab-focus">
           <div className="lab-brief">
             <p className="lab-name">ESP32 DEVKIT V1</p>
             <h1 id={inApp ? 'app-home-title' : undefined}>Tự tay làm <br/><span>LED sáng.</span></h1>
-            <p>Thử nối đường về nguồn, rồi dùng code để đổi nhịp đèn. Không cần có sẵn board.</p>
+            <p>Mạch này còn thiếu một dây. Nối lại, rồi đổi nhịp đèn. Không cần có sẵn board.</p>
             <div className={inApp ? 'app-home-actions' : 'hero-actions'}>
-              <Link className="button-primary" to={route(steps[1][2])}>Nối dây cuối để bật LED <span aria-hidden="true">→</span></Link>
-              <Link className="lab-outline" to={beginnerResumeUrl(route('/learn/basics'), foundation.session?.repairs)}>
-                {foundation.session?.repairs?.active ? 'Tiếp tục sửa mạch' : foundation.session ? 'Tiếp tục thử nghiệm' : 'Học nền tảng từ đầu'} <span aria-hidden="true">→</span>
+              {closed
+                ? <Link className="button-primary" to={route(steps[3][2])}>Đo tín hiệu của LED <span aria-hidden="true">→</span></Link>
+                : <button type="button" className="button-primary" onClick={() => { setClosed(true); setView('circuit') }}>Nối dây cuối để bật LED <span aria-hidden="true">→</span></button>}
+              <Link className="lab-text-link" to={beginnerResumeUrl(route('/learn/basics'), foundation.session?.repairs)}>
+                {foundation.session?.repairs?.active ? 'Tiếp tục sửa mạch' : foundation.session ? 'Tiếp tục thử nghiệm' : 'Học từ đầu'}
               </Link>
               {onOpenBench
-                ? <a className="lab-outline" href="#ban-lap-mach" onClick={onOpenBench}>Mở bàn lắp mạch <span aria-hidden="true">↓</span></a>
-                : <Link className="lab-outline" to={route('/build/freestyle')}>Mở bàn lắp mạch <span aria-hidden="true">↗</span></Link>}
+                ? <a className="lab-text-link" href="#ban-lap-mach" onClick={onOpenBench}>Lắp tự do</a>
+                : <Link className="lab-text-link" to={route('/build/freestyle')}>Lắp tự do</Link>}
             </div>
           </div>
-          {view === 'code'
+          {view === 'circuit' ? <HeroLedCircuit closed={closed} beat={beat} onDisconnect={() => setClosed(false)} onBeat={setBeat} />
+            : view === 'code'
             ? <div className="lab-display lab-display-code">
                 <pre tabIndex={0} aria-label="Mã mẫu LED ngoài"><code>{esp32LedLesson.code}</code></pre>
                 <Link to={route(steps[2][2])}>Sửa và chạy code mẫu ↗</Link>

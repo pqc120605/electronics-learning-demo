@@ -71,7 +71,7 @@ for (const board of boards) {
       await start.click()
       await expect(serial).toContainText('A12_READY=' + board.target, { timeout: 30_000 })
       await expect(serial).not.toContainText('A12_LED=')
-      await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+      await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
       const component = page.getByRole('button', { name: /^Chọn .* a12-button$/ })
       await component.press('Enter')
       await component.press('Delete')

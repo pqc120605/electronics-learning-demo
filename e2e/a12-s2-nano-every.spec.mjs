@@ -53,7 +53,7 @@ for (const board of proposal.boards) {
       await expect(result).toContainText(board.voltageV === 5
         ? '0.0005 V · LED 2.085 V · I LED 2.915 mA'
         : '0.0003 V · LED 2.006 V · I LED 1.294 mA')
-      await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+      await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
       const button = page.getByRole('button', { name: /^Chọn .* a12-button$/ })
       await button.press('Enter')
       await button.press('Delete')

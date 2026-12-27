@@ -43,6 +43,23 @@ const identities:Record<string,Identity>={
   plainDescription:'Bộ nhớ flash ngoài của Winbond chứa chương trình trên Pico R3.',
   technicalRole:'Dung lượng 16 Mbit, tương đương 2 MiB; nối với cổng QSPI của RP2040 theo schematic. Tra cứu chip không đồng nghĩa đang thực thi flash, sửa nội dung bộ nhớ hoặc mô phỏng bus QSPI.',
  },
+ 'component-pico-ref-microcontroller':{
+  designator:'U1',name:'U1 · RP2040 · vi điều khiển',
+  plainDescription:'Vi điều khiển Raspberry Pi RP2040, chip chính chạy chương trình trên Pico R3.',
+  technicalRole:'Hai lõi Arm Cortex-M0+, vỏ QFN 7 × 7 mm có 56 chân quanh thân và một pad GND ở đáy. Các chân GPIO của chip nối ra hai hàng chân của board; chương trình nằm trong bộ nhớ flash U3.',
+ },
+ 'component-pico-ref-switch':{
+  designator:'SW1',name:'SW1 · TP-1221U-K9K5325 · nút BOOTSEL',
+  plainDescription:'Nút nhấn Toneparts. Giữ nút trong lúc cắm USB để Pico vào chế độ nạp chương trình.',
+  technicalRole:'Khi nhấn, SW1 nối GND qua điện trở R11 vào đường QSPI_SS của flash U3. RP2040 đọc trạng thái này lúc khởi động. Đây không phải nút RESET.',
+  limit:'BOM ghi thân 4,2 × 3,4 mm, thân CAD hiện có 4,25 × 3,2 mm. Giữ nguyên hình học nguồn.',
+ },
+ 'component-pico-ref-led':{
+  designator:'D2',name:'D2 · QSME-C194 · LED xanh lá trên board',
+  plainDescription:'LED xanh lá Avago gắn sẵn trên Pico R3, sáng khi GPIO25 ở mức cao.',
+  technicalRole:'GPIO25 nối qua điện trở R3 470 Ω tới anode của D2; cathode nối GND. Trên Pico W, LED lại do chip vô tuyến điều khiển.',
+  limit:'BOM ghi thân 1,6 × 1,15 × 0,55 mm, thân CAD hiện có 1,6 × 0,8 × 0,6 mm. Giữ nguyên hình học nguồn.',
+ },
 }
 for(let index=0;index<5;index++){
  const suffix=String(index+2).padStart(3,'0')
@@ -56,7 +73,7 @@ for(let index=0;index<5;index++){
 }
 const provenance='BOM và schematic R3 chính hãng, đối chiếu vị trí PCB R3a với đúng các thân trong STEP/GLB R3. Chỉ mô tả linh kiện nguồn; không thêm pad, net hoặc đầu nối cho bàn lắp.'
 const limits='Nguồn PCB R3a và STEP/BOM/schematic R3 chưa xác minh cùng revision board thật. Tra cứu này không bổ sung mô phỏng điện hay firmware. Màu CAD tăng tương phản, chưa xác minh màu linh kiện thực tế.'
-const auditNote='Pico R3 only: existing12 CAD groups now identify9 BOM references. Seven groups identify8 references by source centers; five formerly anonymous solids trace to one USB product/J1 by STEP BREP vertices. C1/C2 remain a shared selectable group. Group/solid counts are not physical part counts. No geometry, electrical binding or firmware changes. R3a PCB versus R3 mechanical/BOM correspondence is not verification of a manufactured revision.'
+const auditNote='Pico R3 only: existing15 CAD groups now identify12 BOM references. Ten groups identify11 references by source centers; five formerly anonymous solids trace to one USB product/J1 by STEP BREP vertices. C1/C2 remain a shared selectable group. Group/solid counts are not physical part counts. No geometry, electrical binding or firmware changes. R3a PCB versus R3 mechanical/BOM correspondence is not verification of a manufactured revision.'
 const sources=[
  {path:'assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx',sha256:'7ad41b0ef9d00272bda2e81b98c3dd109f5b01ca60f354378b7e4fbd3962a0f6',role:'Official R3 BOM: exact references/manufacturers/MPNs; not a fitted sample observation'},
  {path:'assets/boards/vendor/raspberry-pi/official-allegro/RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf',sha256:'e953cefe8fea17870a45cd1937706e19b9689b2d75a1d3432783cf017b002300',role:'Official R3 schematic: descriptive component roles only'},

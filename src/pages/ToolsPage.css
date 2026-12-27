@@ -1,0 +1,28 @@
+.tools-page { max-width: 960px; margin-inline: auto; padding: 24px 24px 48px; color: var(--v2-ink); }
+.tools-page > header { margin-bottom: 24px; }
+.tools-page h1 { margin: 0 0 8px; }
+.tools-page p { margin: 0; font-size: 16px; line-height: 1.5; }
+.tools-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v2-line); }
+.tools-list li { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--v2-line); }
+.tools-list h2 { margin: 0 0 4px; font-size: 20px; }
+.tools-list .tools-question { margin-top: 8px; color: var(--v2-teal); }
+.tools-list .tools-limit { margin-top: 4px; font-size: 14px; color: var(--v2-soft); }
+.tools-actions { display: grid; gap: 4px; }
+.tools-open, .tools-sample { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; font-size: 16px; text-align: center; }
+.tools-open { border: 1px solid var(--v2-ink); border-radius: 6px; background: var(--v2-surface); color: var(--v2-ink); font-weight: 700; text-decoration: none; }
+.tools-open:hover { background: var(--v2-sunken); }
+.tools-sample, .tools-bench a { color: var(--v2-teal); text-decoration: underline; }
+.tools-open:focus-visible, .tools-sample:focus-visible, .tools-bench a:focus-visible { outline: 3px solid var(--v2-teal); outline-offset: 2px; }
+.tools-page .tools-bench { margin-top: 24px; }
+.tools-bench a { display: inline-block; padding: 8px 0; }
+@media (max-width: 640px) {
+  .tools-page { padding: 16px 16px 40px; }
+  .tools-list li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+.tools-glossary {margin-block-start:32px}
+.tools-glossary label {display:grid;gap:4px;max-inline-size:420px;font-weight:600}
+.tools-glossary input {min-block-size:44px;padding:0 12px;border:1px solid var(--v2-field);border-radius:6px;background:var(--v2-surface);color:var(--v2-ink);font:inherit;font-weight:400}
+.tools-glossary dl {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 24px;margin:0}
+.tools-glossary dl div {border-block-start:1px solid var(--v2-line);padding-block-start:8px}
+.tools-glossary dt {font-weight:700}
+.tools-glossary dd {margin:2px 0 0;line-height:1.5}

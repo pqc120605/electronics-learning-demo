@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { boardFeatureUsefulText } from '../lib/boardInspectionPresentation'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motionModels } from '../data/motionSignalModels'
 import { catalogEvidence, conceptParts } from '../lib/catalogEvidence'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -13,7 +14,7 @@ import { CapabilityBadge, CapabilityLegend } from '../components/CapabilityBadge
 import { getCatalogModel, getLessonsUsingComponent } from '../lib/componentCatalog'
 import { useProductRoute } from '../lib/useProductRoute'
 import type { CapabilityId } from '../data/capabilityRegistry'
-import { matchesCatalogSearch } from '../lib/catalogSearch'
+import { keepCatalogScroll, matchesCatalogSearch, useUrlText } from '../lib/catalogSearch'
 import { getFreestylePartId } from '../lib/catalogPracticeLinks'
 import { freestyleSamples } from '../lib/freestyle/freestyleSampleLibrary'
 import { spicePractices } from '../simulation/spicePractice'
@@ -52,9 +53,6 @@ function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
     : (digitalPractices.length || breadboard || variant?.simulation === 'digital' || model?.simulation === 'supported') ? 'present-in-sample'
     : linkedModels.length ? 'concept-illustration'
     : model || item.board ? 'visual-reference' : 'catalog-only'
-  const symbolText = evidence.symbol === 'unsupported' ? 'Bàn Schematic dùng khối tên/chân thay ký hiệu riêng.'
-    : evidence.symbol === 'kit-module' ? 'Bàn Schematic dùng khối với các chân có tên.'
-    : 'Bàn Schematic có ký hiệu riêng.'
   const source = componentSourceLevels[getComponentSourceLevel(current.id)]
   const references = getComponentReferences(current.id)
   const referencePhotos = references.flatMap((reference) => reference.photos ?? [])
@@ -101,9 +99,7 @@ function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
           <section className="component-lessons" aria-label="Phạm vi mô hình">
             <h2>Phạm vi mô hình</h2>
             <dl>
-              <div><dt>Hình học</dt><dd>{evidence.geometry}. Không dùng để chế tạo.</dd></div>
               <div><dt>Khả năng</dt><dd>{evidence.use}{item.hasUnoFirmware && ' Bài Uno R3 riêng chạy firmware mẫu; không áp dụng cho mọi board.'}</dd></div>
-              {evidence.placement && <div><dt>Chân và ký hiệu</dt><dd>{evidence.anchorCount}/{evidence.pinCount} chân có tọa độ trên hình 3D. {symbolText}</dd></div>}
               <div><dt>Nguồn</dt><dd>{evidence.source}. Chưa xác nhận trên phần cứng của bạn.</dd></div>
             </dl>
           </section>
@@ -139,10 +135,10 @@ function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
           </section>}
           <section className="component-references" aria-labelledby="component-references-title">
             <h2 id="component-references-title">Tài liệu tham khảo</h2>
-            <p><strong>{source.label}.</strong> {source.note}</p>
+            {boardFeatureUsefulText(source.note) && <p>{boardFeatureUsefulText(source.note)}</p>}
             {references.length ? <ul>{references.map((reference) => <li key={reference.url}>
               <a href={reference.url} target="_blank" rel="noreferrer">{reference.label} ↗</a>
-              <span>{reference.kind} · {reference.note}</span>
+              <span>{[reference.kind, boardFeatureUsefulText(reference.note)].filter(Boolean).join(' · ')}</span>
             </li>)}</ul> : <p>Hãy tra datasheet của đúng mã linh kiện hoặc module trước khi đấu phần cứng.</p>}
           </section>
           {boardHref && <>
@@ -160,7 +156,6 @@ function PartDetail({ item, backHref }: { item: Part; backHref: string }) {
 export function ComponentsPage() {
   const productRoute = useProductRoute()
   const [searchParams, setSearchParams] = useSearchParams()
-  const query = searchParams.get('q') ?? ''
   const group = catalogGroups.find((category) => category === searchParams.get('group')) ?? ''
   const source = searchParams.get('source') ?? ''
   const practice = searchParams.get('practice') === '1'
@@ -176,6 +171,13 @@ export function ComponentsPage() {
     else next.delete(key)
     setSearchParams(next, { replace: true })
   }
+  const [query, setQuery] = useUrlText(searchParams.get('q') ?? '', text => update('q', text))
+  const inGallery = !detail && searchParams.get('lab') !== 'motion'
+  useLayoutEffect(() => inGallery ? keepCatalogScroll('components') : undefined, [inGallery])
+  // Each group starts with one row (two on a phone); the full list is one tap away and survives going back.
+  const [narrow] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(max-width: 700px)').matches)
+  const filtering = Boolean(query || group || source || practice || experiments)
+  const opened = (searchParams.get('more') ?? '').split(',')
   const results = partsGallery.filter(({ part, variant, group: category, productSource, hasPractice }) =>
     (!group || group === category)
     && (source === 'product' ? productSource : source === 'general' ? !productSource : true)
@@ -200,7 +202,7 @@ export function ComponentsPage() {
     <section className="parts-controls" aria-label="Tìm và lọc linh kiện">
       <label className="parts-search">
         <input type="search" aria-label="Tìm linh kiện" placeholder="Tìm theo tên hoặc mã, ví dụ 74HC08…"
-          value={query} onChange={(event) => update('q', event.target.value)} />
+          value={query} onChange={(event) => setQuery(event.target.value)} />
       </label>
       <label className="parts-field">Nhóm
         <select value={group} onChange={(event) => update('group', event.target.value)} aria-label="Nhóm linh kiện">
@@ -234,12 +236,14 @@ export function ComponentsPage() {
         const items = results.filter((item) => item.group === category)
         if (!items.length) return null
         const titleId = 'parts-group-' + index
+        const short = !filtering && items.length > (narrow ? 6 : 8) && !opened.includes(String(index))
+        const shown = short ? items.slice(0, narrow ? 4 : 6) : items
         return <section key={category} className="parts-group" aria-labelledby={titleId}>
           <div className="parts-group-heading">
             <h2 id={titleId}>{groupLabel(category)} <span>{items.length}</span></h2>
             {category === 'MCU' && <Link to={productRoute('/boards')}>Xem toàn bộ thư viện board ↗</Link>}
           </div>
-          <ul>{items.map((item) => {
+          <ul>{shown.map((item) => {
             const next = new URLSearchParams(filters)
             next.set('component', item.part.id)
             const availability = item.canBuild ? 'Lắp mạch'
@@ -256,6 +260,7 @@ export function ComponentsPage() {
               </Link>
             </li>
           })}</ul>
+          {short && <button type="button" className="button-secondary parts-more" onClick={() => update('more', [...opened.filter(Boolean), index].join(','))}>Xem cả {items.length} linh kiện</button>}
         </section>
       })}
       {!results.length && <p className="catalog-empty">Không tìm thấy linh kiện phù hợp. Thử mã khác hoặc xóa bộ lọc.</p>}

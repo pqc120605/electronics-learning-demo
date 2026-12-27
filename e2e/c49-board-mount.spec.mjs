@@ -146,11 +146,13 @@ for (const width of [1440, 375]) for (const profile of workingProfiles) {
     await expect(endpoint('board:' + c.outputPinId)).toHaveAttribute('data-exposed-hole', c.defaultOutputHole)
     await expect(wires).toHaveCount(3)
     if (profile.boardId === 'raspberry-pi-pico' && width === 1440) {
+      await page.getByText('Mạch & tệp', { exact: true }).click()
       await page.getByRole('button', { name: 'Bản nháp', exact: true }).click()
       const pending = page.waitForEvent('download')
       await page.getByRole('button', { name: 'Tải mạch đang mở' }).click()
       const raw = await readFile(await (await pending).path())
       await page.getByRole('button', { name: 'Đóng bản nháp' }).click()
+      await page.getByText('Mạch & tệp', { exact: true }).click()
       await page.getByRole('button', { name: 'Bàn trống', exact: true }).click()
       await page.getByLabel('Nhập bản nháp từ file').setInputFiles({ name: 'c49-r2.json', mimeType: 'application/json', buffer: raw })
       await expect(board).toHaveAttribute('data-board-seated', 'true')

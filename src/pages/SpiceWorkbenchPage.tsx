@@ -175,6 +175,7 @@ function Results({ result, onDownload }: { result: SpiceResult; onDownload: () =
   const comparison = compatible.find(series => series.name === comparisonName)
   const indices = [...new Set([0, Math.floor((result.displayedPoints - 1) / 2), Math.max(0, result.displayedPoints - 1)])]
   const topology = useMemo(() => result.netlist ? parseSpiceTopology(result.netlist) : undefined, [result.netlist])
+  const notices = useMemo(() => result.netlist ? inspectSpiceNetlist(result.netlist).notices : [], [result.netlist])
   const denseTopology = Boolean(topology && (topology.nodes.length > 7 || topology.elements.length > 12))
   const lastIndex = Math.max(0, result.displayedPoints - 1)
   const largeIdealCurrent = result.series.some(series => series.type === 'current' && series.values.some(value => Number.isFinite(value) && Math.abs(value) > 10))
@@ -193,6 +194,7 @@ function Results({ result, onDownload }: { result: SpiceResult; onDownload: () =
     <div className="spice-results-heading"><div><p>KẾT QUẢ · NGSPICE WASM</p><h2 id="spice-results-heading" tabIndex={-1}>Mô phỏng hoàn tất</h2></div><button type="button" onClick={onDownload}>Tải CSV</button></div>
     <p className="spice-result-meta">Phân tích {result.analysis.toUpperCase()} · {result.numPoints.toLocaleString('vi-VN')} điểm solver · hiển thị {result.displayedPoints.toLocaleString('vi-VN')} điểm để giữ giao diện nhẹ.</p>
     {largeIdealCurrent && <p className="spice-netlist-help" role="note">Mô hình cho dòng lớn hơn 10 A. Nguồn và linh kiện lý tưởng có thể cho dòng rất lớn khi điện trở gần bằng 0; kết quả không mô tả giới hạn dòng, nhiệt hoặc khả năng chịu tải của phần cứng thật. Kiểm tra lại đơn vị và model trước khi áp dụng.</p>}
+    {notices.length > 0 && <div className="spice-connection-notice" role="alert"><strong>Kết quả chưa đáng tin: mạch chưa kín</strong>{notices.map(notice => <p key={notice}>{notice}</p>)}</div>}
     {result.warnings.length > 0 && <details className="spice-warnings"><summary>{result.warnings.length} thông báo từ engine</summary><ul>{result.warnings.map((warning, index) => <li key={`${warning}-${index}`}>{warning}</li>)}</ul></details>}
         <div className="tw-spice-viz" data-dense={denseTopology ? 'true' : undefined}>
   {topology && topology.elements.length > 0 && <SpiceProbeMap topology={topology} series={result.series} index={Math.min(cursorIndex, lastIndex)} magnitudeOnly={result.dataType === 'complex'} selectedProbe={selected?.name ?? ''} onSelectProbe={name => { if (candidates.some(item => item.name === name)) setSelectedSeriesName(name) }} />}

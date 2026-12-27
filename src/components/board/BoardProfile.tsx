@@ -36,7 +36,7 @@ export function BoardProfile({ board, headerPins }: { board: BoardSummary; heade
         {failedPhotos.includes(photo.sourceUrl)
           ? <div className="board-reference-photo-fallback" role="img" aria-label={photo.alt}>Ảnh tham khảo hiện không tải được</div>
           : <img src={photo.src} alt={photo.alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailedPhotos((current) => current.includes(photo.sourceUrl) ? current : [...current, photo.sourceUrl])} />}
-        <figcaption><strong>{photo.label}</strong><span>{photo.variantNote}</span><small>Ảnh: {photo.creator} · {photo.license} · {photo.changes} · <a href={photo.sourceUrl} target="_blank" rel="noreferrer">Nguồn ↗</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">Giấy phép ↗</a></small></figcaption>
+        <figcaption><strong>{photo.label}</strong><span>Ảnh minh họa, có thể khác board của bạn.</span><small>Ảnh: {photo.creator} · {photo.license} · {photo.changes} · <a href={photo.sourceUrl} target="_blank" rel="noreferrer">Nguồn ↗</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">Giấy phép ↗</a></small></figcaption>
       </figure>)}</div>
     </section> : null}
     {referenceLinks.length > 0 && <details className="board-reference-documents">

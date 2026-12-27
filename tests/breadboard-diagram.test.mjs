@@ -94,7 +94,7 @@ test('the rendered diagram labels bench parts and never invents a hole for their
     lessonWiring: { noticeIsError: false, onClearNotice() {} },
     onSelectEndpoint() {}, onSelectWire() {}, onCommitWire() {}, onEditWireEndpoint() {}, onSetWireRole() {}, onRemoveWire() {},
   }))
-  assert.match(html, /ĐẶT NGOÀI BREADBOARD · NỐI BẰNG JUMPER/)
+  assert.match(html, /Linh kiện đặt ngoài breadboard/)
   assert.match(html, /data-diagram-part="button-1" data-mount="bench"/)
   assert.match(html, /button-1 Tiếp điểm A, đầu nối trên bàn/)
   assert.match(html, /data-diagram-wire="w-button-to-gnd"/)

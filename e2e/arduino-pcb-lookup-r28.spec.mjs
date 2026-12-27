@@ -20,7 +20,7 @@ for (const target of proposal.targets) test(`${target.boardId} keeps PCB-only lo
     await expect(table).toHaveAttribute('data-cad-pad-lookup-additional', item.reference)
     if (await table.getAttribute('open') === null) await table.locator('summary').click()
     await expect(table.locator('tbody tr')).toHaveCount(item.pads.length)
-    await expect(table).toContainText(target.revision)
+    await expect(table).not.toContainText('.step')
   }
 
   await page.goto(`/boards?board=${target.boardId}&view=top`)

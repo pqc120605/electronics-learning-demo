@@ -64,7 +64,7 @@ test('free 3D: pull the LED body, preview connected wires, reject an occupied st
   await button(page,'Lắp mạch 2D').click()
   await expect(page.locator('[data-diagram-wire]')).toHaveCount(4)
   await expect(page.locator('[data-diagram-part="led1"] .diagram-part-pin').first()).toHaveAttribute('aria-label',/bb1:21h/)
-  const schematic=button(page,'Schematic')
+  const schematic=button(page,'Sơ đồ (Schematic)')
   await schematic.click()
   await expect(page.getByRole('group',{name:'Sơ đồ nguyên lý của mạch'})).toBeVisible()
   expect(await free(page)).toEqual(moved)

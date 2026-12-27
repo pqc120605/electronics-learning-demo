@@ -1,5 +1,6 @@
-import { LabJourneyLinks } from '../components/LabSpotlight'
-import { BeginnerResumeCard } from '../components/learning/BeginnerResumeCard'
+import { BEGINNER_ACTIVITIES } from '../data/beginnerCourse'
+import { digitalLabLessons } from '../data/digitalLabLessons'
+import { motionModels } from '../data/motionSignalModels'
 import { LearningProgressReportDownload } from '../components/learning/LearningProgressReport'
 import { Link } from 'react-router-dom'
 import { LearningPath } from '../components/LearningPath'
@@ -35,6 +36,14 @@ const topics = [
   },
 ]
 
+const learningMap = [
+  { title: 'Nền tảng', count: `${BEGINNER_ACTIVITIES.length} thử nghiệm`, goal: 'Giải thích vì sao đèn sáng hay tắt.', to: '/learn/basics', action: 'Mở nền tảng' },
+  { title: 'Lắp mạch theo bài', count: `${learningPathOrder.length} bài`, goal: 'Nối dây, viết code và đối chiếu kết quả.', to: '#lo-trinh', action: 'Xem các bài' },
+  { title: 'IC và giao tiếp số', count: `${digitalLabLessons.length} bài`, goal: 'Đọc bảng chân lý, điều khiển màn hình và IC.', to: '/learn/digital-lab', action: 'Mở phòng số' },
+  { title: 'Mô hình & tín hiệu', count: `${motionModels.length} mô hình`, goal: 'Thấy tín hiệu biến thành chuyển động.', to: '/components?lab=motion', action: 'Xem mô hình' },
+  { title: 'Dự án nhỏ', count: 'Đèn cảnh báo', goal: 'Tự ghép cảm biến, code và đầu ra.', to: '/learn/mini-project', action: 'Mở dự án' },
+]
+
 export function TopicsPage() {
   const productRoute = useProductRoute()
   const progress = useLearningProgress()
@@ -43,26 +52,26 @@ export function TopicsPage() {
     <section className="catalog-page-heading">
       <p className="eyebrow">LỘ TRÌNH · CHỦ ĐỀ</p>
       <h1>Chủ đề học</h1>
-      <p>Chưa từng lắp mạch? Bắt đầu bằng một LED. Nếu bạn đã có board, hãy chọn bài và phiên bản phù hợp bên dưới.</p>
+      <p>Chưa từng lắp mạch? Bắt đầu bằng một LED.</p>
       <div className="catalog-actions">
         <Link className="button-primary" to={productRoute('/learn/basics')}>Thử mạch đầu tiên →</Link>
         {resume.state !== 'all-complete' && <Link to={productRoute(resume.route)}>{resume.label} ↗</Link>}
         <Link to={productRoute('/projects')}>Xem dự án thực hành →</Link>
       </div>
     </section>
-    <section className="lab-topic-path"><LabJourneyLinks /></section>
-    <LessonNavigation />
-    <BeginnerResumeCard />
-    <section className="content-section topic-page-section" aria-labelledby="topic-digital-lab-title">
-      <h2 id="topic-digital-lab-title" className="topic-path-title">IC và giao tiếp số</h2>
-      <p>Thử logic, timer, LCD/OLED, LED matrix, firmware và một kịch bản gửi dữ liệu IoT.</p>
-      <Link className="button-secondary" to={productRoute('/learn/digital-lab')}>Mở phòng thực hành IC và giao tiếp số</Link>
+    <section className="content-section topic-page-section learning-map" aria-labelledby="learning-map-title">
+      <h2 id="learning-map-title" className="topic-path-title">Đi từ dễ đến khó</h2>
+      <ol>{learningMap.map(step => <li key={step.title}>
+        <div><strong>{step.title}</strong> <span>{step.count}</span><p>{step.goal}</p></div>
+        {step.to.startsWith('#') ? <a href={step.to}>{step.action}</a> : <Link to={productRoute(step.to)}>{step.action}</Link>}
+      </li>)}</ol>
     </section>
-    <section className="content-section topic-page-section" aria-labelledby="topic-path-title">
+    <div className="topic-lesson-picker"><LessonNavigation /></div>
+    <section id="lo-trinh" className="content-section topic-page-section" aria-labelledby="topic-path-title">
       <h2 id="topic-path-title" className="topic-path-title">Lộ trình bài thực hành</h2>
-      <LearningPath lastLessonId={progress.lastLessonId} startedLessonIds={progress.startedLessonIds} completedLessonIds={progress.selfReportedCompletedLessonIds} headingLevel="h3" />
+      <LearningPath lastLessonId={progress.lastLessonId} startedLessonIds={progress.startedLessonIds} completedLessonIds={progress.selfReportedCompletedLessonIds} ranLessonIds={progress.simulationAttempts.map(attempt => attempt.lessonId)} headingLevel="h3" />
       <p className="topic-scope-note">{`Đã bắt đầu ${progress.startedLessonIds.length}/${learningPathOrder.length} bài; tự đánh dấu hoàn thành ${progress.selfReportedCompletedLessonIds.length}/${learningPathOrder.length} bài. Tiến độ chỉ lưu trên trình duyệt này và không xác minh đã chạy phần cứng.`}</p>
-      <LearningProgressReportDownload />
+      <details className="topic-report"><summary className="topic-path-title">Chia sẻ tiến độ với giáo viên</summary><LearningProgressReportDownload /></details>
       <details><summary className="topic-path-title">Khám phá chủ đề kiến thức</summary>
       <h2 className="topic-path-title">Chủ đề kiến thức</h2>
       <div className="topic-grid">{topics.map(topic => <article className="topic-tile" key={topic.number}>

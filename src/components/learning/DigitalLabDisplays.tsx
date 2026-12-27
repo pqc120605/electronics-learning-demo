@@ -100,7 +100,8 @@ export function OledLab() {
     const commands = [0x00, 0xaf, 0xb0 | page, 0x00, 0x10]
     const data = [0x40, ...Array<number>(128).fill(pattern)]
     const ack = oled.write(target, commands) && oled.write(target, data)
-    setPixels(oled.pixels())
+    // A NACK means the display never took the bytes, so it keeps its last image.
+    if (ack) setPixels(oled.pixels())
     setFrame(commands)
     setStatus(ack ? `ACK tại ${labHex(target)} · đã ghi 128 byte vào page ${page}.` : `NACK tại ${labHex(target)} · kiểm tra địa chỉ và nguồn.`)
   }
@@ -138,14 +139,15 @@ export function MatrixLab() {
   const [test, setTest] = useState(false)
   const [view, setView] = useState(() => driver.read())
   const [status, setStatus] = useState('Chưa ghi hàng nào.')
+  const writeNow = (word: number, message: string) => { driver.write(word); setView(driver.read()); setStatus(message) }
 
   return <>
     <div className="digital-lab-controls">
       <label>Hàng LED<select value={row} onChange={event => setRow(Number(event.target.value))}>{Array.from({ length: 8 }, (_, index) => <option key={index}>{index + 1}</option>)}</select></label>
       <label>Bitmask tám cột<select value={mask} onChange={event => setMask(Number(event.target.value))}>{[0x81, 0xaa, 0xff, 0x01, 0x00].map(byte => <option key={byte} value={byte}>{byte.toString(2).padStart(8, '0')} · {labHex(byte)}</option>)}</select></label>
       <label>Mức sáng ({intensity}/15)<input type="range" min={0} max={15} value={intensity} onChange={event => setIntensity(event.target.valueAsNumber)} /></label>
-      <LabToggle checked={shutdown} onChange={setShutdown}>Shutdown</LabToggle>
-      <LabToggle checked={test} onChange={setTest}>Thử tất cả LED</LabToggle>
+      <LabToggle checked={shutdown} onChange={value => { setShutdown(value); writeNow(0x0c00 | Number(!value), value ? 'Đã bật Shutdown: ma trận tắt, dữ liệu hàng vẫn còn.' : 'Đã tắt Shutdown: ma trận hiện lại dữ liệu đã ghi.') }}>Shutdown</LabToggle>
+      <LabToggle checked={test} onChange={value => { setTest(value); writeNow(0x0f00 | Number(value), value ? 'Đang thử: tất cả LED sáng, không đổi dữ liệu.' : 'Đã thoát chế độ thử.') }}>Thử tất cả LED</LabToggle>
     </div>
     <button className="button-primary" type="button" onClick={() => {
       for (const word of [0x0b07, 0x0a00 | intensity, 0x0c00 | Number(!shutdown), 0x0f00 | Number(test), (row << 8) | mask]) driver.write(word)

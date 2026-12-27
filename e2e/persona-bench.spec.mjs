@@ -170,7 +170,7 @@ for (const width of [375, 1440]) test(`Hỏi Mở describes the visible bench wi
   const saved = await page.evaluate(() => localStorage.getItem('machmo-freestyle-v1'))
   const guide = page.getByRole('dialog', { name: 'Mở — bạn đồng hành học điện tử' })
   const askAboutCircuit = page.getByRole('button', { name: 'Hỏi Mở về mạch này', exact: true })
-  if (!await askAboutCircuit.isVisible()) await page.getByRole('button', { name: 'Thao tác', exact: true }).click()
+  if (!await askAboutCircuit.isVisible()) await page.getByText('Mạch & tệp', { exact: true }).click()
   await askAboutCircuit.click()
   await guide.getByRole('button', { name: 'Tìm câu trả lời', exact: true }).click()
   const answer = guide.locator('.guide-results')

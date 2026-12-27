@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type {J5ContactFace} from '../../lib/freestyle/j5WireContactFaces'
 import type {J5WireGeometryBinding} from '../../lib/freestyle/j5VerifiedWireEditR21'
 import {bottomContact,hasR6Auxiliary} from '../../lib/xiaoC3AuxRevision'
@@ -18,9 +19,9 @@ import {hasNanoEveryR26,nanoEveryR26Contact} from '../../lib/nanoEveryUsbTestpoi
 import {j5TopContactPoint} from '../../lib/j5TopViewR21'
 import { boardFeatureById, loadBoardPinDetails, type BoardInspectionFeature } from '../../lib/boardInspection'
 import type { BoardFeature, BoardFeatureSelection } from '../board/boardSceneTypes'
-import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureInspectionFace, findBoardInspectionFeatures, resolveBoardInspectionPreference } from '../../lib/boardInspectionPresentation'
+import { boardFeatureDisplayDescription as boardFeatureDescription, boardFeatureDisplayName, boardFeatureInspectionFace, boardFeatureUsefulText, findBoardInspectionFeatures, resolveBoardInspectionPreference } from '../../lib/boardInspectionPresentation'
 import type { BoardPin } from '../board/boardSceneTypes'
-import { adjacentBreadboardHole, buildBreadboardDiagram, breadboardDiagramWireColor, wireEndpointLabel, type DiagramPart, type DiagramPin, type DiagramUnconnectedPad } from '../../lib/breadboardDiagram'
+import { adjacentBreadboardHole, buildBreadboardDiagram, clearRouteHandle, breadboardDiagramWireColor, signalWireColors, wireEndpointLabel, type DiagramPart, type DiagramPin, type DiagramUnconnectedPad } from '../../lib/breadboardDiagram'
 import { getR2cBreadboard, type BreadboardSpec } from '../../data/catalogR2cBoards'
 import { RAIL_IDS, breadboardCounts } from '../../lib/breadboardGrid'
 import type { CircuitDocV2, CircuitEndpointV2 } from '../../lib/circuitDocV2'
@@ -98,7 +99,7 @@ type Props = {
   /** Mức logic từ trace bài học/provider đang chạy; null = không chạy, không vẽ tín hiệu. */
   traceLevel?: 'HIGH' | 'LOW' | null
   /** LED đang sáng theo state mô phỏng (không phải phép đo). */
-  litPartIds?: ReadonlySet<string>
+  segmentBits?: readonly number[]; litPartIds?: ReadonlySet<string>
   /** Nhãn tín hiệu theo từng dây từ provider trace (ưu tiên hơn traceLevel). */
   wireSignals?: ReadonlyMap<string, WireSignalLabel>
   wirePreview?: { endpoint: string; lineRef: RefObject<SVGLineElement | null>; contactFace?: J5ContactFace }
@@ -150,10 +151,40 @@ function resistorValueBands(ohms: number | undefined): string[] {
   return multiplier ? [...mantissa.replace('.', '').split('').map(digit => resistorDigitColors[Number(digit)]), multiplier] : []
 }
 
-function PartBody({ part, movement, selected, lit = false, selectedEndpointId, onSelect, onChoosePin, onActivateEndpoint, onStartEndpointDrag, onPreview, pinInspectionHandlers, onPreviewUnconnected, hitAreas, hitPrefix }: { part: DiagramPart; movement: ReturnType<typeof useBreadboardMove>; selected: boolean; lit?: boolean; selectedEndpointId: string | null; onSelect: (extend?: boolean) => void; onChoosePin: (pin: DiagramPin) => void; onActivateEndpoint: Props['onActivateEndpoint']; onStartEndpointDrag: Props['onStartEndpointDrag']; onPreview?: (source: 'pointer' | 'focus' | 'select', active: boolean) => void; pinInspectionHandlers?: (key: string) => PinInspectionHandlers; onPreviewUnconnected: (source: 'pointer' | 'focus', pad?: DiagramUnconnectedPad) => void; hitAreas: ReadonlyMap<string,PinHitArea>; hitPrefix: string }) {
+/** Parts whose top view is too small to recognise at the breadboard's scale. Centred on their legs. */
+const smallPartArt: Partial<Record<string, ReactNode>> = {
+  potentiometer: <><rect x="-24" y="-20" width="48" height="40" rx="5" fill="#2b6cb0" stroke="#173f69" /><circle r="14" fill="#e8ecee" stroke="#73818a" strokeWidth="2" /><path d="M0 0V-12" stroke="#1f2a2e" strokeWidth="3.5" strokeLinecap="round" /></>,
+  ldr: <><circle r="16" fill="#e7c9a0" stroke="#8a5a2b" strokeWidth="2" /><path d="M-9 -7H7q4 0 4 3.5T7 0H-7q-4 0-4 3.5T-7 7H9" fill="none" stroke="#b2452f" strokeWidth="2.4" strokeLinecap="round" /></>,
+  mosfet: <><rect x="-22" y="-22" width="44" height="12" rx="2" fill="#aeb8bd" stroke="#6d797f" /><circle cy="-16" r="3" fill="#f7f7f2" stroke="#6d797f" /><rect x="-22" y="-12" width="44" height="24" rx="3" fill="#1f2a2e" /><path d="M-13 12V8M0 12V8M13 12V8" stroke="#aeb8bd" strokeWidth="3" /></>,
+}
+
+/** Pin names along the body edge next to each leg. */
+function PinNames({ part }: { part: DiagramPart }) {
+  return part.pins.map(pin => {
+    const x = pin.x - part.center.x, up = pin.y < part.center.y
+    return <text key={pin.key} className="diagram-module-pin" transform={`translate(${x + 3} ${(up ? -1 : 1) * (part.height / 2 - 4)}) rotate(-90)`}
+      textAnchor={up ? 'end' : 'start'}>{pin.label.split(' ')[0]}</text>
+  })
+}
+
+/** Segments a to g, drawn upright around the centre. */
+const segmentPaths = ['M-9 -21H9', 'M12 -18V-3', 'M12 3V18', 'M-9 21H9', 'M-12 3V18', 'M-12 -18V-3', 'M-9 0H9']
+
+/** Pins e and d share the bottom edge, so they give the reading direction of the digit. */
+function sevenSegmentBox(part: DiagramPart) {
+  const e = part.pins.find(item => item.pinId === 'e'), d = part.pins.find(item => item.pinId === 'd')
+  if (!e || !d) return
+  const rotation = Math.atan2(d.y - e.y, d.x - e.x) * 180 / Math.PI, turned = Math.abs(Math.sin(rotation * Math.PI / 180)) > .5
+  return { rotation, width: turned ? part.height : part.width, height: turned ? part.width : part.height }
+}
+
+function PartBody({ part, movement, selected, lit = false, crowded = false, segmentBits, selectedEndpointId, onSelect, onChoosePin, onActivateEndpoint, onStartEndpointDrag, onPreview, pinInspectionHandlers, onPreviewUnconnected, hitAreas, hitPrefix }: { part: DiagramPart; movement: ReturnType<typeof useBreadboardMove>; selected: boolean; lit?: boolean; crowded?: boolean; segmentBits?: readonly number[]; selectedEndpointId: string | null; onSelect: (extend?: boolean) => void; onChoosePin: (pin: DiagramPin) => void; onActivateEndpoint: Props['onActivateEndpoint']; onStartEndpointDrag: Props['onStartEndpointDrag']; onPreview?: (source: 'pointer' | 'focus' | 'select', active: boolean) => void; pinInspectionHandlers?: (key: string) => PinInspectionHandlers; onPreviewUnconnected: (source: 'pointer' | 'focus', pad?: DiagramUnconnectedPad) => void; hitAreas: ReadonlyMap<string,PinHitArea>; hitPrefix: string }) {
   const lastPin = part.pins[part.pins.length - 1]
   const pinSpan = lastPin && part.pins.length > 1 ? Math.hypot(lastPin.x - part.pins[0].x, lastPin.y - part.pins[0].y) : 0
   const kitPads = part.unconnectedPads && [...part.pins, ...part.unconnectedPads]
+  // Half-turned parts keep readable text.
+  const upright = Math.abs(Math.abs(part.rotation) - 180) < 1 ? 'rotate(180)' : undefined
+  const displayBox = part.type.startsWith('seven-segment') && part.mount === 'breadboard' ? sevenSegmentBox(part) : undefined
   const hitRadii = useMemo(() => {
     const pads = [...part.pins, ...(part.unconnectedPads ?? [])]
     return new Map(pads.map(pad => {
@@ -174,24 +205,39 @@ function PartBody({ part, movement, selected, lit = false, selectedEndpointId, o
       onFocus={onPreview && (() => onPreview('focus', true))} onBlur={onPreview && (() => onPreview('focus', false))}
       onClick={event => { onPreview?.('select', false); onSelect(event.shiftKey) }}
       onKeyDown={event => selectByKeyboard(event, () => { onPreview?.('select', false); onSelect(event.shiftKey) })}
-      transform={`translate(${part.center.x} ${part.center.y}) rotate(${part.rotation})`}>
-    {part.type === 'button' ? <g>
+      transform={`translate(${part.center.x} ${part.center.y}) rotate(${displayBox?.rotation ?? part.rotation})`}>
+    {displayBox ? <g aria-hidden="true" className="diagram-seven-segment">
+      <rect x={-displayBox.width / 2} y={-displayBox.height / 2} width={displayBox.width} height={displayBox.height} rx="5" />
+      <g transform={`scale(${displayBox.height / 62})`}>
+        {segmentPaths.map((d, index) => <path key={index} d={d} data-lit={Boolean(segmentBits?.[index])} />)}
+        <circle cx="17" cy="21" r="2.6" />
+      </g>
+    </g> : part.type === 'button' ? <g>
       <path className="diagram-component-lead" d={`M${-pinSpan / 2} 0H${-part.width / 2} M${part.width / 2} 0H${pinSpan / 2}`} />
       <rect className="diagram-button-body" x={-part.width / 2 + 6} y={-part.height / 2} width={part.width - 12} height={part.height} rx="9" />
       <circle className="diagram-button-cap" cx="0" cy="-2" r="14" />
       <text className="diagram-button-mark" x="0" y="3" textAnchor="middle">SW</text>
     </g> : part.type === 'resistor' ? <g>
       <path className="diagram-component-lead" d={`M${-pinSpan / 2} 0H${-part.width / 2} M${part.width / 2} 0H${pinSpan / 2}`} />
-      <rect className="diagram-resistor-body" x={-part.width / 2} y={-part.height / 2} width={part.width} height={part.height} rx="8" />
+      <rect className="diagram-resistor-body" x={-part.width / 2} y={-part.height / 2 + 3} width={part.width} height={part.height - 6} rx="8" />
       {resistorValueBands(part.resistance).map((color, index) => <path key={index} className="diagram-resistor-band"
-        d={`M${part.width * (-0.3 + index * 0.2)} ${-part.height / 2 + 1}v${part.height - 2}`}
+        d={`M${part.width * (-0.3 + index * 0.2)} ${-part.height / 2 + 4}v${part.height - 8}`}
         stroke={color} aria-hidden="true" />)}
-      <text className="diagram-component-value" x="0" y={-part.height / 2 - 9} textAnchor="middle">{part.value || part.id}</text>
-    </g> : part.type === 'led' ? <g>
+      {!crowded && <text className="diagram-component-value" x="0" y={-part.height / 2 - 7} textAnchor="middle" transform={upright}>{part.resistance && part.resistance >= 1000 && !/[a-z]/i.test((part.value ?? '').replace('Ω', '')) ? `${part.resistance / 1000} kΩ` : part.value || part.id}</text>}
+    </g> : part.mount === 'breadboard' && smallPartArt[part.type] ? <g aria-hidden="true" className="diagram-small-part">{smallPartArt[part.type]}</g> : part.type === 'led' ? <g>
       <path className="diagram-component-lead" d={`M${-pinSpan / 2} 0h${(pinSpan - 22) / 2} M${22 / 2} 0h${(pinSpan - 22) / 2}`} />
       <circle className="diagram-led-body" cx="0" cy="0" r="13" />
       <path className="diagram-led-cap" d="M-10 1q10 13 20 0v-3q-10-12-20 0z" />
-      <text className="diagram-component-value" x="0" y="-23" textAnchor="middle">LED</text>
+      <text className="diagram-component-value" x="0" y="-20" textAnchor="middle" transform={upright}>LED</text>
+    </g> : part.type === 'tb6612' && part.mount === 'breadboard' ? <g aria-hidden="true" className="diagram-module">
+      <rect x={-part.width / 2} y={-part.height / 2} width={part.width} height={part.height} rx="5" />
+      <rect className="diagram-module-chip" x="6" y="-15" width="50" height="30" rx="3" /><text x="31" y="4" textAnchor="middle">TB6612</text>
+      <PinNames part={part} />
+    </g> : part.type === 'ultrasonic' && part.width > 200 ? <g aria-hidden="true" className="diagram-module diagram-sonar">
+      <rect x={-part.width / 2} y={-part.height / 2} width={part.width} height={part.height} rx="8" />
+      {[-62, 62].map(x => <g key={x} transform={`translate(${x} ${part.pins[0].y < part.center.y ? 8 : -8})`}><circle r="35" /><circle className="diagram-sonar-mesh" r="26" /></g>)}
+      <text x="0" y="8" textAnchor="middle">HC-SR04</text>
+      <PinNames part={part} />
     </g> : isDhtPart(part.type) ? <g aria-hidden="true">
       <rect x={-part.width / 2} y="-26" width={part.width} height="52" rx="7" fill={part.type === 'dht11' ? '#096997' : '#d2d9d7'} stroke="#2c484e"/>
       {Array.from({length:12}, (_,i) => <rect key={i} x={-21 + (i % 4) * 12} y={-19 + Math.floor(i / 4) * 8} width="7" height="4" rx="1" fill="#1e3a45"/>)}
@@ -229,6 +275,17 @@ function PartBody({ part, movement, selected, lit = false, selectedEndpointId, o
   </g>
 }
 
+/** Name of a wired board pin, placed inward so it does not sit on the jumper. */
+function BoardPinTag({ pin }: { pin: DiagramPin }) {
+  const name = (pin.label.split(' · ').filter(text => !/^hàng/i.test(text)).at(-1) ?? pin.label).replace(/^GPIO ?/, 'IO'), width = name.length * 8 + 10
+  const vertical = pin.side === 'top' || pin.side === 'bottom'
+  const inward = pin.side === 'left' || pin.side === 'top' ? 1 : -1
+  return <g className="diagram-pin-tag" aria-hidden="true" transform={`translate(${pin.x} ${pin.y})${vertical ? ' rotate(90)' : ''}`}>
+    <rect x={inward > 0 ? 10 : -10 - width} y="-9" width={width} height="18" rx="4" />
+    <text x={inward * (10 + width / 2)} y="4.5" textAnchor="middle">{name}</text>
+  </g>
+}
+
 function WireLevelPill({ path, signal }: { path: string; signal: WireSignalLabel }) {
   const match = /M\s*(-?[\d.]+)[\s,]+(-?[\d.]+)/.exec(path)
   if (!match) return null
@@ -238,7 +295,7 @@ function WireLevelPill({ path, signal }: { path: string; signal: WireSignalLabel
   return <g className={`diagram-level-pill is-${signal.tone}`} transform={`translate(${x} ${y})`} aria-hidden="true"><rect x="-4" y="-11" width={width} height="18" rx="9" /><text x={width / 2 - 4} y="2" textAnchor="middle">{signal.text}</text></g>
 }
 
-export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omittedBoardPinKeys, nanoGeometryReady, j5Face, onChooseJ5Contact, onStartJ5ContactDrag, j5Geometry, wireContactFaces, doc, inspectPartBodies, boardFeatureSelection, onSelectBoardFeature, presentation, seatPreview, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId: requestedEndpointId = null, focusedEndpointId = null, hoveredPickerId, onPointerInspectPin, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), wireSignals, wirePreview, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onInspectUnroutedWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
+export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omittedBoardPinKeys, nanoGeometryReady, j5Face, onChooseJ5Contact, onStartJ5ContactDrag, j5Geometry, wireContactFaces, doc, inspectPartBodies, boardFeatureSelection, onSelectBoardFeature, presentation, seatPreview, selectedWireId = null, selectedPartId = null, selectedPartIds, selectedEndpointId: requestedEndpointId = null, focusedEndpointId = null, hoveredPickerId, onPointerInspectPin, focusedHoleId = 'bb1:1a', showHeading = false, activeWireIds = new Set<string>(), highlightedWireIds = new Set<string>(), highlightedHoleIds, traceLevel = null, litPartIds = new Set<string>(), segmentBits, wireSignals, wirePreview, onChooseEndpoint, onActivateEndpoint, onStartEndpointDrag, onMoveEndpointDrag, onFinishEndpointDrag, onCancelEndpointDrag, onSelectWire, onInspectUnroutedWire, onSelectPart, onSelectParts, onFocusHole, adjustWirePath = false, wireLayout, onWireBendChange }: Props) {
   const [hoveredPartId, setHoveredPartId] = useState<string>()
   const [focusedPartId, setFocusedPartId] = useState<string>()
   const [hoveredUnconnected, setHoveredUnconnected] = useState<DiagramUnconnectedPad>()
@@ -267,7 +324,7 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
   const visibleTestPads = useMemo(() => new Map(testPads.filter(pad => (pad.side === 'back') === showBottom).map(pad => [pad.id, pad])), [testPads, showBottom])
   const auxEnabled=hasR6Auxiliary(auxiliaryProfile)||Boolean(r8)||nanoActive||testPads.length>0
   const [zoom, setZoom] = useState(1)
-  const [fit, setFit] = useState(() => typeof window !== 'undefined' && ((initialViewportFit && window.matchMedia('(min-width: 901px)').matches) || (window.matchMedia('(max-width: 767px)').matches && doc.breadboards.length > 0)))
+  const [fit, setFit] = useState(() => typeof window !== 'undefined' && ((initialViewportFit && window.matchMedia?.('(min-width: 901px)').matches) || (window.matchMedia?.('(max-width: 767px)').matches && doc.breadboards.length > 0)))
   const [guidedFitHeight, setGuidedFitHeight] = useState<number>()
   const [explicitZoom, setExplicitZoom] = useState(false)
   const [hoveredPin, setHoveredPin] = useState<string | null>(null)
@@ -366,7 +423,9 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
   const visibleHoleIds = useMemo(() => new Set(visibleHoles.map(hole => hole.id)), [visibleHoles])
   const keyboardHoleId = visibleHoleIds.has(focusedHoleId) ? focusedHoleId : visibleHoles[0]?.id
   const contentTop = useMemo(() => {
-    if (!inspectPartBodies || doc.breadboards.length || doc.parts.some(part => part.type === 'board') || !diagram.parts.length) return 0
+    // Jumpers that pass above the board still belong in the picture.
+    const wireTop = Math.min(0, ...diagram.wires.flatMap(wire => wire.points.map(point => point.y - 8)))
+    if (!inspectPartBodies || doc.breadboards.length || doc.parts.some(part => part.type === 'board') || !diagram.parts.length) return Math.floor(wireTop)
     let top = diagram.height
     for (const part of diagram.parts) {
       top = Math.min(top, part.center.y - part.height / 2)
@@ -376,6 +435,7 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
     for (const wire of diagram.wires) for (const point of wire.points) top = Math.min(top, point.y)
     return Math.max(0, Math.floor(top - 32))
   }, [inspectPartBodies, doc.breadboards.length, doc.parts, diagram])
+  const contentLeft = useMemo(() => Math.floor(Math.min(0, ...diagram.wires.flatMap(wire => wire.points.map(point => point.x - 8)))), [diagram.wires])
   const pinClipPrefix = useId()
   const topAuxiliaryPinIds = useMemo(() => {
     if (!hasBottomFeatures || !presentation || !catalogFeatures) return new Set<string>()
@@ -402,7 +462,7 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
     const desk=initialViewportFit ? svg.closest('.builder-main') : null
     const actions=desk?.closest('.builder-content')?.querySelector('.builder-step-actions')
     const measure=() => {
-      if (fit && desk && window.matchMedia('(min-width: 901px)').matches && svg.getClientRects().length) {
+      if (fit && desk && window.matchMedia?.('(min-width: 901px)').matches && svg.getClientRects().length) {
         const bounds=svg.getBoundingClientRect()
         const footer=actions?.getBoundingClientRect()
         const bottom=Math.min(window.innerHeight,desk.getBoundingClientRect().bottom,
@@ -421,6 +481,12 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
     if (desk) window.addEventListener('resize',measure)
     return () => {resize.disconnect();if (desk) window.removeEventListener('resize',measure)}
   },[zoom,fit,initialViewportFit,diagram.width,diagram.height,contentTop])
+  // On a phone the whole drawing is too small to tap, so one press shows the breadboard at reading size.
+  const zoomToParts=() => {
+    const scroll=scrollRef.current
+    setFit(false);setExplicitZoom(true);setZoom(1)
+    requestAnimationFrame(() => scroll?.querySelector('.diagram-breadboard')?.scrollIntoView({block:'nearest',inline:'start'}))
+  }
   const partHitAreas=useMemo(() => {
     const pins=diagram.parts.flatMap(part=>part.pins)
     const occupied=new Set(pins.flatMap(pin=>pin.holeId?[pin.holeId]:[]))
@@ -603,10 +669,14 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
   const choosePin = (pin: DiagramPin) => onChooseEndpoint({ kind: 'pin', partId: pin.partId, pinId: pin.pinId })
   const rowHole = (holeId: string) => onChooseEndpoint({ kind: 'hole', holeId })
   const board = doc.parts.find(part => part.type === 'board')
+  const signalColors = useMemo(() => signalWireColors(doc), [doc])
   const wireTitles = new Map(doc.wires.map(wire => [wire.id, wire]))
   // Function aliases can share a sourced physical pad (e.g. input and trig).
   // Keep stable endpoint IDs, but don't let an unused alias cover a wired pin.
   const connectedPins=new Set(doc.wires.flatMap(wire=>[wire.from,wire.to].flatMap(endpoint=>endpoint.kind==='pin'?[`${endpoint.partId}:${endpoint.pinId}`]:[])))
+  // A wire may name a pin by its lesson role while the board lists it by position.
+  const wiredSpots=new Set(diagram.wires.flatMap(wire=>[wire.from,wire.to].map(point=>`${point.x.toFixed(1)},${point.y.toFixed(1)}`)))
+  const isWired=(pin:DiagramPin)=>connectedPins.has(pin.key)||wiredSpots.has(`${pin.x.toFixed(1)},${pin.y.toFixed(1)}`)
   const pinPriority=(key:string)=>selectedEndpointId===key?2:connectedPins.has(key)?1:0
   const boardPinMarkers=diagram.boardPins.filter(pin => !omittedBoardPinKeys?.has(pin.key)).sort((a,b)=>pinPriority(a.key)-pinPriority(b.key))
   const roundPinMarkers = [...roundBoardPins].sort((a, b) => pinPriority(a.key) - pinPriority(b.key))
@@ -636,8 +706,8 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
   const scopedNanoDetail=indicatedInfo&&nanoContact(indicatedInfo.id)?presentation?.model?.pins.find(pin=>pin.id===indicatedInfo.id):undefined
   const indicatedDetail = scopedNanoDetail ?? scopedJ5Detail ?? (pinDetails?.identity===indicatedIdentity?pinDetails?.pin:undefined)
   const pinDescription = indicatedTestPad
-    ? <p>{indicatedTestPad.assetGeometry ? 'Net ' + indicatedTestPad.net + ' theo PCB và sơ đồ Adafruit.' : indicatedTestPad.artworkVerified ? 'Vị trí đối chiếu từ đồng và mask Gerber.' : 'Vị trí tham chiếu từ PCB nguồn.'} {indicatedTestPad.net ? 'Nối dây thụ động.' : 'Chỉ tra cứu.'}</p>
-    : indicatedDetail ? <><p>{indicatedDetail.plainDescription} {indicatedDetail.technicalRole}</p><p>{indicatedDetail.functions.join(' · ')}</p><p>{indicatedDetail.safetyNote}</p></>
+    ? <p>{indicatedTestPad.net ? 'Net ' + indicatedTestPad.net + ' · nối dây thụ động.' : 'Chỉ tra cứu.'}</p>
+    : indicatedDetail ? <><p>{[...new Set([indicatedDetail.plainDescription, indicatedDetail.technicalRole].map(boardFeatureUsefulText))].filter(Boolean).join(' · ')}</p><p>{indicatedDetail.functions.join(' · ')}</p>{boardFeatureUsefulText(indicatedDetail.safetyNote) && <p>{boardFeatureUsefulText(indicatedDetail.safetyNote)}</p>}</>
       : <p>{pinDetails?.identity===indicatedIdentity&&pinDetails.failed?'Chưa tải được mô tả chân; định danh và dây vẫn được giữ nguyên.':'Đang tải thông tin chân theo board đã chọn…'}</p>
   const previewPin = !featurePreviewActive && Boolean(hoveredPin || focusedPin) && indicatedInfo
   const previewFeature = featurePreviewActive ? shownFeature : pinnedFeature
@@ -648,7 +718,7 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
     ? (dragBend.current?.wireId === wire.id ? dragBend.current.point : undefined)
     : bends.get(wire)
   const routeHandle = editableRoute && ((editableWire && previewBendOf(editableWire))
-    ?? editableRoute.points[Math.floor(editableRoute.points.length / 2)])
+    ?? clearRouteHandle(editableRoute.points, [...diagram.boardPins, ...diagram.parts.flatMap(part => part.pins)]))
   const resetBend = () => {
     if (editableWire && onWireBendChange) onWireBendChange(editableWire.id, null)
     else setBends(current => new Map([...current].filter(([wire]) => wire !== editableWire)))
@@ -689,7 +759,7 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
     {!movement.active && !previewHidden && previewId && <div className="freestyle-board-preview" data-board-inspection-preview={previewId}>
       <div aria-hidden="true" data-board-preview-copy="">
       {previewPin ? <><strong>{previewPin.label} · {previewPin.header}.{previewPin.pad}</strong><div className="freestyle-board-preview-excerpt">{pinDescription}</div>{indicatedPinReason && <p>{indicatedPinReason}</p>}</>
-        : previewFeature ? <><strong>{previewFeature.name}</strong><p className="freestyle-board-preview-excerpt">{previewFeature.plainDescription} {previewFeature.technicalRole}</p><p className="freestyle-board-preview-limit">{previewFeature.roleEvidence === 'source-backed' ? 'Vai trò có nguồn đối chiếu.' : 'Vai trò chưa được xác minh độc lập.'} {previewFeature.safetyNote}</p></>
+        : previewFeature ? <><strong>{boardFeatureDisplayName(previewFeature)}</strong><p className="freestyle-board-preview-excerpt">{boardFeatureDescription(previewFeature).split(' · ').slice(boardFeatureDisplayName(previewFeature).split(' · ').length).join(' · ')}</p></>
           : <><strong>Các vùng linh kiện chồng nhau</strong><p>{shownFeatures.map(feature => feature.name).join(' · ')}</p></>}
       <small>{previewPin ? indicatedPinReason ? 'Chân này chỉ để tra cứu.' : 'Chọn chân để bắt đầu hoặc hoàn tất nối dây.' : 'Chọn linh kiện để giữ thông tin.'} Esc để ẩn phần xem nhanh.</small>
       </div>
@@ -716,11 +786,8 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
       {showBottom && <p role="note">Viền linh kiện mặt dưới chiếu từ mô hình CAD theo tọa độ của mạch.</p>}
     </>}
     {showHeading && <header className="breadboard-diagram-header"><div><p className="breadboard-editor-eyebrow">MẠCH LẮP · CÙNG CIRCUITDOC V2</p><h3>Breadboard và dây nối</h3></div><p>Lỗ cắm, chân linh kiện và từng dây lấy từ cùng sơ đồ mạch; chọn điểm để nối hoặc xem net.</p></header>}
-    {doc.breadboards.length > 0 && <p className="breadboard-diagram-assumption" role="note">{profile
-      ? 'Adafruit '+profile.pid+' · '+profile.pointCount+' điểm · '+(railCount ? '4 rail độc lập, mỗi rail 50 lỗ.' : 'Hai dải 5 lỗ mỗi cột, không có rail nguồn.')
-      : 'Lưới minh họa 400 tie-point. Số lỗ và cách nối dải ray là giả định của mô hình, chưa xác minh trên mẫu vật lý.'}</p>}
-    <div className="freestyle-view-controls" aria-label="Thu phóng mạch 2D"><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.max(.25, z / 1.25)) }} disabled={zoom<=.25&&!fit} aria-label="Thu nhỏ mạch 2D">−</button><span>{fit ? 'Tổng quan' : `${Math.round(zoom*100)}%`}</span><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.min(4, z * 1.25)) }} disabled={zoom>=4&&!fit} aria-label="Phóng to mạch 2D">+</button><button type="button" onClick={() => { setZoom(1); setFit(true); setExplicitZoom(false) }}>Vừa khung 2D</button>{diagram.parts.length>0 && <button type="button" className="diagram-pin-by-name" onClick={revealPinList}>Chọn chân theo tên</button>}</div>
-    <p className="diagram-navigation-hint">{onDropParts && 'Kéo thân linh kiện để dời, kéo từ chân để nối. '}Cuộn để thu phóng. Dùng “Chọn chân theo tên” khi các chân nằm sát nhau.</p>
+    <div className="freestyle-view-controls" aria-label="Thu phóng mạch 2D"><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.max(.25, z / 1.25)) }} disabled={zoom<=.25&&!fit} aria-label="Thu nhỏ mạch 2D">−</button><span>{fit ? 'Tổng quan' : `${Math.round(zoom*100)}%`}</span><button type="button" onClick={() => { setFit(false); setExplicitZoom(true); setZoom(z => Math.min(4, z * 1.25)) }} disabled={zoom>=4&&!fit} aria-label="Phóng to mạch 2D">+</button><button type="button" onClick={() => { setZoom(1); setFit(true); setExplicitZoom(false) }}>Vừa khung 2D</button>{fit && doc.breadboards.length>0 && <button type="button" className="diagram-zoom-parts" onClick={zoomToParts}>Phóng to linh kiện</button>}{diagram.parts.length>0 && <button type="button" className="diagram-pin-by-name" onClick={revealPinList}>Chọn chân theo tên</button>}</div>
+    <p className="diagram-navigation-hint sr-only">{onDropParts && 'Kéo thân linh kiện để dời, kéo từ chân để nối. '}Cuộn để thu phóng. Dùng “Chọn chân theo tên” khi các chân nằm sát nhau.</p>
     {diagram.unroutedWires.length>0 && <details className="breadboard-diagram-diagnostic">
       <summary>{diagram.unroutedWires.length} dây đã lưu, chưa vẽ đường đi 2D</summary>
       <p>Vòng cam chỉ đánh dấu hai đầu. Mạch vẫn giữ kết nối; xem 3D hoặc sơ đồ nguyên lý để kiểm tra.</p>
@@ -730,13 +797,13 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
     </details>}
     <div className="freestyle-diagram-stage">
     <div ref={scrollRef} className="breadboard-diagram-scroll mm-keep-light" tabIndex={0} role="region" aria-label="Khung mạch 2D có thể cuộn và thu phóng">
-      <svg ref={svgRef} onPointerDownCapture={startTouchInspection} onClickCapture={activateTouchInspection} className="breadboard-diagram-svg" data-fit={fit} style={{ '--diagram-natural-width': `${diagram.width}px`, ...(explicitZoom ? {width: `${diagram.width * zoom}px`, minWidth: 0, maxHeight:'none'} : fit && initialViewportFit ? {maxHeight:guidedFitHeight} : {}) } as CSSProperties & { '--diagram-natural-width': string }} viewBox={`0 ${contentTop} ${diagram.width} ${diagram.height - contentTop}`} role="group" aria-label={`${presentation?.name ?? (board ? "Board ESP32" : "Chưa chọn board")}, breadboard, linh kiện và dây jumper`} onPointerDown={startRange} onPointerMove={moveRange} onPointerUp={endRange} onPointerCancel={()=>{movement.clear();touchTarget.current=null;rangeStart.current=null;setRange(undefined);onCancelEndpointDrag()}}>
+      <svg ref={svgRef} onPointerDownCapture={startTouchInspection} onClickCapture={activateTouchInspection} className="breadboard-diagram-svg" data-fit={fit} style={{ '--diagram-natural-width': `${diagram.width}px`, ...(explicitZoom ? {width: `${diagram.width * zoom}px`, minWidth: 0, maxHeight:'none'} : fit && initialViewportFit ? {maxHeight:guidedFitHeight} : {}) } as CSSProperties & { '--diagram-natural-width': string }} viewBox={`${contentLeft} ${contentTop} ${diagram.width - contentLeft} ${diagram.height - contentTop}`} role="group" aria-label={`${presentation?.name ?? (board ? "Board ESP32" : "Chưa chọn board")}, breadboard, linh kiện và dây jumper`} onPointerDown={startRange} onPointerMove={moveRange} onPointerUp={endRange} onPointerCancel={()=>{movement.clear();touchTarget.current=null;rangeStart.current=null;setRange(undefined);onCancelEndpointDrag()}}>
         <defs>
           {[...pinHitClips.values()].map(({ id, points }) => <clipPath key={id} id={id}><polygon points={points} /></clipPath>)}
           <linearGradient id="diagram-board" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#1d7769"/><stop offset="1" stopColor="#103e39"/></linearGradient>
           <filter id="diagram-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#23353a" floodOpacity=".2"/></filter>
         </defs>
-        <rect className="diagram-bench" x="0" y="0" width={diagram.width} height={diagram.height} rx="13" />
+        <rect className="diagram-bench" x={contentLeft} y={Math.min(0, contentTop)} width={diagram.width - contentLeft} height={diagram.height - Math.min(0, contentTop)} rx="13" />
         {doc.breadboards.length > 0 && <g className="diagram-breadboard" filter="url(#diagram-shadow)">
           <rect x={diagram.breadboard.x} y={diagram.breadboard.y} width={diagram.breadboard.width} height={diagram.breadboard.height} rx="18" />
           <rect className="diagram-breadboard-core" x={diagram.breadboard.x + 12} y={diagram.breadboard.y + 12} width={diagram.breadboard.width - 24} height={diagram.breadboard.height - 24} rx="12" />
@@ -766,7 +833,7 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
           <rect {...diagram.seatPreview.box} rx="5" fill="#08857922" stroke="#087f79" strokeWidth="3" strokeDasharray="8 5" />
           {diagram.seatPreview.contacts.map(hole => <circle key={hole.id} cx={hole.x} cy={hole.y} r="7" fill="none" stroke="#087f79" strokeWidth="2" />)}
         </g>}
-        <g className="diagram-wire-routes" aria-label="Dây jumper">
+        <g className="diagram-wire-routes" role="group" aria-label="Dây jumper">
           {diagram.wires.map(wire => {
             const sourceWire = wireTitles.get(wire.id)
             const bend = sourceWire && previewBendOf(sourceWire)
@@ -774,7 +841,7 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
               ? `M ${wire.from.x} ${wire.from.y} L ${bend.x} ${bend.y} L ${wire.to.x} ${wire.to.y}`
               : wire.path)
             return <g key={wire.id} className={`diagram-wire ${selectedWireId === wire.id ? 'is-selected' : ''} ${activeWireIds.has(wire.id) ? 'is-active' : ''} ${signalOf(wire.id) ? `is-level-${signalOf(wire.id)!.tone}` : ''} ${highlightedWireIds.has(wire.id) ? 'is-net-highlighted' : ''}`} data-diagram-wire={wire.id} data-wire-role={wire.role} role="button" tabIndex={0} aria-label={`${wire.id}: ${wire.fromKey} nối ${wire.toKey}${highlightedWireIds.has(wire.id) ? ' · thuộc net đang xem' : ''}${wireTitles.get(wire.id)?.role ? ` · ${wireTitles.get(wire.id)?.role}` : ''}`} onClick={() => onSelectWire(wire.id)} onKeyDown={event => selectByKeyboard(event, () => onSelectWire(wire.id))}>
-              <path className="diagram-wire-outline" d={path} /><path className="diagram-wire-color" d={path} style={{ stroke: highlightedWireIds.has(wire.id) ? '#087f9b' : breadboardDiagramWireColor(wire.role) }} />
+              <path className="diagram-wire-outline" d={path} /><path className="diagram-wire-color" d={path} style={{ stroke: signalColors.get(wire.id) ?? breadboardDiagramWireColor(wire.role) }} />
               {signalOf(wire.id)?.flowing && <path className="diagram-wire-flow" d={path} aria-hidden="true" />}
               {signalOf(wire.id) && <WireLevelPill path={path} signal={signalOf(wire.id)!} />}
             </g>
@@ -805,7 +872,8 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
             <circle className="diagram-board-pin-hit-target" cx={pin.x} cy={pin.y} r={boardPinHitRadius} clipPath={clipPath} role="button" tabIndex={0} data-diagram-endpoint={pin.key} data-circuit-endpoint={pin.key} aria-pressed={selectedEndpointId === pin.key} aria-label={[pin.key, pin.label, pin.exposedHoleId ? "nối tại " + pin.exposedHoleId.slice(4) : null].filter(Boolean).join(" · ")} data-seated-hole={pin.holeId} data-exposed-hole={pin.exposedHoleId}
               {...pinInspectionHandlers(pin.key)} onClick={event => onActivateEndpoint(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId })} onPointerDown={event => { if (!pin.holeId) onStartEndpointDrag(event, { kind: 'pin', partId: pin.partId, pinId: pin.pinId }) }} onKeyDown={event => {setHoveredPin(null);setFocusedPin(pin.key);selectByKeyboard(event, () => onChooseEndpoint({ kind: 'pin', partId: pin.partId, pinId: pin.pinId }))}} />
             <title>{`${pin.label} · ${pin.key}`}</title>
-            {(!presentation||selectedEndpointId===pin.key)&&<text x={pin.x + (pin.side === 'left' ? 11 : -11)} y={pin.y + 4} textAnchor={pin.side === 'left' ? 'start' : 'end'}>{pin.label}</text>}
+            {!presentation&&<text x={pin.x + (pin.side === 'left' ? 11 : -11)} y={pin.y + 4} textAnchor={pin.side === 'left' ? 'start' : 'end'}>{pin.label}</text>}
+            {presentation&&(isWired(pin)||selectedEndpointId===pin.key)&&<BoardPinTag pin={pin} />}
             </g>
           })}
         </g>
@@ -879,15 +947,13 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
           {'abcdefghij'.split('').map(row => <text key={row} x={diagram.breadboard.x + 28} y={diagram.holes.find(hole => hole.id === `bb1:1${row}`)?.y! + 4}>{row.toUpperCase()}</text>)}
           {Array.from({ length: Math.ceil(breadboardCounts(spec).columns / 5) }, (_, index) => index * 5 + 1).map(column => <text key={column} x={diagram.holes.find(hole => hole.id === `bb1:${column}a`)?.x} y={diagram.breadboard.y + 40}>{column}</text>)}
         </g>}
-        {diagram.parts.some(part => part.mount === 'bench') && <g className="diagram-bench-lane" pointerEvents="none" aria-label="Linh kiện đặt ngoài breadboard">
-          <path d="M24 430H292" />
-          <text x="32" y="451">ĐẶT NGOÀI BREADBOARD · NỐI BẰNG JUMPER</text>
+        {diagram.parts.some(part => part.mount === 'bench') && <g className="diagram-bench-lane" role="group" pointerEvents="none" aria-label="Linh kiện đặt ngoài breadboard">
         </g>}
         <g className="diagram-hole-hit-layer" role="group" aria-label="Điểm chọn lỗ breadboard">
           {visibleHoles.map(hole => <circle key={hole.id} className={`diagram-hole-hit-target ${hole.kind === 'rail' ? 'is-rail' : ''} ${selectedEndpointId === hole.id ? 'is-selected' : highlightedHoleIds?.has(hole.id) ? 'is-same-net' : ''}`} cx={hole.x} cy={hole.y} r={11} style={occupiedHoleIds.has(hole.id) ? { pointerEvents: 'none' } : undefined} data-occupied={occupiedHoleIds.has(hole.id)} data-diagram-endpoint={hole.id} data-circuit-endpoint={hole.id} role="button" tabIndex={hole.id === keyboardHoleId ? 0 : -1} aria-label={`${hole.id} · net ${hole.net ?? 'chưa rõ'}${occupiedHoleIds.has(hole.id) ? ' · đang có chân linh kiện; dùng bàn phím hoặc lưới chi tiết để chọn lỗ' : ''}`} onFocus={() => onFocusHole?.(hole.id)} onClick={event => onActivateEndpoint(event, { kind: 'hole', holeId: hole.id })} onPointerDown={event => onStartEndpointDrag(event, { kind: 'hole', holeId: hole.id })} onKeyDown={event => navigateHoleByKeyboard(event, hole.id, visibleHoleIds, () => rowHole(hole.id), spec)} />)}
         </g>
         <g className="diagram-mounted-parts">
-          {diagram.parts.map(part => <PartBody key={part.id} part={part} movement={movement} hitAreas={partHitAreas} hitPrefix={pinClipPrefix} selected={selectedPartId === part.id || Boolean(selectedPartIds?.has(part.id))} lit={litPartIds.has(part.id)} selectedEndpointId={selectedEndpointId} onSelect={extend => onSelectPart(part.id,Boolean(onSelectParts)&&extend)} onChoosePin={choosePin} onActivateEndpoint={onActivateEndpoint} onStartEndpointDrag={onStartEndpointDrag}
+          {diagram.parts.map(part => <PartBody key={part.id} part={part} movement={movement} hitAreas={partHitAreas} hitPrefix={pinClipPrefix} selected={selectedPartId === part.id || Boolean(selectedPartIds?.has(part.id))} lit={litPartIds.has(part.id)} crowded={part.type === 'resistor' && diagram.parts.some(other => other !== part && other.type === 'resistor' && Math.abs(other.center.x - part.center.x) < 60 && Math.abs(other.center.y - part.center.y) < 30)} segmentBits={segmentBits} selectedEndpointId={selectedEndpointId} onSelect={extend => onSelectPart(part.id,Boolean(onSelectParts)&&extend)} onChoosePin={choosePin} onActivateEndpoint={onActivateEndpoint} onStartEndpointDrag={onStartEndpointDrag}
             pinInspectionHandlers={inspectPartBodies ? pinInspectionHandlers : undefined}
             onPreviewUnconnected={(source, pad) => {
               if (source === 'pointer') setHoveredUnconnected(pad)
@@ -908,7 +974,6 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
         </g>
         {doc.breadboards.length > 0 && <g pointerEvents="none" className="diagram-rail-labels" aria-hidden="true">
           {marks.map(mark=><text key={mark.id} x={diagram.breadboard.x+10} y={mark.y+4}>{mark.id.includes('+')?'+':'−'}</text>)}
-          <text className="diagram-trench-label" x={diagram.breadboard.x + diagram.breadboard.width / 2} y={profile ? diagram.breadboard.y + diagram.breadboard.height / 2 + 4 : diagram.breadboard.y + 276} textAnchor="middle">RÃNH GIỮA · HAI NỬA KHÔNG NỐI</text>
         </g>}
         {diagram.unroutedWires.map(wire => {
           const selected = wire.id === selectedWireId
@@ -992,9 +1057,8 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
       <span id={cadSelectionStatusId}>{pinnedFeature ? boardFeatureDescription(pinnedFeature) : ''}</span>
     </p>}
     {shownFeatures.length > 0 && <aside role="status" aria-live="off" aria-label="Thông tin linh kiện trên board" className="freestyle-inspection-info" data-board-feature-info={shownFeature?.id ?? 'overlap'}>
-      {shownFeature ? boardFeatureDescription(shownFeature) : <><p>Các vùng bao CAD chồng nhau. Chọn linh kiện hoặc nhóm để xem:</p>{shownFeatures.map(feature=><button type="button" key={feature.id} onClick={()=>pinFeature(feature)}>{feature.name}</button>)}</>}
+      {shownFeature ? boardFeatureDescription(shownFeature) : <><p>Có nhiều linh kiện ở chỗ này. Chọn một:</p>{shownFeatures.map(feature=><button type="button" key={feature.id} onClick={()=>pinFeature(feature)}>{feature.name}</button>)}</>}
       {shownFeature && shownFeatures.length > 1 && <button type="button" onClick={() => { setChosenFeature(''); setFeaturePreviewActive(true) }}>Xem các vùng chồng nhau ({shownFeatures.length})</button>}
-      {shownFeature?.cadFootprint?.has3dBody === false && <p>Chỉ tra cứu footprint. Chưa có thân 3D trong model nguồn.</p>}
       <button type="button" onClick={event => {
         if (event.currentTarget === event.currentTarget.ownerDocument.activeElement) {
           const focusTarget = cadPicker.current?.closest('details')?.open ? cadPicker.current : cadPickerSummary.current
@@ -1015,8 +1079,13 @@ export function BreadboardDiagram({ onDropParts, initialViewportFit = false, omi
     </aside>
     {indicatedLoosePin && <CircuitPartPinPreview terminal={indicatedLoosePin} />}
     {editableRoute && <p className="diagram-navigation-hint">Kéo chốt trên dây để đổi đường đi hiển thị. Hai đầu dây giữ nguyên.{onWireBendChange ? ' Đường đi được lưu cùng bản nháp trên trình duyệt này.' : ''} <button type="button" onClick={resetBend}>Về đường tự động</button></p>}
-    {presentation?.model?.audit?.status==='educational-reconstruction'&&<p role="note">Board tái dựng giáo dục: chân theo mô hình tham chiếu; bố trí linh kiện phụ còn ước lượng. Đối chiếu revision và chữ in trên board thật trước khi lắp.</p>}
-    {presentation && <details className="diagram-source-details"><summary>Nguồn hình board</summary><p>{presentation.revision} · Hình chiếu trực giao của model tham chiếu, không phải ảnh chụp hay số đo board thật.{presentation.topView?.id === 'raspberry-pi-pico' && ' Màu phân biệt thân chip và PCB, không phải màu đo trên board.'}{diagram.parts.length > 0 && ' Hình linh kiện chỉ để nhận diện; sử dụng các điểm bấm và tên chân để nối dây.'}</p><a href="/board-reference/topview/NOTICE.md" target="_blank" rel="noreferrer">Nguồn, giấy phép và giới hạn model</a></details>}
+    {presentation?.model?.audit?.status==='educational-reconstruction'&&<p role="note">Hình tham khảo. Đối chiếu chữ in trên board thật trước khi lắp.</p>}
+    {!presentation && doc.breadboards.length > 0 && <details className="diagram-source-details"><summary>Về hình vẽ này</summary>{doc.breadboards.length > 0 && <p className="breadboard-diagram-assumption" role="note">{profile
+      ? 'Adafruit '+profile.pid+' · '+profile.pointCount+' điểm · '+(railCount ? '4 rail độc lập, mỗi rail 50 lỗ.' : 'Hai dải 5 lỗ mỗi cột, không có rail nguồn.')
+      : 'Lưới minh họa 400 tie-point. Số lỗ và cách nối dải ray là giả định của mô hình, chưa xác minh trên mẫu vật lý.'}</p>}</details>}
+    {presentation && <details className="diagram-source-details"><summary>Về hình vẽ này</summary>{doc.breadboards.length > 0 && <p className="breadboard-diagram-assumption" role="note">{profile
+      ? 'Adafruit '+profile.pid+' · '+profile.pointCount+' điểm · '+(railCount ? '4 rail độc lập, mỗi rail 50 lỗ.' : 'Hai dải 5 lỗ mỗi cột, không có rail nguồn.')
+      : 'Lưới minh họa 400 tie-point. Số lỗ và cách nối dải ray là giả định của mô hình, chưa xác minh trên mẫu vật lý.'}</p>}<p>{presentation.revision} · Hình chiếu trực giao của model tham chiếu, không phải ảnh chụp hay số đo board thật.{presentation.topView?.id === 'raspberry-pi-pico' && ' Màu phân biệt thân chip và PCB, không phải màu đo trên board.'}{diagram.parts.length > 0 && ' Hình linh kiện chỉ để nhận diện; sử dụng các điểm bấm và tên chân để nối dây.'}</p><a href="/board-reference/topview/NOTICE.md" target="_blank" rel="noreferrer">Nguồn, giấy phép và giới hạn model</a></details>}
     {diagram.diagnostics.map((message, index) => {
       const wireId = diagram.diagnosticWireIds.get(message)
       const issueWire = wireId && wireTitles.get(wireId)

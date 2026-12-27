@@ -535,7 +535,7 @@ export type CircuitEvaluation = {
 }
 
 type Edge = { a: string; b: string; strong: boolean; partId?: string }
-type Source = { net: string; high: boolean; pwm?: number; rail?: 'vcc' | 'gnd' }
+type Source = { net: string; high: boolean; pwm?: number; rail?: 'vcc' | 'gnd'; owner: string }
 
 /** Linh kiện cảm biến/điều khiển cần thanh trượt hoặc nút trên bàn. */
 export type ControlSpec = { partId: string; kind: 'press' | 'toggle' | 'slider' | 'keypad'; label: string }
@@ -563,18 +563,9 @@ export function controlsFor(doc: CircuitDocV2): ControlSpec[] {
   })
 }
 
-export function evaluateFreestyleCircuit(
-  doc: CircuitDocV2, pinMap: PinMap, pinStates: Readonly<Record<number, LivePinState>> | undefined,
-  controls: ControlState, boardId?: string, netIndex?: CircuitNetIndexV2,
-): CircuitEvaluation {
-  const blocked = boardContactRuntimeIssue(doc)??xiaoC3DocIssue(doc, boardId)??xiaoS3DocIssue(doc,boardId)
-  if (blocked) return { outputs: [], inputs: [], netLevels: new Map(), litPartIds: new Set(), activeWireIds: new Set(), warnings: [blocked], topologyWarnings: [blocked], peripherals: [] }
-  const index = netIndex ?? createNetIndexV2(doc)
+/** Board pads that carry a pin number the selected runtime can drive or read. */
+export function boardSignalPoints(doc: CircuitDocV2, pinMap: PinMap, boardId: string | undefined, index: CircuitNetIndexV2) {
   const net = (partId: string, pinId: string) => index.netOf(`${partId}:${pinId}`)?.key ?? `${partId}:${pinId}`
-  const warnings: string[] = []
-  const edges: Edge[] = []
-  const sources: Source[] = []
-
   const board = doc.parts.find(part => part.type === 'board')
   const runtimeBoard = sketchBoards.find(profile=>profile.id===boardId)
   const physical = board?.boardProfile && runtimeBoard ? getBenchBoardProfile(board.boardProfile.boardId,board.boardProfile)?.pins.filter(pin=>pin.status==='named'&&pin.role==='signal'&&!pin.auxiliary).flatMap(pin=>{
@@ -588,6 +579,23 @@ export function evaluateFreestyleCircuit(
   })??[]:[]
   const descriptors = board ? [...SIGNAL_PINS.filter(role=>!board.boardProfile||Object.hasOwn(board.boardProfile.aliases,role)).map(role=>({id:role,pin:pinMap[role]})),...physical]
     .filter((point,index,all)=>point.pin>=0&&all.findIndex(other=>other.pin===point.pin&&net(board.id,other.id)===net(board.id,point.id))===index) : []
+  return { physical, descriptors }
+}
+
+export function evaluateFreestyleCircuit(
+  doc: CircuitDocV2, pinMap: PinMap, pinStates: Readonly<Record<number, LivePinState>> | undefined,
+  controls: ControlState, boardId?: string, netIndex?: CircuitNetIndexV2,
+): CircuitEvaluation {
+  const blocked = boardContactRuntimeIssue(doc)??xiaoC3DocIssue(doc, boardId)??xiaoS3DocIssue(doc,boardId)
+  if (blocked) return { outputs: [], inputs: [], netLevels: new Map(), litPartIds: new Set(), activeWireIds: new Set(), warnings: [blocked], topologyWarnings: [blocked], peripherals: [] }
+  const index = netIndex ?? createNetIndexV2(doc)
+  const net = (partId: string, pinId: string) => index.netOf(`${partId}:${pinId}`)?.key ?? `${partId}:${pinId}`
+  const warnings: string[] = []
+  const edges: Edge[] = []
+  const sources: Source[] = []
+
+  const board = doc.parts.find(part => part.type === 'board')
+  const { physical, descriptors } = boardSignalPoints(doc, pinMap, boardId, index)
   const outputAllowed = (pin:number) => !(boardId==='esp32-devkit'&&pin>=34) && !(boardId==='arduino-nano'&&pin>=20)
   if(board?.boardProfile){
     const supportedNets=new Set(descriptors.map(point=>net(board.id,point.id)))
@@ -597,12 +605,12 @@ export function evaluateFreestyleCircuit(
   }
   if (board) {
     if(hasR6Auxiliary(board.boardProfile))for(const id of ['aux-bat0-1','aux-tp6-t'])if(doc.wires.some(wire=>[wire.from,wire.to].some(end=>end.kind==='pin'&&end.partId===board.id&&end.pinId===id)))warnings.push(id+': tiếp điểm nguồn theo CAD; chưa mô phỏng cấp nguồn pin/reset/flash.')
-    sources.push({ net: net(board.id, 'gnd'), high: false, rail: 'gnd' })
-    sources.push({ net: net(board.id, 'vcc'), high: true, rail: 'vcc' })
-    sources.push({ net: net(board.id, 'v5'), high: true, rail: 'vcc' })
+    sources.push({ net: net(board.id, 'gnd'), high: false, rail: 'gnd', owner: board.id })
+    sources.push({ net: net(board.id, 'vcc'), high: true, rail: 'vcc', owner: board.id })
+    sources.push({ net: net(board.id, 'v5'), high: true, rail: 'vcc', owner: board.id })
     for (const endpoint of descriptors) {
       const state = pinStates?.[endpoint.pin]
-      if (state?.mode === 'output'&&outputAllowed(endpoint.pin)) sources.push({ net: net(board.id, endpoint.id), high: state.pwm !== undefined ? state.pwm > 0 : state.level, ...(state.pwm !== undefined ? { pwm: state.pwm } : {}) })
+      if (state?.mode === 'output'&&outputAllowed(endpoint.pin)) sources.push({ net: net(board.id, endpoint.id), high: state.pwm !== undefined ? state.pwm > 0 : state.level, owner: board.id, ...(state.pwm !== undefined ? { pwm: state.pwm } : {}) })
       else if(state?.mode==='output')warnings.push(`Chân ${endpoint.pin} trên ${boardId} chỉ là đầu vào; không tạo mức xuất giả.`)
     }
   }
@@ -621,8 +629,8 @@ export function evaluateFreestyleCircuit(
       }
       case 'limit-switch': edges.push({ a: n('com'), b: n(on(part.id) ? 'no' : 'nc'), strong: true }); break
       case 'slide-switch': edges.push({ a: n('common'), b: n(on(part.id) ? 'a' : 'b'), strong: true }); break
-      case 'battery': sources.push({ net: n('positive'), high: true, rail: 'vcc' }, { net: n('negative'), high: false, rail: 'gnd' }); break
-      case 'ir-sensor': sources.push({ net: n('out'), high: !on(part.id) }); break // module IR thường xuất LOW khi có vật cản
+      case 'battery': sources.push({ net: n('positive'), high: true, rail: 'vcc', owner: part.id }, { net: n('negative'), high: false, rail: 'gnd', owner: part.id }); break
+      case 'ir-sensor': sources.push({ net: n('out'), high: !on(part.id), owner: board?.id ?? part.id }); break // module IR thường xuất LOW khi có vật cản
       default: break
     }
   }
@@ -630,10 +638,40 @@ export function evaluateFreestyleCircuit(
   // Lan truyền mức: lặp vài lần để transistor/MOSFET/relay đóng theo mức cực điều khiển.
   let levels = new Map<string, NetLevel>()
   let conductingEdges = edges
+  // A current needs one supply on both ends of a load. Supplies become one loop
+  // only when a wire or closed contact joins them.
+  let loops: Array<{ owners: Set<string>; levels: Map<string, NetLevel> }> = []
+  const splitLoops = () => {
+    const groups = [...new Set(sources.map(source => source.owner))].map(owner => new Set([owner]))
+    if (groups.length < 2) return groups.map(owners => ({ owners, levels }))
+    const reachOf = (owners: Set<string>) => {
+      const seen = new Set(sources.filter(source => source.rail && owners.has(source.owner)).map(source => source.net)), queue = [...seen]
+      for (let i = 0; i < queue.length; i++) for (const edge of conductingEdges) {
+        if (!edge.strong || (edge.a !== queue[i] && edge.b !== queue[i])) continue
+        const next = edge.a === queue[i] ? edge.b : edge.a
+        if (!seen.has(next)) { seen.add(next); queue.push(next) }
+      }
+      return seen
+    }
+    for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
+      const near = reachOf(groups[i])
+      if (![...reachOf(groups[j])].some(key => near.has(key))) continue
+      for (const owner of groups[j]) groups[i].add(owner)
+      groups.splice(j, 1); j = i
+    }
+    return groups.map(owners => ({ owners, levels: groups.length === 1 ? levels : propagate(conductingEdges, sources.filter(source => owners.has(source.owner))) }))
+  }
+  const float: NetLevel = { level: 'float', strong: false }
+  /** Levels seen by one part: the loop that drives most of the given nets. */
+  const loopFor = (keys: string[]) => {
+    const score = (loop: (typeof loops)[number]) => keys.filter(key => loop.levels.has(key)).length
+    const best = loops.reduce<(typeof loops)[number] | undefined>((top, loop) => !top || score(loop) > score(top) ? loop : top, undefined)
+    return { owners: best?.owners ?? new Set<string>(), at: (key: string) => best?.levels.get(key) ?? float }
+  }
   const switchParts = doc.parts.filter(part => ['transistor', 'mosfet', 'relay'].includes(part.type))
   // A relay module needs its own supply, and a GPIO level only means something
   // to it when both share a ground.
-  const joins = (from: string, to: string) => propagate(conductingEdges, [{ net: from, high: true, rail: 'vcc' }]).get(to)?.rail === 'vcc'
+  const joins = (from: string, to: string) => propagate(conductingEdges, [{ net: from, high: true, rail: 'vcc', owner: from }]).get(to)?.rail === 'vcc'
   const supplies = [...(board ? ['vcc', 'v5'].map(pin => [net(board.id, pin), net(board.id, 'gnd')]) : []),
     ...doc.parts.filter(part => part.type === 'battery').map(part => [net(part.id, 'positive'), net(part.id, 'negative')])]
   const relayIssue = (partId: string, control: NetLevel | undefined) => {
@@ -647,7 +685,9 @@ export function evaluateFreestyleCircuit(
     const dynamic: Edge[] = []
     for (const part of switchParts) {
       const n = (pin: string) => net(part.id, pin)
-      const control = levels.get(part.type === 'transistor' ? n('base') : part.type === 'mosfet' ? n('gate') : n('in'))
+      const pin = part.type === 'transistor' ? n('base') : part.type === 'mosfet' ? n('gate') : n('in')
+      const reference = part.type === 'transistor' ? n('emitter') : n('source')
+      const control = part.type === 'relay' ? levels.get(pin) : loops.find(loop => loop.levels.get(pin)?.level === 'high' && loop.levels.has(reference))?.levels.get(pin)
       const closed = control?.level === 'high' && (part.type !== 'relay' || !relayIssue(part.id, control))
       if (part.type === 'transistor' && closed) dynamic.push({ a: n('collector'), b: n('emitter'), strong: true })
       if (part.type === 'mosfet' && closed) dynamic.push({ a: n('drain'), b: n('source'), strong: true })
@@ -655,10 +695,12 @@ export function evaluateFreestyleCircuit(
     }
     conductingEdges = [...edges, ...dynamic]
     levels = propagate(conductingEdges, sources)
+    loops = splitLoops()
   }
+  if (!loops.length) loops = splitLoops()
   const diagnostics = freestyleDiagnostics(doc, index, conductingEdges, [...SIGNAL_PINS.filter(role => role !== 'input' && role !== 'echo' && pinMap[role] >= 0),...physical.filter(point=>outputAllowed(point.pin)).map(point=>point.id)])
   warnings.push(...diagnostics.warnings)
-  const level = (key: string): NetLevel => levels.get(key) ?? { level: 'float', strong: false }
+  const level = (key: string): NetLevel => levels.get(key) ?? float
   for (const part of switchParts) {
     const issue = part.type === 'relay' && relayIssue(part.id, levels.get(net(part.id, 'in')))
     if (issue) warnings.push(issue)
@@ -693,6 +735,10 @@ export function evaluateFreestyleCircuit(
   })?.value?.ohm
   for (const part of doc.parts) {
     const n = (pin: string) => net(part.id, pin)
+    const loop = loopFor((componentRegistry.find(item => item.id === part.type)?.pins ?? []).map(pin => n(pin.id)))
+    const level = loop.at
+    /** A board signal is readable only against a ground shared with the board. */
+    const sharesBoard = !board || loop.owners.has(board.id)
     const powered = () => level(n('vcc')).rail === 'vcc' && level(n('gnd')).rail === 'gnd'
     if (part.type === 'led') {
       const anode = level(n('anode')), cathode = level(n('cathode'))
@@ -717,12 +763,12 @@ export function evaluateFreestyleCircuit(
     } else if (part.type === 'servo') {
       const pin = pinOnNet(n('signal'))
       const pulse = pin === undefined ? undefined : pinStates?.[pin]?.servoPulseUs
-      const angle = powered() && pulse !== undefined ? Math.round(Math.min(180, Math.max(0, (pulse - 1000) * 0.18))) : undefined
+      const angle = powered() && sharesBoard && pulse !== undefined ? Math.round(Math.min(180, Math.max(0, (pulse - 1000) * 0.18))) : undefined
       outputs.push({ partId: part.id, kind: 'servo', ...(angle === undefined ? {} : { angle }) })
     } else if (part.type === 'dht22-bare') {
       const pin = pinOnNet(n('data'))
       const pullup = resistance(n('data'), n('vcc'))
-      if (powered() && pin !== undefined && pullup && pullup >= 1000 && pullup <= 10000 && !level(n('data')).rail) {
+      if (powered() && sharesBoard && pin !== undefined && pullup && pullup >= 1000 && pullup <= 10000 && !level(n('data')).rail) {
         peripherals.push({ kind: 'dht22', pin, temperature: peripheralValue(controls, part.id, 'temperature'), humidity: peripheralValue(controls, part.id, 'humidity') })
       } else warnings.push('DHT22 cần nguồn, GND và điện trở kéo lên ở DATA trước khi đọc.')
     } else if (part.type === 'ultrasonic') {
@@ -740,7 +786,7 @@ export function evaluateFreestyleCircuit(
       })
       const echoSignal = SIGNAL_PINS.find(signal => signal === echo)
       const pin = typeof echo === 'number' ? echo : echoSignal ? pinMap[echoSignal] : undefined
-      if (powered() && fiveVoltSupply && trigger !== undefined && pin !== undefined && trigger !== pin &&
+      if (powered() && sharesBoard && fiveVoltSupply && trigger !== undefined && pin !== undefined && trigger !== pin &&
           !level(n('trig')).rail && !level(n('echo')).rail) {
         peripherals.push({ kind: 'ultrasonic', pin, trigger, distanceCm: peripheralValue(controls, part.id, 'distance') })
       } else warnings.push('HC-SR04 cần nguồn 5 V, GND chung và dây TRIG/ECHO. Board 3,3 V cần chia áp ECHO.')

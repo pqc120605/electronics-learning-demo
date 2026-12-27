@@ -10,7 +10,7 @@ test('R6 catalog 2D exposes source bottom contacts without a component JSON data
  await top.getByRole('button',{name:'Mặt sau',exact:true}).click()
  await expect(top.locator('[data-board-pad]')).toHaveCount(22)
  await expect(top.locator('svg image')).toHaveCount(0)
- await expect(top.getByRole('note').filter({hasText:'không phải ảnh chụp mặt dưới'})).toBeVisible()
+ await expect(top.getByRole('note').filter({hasText:'không phải ảnh chụp mặt dưới'})).toHaveCount(0)
  await top.getByRole('button',{name:'Mặt sau',exact:true}).click()
  await expect(top.locator('[data-board-pad]')).toHaveCount(14)
  await expect(top.locator('svg image')).toHaveCount(1)

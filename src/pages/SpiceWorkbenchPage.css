@@ -54,6 +54,8 @@
 .spice-empty-results p { max-width: 360px; margin: 0; color:var(--ink-faint); font-size: var(--mm-text-sm); line-height: 1.65; }
 .spice-results-heading { padding-bottom: 12px; }
 .spice-result-meta { margin: 10px 0; color:var(--ink-faint); font-size: var(--mm-text-sm); line-height: 1.5; }
+.spice-connection-notice { margin: 10px 0; padding: 10px 12px; border: 1px solid #b42318; border-left-width: 4px; border-radius: 4px; background: var(--mm-surface); color: var(--mm-ink); }
+.spice-connection-notice p { margin: 4px 0 0; line-height: 1.5; }
 .spice-warnings { margin: 10px 0; color:var(--mm-muted); font-size: var(--mm-text-sm); }
 .spice-warnings summary,.spice-table-wrap caption { padding: 6px 0; text-align: left; }
 .spice-warnings li { margin-top: 4px; line-height: 1.5; }

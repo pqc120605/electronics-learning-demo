@@ -66,9 +66,9 @@ test('A pin toggling is not proof that an LED is wired', async ({ page }) => {
 
 test('Direct lesson link does not bypass board selection or silently choose an unavailable board', async ({ page }) => {
   await page.goto('/learn/esp32-led')
-  await expect(page.locator('.lesson-board-kicker')).toBeVisible()
+  await expect(page.locator('.lesson-board-chooser')).toBeVisible()
   await page.goto('/learn/esp32-led?board=unknown&step=wiring')
-  await expect(page.locator('.lesson-board-kicker')).toBeVisible()
+  await expect(page.locator('.lesson-board-chooser')).toBeVisible()
   await page.goto('/app' + lesson + '&step=measure')
   await measure(page).click()
   await expect(result(page)).toContainText('Đường nối LED khớp mẫu')

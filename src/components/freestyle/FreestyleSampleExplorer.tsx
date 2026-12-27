@@ -1,3 +1,4 @@
+import { sampleWebSupport } from '../../lib/freestyle/runCapability'
 import { useEffect, useId, useRef, useState } from 'react'
 import { matchesCatalogSearch } from '../../lib/catalogSearch'
 import { freestyleSamples, type FreestyleSampleId } from '../../lib/freestyle/freestyleSampleLibrary'
@@ -53,7 +54,7 @@ export function FreestyleSampleExplorer({ boardName, selectedId, support, onClos
           <p>{sample.summary}</p>
           <p><strong>Cách kiểm tra trên board được hỗ trợ</strong><br />{sample.observe}</p>
           {sample.id === selectedId && boardName && <div role="note">
-            <strong>{boardName} · {support.canOpen ? `2D ${support.drawn2d}/${support.wires} · 3D ${support.drawn3d}/${support.wires} dây` : 'Chỉ xem mô tả mẫu'}</strong>
+            <strong>{boardName} · {sampleWebSupport(support)}{support.canOpen ? ` · 2D ${support.drawn2d}/${support.wires} · 3D ${support.drawn3d}/${support.wires} dây` : ''}</strong>
             <p>{support.reason ?? support.runReason ?? 'Chạy bằng mô hình giáo dục, không phải trên board thật.'}</p>
             {!support.canOpen && <p>Muốn thực hành mẫu này: mở bàn trống, chọn Arduino Uno R3, rồi chọn lại mẫu. Mạch đang mở không thay đổi khi đọc.</p>}
           </div>}

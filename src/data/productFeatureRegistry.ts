@@ -1,6 +1,6 @@
 import { PRODUCT_ROUTES as R } from './productRoutes'
 
-export type ProductFeatureId = 'intro' | 'dashboard' | 'learning' | 'lesson' | 'boards' | 'components' | 'lab' | 'freestyle' | 'projects' | 'classroom' | 'calculators' | 'firmware' | 'spice' | 'sketch' | 'community'
+export type ProductFeatureId = 'intro' | 'dashboard' | 'learning' | 'lesson' | 'boards' | 'components' | 'lab' | 'freestyle' | 'projects' | 'classroom' | 'tools' | 'calculators' | 'firmware' | 'spice' | 'sketch' | 'community'
 export type ProductFeatureState = 'available' | 'limited' | 'reference' | 'planned'
 
 export type ProductFeature = {
@@ -57,6 +57,10 @@ export const productFeatureRegistry: Record<ProductFeatureId, ProductFeature> = 
     id: 'classroom', title: 'Lớp học và bộ kit', summary: 'Khách có thể lập kế hoạch kit và xuất gói cục bộ. Lớp học trực tuyến tùy chọn cần đăng nhập để tạo/tham gia lớp và chia sẻ bài nộp.',
     state: 'limited', publicRoute: R.appClassroomKit, appRoute: R.appClassroomKit, publicLabel: 'Lớp học & kit', appLabel: 'Lớp học & kit', icon: '▤',
   },
+  tools: {
+    id: 'tools', title: 'Công cụ', summary: 'Danh sách công cụ tính, chạy code, SPICE, HEX và vật tư lớp học.',
+    state: 'limited', publicRoute: R.publicTools, appRoute: R.appTools, publicLabel: 'Tất cả công cụ', appLabel: 'Tất cả công cụ', icon: '⊞',
+  },
   calculators: {
     id: 'calculators', title: 'Bộ tính điện tử', summary: 'Công cụ tính LED, chia áp ADC, pull-up I²C và RC với giả định rõ ràng.',
     state: 'limited', publicRoute: R.publicCalculators, appRoute: R.appCalculators, publicLabel: 'Bộ tính điện tử', appLabel: 'Bộ tính điện tử', icon: '∑',
@@ -83,7 +87,7 @@ export const publicFeatureOrder: readonly ProductFeatureId[] = ['learning', 'boa
 /** Workspace sidebar and public navigation share the same five areas. */
 export const appNavigationGroups: ReadonlyArray<{ id: string; label: string; features: readonly ProductFeatureId[] }> = [
   { id: 'learn', label: 'HỌC', features: ['dashboard', 'lesson', 'learning'] },
-  { id: 'build', label: 'LẮP MẠCH', features: ['freestyle', 'lab', 'spice', 'firmware', 'sketch'] },
+  { id: 'build', label: 'LẮP MẠCH', features: ['freestyle', 'lab', 'sketch', 'spice', 'firmware', 'tools'] },
   { id: 'library', label: 'THƯ VIỆN', features: ['boards', 'components', 'calculators'] },
   { id: 'projects', label: 'DỰ ÁN', features: ['projects', 'classroom'] },
   { id: 'community', label: 'CỘNG ĐỒNG', features: ['community'] },

@@ -49,8 +49,8 @@ test('pinout explorer retains the XIAO CAD-to-manufacturer evidence for its sele
     onSelectPin: () => {},
     evidence: seeed.seeedXiaoEsp32C3BoardModel.pinoutEvidence,
   }))
-  assert.match(html, /PCB KiCad v1\.3/i)
-  assert.match(html, /chức năng GPIO theo pin map Seeed/i)
+  assert.doesNotMatch(html, /PCB KiCad v1\.3|mô phỏng điện/i)
+  assert.match(html, /Đối chiếu tên chân in trên board/)
   assert.match(html, /wiki\.seeedstudio\.com\/XIAO_ESP32C3_Getting_Started/)
   assert.doesNotMatch(html, /PAD undefined/i)
 })

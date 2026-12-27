@@ -23,8 +23,6 @@ export function BoardModelEvidencePanel({ evidence, className = '' }: BoardModel
     <dl>
       <dt>Board / revision</dt><dd>{evidence.revision}</dd>
       <dt>Nguồn và giấy phép</dt><dd><a href={evidence.sourceUrl} target="_blank" rel="noreferrer">{evidence.attribution}</a><br />{evidence.licenseName}{evidence.noticeUrl && <><br /><a href={evidence.noticeUrl} target="_blank" rel="noreferrer">Tệp ghi công và giấy phép ↗</a></>}</dd>
-      <dt>Mức độ xác nhận</dt><dd>{evidence.confidenceNote}</dd>
-      {evidence.unresolvedIssues.length > 0 && <><dt>Cần lưu ý</dt><dd><ul>{evidence.unresolvedIssues.map((issue) => <li key={issue}>{issue}</li>)}</ul></dd></>}
     </dl>
     {!published && <p className="board-evidence-caveat">Model 3D tương tác chưa được phát hành cho board này.</p>}
   </section>

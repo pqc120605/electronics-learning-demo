@@ -30,14 +30,15 @@ export type BuilderGuidanceInput = {
   nextLessonTitle?: string
 }
 
-export type CircuitStatusId = 'unwired' | 'error' | 'ready' | 'running' | 'stopped'
+export type CircuitStatusId = 'locked' | 'unwired' | 'error' | 'ready' | 'running' | 'stopped'
 
-const circuitStatusLabels: Record<CircuitStatusId, string> = { unwired: 'Chưa nối dây', error: 'Mạch có lỗi', ready: 'Sẵn sàng chạy', running: 'Đang chạy', stopped: 'Đã dừng' }
+const circuitStatusLabels: Record<CircuitStatusId, string> = { locked: 'Chưa hỗ trợ trên board này', unwired: 'Chưa nối dây', error: 'Mạch có lỗi', ready: 'Sẵn sàng chạy', running: 'Đang chạy', stopped: 'Đã dừng' }
 
 /** Names where the learner is in the build, check, run, fix loop. */
-export function getCircuitStatus({ wireCount, errorCount, running, hasRun }: { wireCount: number; errorCount: number; running: boolean; hasRun: boolean }) {
-  const id: CircuitStatusId = wireCount === 0 ? 'unwired' : errorCount > 0 ? 'error' : running ? 'running' : hasRun ? 'stopped' : 'ready'
-  return { id, label: circuitStatusLabels[id] }
+export function getCircuitStatus({ locked = false, wireCount, errorCount, running, hasRun, oneShot = false }: { locked?: boolean; oneShot?: boolean; wireCount: number; errorCount: number; running: boolean; hasRun: boolean }) {
+  const id: CircuitStatusId = locked ? 'locked' : wireCount === 0 ? 'unwired' : errorCount > 0 ? 'error' : running ? 'running' : hasRun ? 'stopped' : 'ready'
+  // A lesson that computes one steady state finishes; nobody stopped it.
+  return { id, label: id === 'stopped' && oneShot ? 'Đã tính xong' : circuitStatusLabels[id] }
 }
 
 /** Picks the single next action for a learner from the state the lab already computes. */

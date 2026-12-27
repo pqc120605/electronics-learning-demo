@@ -104,7 +104,20 @@
 .diagram-trench-label { fill: #3f4b3d; font-size: 9px; letter-spacing: .1em; }
 .diagram-wire { cursor: pointer; }
 .diagram-wire-outline,.diagram-wire-color { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.diagram-wire-outline { stroke: #fffaf0; stroke-width: 10; }
+.diagram-seven-segment rect { fill: #23323a; }
+.diagram-seven-segment path { fill: none; stroke: #55383a; stroke-width: 4.6; stroke-linecap: round; }
+.diagram-seven-segment path[data-lit=true] { stroke: #ff4d3d; filter: drop-shadow(0 0 3px #ff4d3d); }
+.diagram-seven-segment circle { fill: #55383a; }
+.diagram-module rect { fill: #a5312c; stroke: #5d1a17; stroke-width: 1.5; }
+.diagram-module .diagram-module-chip { fill: #1f2a2e; stroke: none; }
+.diagram-module text { fill: #fff; font: 700 9px ui-monospace, monospace; }
+.diagram-sonar rect { fill: #1c6fb5; stroke: #123f66; }
+.diagram-sonar circle { fill: #dfe5e8; stroke: #7d8a90; stroke-width: 3; }
+.diagram-sonar .diagram-sonar-mesh { fill: #59666c; stroke: #3b464b; stroke-dasharray: 2 2; }
+.diagram-pin-tag { pointer-events: none; }
+.diagram-pin-tag rect { fill: #102a30; opacity: .92; }
+.diagram-board-pin .diagram-pin-tag text { fill: #fff; font: 700 12px ui-monospace, monospace; }
+.diagram-wire-outline { stroke: #fffaf0; stroke-width: 9; }
 .diagram-wire-color { stroke-width: 6; }
 .diagram-wire.is-selected .diagram-wire-outline,.diagram-wire.is-active .diagram-wire-outline { stroke-width: 13; }
 .diagram-wire.is-net-highlighted .diagram-wire-outline { stroke: #a9dce4; stroke-width: 14; }
@@ -120,7 +133,6 @@
 .diagram-button-body { fill: #dce5e1; stroke: #475b59; stroke-width: 2; }
 .diagram-button-cap { fill: #cf5349; stroke: #733630; stroke-width: 2; }
 .diagram-button-mark { fill: #fffaf0; font: 700 10px ui-monospace, monospace; pointer-events: none; }
-.diagram-part-bench .diagram-part-pin { fill: #c87842; stroke: #704126; stroke-width: 1.5; }
 .diagram-resistor-body { fill: #d9bb82; stroke: #6c5839; stroke-width: 1.5; }
 .diagram-resistor-band { fill: none; stroke-width: 3; }
 .diagram-wire-preview { stroke: #2579b8; stroke-width: 4; stroke-dasharray: 8 4; stroke-linecap: round; }
@@ -202,7 +214,7 @@
 
 /* The probe replaces a pending wire, not a second persistent toolbar. */
 .breadboard-editor .breadboard-probe-inline { order:-5; }
-@media (min-width:1050px) {
+@media (min-width:901px) {
   .lab-desk [data-desk-editor] > .breadboard-probe-inline { display:none; }
 }
 .breadboard-editor .breadboard-probe {

@@ -56,7 +56,7 @@ test('Pico W identifies D2 by hover and keyboard in 2D and by surface hover and 
   }, moduleUrl)
   await mode('2D').click()
   await mode('3D').click()
-  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 30000 })
+  await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 30000 })
   await scene.getByRole('button', { name: 'Nhìn từ trên' }).click()
   await canvas.scrollIntoViewIfNeeded()
   const point = await page.evaluate(async () => {
@@ -100,7 +100,7 @@ test.describe('Pico W physical 3D touch', () => {
     await openBench(page)
     await page.getByRole('button', { name: 'Lắp mạch 3D', exact: true }).tap()
     const scene = page.getByRole('region', { name: 'Lắp mạch 3D', exact: true })
-    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình học tham chiếu', { timeout: 30000 })
+    await expect(scene.locator('.freestyle-assembly-meta')).toContainText('Hình tham khảo', { timeout: 30000 })
     await expect.poll(() => moduleUrl).toBeTruthy()
     await page.evaluate(async url => {
       const { AssemblyScene } = await import(url)

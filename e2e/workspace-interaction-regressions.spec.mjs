@@ -199,7 +199,7 @@ test('selecting a schematic pin shows the same endpoint in the 3D scene', async 
 
 test('CircuitDocV2 breadboard connects a board pin to a real hole and can remove that wire', async ({ page }) => {
   await page.goto('/app/lab?lesson=blink&guided=1&board=esp32-devkit')
-  await page.getByRole('button', { name: 'Tạo bản nháp để chỉnh sửa', exact: true }).click()
+  await page.getByRole('button', { name: 'Tự nối dây', exact: true }).click()
 
   const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
   await expect(editor.locator('[data-diagram-wire]')).toHaveCount(4)
@@ -278,7 +278,7 @@ const rawDiagnosticStorage = page => page.evaluate(() => Object.fromEntries(
 for (const width of [375, 1440]) test(`diagnostic pin and LED inspection preserve storage and keyboard return at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: width === 375 ? 812 : 900 })
   await page.goto('/app/lab?lesson=blink&guided=1&board=esp32-devkit')
-  await page.getByRole('button', { name: 'Tạo bản nháp để chỉnh sửa', exact: true }).click()
+  await page.getByRole('button', { name: 'Tự nối dây', exact: true }).click()
   const editor = page.getByRole('region', { name: 'Lắp mạch trên breadboard' })
   await editor.locator('.breadboard-wire-list summary').click()
   await editor.locator('.breadboard-wire-list').getByRole('button', { name: /^w-resistor-to-led:/ }).click()
@@ -333,6 +333,6 @@ test('read-only diagnostic wire inspection selects its current net without creat
   await expect(page.locator('.circuit-diagnostic-inspection')).toBeVisible()
   await expect(page.locator('[data-diagram-wire].is-selected')).toHaveCount(1)
   await expect(page.locator('[data-diagram-wire].is-net-highlighted').first()).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Tạo bản nháp để chỉnh sửa', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Tự nối dây', exact: true })).toBeVisible()
   await expect.poll(() => rawDiagnosticStorage(page)).toEqual(before)
 })

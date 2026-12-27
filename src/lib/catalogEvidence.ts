@@ -9,7 +9,7 @@ import { getFreestylePartId } from './catalogPracticeLinks'
 
 type Part = typeof partsGallery[number]
 const scopes = {
-  reference: 'Tham chiếu chân và hình dạng; không suy ra trạng thái điện.',
+  reference: 'Tra chân và hình dạng; chưa chạy mô phỏng điện.',
   'visual-only': 'Hình và chân để lắp. Chỉ xét hành vi trong bài có hỗ trợ riêng.',
   supported: 'Có hỗ trợ trong bài mẫu. Kết quả phụ thuộc cách nối và bài chạy.',
   analog: 'Mô hình tương tự trong phạm vi bài hỗ trợ, không phải mọi đặc tính của chip.',

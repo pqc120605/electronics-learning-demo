@@ -86,9 +86,9 @@ export const componentAnatomies: Readonly<Record<string, ComponentAnatomy>> = {
   relay: {
     id: 'relay', title: 'Module relay 1 kênh 5 V', board: { w: 380, h: 200, color: BLUE }, pinEdge: 'left',
     pins: [
+      { label: 'IN', role: 'Tín hiệu điều khiển (nhiều module kích mức LOW)', kind: 'signal' },
       { label: 'VCC', role: 'Nguồn cuộn relay 5 V', kind: 'power' },
       { label: 'GND', role: 'Đất', kind: 'ground' },
-      { label: 'IN', role: 'Tín hiệu điều khiển (nhiều module kích mức LOW)', kind: 'signal' },
     ],
     parts: [
       { id: 'k1', label: 'K1', name: 'Relay 5 V (kiểu SRD-05VDC)', role: 'Cuộn dây hút tiếp điểm; tiếp điểm cách ly với mạch điều khiển.', shape: 'relay', x: 150, y: 40, w: 120, h: 90 },
@@ -98,16 +98,16 @@ export const componentAnatomies: Readonly<Record<string, ComponentAnatomy>> = {
       { id: 'led', label: 'LED', name: 'LED báo kích', role: 'Sáng khi cuộn relay được cấp điện.', shape: 'led', x: 120, y: 150, w: 20, h: 20 },
       { id: 'term', label: 'NO COM NC', name: 'Cọc vít tiếp điểm', role: 'COM nối chung; NO hở khi chưa kích; NC đóng khi chưa kích.', shape: 'terminal', x: 290, y: 40, w: 70, h: 120 },
     ],
-    note: 'Phía tiếp điểm có thể nối điện lưới: chỉ thao tác khi đã ngắt nguồn và có người hướng dẫn.',
+    note: 'Phía tiếp điểm có thể nối điện lưới: chỉ thao tác khi đã ngắt nguồn và có người hướng dẫn. Thứ tự chân tùy module; đọc chữ in trên board trước khi cấp nguồn.',
     sources: ['Songle SRD datasheet'],
   },
   oled: {
     id: 'oled', title: 'Màn OLED 0,96" SSD1306 I²C', board: { w: 300, h: 280, color: BLUE }, pinEdge: 'top',
     pins: [
-      { label: 'GND', role: 'Đất', kind: 'ground' },
       { label: 'VCC', role: '3,3–5 V (có LDO trên module)', kind: 'power' },
-      { label: 'SCL', role: 'Xung nhịp I²C', kind: 'bus' },
+      { label: 'GND', role: 'Đất', kind: 'ground' },
       { label: 'SDA', role: 'Dữ liệu I²C (địa chỉ thường 0x3C)', kind: 'bus' },
+      { label: 'SCL', role: 'Xung nhịp I²C', kind: 'bus' },
     ],
     parts: [
       { id: 'panel', label: '128×64', name: 'Tấm kính OLED', role: 'Ma trận 128×64 điểm tự phát sáng; driver SSD1306 nằm trên cáp dẻo sau kính.', shape: 'display', x: 20, y: 60, w: 260, h: 150 },
@@ -115,7 +115,7 @@ export const componentAnatomies: Readonly<Record<string, ComponentAnatomy>> = {
       { id: 'cp', label: 'C', name: 'Tụ bơm điện tích', role: 'Cho bộ tạo điện áp cao điều khiển OLED.', shape: 'cap', x: 100, y: 228, w: 60, h: 18 },
       { id: 'pu', label: 'R', name: 'Điện trở kéo lên I²C', role: 'Kéo SDA/SCL lên VCC (≈4,7–10 kΩ).', shape: 'resistor', x: 180, y: 228, w: 60, h: 18 },
     ],
-    note: 'Một số module đổi thứ tự VCC/GND; kiểm tra chữ in trên board trước khi cấp nguồn.',
+    note: 'Nhiều module xếp GND, VCC, SCL, SDA; đọc chữ in trên board trước khi cấp nguồn.',
     sources: ['Solomon Systech SSD1306 datasheet'],
   },
   mpu6050: {
@@ -159,9 +159,9 @@ export const componentAnatomies: Readonly<Record<string, ComponentAnatomy>> = {
   'ir-obstacle': {
     id: 'ir-obstacle', title: 'Module tránh vật cản hồng ngoại', board: { w: 340, h: 170, color: BLUE }, pinEdge: 'left',
     pins: [
-      { label: 'VCC', role: '3,3–5 V', kind: 'power' },
-      { label: 'GND', role: 'Đất', kind: 'ground' },
       { label: 'OUT', role: 'LOW khi có vật cản (active LOW)', kind: 'signal' },
+      { label: 'GND', role: 'Đất', kind: 'ground' },
+      { label: 'VCC', role: '3,3–5 V', kind: 'power' },
     ],
     parts: [
       { id: 'tx', label: 'IR LED', name: 'LED phát hồng ngoại', role: 'Phát ánh sáng hồng ngoại liên tục.', shape: 'led', x: 270, y: 30, w: 40, h: 40 },
@@ -171,7 +171,7 @@ export const componentAnatomies: Readonly<Record<string, ComponentAnatomy>> = {
       { id: 'lp', label: 'PWR', name: 'LED nguồn', role: 'Báo có nguồn.', shape: 'led', x: 150, y: 120, w: 18, h: 18 },
       { id: 'lo', label: 'OBS', name: 'LED báo vật cản', role: 'Sáng khi OUT = LOW.', shape: 'led', x: 185, y: 120, w: 18, h: 18 },
     ],
-    note: 'Ánh nắng trực tiếp và bề mặt đen làm giảm khoảng cách phát hiện.',
+    note: 'Ánh nắng trực tiếp và bề mặt đen làm giảm khoảng cách phát hiện. Thứ tự chân tùy module; đọc chữ in trên board trước khi cấp nguồn.',
     sources: ['TI LM393 datasheet'],
   },
   'esp32-devkit': {

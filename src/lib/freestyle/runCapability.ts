@@ -11,6 +11,8 @@ import { getA10Board } from './a10AvrRuntime'
 import { getA11Board } from './a11EspRuntime'
 import { getA12Board } from './a12Profiles'
 import type { chooseEngine } from './freestyleRuntime'
+import { sketchBoards } from '../sketchInterpreter'
+import type { SampleCompatibility } from './freestyleSampleCompatibility'
 
 export type FirmwareChoice = { id: string; label: string }
 
@@ -27,6 +29,20 @@ export function firmwareChoices(boardId: string, allowLocalFixtures: boolean): F
     ?? getA7Board(boardId) ?? getA8Board(boardId) ?? getA9Board(boardId) ?? getA10Board(boardId)
     ?? getA11Board(boardId) ?? getA12Board(boardId)
   return profile ? [{ id: profile.fixtureId, label: profile.fixtureId.split('-')[0].toUpperCase() + ' · Nút và LED' }] : []
+}
+
+/** The only five answers to "can I use this here?". Every screen takes its wording from this list. */
+export type WebSupport = 'Chạy được trên web' | 'Chỉ xem sơ đồ' | 'Chưa tương thích' | 'Thiếu môi trường chạy' | 'Cần sửa'
+
+/** Undefined freestyle id: the board has a catalog page but no place on the bench. */
+export function boardWebSupport(freestyleBoardId: string | undefined): WebSupport {
+  if (!freestyleBoardId) return 'Chưa tương thích'
+  if (sketchBoards.some(board => board.id === freestyleBoardId)) return 'Chạy được trên web'
+  return firmwareChoices(freestyleBoardId, true).length ? 'Thiếu môi trường chạy' : 'Chỉ xem sơ đồ'
+}
+
+export function sampleWebSupport(support: Pick<SampleCompatibility, 'canOpen' | 'canRun'>): WebSupport {
+  return support.canRun ? 'Chạy được trên web' : support.canOpen ? 'Chỉ xem sơ đồ' : 'Chưa tương thích'
 }
 
 export type RunCapability = { label: string; detail: string }

@@ -98,12 +98,13 @@ for (const [fixture, mode, match] of [
     const saved = (await workspace()).doc
     await open('/build/freestyle?resume=1')
     await expect.poll(async () => (await workspace()).doc?.wires).toEqual(saved.wires)
+    await page.getByText('Mạch & tệp', { exact: true }).click()
     await page.getByRole('button', { name: 'Bản nháp', exact: true }).click()
     const download = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Xuất dự án .machmo.json' }).click()
     const raw = await readFile(await (await download).path())
     await page.getByRole('button', { name: 'Đóng bản nháp' }).click()
-    await page.getByRole('button', { name: 'Schematic', exact: true }).click()
+    await page.getByRole('button', { name: 'Sơ đồ (Schematic)', exact: true }).click()
     const pin = fixture.startsWith('lm386') ? 'inplus' : 'ilim'
     // Pick the corresponding rendered net, then delete the selected wire.
     const selected = page.getByRole('button', { name: 'Chọn net ic:' + pin, exact: true }).first()

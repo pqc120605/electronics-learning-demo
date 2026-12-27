@@ -1,3 +1,4 @@
+import { createNetIndexV2 } from './circuitNetsV2'
 import {isJ5R21Pin,isJ5R21Endpoint} from './j5MeasurementContactsR21'
 import {nanoEveryR26Contact} from './nanoEveryUsbTestpointsR26'
 import { XIAO_C3_R5, isR5Mapping } from './xiaoC3PinRevision'
@@ -44,6 +45,8 @@ type DiagramBox = DiagramPoint & { width: number; height: number }
 export type BreadboardDiagram = { width: number; height: number; board: DiagramBox; breadboard: DiagramBox; holes: DiagramHole[]; boardPins: DiagramPin[]; parts: DiagramPart[]; wires: DiagramWire[]; unroutedWires: UnroutedWire[]; diagnostics: string[]; diagnosticWireIds: ReadonlyMap<string, string>; railVerified: boolean; boardSeated: boolean; boardRotation: number; seatPreview?: { box: DiagramBox; contacts: DiagramHole[] } }
 
 const SCALE = 9.2
+/** Parts with two rows of legs. Their body lies between the rows. */
+const dualRowTypes = new Set(['tb6612', 'seven-segment', 'seven-segment-anode'])
 const BREADBOARD_BOUNDS = { minX: -41.5, minZ: -27.5, width: 83, depth: 55 }
 const BOARD_BOX = { x: 30, y: 190, width: 238, height: 218 }
 const BREADBOARD_BOX = { x: 322, y: 34, width: 83 * SCALE, height: 55 * SCALE }
@@ -109,7 +112,7 @@ function wireColor(role: DiagramWire['role']) {
 }
 
 export const breadboardWireRoleOptions = {
-  signal: 'Tín hiệu · xanh dương',
+  signal: 'Tín hiệu · mỗi đường một màu',
   power: 'Nguồn dương · đỏ',
   ground: 'GND · đen',
 } satisfies Record<DiagramWire['role'], string>
@@ -381,6 +384,32 @@ function retryGuidedLdrOrder(
   return isSafeStockRoute(routes,wires,obstacles) ? {...candidate,routes} : primary
 }
 
+/**
+ * Second chance for wires the first pass could not place. Failed wires go first, then
+ * jumpers may also pass over parts plugged into the breadboard, as real ones do.
+ * The first result with the fewest missing wires is kept.
+ */
+function retryFailedRoutes(first: ReturnType<typeof routeWires>, wires: readonly RouterWire[], obstacles: Parameters<typeof routeWires>[1], flatParts: ReadonlySet<string>) {
+  let best = first
+  const solid = obstacles?.filter(obstacle => !flatParts.has(obstacle.id))
+  const overParts = wires.map(wire => ({ ...wire,
+    fromObstacleId: wire.fromObstacleId && flatParts.has(wire.fromObstacleId) ? undefined : wire.fromObstacleId,
+    toObstacleId: wire.toObstacleId && flatParts.has(wire.toObstacleId) ? undefined : wire.toObstacleId }))
+  for (const [input, blocks, extra] of [[wires, obstacles, { marginCells: 5 }], [overParts, solid, { marginCells: 5 }],
+    [overParts, solid, { marginCells: 5, sharedCellCost: 12 }]] as const) {
+    const failed = new Set(best.errors.map(error => error.wireId))
+    // The router works in id order, so the order is written into temporary ids.
+    const ordered = [...input].sort((a, b) => Number(failed.has(b.id)) - Number(failed.has(a.id)))
+    const named = (id: string) => ordered[Number(id)].id
+    const result = routeWires(ordered.map((wire, index) => ({ ...wire, id: String(index).padStart(4, '0') })), blocks, { clearanceMm: WIRE_CLEARANCE, ...extra })
+    if (result.errors.length < best.errors.length) best = { ...result,
+      routes: result.routes.map(route => ({ ...route, id: named(route.id) })),
+      errors: result.errors.map(error => ({ ...error, wireId: named(error.wireId) })) }
+    if (!best.errors.length) break
+  }
+  return best
+}
+
 /** Top-down teaching diagram geometry. Electrical identity always comes from CircuitDocV2. */
 export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDiagramPresentation, previewColumn?: number, options?: {
   wireContactFaces?: unknown; j5Geometry?: J5WireGeometryBinding; nanoBottomVisible?: boolean; wireLayout?: FreestyleWireLayout
@@ -504,17 +533,34 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       diagnostics.push(`${part.id}: chưa có hình học chân đủ để vẽ đúng vị trí trên breadboard.`)
       continue
     }
+    const unusedLegs: DiagramPoint[] = []
     const pins: DiagramPin[] = geometry.legsMm.flatMap((leg, index) => {
       const holeId = `bb1:${footprint[index].column}${footprint[index].row}`, point = pointOf(holeId)
       const pin = def.pins.find(item => item.id === leg.pinId)
+      if (point && !pin && leg.pinId.startsWith('nc-')) unusedLegs.push(point)
       if (!point || !pin) return []
       const value = { ...point, partId: part.id, pinId: leg.pinId, key: `${part.id}:${leg.pinId}`, label: pin.label, holeId }
       pinPoints.set(value.key, point)
       pinByKey.set(value.key, value)
       return [value]
     })
-    if (pins.length !== geometry.legsMm.length) {
+    if (pins.length + unusedLegs.length !== geometry.legsMm.length) {
       diagnostics.push(`${part.id}: một hoặc nhiều chân không thể ánh xạ tới lỗ của breadboard.`)
+      continue
+    }
+    if (dualRowTypes.has(part.type)) {
+      const legs = [...pins, ...unusedLegs], xs = legs.map(leg => leg.x), ys = legs.map(leg => leg.y)
+      const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys)
+      diagramParts.push({ id: part.id, type: part.type, label: circuitPartLabel(part.type, def.label), value: circuitPartValueText(part), mount: 'breadboard', pins,
+        center: { x: (left + right) / 2, y: (top + bottom) / 2 }, rotation: 0, width: right - left + 20, height: bottom - top - 22 })
+      continue
+    }
+    // At the outer rows the sensor hangs over the edge, as it does on a real breadboard.
+    const outward = part.type === 'ultrasonic' && part.mount.rotation % 180 === 0 ? part.mount.row === 9 ? 1 : part.mount.row === 0 ? -1 : 0 : 0
+    if (outward) {
+      const x = pins.reduce((sum, pin) => sum + pin.x / pins.length, 0)
+      diagramParts.push({ id: part.id, type: part.type, label: circuitPartLabel(part.type, def.label), value: circuitPartValueText(part), mount: 'breadboard', pins,
+        center: { x, y: pins[0].y + outward * 62 }, rotation: 0, width: 216, height: 98 })
       continue
     }
     const center = pins.reduce((sum, pin) => ({ x: sum.x + pin.x / pins.length, y: sum.y + pin.y / pins.length }), { x: 0, y: 0 })
@@ -574,11 +620,30 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
     }
     const minX = Math.min(...coordinates.map(point => point[0])), maxX = Math.max(...coordinates.map(point => point[0]))
     const minZ = Math.min(...coordinates.map(point => point[2])), maxZ = Math.max(...coordinates.map(point => point[2]))
+    if (part.type === 'buck-converter' || part.type === 'boost-converter') {
+      // IN terminals on the left and OUT on the right, the way the module is printed.
+      const scale = 200 / (maxX - minX), height = (maxZ - minZ) * scale + 26
+      const center = { x: boardBox.x + boardBox.width / 2, y: nextBenchTop + height / 2 + 10 }
+      nextBenchTop += height + 20
+      const pins: DiagramPin[] = def.pins.map((pin, index) => {
+        const [x,, z] = coordinates[index]
+        const value: DiagramPin = { x: center.x + (x - (minX + maxX) / 2) * scale, y: center.y + (z - (minZ + maxZ) / 2) * scale,
+          partId: part.id, pinId: pin.id, key: `${part.id}:${pin.id}`, label: pin.label, side: x < (minX + maxX) / 2 ? 'left' : 'right' }
+        pinPoints.set(value.key, value)
+        pinByKey.set(value.key, value)
+        return value
+      })
+      diagramParts.push({ id: part.id, type: part.type, label: circuitPartLabel(part.type, def.label), value: circuitPartValueText(part), mount: 'bench', pins, center, rotation: 0, width: 214, height })
+      continue
+    }
     const midpointX = (minX + maxX) / 2, midpointZ = (minZ + maxZ) / 2
     // In this projection source X is the vertical axis. Reserve space for both
     // the drawn body and exact terminal offsets, plus a margin to its neighbors.
     const halfTerminalHeight = (maxX - minX) * SCALE / 2
-    const halfSlot = Math.max(34, Math.ceil(halfTerminalHeight + 13))
+    // A module with one row at each end lets its wires out of the top and the bottom for the same reason.
+    const endRows = definitions.length > 2 && (maxX - minX) * SCALE > 54
+      && definitions.every(pin => [minX, maxX].some(x => Math.abs(geometry.pinsMm[pin.id]?.[0] - x) < 1e-6))
+    const halfSlot = Math.max(34, Math.ceil(halfTerminalHeight + 13)) + (endRows ? 34 : 0)
     const center = { x: boardBox.x + boardBox.width / 2, y: nextBenchTop + halfSlot }
     nextBenchTop += 2 * halfSlot
     // Escape a multi-pin row perpendicularly so neighboring pads do not share a lead.
@@ -589,13 +654,18 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
       if (!pointMm || !definition) return []
       // Bench terminals are shown on opposite sides of the device body. This view does not claim a breadboard hole.
       const point = { x: center.x + (pointMm[2] - midpointZ) * SCALE, y: center.y + (pointMm[0] - midpointX) * SCALE }
-      const value: DiagramPin = { ...point, partId: part.id, pinId: pin.id, key: `${part.id}:${pin.id}`, label: definition.label, side: horizontalRow ? 'bottom' : point.x < center.x ? 'left' : 'right' }
+      const value: DiagramPin = { ...point, partId: part.id, pinId: pin.id, key: `${part.id}:${pin.id}`, label: definition.label, side: horizontalRow ? 'bottom' : endRows ? (point.y < center.y ? 'top' : 'bottom') : point.x < center.x ? 'left' : 'right' }
       pinPoints.set(value.key, point)
       pinByKey.set(value.key, value)
       return [value]
     })
     const span = pins.length > 1 ? Math.hypot(pins.at(-1)!.x - pins[0].x, pins.at(-1)!.y - pins[0].y) : 0
-    diagramParts.push({ id: part.id, type: part.type, label: circuitPartLabel(part.type, def.label), value: circuitPartValueText(part), resistance: diagramResistance(part), mount: 'bench', pins, center, rotation: 0, width: Math.max(58, span + 18), height: 54 })
+    // Terminals at both ends of a tall module (a relay, a converter) must sit on its drawn body.
+    const spanX = (maxZ - minZ) * SCALE, spanY = (maxX - minX) * SCALE
+    const body = pins.length > 2 && spanY > 54
+      ? { width: Math.max(58, spanX + 24), height: spanY + 24 }
+      : { width: Math.max(58, span + 18), height: 54 }
+    diagramParts.push({ id: part.id, type: part.type, label: circuitPartLabel(part.type, def.label), value: circuitPartValueText(part), resistance: diagramResistance(part), mount: 'bench', pins, center, rotation: 0, ...body })
   }
 
   const wirePoint=(wireId:string,end:'from'|'to',endpoint:CircuitEndpointV2):{point:DiagramPoint|null|undefined;face?:J5ContactFace}=>{
@@ -687,6 +757,10 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
   }
   if (!seat && previewColumn===undefined && !manualBends.size)
     routed=retryGuidedLdrOrder(routed,doc,presentation,routerWires,routerObstacles)
+  if (routed.errors.length && previewColumn === undefined && !manualBends.size) {
+    const flat = new Set(diagramParts.filter(part => part.mount === 'breadboard').map(part => part.id))
+    routed = retryFailedRoutes(routed, routerWires, routerObstacles, flat)
+  }
   routed.errors.filter(error => !manualBends.has(error.wireId)).forEach(error => reportWireIssue(error.wireId, `không thể định tuyến dây vuông góc: ${error.reason}`))
   const routesById = new Map(routed.routes.map(route => [route.id, route]))
   const unroutedWires: UnroutedWire[] = []
@@ -717,4 +791,43 @@ export function buildBreadboardDiagram(doc: CircuitDocV2, presentation?: BoardDi
   return { width: doc.breadboards.length ? breadboardBox.x+breadboardBox.width+34 : Math.max(330,boardBox.x+boardBox.width+30), height, board:boardBox, breadboard:breadboardBox, holes, boardPins, parts: diagramParts, wires, unroutedWires, diagnostics, diagnosticWireIds, railVerified: Boolean(profile?.railHoles), boardSeated: Boolean(seat), boardRotation: pose ? pose.rotationDeg : detachedDisplayAngle, seatPreview }
 }
 
+/** Where to put the drag handle of a wire: near its middle, but never on top of a pin the learner may need to click. */
+export function clearRouteHandle(points: readonly DiagramPoint[], pins: readonly DiagramPoint[], clearance = 22): DiagramPoint {
+  const fallback = points[Math.floor(points.length / 2)]
+  const lengths = points.slice(1).map((point, index) => Math.hypot(point.x - points[index].x, point.y - points[index].y))
+  const total = lengths.reduce((sum, length) => sum + length, 0)
+  if (!total) return fallback
+  let best = fallback
+  let bestGap = -1
+  // Walk outwards from the middle, so the first clear spot is also the most central one.
+  for (let step = 0; step <= 40; step++) {
+    const offset = (step % 2 ? 1 : -1) * Math.ceil(step / 2) / 44
+    let distance = total * (0.5 + offset)
+    let index = 0
+    while (index < lengths.length - 1 && distance > lengths[index]) distance -= lengths[index++]
+    const ratio = lengths[index] ? distance / lengths[index] : 0
+    const spot = {
+      x: points[index].x + (points[index + 1].x - points[index].x) * ratio,
+      y: points[index].y + (points[index + 1].y - points[index].y) * ratio,
+    }
+    const gap = pins.reduce((nearest, pin) => Math.min(nearest, Math.hypot(pin.x - spot.x, pin.y - spot.y)), Infinity)
+    if (gap >= clearance) return spot
+    if (gap > bestGap) { best = spot; bestGap = gap }
+  }
+  return best
+}
+
 export { wireColor as breadboardDiagramWireColor }
+
+/** Red and near-black stay reserved for power and GND. */
+const SIGNAL_COLORS = ['#2579b8', '#2f8f4e', '#e0861a', '#8250b5', '#0b9aa5', '#c2438c', '#9a7400', '#5a6fd0']
+
+/** One colour per signal net, so two crossing jumpers can be told apart. Keyed by wire id. */
+export function signalWireColors(doc: CircuitDocV2): Map<string, string> {
+  const index = createNetIndexV2(doc), byNet = new Map<string, string>()
+  return new Map(doc.wires.filter(wire => (wire.role ?? 'signal') === 'signal').map(wire => {
+    const net = index.netOf(endpointKey(wire.from))?.key ?? wire.id
+    if (!byNet.has(net)) byNet.set(net, SIGNAL_COLORS[byNet.size % SIGNAL_COLORS.length])
+    return [wire.id, byNet.get(net)!]
+  }))
+}

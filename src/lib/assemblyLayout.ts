@@ -490,7 +490,7 @@ export function getAssemblyPlanV2(doc: CircuitDocV2, options: AssemblyOptions): 
   const legacyWires: CircuitConnection[] = doc.wires.flatMap(wire => wire.from.kind === 'pin' && wire.to.kind === 'pin'
     ? [{ id: wire.id, from: { partId: wire.from.partId, pinId: wire.from.pinId }, to: { partId: wire.to.partId, pinId: wire.to.pinId } }]
     : [])
-  if (getR2cBreadboard(spec) && !parts.some(part => part.type === 'breadboard')) {
+  if (doc.breadboards.length && !parts.some(part => part.type === 'breadboard')) {
     parts.push({ id:'bb1', type:'breadboard', x:0, y:0, rotation:0 })
   }
   const plan = getAssemblyPlan(parts, legacyWires, {...options,breadboardSpec:spec}, true)

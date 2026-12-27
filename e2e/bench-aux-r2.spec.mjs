@@ -182,7 +182,7 @@ for (const width of [375,1440]) test(`${revision} ${boardId} debug identities, s
     const info=page.locator('[data-board-pin-info]')
     await expect(info).toContainText(signal)
     await expect(info).toContainText(pad)
-    await expect(info).toContainText(revision)
+    await expect(info).not.toContainText('Giữ nguyên ID')
     await expect(info).toContainText('không phải GPIO')
     if(revision==='R4')await expect(info).toContainText('pad hàn')
   }

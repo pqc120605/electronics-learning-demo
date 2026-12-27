@@ -3,7 +3,7 @@ import { BoardReferenceBodyProjection } from './NanoEveryC190ProjectionR30'
 import { sourceInspectionBasePath } from '../../lib/sourcePrimitiveInspection'
 import { prioritizeIndividualSourceInspection } from '../../lib/sourceBoardInspection'
 import { nanoEveryTopArtworkR32 } from '../../lib/nanoEverySot363ReferenceR32'
-import { boardFeatureInspectionFace } from '../../lib/boardInspectionPresentation'
+import { boardFeatureDisplayName, boardFeatureInspectionFace, boardFeatureUsefulText } from '../../lib/boardInspectionPresentation'
 import { projectTopViewPoint, type BoardTopView } from '../../lib/boardTopView'
 import type { BoardComponents, BoardPad } from '../../types/boardComponents'
 import type { BoardFeature, BoardPin, BoardPinoutEvidence } from './boardSceneTypes'
@@ -65,6 +65,12 @@ type Props = {
   featureRef?: string
   onSelectPin: (pinId: string) => void
   onSelectComponent: (ref: string) => void
+}
+
+function FeatureText({ feature }: { feature: BoardFeature }) {
+  const purpose = [...new Set([boardFeatureUsefulText(feature.plainDescription), boardFeatureUsefulText(feature.technicalRole)])].filter(text => text && text !== feature.name)
+  const safety = boardFeatureUsefulText(feature.safetyNote)
+  return <>{purpose.map(text => <p key={text}>{text}</p>)}{safety && <p className="board-pin-safety-note">{safety}</p>}</>
 }
 
 export default function BoardTopInspector({ top, assetUrl, inspectionFeatures, pins, selectedPinId, evidence, featureRef, onSelectPin, onSelectComponent }: Props) {
@@ -290,7 +296,7 @@ export default function BoardTopInspector({ top, assetUrl, inspectionFeatures, p
         <button type="button" onClick={() => { changeZoom(1); viewport.current?.scrollTo(0, 0) }}>Vừa khung</button>
       </div>
     </div>
-    {showBack&&<p role="note">Mặt dưới · lớp tiếp điểm theo tọa độ CAD, không phải ảnh chụp mặt dưới. Chưa kiểm chứng board thật.</p>}
+    {showBack&&<p role="note">Đang xem mặt dưới.</p>}
     <div className="top-board-layout">
       <div className="top-board-display">
         <div className="top-board-viewport" ref={viewport}>
@@ -384,58 +390,40 @@ export default function BoardTopInspector({ top, assetUrl, inspectionFeatures, p
             <dt>Loại điện trong symbol CAD</dt><dd>{electricalNames[selectedPad?.electricalType ?? 'unspecified']} ({selectedPad?.electricalType ?? 'unspecified'})</dd>
             {isJ5R21Pin(top.id,selected.id)&&selected.catalog?.revision===j5R21Revision&&selected.catalog.role==='passive'&&<><dt>Vai trò tiếp điểm đã đối chiếu</dt><dd>Thụ động (R21)</dd></>}
             {selected.functions.length > 0 && <><dt>Chức năng phụ</dt><dd>{selected.functions.join(' · ')}</dd></>}</dl>
-          {selected.safetyNote && <p className="board-pin-safety-note">{selected.safetyNote}</p>}
+          {boardFeatureUsefulText(selected.safetyNote) && <p className="board-pin-safety-note">{boardFeatureUsefulText(selected.safetyNote)}</p>}
           <button type="button" onClick={() => requestGuideOpen(`Chân ${selected.label} trên ${top.revision} làm gì?`)}>Hỏi Mở về chân này</button>
         </> : inspectedGroup ? <>
-          <h3 data-source-group-info={inspectedGroup.id}>{inspectedGroup.name}</h3>
-          <p>{inspectedGroup.plainDescription}</p>
-          <dl><dt>{inspectedGroup.roleEvidence==='source-backed'?'Vai trò có nguồn đối chiếu':'Mô tả nhóm tham chiếu'}</dt><dd>{inspectedGroup.technicalRole}</dd>
-            <dt>Nguồn</dt><dd>{inspectedGroup.connection}</dd></dl>
-          <p>{inspectedGroup.safetyNote}</p>
-          <BoardSourceCaveatR22 feature={inspectedGroup} boardId={top.id}/>
+          <h3 data-source-group-info={inspectedGroup.id}>{boardFeatureDisplayName(inspectedGroup)}</h3>
+          <FeatureText feature={inspectedGroup}/>
         </> : inspectedFeature ? <>
           <p className="top-board-feature-mode">{hoveredFeature ? 'Đang xem khi rê chuột hoặc focus' : 'Nhóm linh kiện đang chọn'}</p>
-          <h3>{inspectedFeature.name}</h3>
-          <p>{inspectedFeature.plainDescription}</p>
-          <dl><dt>{inspectedFeature.roleEvidence === 'source-backed' ? 'Vai trò có nguồn đối chiếu' : 'Vai trò chưa được xác minh'}</dt><dd>{inspectedFeature.technicalRole}</dd>
-            <dt>Kết nối theo tài liệu mô hình</dt><dd>{inspectedFeature.connection}</dd>
-            {inspectedFeature.cadFootprint && <><dt>Reference · Value · Footprint</dt><dd>{inspectedFeature.cadFootprint.reference} · {inspectedFeature.cadFootprint.value || 'Chưa ghi trị số'} · {inspectedFeature.cadFootprint.footprint}</dd>
-              <dt>Mặt CAD</dt><dd>{inspectedFeature.cadFootprint.side === 'back' ? 'Dưới' : 'Trên'}</dd></>}
-            <dt>Vị trí</dt><dd>{inspectedFeature.placementReason ?? 'Theo nhóm hình học trong model tham chiếu.'}</dd></dl>
-          {inspectedFeature.boxesMm.length === 0 ? <p role="note">Chỉ tra cứu theo danh sách: mục này chưa có mesh trong hình chiếu nguồn; không đặt marker ước lượng.</p>
-            : <p role="note">Vùng chọn theo giới hạn nhóm mesh trong mô hình tham chiếu. Một nhóm có thể chứa nhiều thân linh kiện; vị trí và vai trò trên board thật chưa được phép thử này xác nhận.</p>}
-          {inspectedFeature.safetyNote && <p className="board-pin-safety-note">{inspectedFeature.safetyNote}</p>}
+          <h3>{boardFeatureDisplayName(inspectedFeature)}</h3>
+          <FeatureText feature={inspectedFeature}/>
+          {inspectedFeature.cadFootprint && <dl><dt>Ký hiệu</dt><dd>{inspectedFeature.cadFootprint.reference}</dd><dt>Trị số / mã</dt><dd>{inspectedFeature.cadFootprint.value || 'Chưa ghi'}</dd>
+            <dt>Mặt</dt><dd>{inspectedFeature.cadFootprint.side === 'back' ? 'Dưới' : 'Trên'}</dd></dl>}
           <BoardCadPadTable feature={inspectedFeature} boardId={top.id}/>
         </> : inspected ? <>
           <h3>{inspected.ref} · {inspected.value || inspected.footprint}</h3>
           {inspectedSourceRole && <div data-source-role-info={inspectedSourceRole.id}>
-            <h4>{inspectedSourceRole.name}</h4>
-            <p>{inspectedSourceRole.plainDescription}</p>
-            {inspectedSourceRole.cadFootprint && <p>CAD nguyên văn: {inspectedSourceRole.cadFootprint.reference} · {inspectedSourceRole.cadFootprint.value || '(trống)'} · {inspectedSourceRole.cadFootprint.footprint}.</p>}
-            {top.id==='esp32-devkit' && <p>R19.1 · Nhận diện và pad/net mới chỉ đối chiếu PCB của thiết kế clone Brij Modi; chưa đối chiếu độc lập đồ thị schematic hoặc kiểm chứng board thật.</p>}
-            <dl><dt>{inspectedSourceRole.roleEvidence==='source-backed'?'Vai trò có nguồn đối chiếu':'Mô tả theo model tham chiếu · chưa xác minh độc lập'}</dt><dd>{inspectedSourceRole.technicalRole}</dd>
-              <dt>Nguồn nhận diện</dt><dd>{inspectedSourceRole.connection}</dd></dl>
-            <p className="board-pin-safety-note">{inspectedSourceRole.safetyNote}</p>
+            <h4>{boardFeatureDisplayName(inspectedSourceRole)}</h4>
+            <FeatureText feature={inspectedSourceRole}/>
             <BoardSourceCaveatR22 feature={inspectedSourceRole} boardId={top.id}/>
           </div>}
           {diode?.reference===inspected.ref&&<div data-reference-body-info={diode.featureId}>
-            <p>R10 · Thân package SMP từ STEP Vishay; giữ nguyên hình học và màu nguồn. Căn đường bao footprint là quy ước tham chiếu, không phải phép đo lắp.</p>
-            <p>SS1P3L-M3/84A · P$1 cathode = +5V; P$2 anode = VUSB. Không đổi chân, net, dây hoặc thêm mô hình điện. Chưa kiểm chứng board thật.</p>
+            <p>SS1P3L-M3/84A · P$1 cathode = +5V; P$2 anode = VUSB.</p>
             <a href={diode.sourcesPublic[0].url} target="_blank" rel="noreferrer">Vishay · SS1P3L và outline SMP</a>
           </div>}
           {inspectedNano&&<div data-reference-body-info={inspectedNano.featureId}>
-            <p>{inspectedNano.disclaimer}</p><p>CAD literal {inspectedNano.sourcePartNumberLiteral}, giữ chữ O. Pad 1 (cực dương theo nguồn): {inspectedNano.anodePadNet}. Không thêm mô hình điện/ESR hay đổi dây.</p>
+            <p>{inspectedNano.sourcePartNumberLiteral} · Pad 1 (cực dương): {inspectedNano.anodePadNet}.</p>
             <a href={boardBodyOverlayR9.manufacturer.datasheet.url} target="_blank" rel="noreferrer">Thông số TAJ case A · KYOCERA AVX</a>
           </div>}
           {inspectedReference&&<div data-reference-body-info={inspectedReference.featureId}>
-            <p>Thân tham chiếu Bourns CG0603MLC-05E · 1,60 × 0,85 × 0,51 mm. Đường bao thân khác với vùng đất hàn CAD.</p>
-            <p>{inspectedReference.disclaimer}</p>
-            <a href={boardBodyOverlayR7Manufacturer.datasheet.url} target="_blank" rel="noreferrer">Thông số thân tham chiếu Bourns</a>
-            <p>Net CAD: {inspectedReference.sourcePads.map(pad=>pad.id+'='+pad.net).join(' · ')}. Vai trò bảo vệ ESD; chưa mô phỏng xung ESD.</p>
+            <p>Bourns CG0603MLC-05E · bảo vệ ESD. Net: {inspectedReference.sourcePads.map(pad=>pad.id+'='+pad.net).join(' · ')}.</p>
+            <a href={boardBodyOverlayR7Manufacturer.datasheet.url} target="_blank" rel="noreferrer">Thông số Bourns</a>
           </div>}
           <dl><dt>Reference</dt><dd>{inspected.ref}</dd><dt>Value</dt><dd>{inspected.value || 'Chưa ghi'}</dd><dt>Footprint</dt><dd>{inspected.footprint}</dd><dt>Mặt</dt><dd>{inspected.side === 'front' ? 'Trên' : 'Dưới'}</dd>
-            <dt>MPN</dt><dd>{inspected.mpn ?? (inspectedSourceRole ? 'Xem mã BOM trong phần đối chiếu ở trên' : 'Chưa xác minh')}</dd><dt>Mô tả</dt><dd>{inspected.description || 'Chưa ghi'}</dd>
-            <dt>Datasheet</dt><dd>{inspected.datasheetUrl ? <a href={inspected.datasheetUrl} target="_blank" rel="noreferrer">Mở tài liệu hãng</a> : 'Chưa có nguồn cho footprint này'}</dd>
+            <dt>MPN</dt><dd>{inspected.mpn ?? 'Chưa ghi'}</dd><dt>Mô tả</dt><dd>{inspected.description || 'Chưa ghi'}</dd>
+            <dt>Datasheet</dt><dd>{inspected.datasheetUrl ? <a href={inspected.datasheetUrl} target="_blank" rel="noreferrer">Mở tài liệu hãng</a> : 'Chưa có'}</dd>
             <dt>Nguồn</dt><dd>{inspected.source.revision} · {inspected.source.license}</dd></dl>
           {inspected.pads.length > 0 && <><label>Loại điện trên bảng pad<select value={typeFilter} onChange={event=>setTypeFilter(event.target.value as BoardPad['electricalType'] | '')}><option value="">Tất cả</option>{[...new Set(inspected.pads.map(pad=>pad.electricalType))].map(type=><option value={type} key={type}>{electricalNames[type]} ({type})</option>)}</select></label><div className="top-board-pad-table"><table>
             <caption>Pad và net CAD</caption>
@@ -448,9 +436,8 @@ export default function BoardTopInspector({ top, assetUrl, inspectionFeatures, p
           </table></div></>}
         </> : padPoints.length > 0 && <p>{boardData || features.length ? 'Chọn chân hoặc linh kiện để xem thuộc tính CAD.' : 'Chọn chân trên hình hoặc theo tên ở danh sách.'}</p>}
         {loading ? <p role="status">Đang tải dữ liệu linh kiện…</p> : !boardData && <>
-          <p>{features.length ? `${features.length} nhóm thông tin từ model tham chiếu; ${features.filter(feature => feature.boxesMm.length === 0).length} mục chỉ tra cứu theo danh sách. Nhóm chưa định danh giữ nguyên trạng thái chưa xác minh.`
-            : 'Chưa tải được lớp linh kiện của đúng model. Các chân đã có tọa độ vẫn tra cứu được; không dùng dữ liệu board khác để thay thế.'}</p>
-          {evidence && <p>{evidence.summary} {evidence.sourceUrl && <a href={evidence.sourceUrl} target="_blank" rel="noreferrer">
+          {!features.length && <p>Chưa tải được lớp linh kiện. Bạn vẫn tra được các chân.</p>}
+          {evidence?.sourceUrl && <p>{evidence.sourceUrl && <a href={evidence.sourceUrl} target="_blank" rel="noreferrer">
             {evidence.sourceLabel ?? 'Tài liệu nguồn'}
           </a>}</p>}
         </>}

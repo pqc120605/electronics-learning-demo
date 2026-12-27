@@ -67,7 +67,7 @@ test('catalog exposes runnable examples and reports what the same schematic rend
  assert.ok(byId('rotary-encoder').hasPractice)
  assert.ok(byId('rotary-encoder').hasMotion)
  assert.equal(byId('rotary-encoder').canBuild,false)
- assert.equal(evidence.catalogEvidence(byId('electrolytic')).symbol,'unsupported')
+ assert.equal(evidence.catalogEvidence(byId('electrolytic')).symbol,'capacitor') // drawn with a polarity mark since the symbol was added
  assert.equal(evidence.catalogEvidence(byId('potentiometer')).symbol,'potentiometer')
  assert.equal(evidence.catalogEvidence(byId('dht11')).symbol,'kit-module')
  assert.equal(gallery.partsGallery.length,147)

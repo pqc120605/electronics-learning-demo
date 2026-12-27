@@ -3,7 +3,7 @@ export type RouterObstacle = { id: string; x: number; y: number; width: number; 
 export type RouterWire = { id: string; from: RouterPoint; to: RouterPoint; fromExit?: 'N' | 'E' | 'S' | 'W'; toExit?: 'N' | 'E' | 'S' | 'W'; fromObstacleId?: string; toObstacleId?: string; fromEndpointKey?: string; toEndpointKey?: string; fromPhysicalKey?: string; toPhysicalKey?: string; role?: 'power' | 'ground' | 'signal' }
 export type RoutedWire = { id: string; points: RouterPoint[]; bends: number; warning?: string }
 export type WireRouteResult = { routes: RoutedWire[]; errors: Array<{ wireId: string; reason: string }>; elapsedMs: number }
-export type WireRouterOptions = { pitchMm?: number; clearanceMm?: number; maxExpandedNodes?: number }
+export type WireRouterOptions = { pitchMm?: number; clearanceMm?: number; maxExpandedNodes?: number; /** Free cells around the endpoints that a route may use. */ marginCells?: number; /** Cost of a cell shared with another wire. Without it, wires never share a cell. */ sharedCellCost?: number }
 
 type Direction = 0 | 1 | 2 | 3
 type Cell = { x: number; y: number; direction: Direction | -1; g: number; f: number; parent?: string }
@@ -52,15 +52,15 @@ function inside(point: RouterPoint, obstacle: RouterObstacle, padding: number): 
 const hKey = (x: number, y: number) => `h:${x}:${y}`
 const vKey = (x: number, y: number) => `v:${x}:${y}`
 
-function edgeCost(x: number, y: number, dx: number, dy: number, occupied: OccupiedEdges): number | null {
+function edgeCost(x: number, y: number, dx: number, dy: number, occupied: OccupiedEdges, shared?: number): number | null {
   if (dx !== 0) {
     const key = hKey(Math.min(x, x + dx), y)
-    if (occupied.all.has(key)) return null
+    if (occupied.all.has(key)) return shared ?? null
     const crossings = [x, x + dx].reduce((count, px) => count + (occupied.vertical.has(vKey(px, y - 1)) || occupied.vertical.has(vKey(px, y)) ? 1 : 0), 0)
     return 1 + crossings * 5
   }
   const key = vKey(x, Math.min(y, y + dy))
-  if (occupied.all.has(key)) return null
+  if (occupied.all.has(key)) return shared ?? null
   const crossings = [y, y + dy].reduce((count, py) => count + (occupied.horizontal.has(hKey(x - 1, py)) || occupied.horizontal.has(hKey(x, py)) ? 1 : 0), 0)
   return 1 + crossings * 5
 }
@@ -169,14 +169,14 @@ function exitCell(point: RouterPoint, preferred: RouterWire['fromExit'], obstacl
   return null
 }
 
-function findPath(start: [number, number], goal: [number, number], pitch: number, obstacles: readonly RouterObstacle[], padding: number, occupied: OccupiedEdges, maxExpanded: number): RouterPoint[] | null {
+function findPath(start: [number, number], goal: [number, number], pitch: number, obstacles: readonly RouterObstacle[], padding: number, occupied: OccupiedEdges, maxExpanded: number, margin = 2, shared?: number): RouterPoint[] | null {
   const endpointBounds = { minX: Math.min(start[0], goal[0]), maxX: Math.max(start[0], goal[0]), minY: Math.min(start[1], goal[1]), maxY: Math.max(start[1], goal[1]) }
   const nearby = obstacles.filter(obstacle => obstacle.x / pitch <= endpointBounds.maxX + 4 && (obstacle.x + obstacle.width) / pitch >= endpointBounds.minX - 4
     && obstacle.y / pitch <= endpointBounds.maxY + 4 && (obstacle.y + obstacle.height) / pitch >= endpointBounds.minY - 4)
-  const minX = Math.floor(Math.min(endpointBounds.minX, ...nearby.map(item => item.x / pitch))) - 2
-  const maxX = Math.ceil(Math.max(endpointBounds.maxX, ...nearby.map(item => (item.x + item.width) / pitch))) + 2
-  const minY = Math.floor(Math.min(endpointBounds.minY, ...nearby.map(item => item.y / pitch))) - 2
-  const maxY = Math.ceil(Math.max(endpointBounds.maxY, ...nearby.map(item => (item.y + item.height) / pitch))) + 2
+  const minX = Math.floor(Math.min(endpointBounds.minX, ...nearby.map(item => item.x / pitch))) - margin
+  const maxX = Math.ceil(Math.max(endpointBounds.maxX, ...nearby.map(item => (item.x + item.width) / pitch))) + margin
+  const minY = Math.floor(Math.min(endpointBounds.minY, ...nearby.map(item => item.y / pitch))) - margin
+  const maxY = Math.ceil(Math.max(endpointBounds.maxY, ...nearby.map(item => (item.y + item.height) / pitch))) + margin
   const open: Cell[] = [{ x: start[0], y: start[1], direction: -1, g: 0, f: manhattan(start[0], start[1], goal[0], goal[1]) }]
   const best = new Map<string, number>([[keyOf(start[0], start[1], -1), 0]])
   const parents = new Map<string, string>()
@@ -202,7 +202,7 @@ function findPath(start: [number, number], goal: [number, number], pitch: number
     for (const [direction, vector] of DIRECTIONS.entries()) {
       const x = current.x + vector.dx, y = current.y + vector.dy
       if (x < minX || x > maxX || y < minY || y > maxY) continue
-      const edge = edgeCost(current.x, current.y, vector.dx, vector.dy, occupied)
+      const edge = edgeCost(current.x, current.y, vector.dx, vector.dy, occupied, shared)
       if (edge === null) continue
       const to: RouterPoint = [x * pitch, y * pitch]
       if (obstacles.some(obstacle => inside(to, obstacle, padding) || segmentCrossesObstacle(from, to, obstacle, padding))) continue
@@ -259,7 +259,7 @@ export function routeWires(wires: readonly RouterWire[], obstacles: readonly Rou
     const fromIdentity = terminalIdentity(wire.fromPhysicalKey ?? wire.fromEndpointKey, wire.from, wire.fromObstacleId)
     const toIdentity = terminalIdentity(wire.toPhysicalKey ?? wire.toEndpointKey, wire.to, wire.toObstacleId)
     const fromEdges = leadEdgeKeys(fromGridPoint, from, pitch), toEdges = leadEdgeKeys(toGridPoint, to, pitch)
-    if (leadOverlaps(fromEdges, occupied, sharedLeads, fromIdentity) || leadOverlaps(toEdges, occupied, sharedLeads, toIdentity)) { errors.push({ wireId: wire.id, reason: 'Đoạn thoát của dây sẽ chồng lên dây đã định tuyến.' }); continue }
+    if (options.sharedCellCost === undefined && (leadOverlaps(fromEdges, occupied, sharedLeads, fromIdentity) || leadOverlaps(toEdges, occupied, sharedLeads, toIdentity))) { errors.push({ wireId: wire.id, reason: 'Đoạn thoát của dây sẽ chồng lên dây đã định tuyến.' }); continue }
     const routeOccupied: OccupiedEdges = {
       all: new Set([...occupied.all, ...reserved.all]),
       horizontal: new Set([...occupied.horizontal, ...reserved.horizontal]),
@@ -267,7 +267,7 @@ export function routeWires(wires: readonly RouterWire[], obstacles: readonly Rou
     }
     addOccupiedSegment(routeOccupied, wire.from, from.lead, pitch)
     addOccupiedSegment(routeOccupied, wire.to, to.lead, pitch)
-    const path = findPath(from.cell, to.cell, pitch, obstacles, padding, routeOccupied, maxExpanded)
+    const path = findPath(from.cell, to.cell, pitch, obstacles, padding, routeOccupied, maxExpanded, options.marginCells, options.sharedCellCost)
     if (!path) { errors.push({ wireId: wire.id, reason: 'Không tìm thấy đường orthogonal tránh footprint và dây chồng.' }); continue }
     const points = simplify([wire.from, ...fromStub, from.lead, ...path.slice(1, -1), to.lead, ...[...toStub].reverse(), wire.to])
     const bends = bendsOf(points)

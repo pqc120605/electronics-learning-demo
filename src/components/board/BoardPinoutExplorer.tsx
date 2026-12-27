@@ -1,3 +1,4 @@
+import { boardFeatureUsefulText } from '../../lib/boardInspectionPresentation'
 import type { BoardPin, BoardPinoutEvidence } from './boardSceneTypes'
 
 type BoardPinoutExplorerProps = {
@@ -24,7 +25,7 @@ export function BoardPinoutExplorer({ pins, selectedPinId, onSelectPin, evidence
 
   return <section className="board-pinout-explorer" aria-labelledby="board-pinout-heading">
     <div className="board-pinout-explorer-heading">
-      <p className="eyebrow">PINOUT THAM CHIẾU · {pins.length} CHÂN</p>
+      <p className="eyebrow">SƠ ĐỒ CHÂN · {pins.length} CHÂN</p>
       <h4 id="board-pinout-heading">{canClickModel ? 'Chọn chân header' : 'Tra cứu pinout theo tên'}</h4>
       <p>{standalone ? 'Chọn tên chân trong danh sách để tra chức năng và lưu ý.'
         : canClickModel ? 'Chọn một chân trong danh sách hoặc bấm vào đúng vị trí trên mô hình 3D để xem chức năng và lưu ý.'
@@ -32,20 +33,19 @@ export function BoardPinoutExplorer({ pins, selectedPinId, onSelectPin, evidence
     </div>
     {selectedPin && <article className="board-selected-pin-details" aria-live="polite">
       <div><span>ĐANG XEM{selectedPin.headerReference ? ` · ${selectedPin.headerReference}` : ''}{selectedPin.padNumber ? ` · PAD ${selectedPin.padNumber}` : ''}</span><h5>{selectedPin.label}{selectedPin.gpio === undefined ? '' : ` · GPIO${selectedPin.gpio}`}</h5></div>
-      <p>{selectedPin.plainDescription}</p>
+      <p>{boardFeatureUsefulText(selectedPin.plainDescription)}</p>
       <dl>
         {selectedPin.catalog && <>
-          <dt>Phiên bản đối chiếu</dt><dd>{selectedPin.catalog.revision}</dd>
           {selectedPin.catalog.status !== 'named' && <><dt>Trạng thái</dt><dd>
             {{ nc: 'Không kết nối ở phiên bản này', reserved: 'Chân dành riêng', unresolved: 'Chưa đủ dữ liệu đối chiếu' }[selectedPin.catalog.status]}
           </dd></>}
         </>}
-        <dt>{hasCoordinatePicking || selectedPin.netName ? 'Net / tên pad trong CAD' : 'Tên chân tham chiếu'}</dt>
+        <dt>{hasCoordinatePicking || selectedPin.netName ? 'Tên trên mạch' : 'Tên chân'}</dt>
         <dd>{selectedPin.netName ?? (hasCoordinatePicking ? 'Chưa có trong hồ sơ chân này' : selectedPin.label)}</dd>
-        <dt>Vai trò</dt><dd>{selectedPin.technicalRole}</dd>
-        <dt>{hasCoordinatePicking ? 'Nối trên board' : 'Trạng thái đối chiếu CAD'}</dt><dd>{selectedPin.connection}</dd>
+        {boardFeatureUsefulText(selectedPin.technicalRole) && <><dt>Vai trò</dt><dd>{boardFeatureUsefulText(selectedPin.technicalRole)}</dd></>}
+        {boardFeatureUsefulText(selectedPin.connection) && <><dt>Nối trên board</dt><dd>{boardFeatureUsefulText(selectedPin.connection)}</dd></>}
       </dl>
-      <p className="board-pin-safety-note" role="note">Lưu ý: {selectedPin.safetyNote}</p>
+      {boardFeatureUsefulText(selectedPin.safetyNote) && <p className="board-pin-safety-note" role="note">Lưu ý: {boardFeatureUsefulText(selectedPin.safetyNote)}</p>}
       <div className="board-pin-functions">{selectedPin.functions.map((name) => <span key={name}>{name}</span>)}</div>
     </article>}
     <div className="board-pinout-header-groups">
@@ -60,7 +60,7 @@ export function BoardPinoutExplorer({ pins, selectedPinId, onSelectPin, evidence
         })}</div>
       </div>)}
     </div>
-    <p className="board-pinout-explorer-note">{evidence?.summary ?? 'Danh sách chân là dữ liệu tham chiếu của model hiện tại; đối chiếu đúng revision và tài liệu board trước khi đấu thật.'} Chọn chân chỉ cập nhật thông tin; chưa tô đường đồng/net, chạy firmware hoặc mô phỏng điện.</p>
+    <p className="board-pinout-explorer-note">Đối chiếu tên chân in trên board của bạn trước khi đấu dây.</p>
     {evidence?.sourceUrl && <a className="board-pinout-source" href={evidence.sourceUrl} target="_blank" rel="noreferrer">{evidence.sourceLabel ?? 'Mở tài liệu nguồn board'} ↗</a>}
   </section>
 }

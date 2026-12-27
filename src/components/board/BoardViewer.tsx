@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { BoardFeature, BoardModelManifest } from './boardSceneTypes'
+import { boardFeatureUsefulText } from '../../lib/boardInspectionPresentation'
 import type { BoardScene,J5BoardGeometryBinding } from './BoardScene'
 import {getJ5R21GeometryState,type J5R21GeometryState} from '../../lib/j5GeometryR21'
 import type {NanoEveryR26GeometryState} from '../../lib/nanoEveryGeometryR26'
@@ -7,7 +8,6 @@ import {getJ5R21Target} from '../../lib/j5MeasurementContactsR21'
 import type {J5R21SurfaceHit} from '../../lib/j5ContactHitR21'
 import type {J5ContactFace} from '../../lib/freestyle/j5WireContactFaces'
 import { getBoardFeaturePickerEntries } from '../../lib/boardFeatureFiltering'
-import { formatBoardModelStats, getBoardModelStats, getFeatureEvidence } from '../../lib/boardFeatureEvidence'
 import { isFocusableFeatureNode } from '../../lib/boardFeatureFocus'
 
 /** Long enough for the 16 MB Mega model on a slow link; a stalled request must still end. */
@@ -276,7 +276,6 @@ export function BoardViewer({ manifest, selectedSceneId, onSelectScene, selected
   return (
     <div className="board-viewer" role="group" aria-label={`Mô hình mạch ${manifest.id} tương tác`}>
       <div className="board-scene-switch" role="group" aria-label="Chế độ xem mạch">{manifest.scenes.map((scene) => <button key={scene.id} type="button" aria-pressed={selectedSceneId === scene.id} className={selectedSceneId === scene.id ? 'board-scene-active' : ''} onClick={() => onSelectScene(scene.id)}>{scene.label}</button>)}</div>
-      {manifest.audit && <div className="board-audit-status" role="note"><strong>CAD tham chiếu · {manifest.audit.revision}</strong><span>{manifest.id.startsWith('raspberry-pi-') ? `${manifest.features.filter((feature) => feature.roleEvidence === 'source-backed').length} nhóm đã nhận diện · ${manifest.features.filter((feature) => feature.roleEvidence !== 'source-backed').length} nhóm chưa xác minh` : formatBoardModelStats(getBoardModelStats(manifest))}.{hiddenFootprintCount > 0 && !showFootprints ? ' Mở phần footprint để tra cứu mục chưa có mesh 3D.' : ''}</span></div>}
       {geometryStatus?.state==='unavailable'&&<div className="board-viewer-note" role="status"><span>{geometryStatus.issue}</span> <button type="button" onClick={()=>setRetry(value=>value+1)}>Thử lại tiếp điểm J5</button></div>}
       {manifest.id===nanoGeometryStatus?.boardId&&nanoGeometryStatus.state==='unavailable'&&<div className="board-viewer-note" role="status">Chưa tải được lớp đồng mặt dưới. <button type="button" onClick={()=>setRetry(value=>value+1)}>Thử tải lại pad Nano Every</button></div>}
       <div ref={stageRef} className="board-viewer-stage mm-keep-light" data-j5-geometry={geometryStatus?.state} data-j5-geometry-board={geometryStatus?.boardId}>
@@ -317,15 +316,15 @@ export function BoardViewer({ manifest, selectedSceneId, onSelectScene, selected
           <button type="button" aria-label="Đặt lại góc nhìn" onClick={() => { sceneRef.current?.resetView(); afterCameraChange() }}>⌂</button>
         </div>
       </div>
-      {hoveredContact&&hoveredPin&&<aside role="status" className="freestyle-inspection-info" data-board-contact-hover={hoveredContact} data-bottom-contact-hover={hoveredFace==='bottom'?hoveredContact:undefined}>{hoveredPin.label} · {hoveredFace==='bottom'?'Mặt dưới':hoveredFace==='top'?'Mặt trên':'Chân theo mô hình nguồn'} · {hoveredPin.connection} · {hoveredPin.safetyNote}</aside>}
+      {hoveredContact&&hoveredPin&&<aside role="status" className="freestyle-inspection-info" data-board-contact-hover={hoveredContact} data-bottom-contact-hover={hoveredFace==='bottom'?hoveredContact:undefined}>{hoveredPin.label} · {hoveredFace==='bottom'?'Mặt dưới':hoveredFace==='top'?'Mặt trên':'Chân'}{[hoveredPin.connection,hoveredPin.safetyNote].map(boardFeatureUsefulText).filter(Boolean).map(text=>' · '+text).join('')}</aside>}
       <div className={`board-feature-picker ${isArduinoPcb ? 'board-feature-picker-dense' : ''}`} role="group" aria-label="Chọn linh kiện để xem thông tin">
         <p>{selectedSceneId === 'assembly' ? 'LINH KIỆN TRONG MẠCH LẮP' : hasFootprintDetails ? 'CHỌN HOẶC RÊ LÊN DESIGNATOR' : manifest.pinPicking === false ? 'CHỌN KHỐI CHỨC NĂNG ĐỂ TÌM HIỂU' : 'LINH KIỆN TRÊN PCB'}</p>
         {manifest.audit && selectedSceneId === 'pcb' && <div className="board-feature-search-row"><label className="sr-only" htmlFor="board-feature-search">Tìm linh kiện trên board</label><input id="board-feature-search" type="search" value={featureQuery} onChange={(event) => setFeatureQuery(event.target.value)} placeholder="Tìm tên hoặc designator, ví dụ U1, LED…" /><span>{pickerFeatures.length} mục</span></div>}
         {hasFootprintDetails && hiddenFootprintCount > 0 && <button className="board-footprint-toggle" type="button" aria-expanded={showFootprints} onClick={() => setShowFootprints((value) => !value)}>{showFootprints ? `Ẩn ${hiddenFootprintCount} footprint không có mesh` : `Hiện thêm ${hiddenFootprintCount} footprint không có mesh`}</button>}
-        <div className="board-feature-list">{pickerFeatures.map((feature: BoardFeature) => <button key={feature.id} type="button" aria-pressed={selectedFeatureId === feature.id} className={selectedFeatureId === feature.id ? 'board-feature-active' : ''} onFocus={() => { hasSurfacePreview.current = false; sceneRef.current?.setHover(feature.id); onHoverFeature(feature.id) }} onBlur={() => { sceneRef.current?.setHover(''); onHoverFeature('') }} onClick={() => onSelectFeature(feature.id)}>{feature.name}{getFeatureEvidence(feature).labels.map((label) => <small key={label} className="board-feature-model-status">{label}</small>)}</button>)}</div>
+        <div className="board-feature-list">{pickerFeatures.map((feature: BoardFeature) => <button key={feature.id} type="button" aria-pressed={selectedFeatureId === feature.id} className={selectedFeatureId === feature.id ? 'board-feature-active' : ''} onFocus={() => { hasSurfacePreview.current = false; sceneRef.current?.setHover(feature.id); onHoverFeature(feature.id) }} onBlur={() => { sceneRef.current?.setHover(''); onHoverFeature('') }} onClick={() => onSelectFeature(feature.id)}>{feature.name}</button>)}</div>
         {pickerFeatures.length === 0 && <p className="board-feature-empty">Không tìm thấy linh kiện khớp. Thử designator như C1, U1 hoặc xóa cụm tìm kiếm.</p>}
       </div>
-      <p className="board-viewer-note">{activeScene.note}</p>
+      {boardFeatureUsefulText(activeScene.note) && <p className="board-viewer-note">{boardFeatureUsefulText(activeScene.note)}</p>}
     </div>
   )
 }

@@ -54,7 +54,7 @@ export function getFreestyleBoard(id: string): FreestyleBoard {
   if (a12) return {
     id, name: a12.name, short: a12.name, logic: a12.voltageV === 5 ? '5 V' : '3,3 V', languages: ['cpp'],
     defaultPins: pins(a12.led.gpio, a12.button.gpio, -1, -1, [-1, -1, -1, -1, -1, -1, -1]),
-    limitation: 'Mạch nút nhấn và LED A12 trên bản local.',
+    limitation: 'Mạch mẫu nút nhấn và LED, có bảng đo DC.',
   }
   const a11 = getA11Board(id)
   if (a11?.id === 'esp32-devkitm-1') return {

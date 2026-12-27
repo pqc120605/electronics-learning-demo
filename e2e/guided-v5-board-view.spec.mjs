@@ -4,7 +4,7 @@ test('decorative bench lane cannot block ESP32-S3 GPIO9', async ({page, baseURL}
   await page.route('http**/*', route => route.request().url().startsWith(baseURL + '/') ? route.continue() : route.abort())
   await page.setViewportSize({width:1366,height:768})
   await page.goto('/app/lab?lesson=button-led&guided=1&board=esp32-s3-devkitc-1')
-  await page.locator('.builder-view-switch button').nth(1).click()
+  await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
   await page.locator('.circuit-v2-preview-banner button').first().click()
   await page.locator('.diagram-board').first().evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}))
   const pin=page.locator('.diagram-board-pin-hit-target[aria-label*="GPIO9"],.diagram-board-pin-hit-target[aria-label*="GPIO 9"]').first()
@@ -23,7 +23,7 @@ test('approved Nucleo virtual input displays its physical name and old drafts st
   const scoped='machmo-guided-standard-v5-button-led-stm32-nucleo', shared='machmo-builder-session-v5'
   const start=page.locator('.circuit-v2-preview-banner button').first()
   await page.goto(route)
-  await page.locator('.builder-view-switch button').nth(1).click()
+  await page.getByRole('button', { name: 'Lắp dây · breadboard', exact: true }).click()
   await expect(page.locator('[data-guided-stm32-r1]')).toContainText('D2 / PA10')
   await start.click()
   await expect(page.locator('[data-diagram-wire]')).toHaveCount(6)

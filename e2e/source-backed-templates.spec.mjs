@@ -52,7 +52,7 @@ for (const [index, source] of records.entries()) {
       await expect(page.locator('[data-sample-compatibility]')).toContainText('2D ' + count + '/' + count + ' · 3D ' + count + '/' + count)
       await expect(page.locator('#freestyle-run-help')).toContainText('R1 chỉ minh họa')
       await expect(page.getByRole('button', {name:/^▶ Chạy/}).first()).toBeDisabled()
-      await page.getByRole('button', {name:'Schematic',exact:true}).click()
+      await page.getByRole('button', {name:'Sơ đồ (Schematic)',exact:true}).click()
       const summary = page.locator('.freestyle-stage .freestyle-note').filter({hasText:/LED A =|TRIG =|Đoạn A =/}).first()
       for (const role of usedRoles) await expect(summary).toContainText(source.roles[role].mcuSignal)
       if (sample === 'seg-display' && [0, 5, 8, 10, 12].includes(index)) {

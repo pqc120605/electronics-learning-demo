@@ -65,6 +65,8 @@ type Props = {
   activeWireIds?: ReadonlySet<string>
   traceLevel?: 'HIGH' | 'LOW' | null
   litPartIds?: ReadonlySet<string>
+  /** Segments a to g of a seven-segment display, 1 when lit. */
+  segmentBits?: readonly number[]
   wireSignals?: ReadonlyMap<string, WireSignalLabel>
   lessonWiring?: { selectedEndpointId?: string; noticeIsError: boolean; onClearNotice: () => void }
   /** Opt-in controls for an educational fixture with reviewed pin aliases/geometry. */
@@ -206,7 +208,7 @@ export function BreadboardEditor(props: Props) {
   const inspectUnroutedWire = (wireId: string) => {
     setInspectedPartId(null)
     onSelectWire(wireId)
-    requestAnimationFrame(() => wireDetailsRef.current?.focus(props.deskTools && window.matchMedia('(min-width: 1050px)').matches ? { preventScroll: true } : undefined))
+    requestAnimationFrame(() => wireDetailsRef.current?.focus(props.deskTools && window.matchMedia('(min-width: 901px)').matches ? { preventScroll: true } : undefined))
   }
   const selectedWire = doc.wires.find(wire => wire.id === selectedWireId)
   const [previousWireId, setPreviousWireId] = useState(selectedWireId)
@@ -513,7 +515,7 @@ export function BreadboardEditor(props: Props) {
     {renderModelNote()}</>}
     {props.j5Geometry&&<label>Mặt tiếp xúc J5<select aria-label="Mặt tiếp xúc J5 2D" value={j5Face} onChange={event=>setJ5Face(event.target.value as J5ContactFace)}><option value="top">Mặt trên</option><option value="bottom">Mặt dưới</option></select></label>}
     {props.compact ? <details className="breadboard-pin-details">
-      <summary>Danh sách chân để nối bằng bàn phím</summary>
+      <summary>Nối bằng danh sách chân</summary>
       <label className="freestyle-filter">Tìm chân 2D<input type="search" value={pinFilter} onChange={event => setPinFilter(event.target.value)} /></label>
       {pinPicker}
       {pinFilter.trim() && !visiblePinButtons.length && <p role="status">Không tìm thấy chân phù hợp.</p>}
@@ -526,7 +528,7 @@ export function BreadboardEditor(props: Props) {
         initialViewportFit={props.initialViewportFit} omittedBoardPinKeys={props.fixturePins?.diagramHidden} onInspectUnroutedWire={probe || readOnly || lessonWiring ? undefined : inspectUnroutedWire}
         boardFeatureSelection={props.boardFeatureSelection} onSelectBoardFeature={props.onSelectBoardFeature}
         inspectPartBodies={props.inspectPartBodies} nanoGeometryReady={props.nanoGeometryReady} hoveredPickerId={pickerHover.id} focusedEndpointId={focusedPickerPin} onPointerInspectPin={() => setFocusedPickerPin(null)} j5Face={props.j5Geometry ? j5Face : undefined} onChooseJ5Contact={readOnly?undefined:(endpoint,face,detail)=>{if(suppressClickRef.current&&(detail??0)>0){suppressClickRef.current=false;return}setJ5Face(face);choose(endpoint,{endpoint,face})}} onStartJ5ContactDrag={readOnly?undefined:(event,endpoint,face)=>startDrag(event,endpoint,{endpoint,face})} j5Geometry={props.j5Geometry} wireContactFaces={props.wireContactFaces} seatPreview={props.seatPreview} wirePreview={drag?.moved ? { endpoint: endpointId(drag.from), lineRef: dragLine, contactFace: drag.choice?.face } : undefined}
-        wireLayout={props.wireLayout} onWireBendChange={probe || readOnly ? undefined : props.onWireBendChange} doc={doc} presentation={props.presentation} selectedWireId={selectedWireId} selectedPartId={selectedPartId} selectedPartIds={props.selectedPartIds} onSelectParts={!probe && props.onSelectParts ? ids=>{setInspectedPartId(null);props.onSelectParts?.(ids)} : undefined} selectedEndpointId={lessonWiring?.selectedEndpointId ?? (pendingEndpoint ? endpointId(pendingEndpoint) : clickStart ? endpointId(clickStart) : selectedEndpointKey)} focusedHoleId={focusedDiagramHoleId} showHeading={Boolean(lessonWiring)} onFocusHole={setFocusedDiagramHoleId} activeWireIds={activeWireIds} traceLevel={traceLevel} litPartIds={litPartIds} wireSignals={wireSignals} highlightedHoleIds={highlightedNet?.holes ?? (r2c ? netIndex.netOf(selectedEndpointKey ?? '')?.holes : undefined)} highlightedWireIds={highlightedNetWireIds} onChooseEndpoint={choose} onActivateEndpoint={activateEndpoint} onStartEndpointDrag={startDrag} onMoveEndpointDrag={moveDrag} onFinishEndpointDrag={finishDrag} onCancelEndpointDrag={clearDrag} onSelectWire={id => { setInspectedPartId(null); onSelectWire(id) }} adjustWirePath={!probe && !readOnly && !editingEnd && !connecting && !lessonEdit} onSelectPart={(partId,extend) => {
+        wireLayout={props.wireLayout} onWireBendChange={probe || readOnly ? undefined : props.onWireBendChange} doc={doc} presentation={props.presentation} selectedWireId={selectedWireId} selectedPartId={selectedPartId} selectedPartIds={props.selectedPartIds} onSelectParts={!probe && props.onSelectParts ? ids=>{setInspectedPartId(null);props.onSelectParts?.(ids)} : undefined} selectedEndpointId={lessonWiring?.selectedEndpointId ?? (pendingEndpoint ? endpointId(pendingEndpoint) : clickStart ? endpointId(clickStart) : selectedEndpointKey)} focusedHoleId={focusedDiagramHoleId} showHeading={Boolean(lessonWiring)} onFocusHole={setFocusedDiagramHoleId} activeWireIds={activeWireIds} traceLevel={traceLevel} litPartIds={litPartIds} segmentBits={props.segmentBits} wireSignals={wireSignals} highlightedHoleIds={highlightedNet?.holes ?? (r2c ? netIndex.netOf(selectedEndpointKey ?? '')?.holes : undefined)} highlightedWireIds={highlightedNetWireIds} onChooseEndpoint={choose} onActivateEndpoint={activateEndpoint} onStartEndpointDrag={startDrag} onMoveEndpointDrag={moveDrag} onFinishEndpointDrag={finishDrag} onCancelEndpointDrag={clearDrag} onSelectWire={id => { setInspectedPartId(null); onSelectWire(id) }} adjustWirePath={!probe && !readOnly && !editingEnd && !connecting && !lessonEdit} onSelectPart={(partId,extend) => {
         if (probe) return
         const active = document.activeElement
         inspectorTrigger.current = active instanceof HTMLElement || active instanceof SVGElement ? active : null
@@ -561,7 +563,7 @@ export function BreadboardEditor(props: Props) {
     </div>}
     {highlightedNet && !probe && <p className="breadboard-net-cross-probe" role="status">Đang xem net <code>{highlightedNet.key}</code> · {highlightedNet.wireIds.size} dây</p>}
     <details className="breadboard-grid-details">
-      <summary>Mở lưới lỗ chi tiết để kiểm tra vị trí endpoint</summary>
+      <summary>Lưới lỗ chi tiết</summary>
       <div className="breadboard-editor-scroll" aria-label="Lưới lỗ breadboard">
         <div className="breadboard-board">
           {railCount>0 && <div className="breadboard-rail-block"><strong>Rail trên</strong>{renderHoleGroup(rails.slice(0, 2))}</div>}
@@ -590,11 +592,11 @@ export function BreadboardEditor(props: Props) {
       </div>
       {editingEnd && <p role="status">Chọn một chân hoặc lỗ mới để đổi {editingEnd === 'from' ? 'điểm bắt đầu' : 'điểm kết thúc'}.</p>}
     </section>}
-    <details className="breadboard-wire-list"><summary>{doc.wires.length} dây · danh sách endpoint</summary><ol>{doc.wires.map(wire => <li key={wire.id}><button type="button" className={`${activeWireIds.has(wire.id) ? 'breadboard-wire-flow-active' : ''} ${highlightedNetWireIds.has(wire.id) ? 'breadboard-wire-net-highlighted' : ''}`} aria-pressed={wire.id === selectedWireId} onClick={() => onSelectWire(wire.id)}>{wire.id}: {endpointLabel(wire.from, doc)} ↔ {endpointLabel(wire.to, doc)}{activeWireIds.has(wire.id) ? ' · đường lệnh đang xem' : highlightedNetWireIds.has(wire.id) ? ' · thuộc net đang xem' : ''}</button></li>)}</ol></details></>}
+    <details className="breadboard-wire-list"><summary>{doc.wires.length} dây trong mạch</summary><ol>{doc.wires.map(wire => <li key={wire.id}><button type="button" className={`${activeWireIds.has(wire.id) ? 'breadboard-wire-flow-active' : ''} ${highlightedNetWireIds.has(wire.id) ? 'breadboard-wire-net-highlighted' : ''}`} aria-pressed={wire.id === selectedWireId} onClick={() => onSelectWire(wire.id)}>{wire.id}: {endpointLabel(wire.from, doc)} ↔ {endpointLabel(wire.to, doc)}{activeWireIds.has(wire.id) ? ' · đường lệnh đang xem' : highlightedNetWireIds.has(wire.id) ? ' · thuộc net đang xem' : ''}</button></li>)}</ol></details></>}
     {lessonWiring && renderModelNote()}
-    <p className="breadboard-editor-help" role="note">Mỗi dải 5 lỗ là một net. Khe giữa tách hai nửa. {r2c
+    {!props.compact && <p className="breadboard-editor-help" role="note">Mỗi dải 5 lỗ là một net. Khe giữa tách hai nửa. {r2c
       ? railCount ? 'Bốn rail tách riêng. Trong mỗi rail, 50 lỗ nối liên tục.' : 'Mẫu 170 điểm không có rail nguồn.'
-      : 'Sơ đồ rail của mẫu 400 điểm là giả định.'}</p>
+      : 'Sơ đồ rail của mẫu 400 điểm là giả định.'}</p>}
   </section>
 
   function renderModelNote() {

@@ -18,13 +18,13 @@ for (const { path, learn, generic } of [
 ]) {
   test('stale guided link preserves all learner drafts at '+path, async ({ page }) => {
     await page.goto(path+'?lesson=blink&guided=1&board=esp32-devkit')
-    await expect(page.locator('.builder-project-tools')).toBeVisible()
+    await expect(page.locator('.lesson-file-menu')).toBeVisible()
     const before = await builderState(page)
     await page.goto(path+'?lesson='+stale+'&guided=1&board=esp32-devkit')
     await expect(page.getByRole('heading', { name: 'Không tìm thấy bài này' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Xem lộ trình' })).toHaveAttribute('href', learn)
     await expect(page.getByRole('link', { name: 'Mở phòng thí nghiệm' })).toHaveAttribute('href', generic)
-    await expect(page.locator('.builder-project-tools')).toHaveCount(0)
+    await expect(page.locator('.lesson-file-menu')).toHaveCount(0)
     expect(await builderState(page)).toEqual(before)
   })
 }
@@ -49,12 +49,14 @@ test('unknown pin and CAD feature are clearable without changing recognized boar
 
 test('guided project updates the open item only, while saving a copy preserves its exact previous revisions', async ({ page }) => {
   await page.goto('/build?lesson=blink&guided=1&board=esp32-devkit')
-  const tools = page.locator('.builder-project-tools')
+  const tools = page.locator('.lesson-file-menu')
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   const name = tools.getByRole('textbox', { name: 'Tên project cần lưu' })
   const update = tools.getByRole('button', { name: 'Cập nhật bản đã lưu', exact: true })
   const copy = tools.getByRole('button', { name: 'Lưu bản sao', exact: true })
   const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('machmo-saved-projects') ?? '[]'))
   await name.fill('Dự án giả A')
+  await page.locator('.lesson-file-menu').evaluate(menu => { menu.open = true })
   await tools.getByRole('button', { name:'Lưu project', exact:true }).click()
   await expect(update).toBeVisible()
   await expect(copy).toBeVisible()
