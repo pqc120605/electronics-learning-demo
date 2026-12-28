@@ -59,6 +59,11 @@ export function availablePins(boardId: string, signal?: SignalPin): number[] {
     return signal === 'input' ? [fixedBoard.button.gpio] : signal === 'ledOut' ? [fixedBoard.led.gpio] : []
   }
   if (boardId === 'esp32-c3-devkitm-1') return signal === 'input' ? [4] : signal === 'ledOut' ? [10] : signal ? [] : [4, 10]
+  // Without its own sketch profile the board would borrow another board's pin list. Offer only its verified pads.
+  if (!sketchBoards.some(board => board.id === boardId)) {
+    const { ledOut, input } = getFreestyleBoard(boardId).defaultPins
+    return (signal === 'ledOut' ? [ledOut] : signal === 'input' ? [input] : signal ? [] : [input, ledOut]).filter(pin => pin >= 0)
+  }
   return sketchBoardFor(boardId).pins.filter(pin => boardId !== 'esp32-devkit'
     || !signal || signal === 'input' || signal === 'echo'
     || (pin < 34 && pin !== 0 && pin !== 1 && pin !== 3))
@@ -1069,140 +1074,189 @@ function normalizeR4Draft(doc: CircuitDocV2) {
   return {doc:{...doc,wires},renamedWires}
 }
 
-export function parseFreestyleWorkspace(raw: string | null): FreestyleWorkspace | null {
+/** Names the first field that keeps a draft from opening or saving. */
+export type DraftIssue = { field: string; message: string }
+const upgradeCopyInvalid = 'Dữ liệu bản sao đang rà soát không khớp bản gốc.'
+
+type BoardAliases = Record<string, string>
+const sameAliases = (expected: BoardAliases | undefined, actual: BoardAliases, except?: ReadonlySet<string>) => Boolean(expected)
+  && Object.keys(expected!).length === Object.keys(actual).length
+  && Object.entries(expected!).every(([role, pad]) => role in actual && (except?.has(role) || actual[role] === pad))
+
+/** Every approved way to place the board roles for this pin map, computed on demand.
+ * The sample a draft started from is not a condition: editing the code clears sampleId,
+ * while the pads bound for that sample stay exactly the same. */
+function boardProfileCandidates(doc: CircuitDocV2, boardId: string, pinMap: PinMap): Array<() => BoardAliases | undefined> {
+  const basis = { ...doc, parts: doc.parts.map(part => part.boardProfile ? { ...part, boardProfile: undefined } : part) }
+  const scope = doc.parts.find(part => part.boardProfile)?.boardProfile
+  const view = independentBoardView(boardId, pinMap, doc)
+  const bind = (anchors: Record<string, readonly number[]>) => withBoardPinProfile(basis, boardId, anchors, scope).parts.find(part => part.boardProfile)?.boardProfile?.aliases
+  if (view.seatProfile) return [() => bind(view.pinAnchors)]
+  return [
+    () => bind(view.pinAnchors),
+    () => bind(freshSampleRoleAnchors(view, pinMap)),
+    ...freestyleSamples.flatMap(sample => {
+      const template = templateFor(boardId, sample.id)
+      return template && matchesTemplate(template, pinMap)
+        ? [() => bind({ ...freshSampleRoleAnchors(view, pinMap), ...templateAnchors(template, view, pinMap) })] : []
+    }),
+  ]
+}
+
+const isSignalRole = (role: string) => (SIGNAL_PINS as readonly string[]).includes(role)
+function withBoardAliases(doc: CircuitDocV2, aliases: BoardAliases): CircuitDocV2 {
+  return { ...doc, parts: doc.parts.map(part => part.boardProfile ? { ...part, boardProfile: { ...part.boardProfile, aliases } } : part) }
+}
+
+/** Move one signal to the pad of its new pin number. Undefined means this board has no approved pad for it. */
+export function rebindBoardSignal(doc: CircuitDocV2, boardId: string, pinMap: PinMap, signal: SignalPin): CircuitDocV2 | undefined {
+  const current = doc.parts.find(part => part.type === 'board')?.boardProfile?.aliases
+  if (!current) return doc
+  for (const candidate of boardProfileCandidates(doc, boardId, pinMap)) {
+    const aliases = candidate()
+    if (sameAliases(aliases, current, new Set([signal]))) return withBoardAliases(doc, aliases!)
+  }
+}
+
+/** Drafts from builds that changed a pin number without moving its pad. Power, ground and the role list must already agree. */
+export function matchStaleBoardAliases(workspace: Pick<FreestyleWorkspace, 'doc' | 'boardId' | 'pinMap'>): { doc: CircuitDocV2; roles: string[] } | undefined {
+  const { doc, boardId, pinMap } = workspace
+  const current = doc.parts.find(part => part.type === 'board')?.boardProfile?.aliases
+  if (!current || !SIGNAL_PINS.every(signal => Number.isInteger(pinMap?.[signal]))) return
+  const signals = new Set(Object.keys(current).filter(isSignalRole))
+  for (const candidate of boardProfileCandidates(doc, boardId, pinMap)) {
+    const aliases = candidate()
+    if (sameAliases(aliases, current, signals)) return { doc: withBoardAliases(doc, aliases!), roles: Object.keys(current).filter(role => aliases![role] !== current[role]) }
+  }
+}
+
+export function parseFreestyleWorkspace(raw: string | null, report?: (issue: DraftIssue) => void): FreestyleWorkspace | null {
   if (!raw) return null
+  const fail = (field: string, message: string) => { report?.({ field, message }); return null }
   try {
     const value = JSON.parse(raw) as Partial<FreestyleWorkspace>
-    if (value?.version !== 1 || typeof value.boardId !== 'string' || typeof value.code !== 'string' || value.code.length > 64 * 1024) return null
+    if (value?.version !== 1) return fail('version', 'Phiên bản dữ liệu mạch không được hỗ trợ.')
+    if (typeof value.boardId !== 'string') return fail('boardId', 'Thiếu tên board.')
+    if (typeof value.code !== 'string') return fail('code', 'Thiếu phần code.')
+    if (value.code.length > 64 * 1024) return fail('code', 'Code dài hơn 64 KB nên không lưu được. Rút gọn code rồi thử lại.')
     const doc = value.doc
-    if (!doc || doc.schema !== 2 || !Array.isArray(doc.parts) || !Array.isArray(doc.wires) || !Array.isArray(doc.breadboards)) return null
-    if (value.boardId && (getFreestyleBoard(value.boardId).id !== value.boardId || !doc.parts.some(part => part?.type === 'board'))) return null
-    if (doc.parts.some(part => part?.boardProfile && part.boardProfile.boardId !== getBenchBoardProfile(value.boardId!)?.id)) return null
-    if (value.boardId === 'stm32-nucleo-f401re' && doc.parts.some(part=>part?.boardProfile)) return null
-    if (!value.boardId && doc.parts.some(part => part?.type === 'board')) return null
-    if (!doc.parts.every(part => typeof part?.id === 'string' && componentRegistry.some(item => item.id === part.type))) return null
+    if (!doc || doc.schema !== 2 || !Array.isArray(doc.parts) || !Array.isArray(doc.wires) || !Array.isArray(doc.breadboards)) return fail('doc', 'Thiếu danh sách linh kiện, dây hoặc breadboard.')
+    if (value.boardId && getFreestyleBoard(value.boardId).id !== value.boardId) return fail('boardId', `Bản Mạch Mở này không có board “${value.boardId.slice(0, 60)}”. Dự án không được chuyển sang board khác.`)
+    if (value.boardId && !doc.parts.some(part => part?.type === 'board')) return fail('doc.parts', 'Dự án có tên board nhưng không có board trên bàn.')
+    if (doc.parts.some(part => part?.boardProfile && part.boardProfile.boardId !== getBenchBoardProfile(value.boardId!)?.id)) return fail('doc.parts.boardProfile', 'Cấu hình chân thuộc về một board khác.')
+    if (value.boardId === 'stm32-nucleo-f401re' && doc.parts.some(part=>part?.boardProfile)) return fail('doc.parts.boardProfile', 'Board này không dùng cấu hình chân riêng.')
+    if (!value.boardId && doc.parts.some(part => part?.type === 'board')) return fail('boardId', 'Có board trên bàn nhưng thiếu tên board.')
+    const unknownPart = doc.parts.find(part => typeof part?.id !== 'string' || !componentRegistry.some(item => item.id === part.type))
+    if (unknownPart !== undefined || doc.parts.some(part => !part)) return fail('doc.parts', `Có linh kiện không có trong thư viện${typeof unknownPart?.type === 'string' ? `: “${unknownPart.type.slice(0, 60)}”` : ''}.`)
     const {doc:restoredDoc,renamedWires}=normalizeR4Draft({...doc,lessonId:'freestyle'})
-    if (validateCircuitDoc(restoredDoc).some(issue => issue.severity === 'error')) return null
+    const docIssue = validateCircuitDoc(restoredDoc).find(issue => issue.severity === 'error')
+    if (docIssue) return fail(docIssue.path ? 'doc.' + docIssue.path : 'doc', docIssue.message)
     const board = getFreestyleBoard(value.boardId)
     const pinMap = { ...board.defaultPins }
     for (const signal of SIGNAL_PINS) if (Number.isInteger(value.pinMap?.[signal])) pinMap[signal] = Number(value.pinMap![signal])
     if (restoredDoc.parts.some(part=>part.boardProfile)) {
-      const basis={...restoredDoc,parts:restoredDoc.parts.map(part=>part.boardProfile?{...part,boardProfile:undefined}:part)}
-      const view = independentBoardView(value.boardId, pinMap, restoredDoc)
-      const scope = restoredDoc.parts.find(part=>part.boardProfile)?.boardProfile
-      const candidates = [withBoardPinProfile(basis, value.boardId, view.pinAnchors, scope)]
-      // Samples may use the exact pad mapping of their approved firmware fixture.
-      if (value.sampleId && !view.seatProfile) {
-        const anchors = freshSampleRoleAnchors(view, pinMap)
-        const template = templateFor(value.boardId, value.sampleId)
-        if (template && matchesTemplate(template, pinMap)) Object.assign(anchors, templateAnchors(template, view, pinMap))
-        candidates.push(withBoardPinProfile(basis, value.boardId, anchors, scope))
-      }
+      const candidates = boardProfileCandidates(restoredDoc, value.boardId, pinMap)
       // Blue Pill samples used to bind the LED role to PB5 while the code said PA5.
       // Accept such a draft and follow its pin map instead of rejecting it.
       if (value.boardId === 'stm32-blue-pill-f103') {
-        const corrected = candidates[0].parts.find(part => part.boardProfile)?.boardProfile?.aliases
+        const corrected = candidates[0]()
         const legacyPad = getA9Board(value.boardId)?.led.pinId
         restoredDoc.parts = restoredDoc.parts.map(part => part.boardProfile && corrected && part.boardProfile.aliases.ledOut === legacyPad && corrected.ledOut
           ? { ...part, boardProfile: { ...part.boardProfile, aliases: { ...part.boardProfile.aliases, ledOut: corrected.ledOut } } } : part)
       }
       for (const part of restoredDoc.parts.filter(part=>part.boardProfile)) {
         const actual = part.boardProfile!.aliases
-        const matches = candidates.some(candidate => {
-          const aliases = candidate.parts.find(item=>item.id===part.id)?.boardProfile?.aliases
-          return aliases && Object.keys(aliases).length === Object.keys(actual).length
-            && Object.entries(aliases).every(([key,id]) => actual[key] === id)
-        })
+        const matches = candidates.some(candidate => sameAliases(candidate(), actual))
         if (!matches) {
           const recoverableEmptySeat = Object.keys(part.boardProfile!.aliases).length === 0 && Boolean(c49RoleBindingIssue(restoredDoc, value.boardId))
-          if (!recoverableEmptySeat) return null
+          if (!recoverableEmptySeat) return fail('doc.parts.boardProfile.aliases', 'Vị trí chân trên board không khớp số chân của dự án.')
         }
       }
     }
     if (restoredDoc.parts.some(part => part.boardSeat && (value.boardId !== c49Position(part.boardSeat).boardId
-      || SIGNAL_PINS.some(signal => part.boardSeat?.pinMap[signal] !== pinMap[signal])))) return null
-    if (value.identity !== undefined && (!value.identity || typeof value.identity.id !== 'string' || !value.identity.id || value.identity.id.length > 120 || !Number.isSafeInteger(value.identity.revision) || value.identity.revision < 1)) return null
+      || SIGNAL_PINS.some(signal => part.boardSeat?.pinMap[signal] !== pinMap[signal])))) return fail('doc.parts.boardSeat', 'Vị trí cắm board không khớp số chân của dự án.')
+    if (value.identity !== undefined && (!value.identity || typeof value.identity.id !== 'string' || !value.identity.id || value.identity.id.length > 120 || !Number.isSafeInteger(value.identity.revision) || value.identity.revision < 1)) return fail('identity', 'Định danh bản sao không hợp lệ.')
     const migration = value.xiaoC3Upgrade
     if (migration !== undefined) {
       if (!migration || migration.version !== 1 || migration.revision !== XIAO_C3_R5 || migration.approvalSha256 !== XIAO_C3_R5_SHA
         || !['review','adopted'].includes(migration.state) || typeof migration.originalRaw !== 'string' || migration.originalRaw.length > 1024*1024
-        || !value.identity || value.boardId !== XIAO_C3 || xiaoC3DocIssue(restoredDoc, value.boardId)) return null
+        || !value.identity || value.boardId !== XIAO_C3 || xiaoC3DocIssue(restoredDoc, value.boardId)) return fail('xiaoC3Upgrade', upgradeCopyInvalid)
       const original = JSON.parse(migration.originalRaw)
-      if (original?.version !== 1 || original.boardId !== XIAO_C3 || original.xiaoC3Upgrade !== undefined || !original.doc || !Array.isArray(original.doc.parts)) return null
+      if (original?.version !== 1 || original.boardId !== XIAO_C3 || original.xiaoC3Upgrade !== undefined || !original.doc || !Array.isArray(original.doc.parts)) return fail('xiaoC3Upgrade', upgradeCopyInvalid)
       const parsedOriginal = parseFreestyleWorkspace(migration.originalRaw)
-      if (!parsedOriginal || !xiaoC3DocIssue(parsedOriginal.doc,XIAO_C3) || parsedOriginal.identity?.id === value.identity.id) return null
-      if (migration.state === 'adopted' && migration.reviewed !== true) return null
+      if (!parsedOriginal || !xiaoC3DocIssue(parsedOriginal.doc,XIAO_C3) || parsedOriginal.identity?.id === value.identity.id) return fail('xiaoC3Upgrade', upgradeCopyInvalid)
+      if (migration.state === 'adopted' && migration.reviewed !== true) return fail('xiaoC3Upgrade', upgradeCopyInvalid)
     }
     const s3Migration = value.xiaoS3Upgrade
     if (s3Migration !== undefined) {
       if (!s3Migration || s3Migration.version !== 1 || s3Migration.revision !== XIAO_S3_R13 || s3Migration.approvalSha256 !== XIAO_S3_R13_SHA
         || !['review','adopted'].includes(s3Migration.state) || typeof s3Migration.originalRaw !== 'string' || s3Migration.originalRaw.length > 1024*1024
-        || !value.identity || value.boardId !== XIAO_S3 || xiaoS3DocIssue(restoredDoc, value.boardId)) return null
+        || !value.identity || value.boardId !== XIAO_S3 || xiaoS3DocIssue(restoredDoc, value.boardId)) return fail('xiaoS3Upgrade', upgradeCopyInvalid)
       const original = JSON.parse(s3Migration.originalRaw)
-      if (original?.version !== 1 || original.boardId !== XIAO_S3 || original.xiaoS3Upgrade !== undefined || !original.doc || !Array.isArray(original.doc.parts)) return null
+      if (original?.version !== 1 || original.boardId !== XIAO_S3 || original.xiaoS3Upgrade !== undefined || !original.doc || !Array.isArray(original.doc.parts)) return fail('xiaoS3Upgrade', upgradeCopyInvalid)
       const parsedOriginal = parseFreestyleWorkspace(s3Migration.originalRaw)
-      if (!parsedOriginal || !xiaoS3DocIssue(parsedOriginal.doc,XIAO_S3) || parsedOriginal.identity?.id === value.identity.id) return null
-      if (s3Migration.state === 'adopted' && s3Migration.reviewed !== true) return null
+      if (!parsedOriginal || !xiaoS3DocIssue(parsedOriginal.doc,XIAO_S3) || parsedOriginal.identity?.id === value.identity.id) return fail('xiaoS3Upgrade', upgradeCopyInvalid)
+      if (s3Migration.state === 'adopted' && s3Migration.reviewed !== true) return fail('xiaoS3Upgrade', upgradeCopyInvalid)
     }
     const auxiliaryMigration=value.xiaoC3AuxUpgrade
     if(auxiliaryMigration!==undefined){
       if(!auxiliaryMigration||auxiliaryMigration.version!==1||auxiliaryMigration.revision!==XIAO_C3_R6||auxiliaryMigration.approvalSha256!==XIAO_C3_R6_SHA
         ||!['review','adopted'].includes(auxiliaryMigration.state)||typeof auxiliaryMigration.originalRaw!=='string'||auxiliaryMigration.originalRaw.length>1536*1024
-        ||!value.identity||value.boardId!==XIAO_C3||!hasR6Auxiliary(restoredDoc.parts.find(part=>part.type==='board')?.boardProfile)||xiaoC3DocIssue(restoredDoc,value.boardId))return null
+        ||!value.identity||value.boardId!==XIAO_C3||!hasR6Auxiliary(restoredDoc.parts.find(part=>part.type==='board')?.boardProfile)||xiaoC3DocIssue(restoredDoc,value.boardId))return fail('xiaoC3AuxUpgrade', upgradeCopyInvalid)
       const source=JSON.parse(auxiliaryMigration.originalRaw)
-      if(source?.xiaoC3AuxUpgrade!==undefined)return null
+      if(source?.xiaoC3AuxUpgrade!==undefined)return fail('xiaoC3AuxUpgrade', upgradeCopyInvalid)
       const prior=parseFreestyleWorkspace(auxiliaryMigration.originalRaw)
       if(!prior||prior.boardId!==XIAO_C3||xiaoC3DocIssue(prior.doc,prior.boardId)||prior.xiaoC3Upgrade?.state==='review'
-        ||hasR6Auxiliary(prior.doc.parts.find(part=>part.type==='board')?.boardProfile)||prior.identity?.id===value.identity.id)return null
-      if(auxiliaryMigration.state==='adopted'&&auxiliaryMigration.reviewed!==true)return null
-      if(JSON.stringify(prior.xiaoC3Upgrade)!==JSON.stringify(value.xiaoC3Upgrade))return null
+        ||hasR6Auxiliary(prior.doc.parts.find(part=>part.type==='board')?.boardProfile)||prior.identity?.id===value.identity.id)return fail('xiaoC3AuxUpgrade', upgradeCopyInvalid)
+      if(auxiliaryMigration.state==='adopted'&&auxiliaryMigration.reviewed!==true)return fail('xiaoC3AuxUpgrade', upgradeCopyInvalid)
+      if(JSON.stringify(prior.xiaoC3Upgrade)!==JSON.stringify(value.xiaoC3Upgrade))return fail('xiaoC3AuxUpgrade', upgradeCopyInvalid)
     }
     const arduinoMigration=value.arduinoR8Upgrade
     if(arduinoMigration!==undefined){
       if(!arduinoMigration||arduinoMigration.version!==1||arduinoMigration.revision!==ARDUINO_R8||arduinoMigration.approvalSha256!==ARDUINO_R8_SHA
         ||!['review','adopted'].includes(arduinoMigration.state)||typeof arduinoMigration.originalRaw!=='string'||arduinoMigration.originalRaw.length>1536*1024
-        ||!value.identity||!r8Target(value.boardId)||!hasR8Contacts(restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+        ||!value.identity||!r8Target(value.boardId)||!hasR8Contacts(restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return fail('arduinoR8Upgrade', upgradeCopyInvalid)
       const source=JSON.parse(arduinoMigration.originalRaw)
-      if(source?.arduinoR8Upgrade!==undefined||source?.xiaoC3Upgrade!==undefined||source?.xiaoC3AuxUpgrade!==undefined)return null
+      if(source?.arduinoR8Upgrade!==undefined||source?.xiaoC3Upgrade!==undefined||source?.xiaoC3AuxUpgrade!==undefined)return fail('arduinoR8Upgrade', upgradeCopyInvalid)
       const original=parseFreestyleWorkspace(arduinoMigration.originalRaw)
-      if(!original||original.boardId!==value.boardId||hasR8Contacts(original.doc.parts.find(p=>p.type==='board')?.boardProfile)||original.identity?.id===value.identity.id)return null
-      if(arduinoMigration.state==='adopted'&&arduinoMigration.reviewed!==true)return null
+      if(!original||original.boardId!==value.boardId||hasR8Contacts(original.doc.parts.find(p=>p.type==='board')?.boardProfile)||original.identity?.id===value.identity.id)return fail('arduinoR8Upgrade', upgradeCopyInvalid)
+      if(arduinoMigration.state==='adopted'&&arduinoMigration.reviewed!==true)return fail('arduinoR8Upgrade', upgradeCopyInvalid)
     }
     const annularMigration=value.arduinoR11Upgrade
     if(annularMigration!==undefined){
       if(!annularMigration||annularMigration.version!==1||annularMigration.revision!==ARDUINO_R11||annularMigration.approvalSha256!==ARDUINO_R11_SHA
         ||!['review','adopted'].includes(annularMigration.state)||typeof annularMigration.originalRaw!=='string'||annularMigration.originalRaw.length>1536*1024
-        ||!value.identity||value.boardId!==unoR11.boardId||!hasR11Contacts(restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+        ||!value.identity||value.boardId!==unoR11.boardId||!hasR11Contacts(restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return fail('arduinoR11Upgrade', upgradeCopyInvalid)
       const source=JSON.parse(annularMigration.originalRaw)
-      if(source?.arduinoR11Upgrade!==undefined)return null
+      if(source?.arduinoR11Upgrade!==undefined)return fail('arduinoR11Upgrade', upgradeCopyInvalid)
       const original=parseFreestyleWorkspace(annularMigration.originalRaw),priorProfile=original?.doc.parts.find(p=>p.type==='board')?.boardProfile
-      if(!original||original.boardId!==unoR11.boardId||!hasR8Contacts(priorProfile)||hasR11Contacts(priorProfile)||original.arduinoR8Upgrade?.state==='review'||original.identity?.id===value.identity.id)return null
-      if(JSON.stringify(original.arduinoR8Upgrade)!==JSON.stringify(value.arduinoR8Upgrade)||annularMigration.state==='adopted'&&annularMigration.reviewed!==true)return null
+      if(!original||original.boardId!==unoR11.boardId||!hasR8Contacts(priorProfile)||hasR11Contacts(priorProfile)||original.arduinoR8Upgrade?.state==='review'||original.identity?.id===value.identity.id)return fail('arduinoR11Upgrade', upgradeCopyInvalid)
+      if(JSON.stringify(original.arduinoR8Upgrade)!==JSON.stringify(value.arduinoR8Upgrade)||annularMigration.state==='adopted'&&annularMigration.reviewed!==true)return fail('arduinoR11Upgrade', upgradeCopyInvalid)
     }
     const j5Migration=value.j5R21Upgrade
     if(j5Migration!==undefined){
       if(!j5Migration||j5Migration.version!==1||j5Migration.revision!==j5R21Revision||j5Migration.approvalSha256!==j5R21ApprovalSha256
         ||!['review','adopted'].includes(j5Migration.state)||typeof j5Migration.originalRaw!=='string'||j5Migration.originalRaw.length>2*1024*1024
         ||!value.identity||j5Migration.state==='review'&&value.identity.revision!==1||j5Migration.state==='adopted'&&value.identity.revision<2||!getJ5R21Target(value.boardId)||restoredDoc.parts.filter(p=>p.type==='board').length!==1
-        ||!hasJ5R21(value.boardId,restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+        ||!hasJ5R21(value.boardId,restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return fail('j5R21Upgrade', upgradeCopyInvalid)
       const source=JSON.parse(j5Migration.originalRaw)
-      if(source?.j5R21Upgrade!==undefined)return null
+      if(source?.j5R21Upgrade!==undefined)return fail('j5R21Upgrade', upgradeCopyInvalid)
       const original=parseFreestyleWorkspace(j5Migration.originalRaw)
       if(!original||original.boardId!==value.boardId||original.doc.parts.filter(p=>p.type==='board').length!==1||hasJ5R21(original.boardId,original.doc.parts.find(p=>p.type==='board')?.boardProfile)
         ||original.identity?.id===value.identity.id||j5WireContactFacesIssue(original)||j5Migration.state==='adopted'&&j5Migration.reviewed!==true
-        ||j5Migration.state==='review'&&boardContactRecoveryIssue(restoredDoc))return null
+        ||j5Migration.state==='review'&&boardContactRecoveryIssue(restoredDoc))return fail('j5R21Upgrade', upgradeCopyInvalid)
     }
     const nanoMigration=value.nanoEveryR26Upgrade
     if(nanoMigration!==undefined){
       if(!nanoMigration||nanoMigration.version!==1||nanoMigration.revision!==nanoEveryR26Revision||nanoMigration.approvalSha256!==nanoEveryR26ApprovalSha256
         ||!['review','adopted'].includes(nanoMigration.state)||typeof nanoMigration.originalRaw!=='string'||nanoMigration.originalRaw.length>2*1024*1024
         ||!value.identity||value.boardId!=='arduino-nano-every'||nanoMigration.state==='review'&&value.identity.revision!==1||nanoMigration.state==='adopted'&&(value.identity.revision<2||nanoMigration.reviewed!==true)
-        ||restoredDoc.parts.filter(p=>p.type==='board').length!==1||!hasNanoEveryR26(value.boardId,restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return null
+        ||restoredDoc.parts.filter(p=>p.type==='board').length!==1||!hasNanoEveryR26(value.boardId,restoredDoc.parts.find(p=>p.type==='board')?.boardProfile))return fail('nanoEveryR26Upgrade', upgradeCopyInvalid)
       const source=JSON.parse(nanoMigration.originalRaw)
-      if(source?.nanoEveryR26Upgrade!==undefined)return null
+      if(source?.nanoEveryR26Upgrade!==undefined)return fail('nanoEveryR26Upgrade', upgradeCopyInvalid)
       const original=parseFreestyleWorkspace(nanoMigration.originalRaw)
       if(!original||original.boardId!==value.boardId||original.doc.parts.filter(p=>p.type==='board').length!==1||original.identity?.id===value.identity.id
-        ||hasNanoEveryR26(original.boardId,original.doc.parts.find(p=>p.type==='board')?.boardProfile)||nanoMigration.state==='review'&&nanoEveryUsbRuntimeIssue(restoredDoc))return null
+        ||hasNanoEveryR26(original.boardId,original.doc.parts.find(p=>p.type==='board')?.boardProfile)||nanoMigration.state==='review'&&nanoEveryUsbRuntimeIssue(restoredDoc))return fail('nanoEveryR26Upgrade', upgradeCopyInvalid)
     }
     const language = board.languages.includes(value.language as FreestyleLanguage) ? value.language as FreestyleLanguage : board.languages[0]
     const layout=value.wireLayout
@@ -1211,7 +1265,7 @@ export function parseFreestyleWorkspace(raw: string | null): FreestyleWorkspace 
     const wireLayout = readWireLayout(restoredLayout, restoredDoc.wires)
     const sampleId = freestyleSamples.find(sample => sample.id === value.sampleId)?.id
     return { version: 1, boardId: value.boardId, doc: restoredDoc, pinMap, language, code: value.code, ...(nanoMigration?{nanoEveryR26Upgrade:nanoMigration}:{}), ...(j5Migration?{j5R21Upgrade:j5Migration}:{}), ...(Object.hasOwn(value,'wireContactFaces')?{wireContactFaces:value.wireContactFaces}:{}), ...(value.identity ? {identity:value.identity} : {}), ...(s3Migration?{xiaoS3Upgrade:s3Migration}:{}), ...(migration ? {xiaoC3Upgrade:migration} : {}), ...(auxiliaryMigration?{xiaoC3AuxUpgrade:auxiliaryMigration}:{}), ...(arduinoMigration?{arduinoR8Upgrade:arduinoMigration}:{}), ...(annularMigration?{arduinoR11Upgrade:annularMigration}:{}), ...(wireLayout ? { wireLayout } : {}), ...(sampleId ? { sampleId } : {}), updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : new Date(0).toISOString() }
-  } catch { return null }
+  } catch { return fail('doc', 'Cấu trúc dữ liệu mạch bị hỏng.') }
 }
 
 /** Apply a bench edit; full replacement semantics are covered by lifecycle regressions. */

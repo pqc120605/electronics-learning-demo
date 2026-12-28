@@ -21,7 +21,7 @@ import type { CoupledFrame } from '../../simulation/coupledDigital'
  * - Còn lại hoặc bản web tĩnh: trình thông dịch Arduino C++ rút gọn (ghi rõ trên giao diện).
  */
 export type LocalTools = { arduinoCli: boolean; rp2040Bootrom: string; boards: string[]; hosted?: true }
-export type RuntimeFrame = { pins: Record<number, LivePinState>; serial: string; simulatedMilliseconds: number; speed?: number; coupled?: CoupledFrame }
+export type RuntimeFrame = { pins: Record<number, LivePinState>; serial: string; simulatedMilliseconds: number; speed?: number; coupled?: CoupledFrame; /** Only the browser interpreter knows the source line. */ line?: number }
 export type RuntimeCallbacks = {
   onFrame: (frame: RuntimeFrame) => void
   onStatus: (text: string) => void
@@ -206,7 +206,7 @@ export async function startFreestyleRun(options: { boardId: string; language: Fr
     for (const [pin, state] of Object.entries(snapshot.pins)) if (state.mode !== 'unset') pins[Number(pin)] = { ...state, mode: state.mode }
     const serial = snapshot.serial.length >= serialLength ? snapshot.serial.slice(serialLength) : snapshot.serial
     serialLength = snapshot.serial.length
-    return { pins, serial, simulatedMilliseconds: snapshot.simulatedMilliseconds }
+    return { pins, serial, simulatedMilliseconds: snapshot.simulatedMilliseconds, line: snapshot.line }
   }
   const tick = (now: number) => {
     const elapsed = Math.min(100, Math.max(0, now - last))

@@ -2,27 +2,23 @@ import { getComponentDefinition } from '../../data/componentRegistry'
 import { getComponentReferences } from '../../data/componentReferences'
 import { getComponentMesh } from '../../data/componentModels'
 import { getKitPartProfile } from '../../data/kitPartProfiles'
-import { getFreestyleBoard, parseFreestyleWorkspace, type FreestyleWorkspace } from './freestyleCircuit'
+import { getFreestyleBoard, type FreestyleWorkspace } from './freestyleCircuit'
+import { projectFormat, projectVersion, readFreestyleDraft } from './freestyleRecovery'
 import { archiveFreestyle, type SavedFreestyleDraft } from './freestyleDrafts'
 
-const projectFormat = 'mach-mo-freestyle'
 const backupFormat = 'mach-mo-freestyle-backup'
 export const projectFileLimit = 2 * 1024 * 1024
 export const backupFileLimit = 8 * 1024 * 1024
 
 export function serializeFreestyleProject(workspace: FreestyleWorkspace): string {
-  return JSON.stringify({ format: projectFormat, version: 1, workspace }, null, 2)
+  return JSON.stringify({ format: projectFormat, version: projectVersion, workspace }, null, 2)
 }
 
+/** Strict: only a project that opens without any repair. */
 export function parseFreestyleProject(raw: string): FreestyleWorkspace | null {
   if (raw.length > projectFileLimit) return null
-  try {
-    const value = JSON.parse(raw)
-    if (!value || typeof value !== 'object') return null
-    if (!Object.hasOwn(value, 'format')) return parseFreestyleWorkspace(raw)
-    return value.format === projectFormat && value.version === 1
-      ? parseFreestyleWorkspace(JSON.stringify(value.workspace) ?? null) : null
-  } catch { return null }
+  const reading = readFreestyleDraft(raw)
+  return reading.status === 'valid' ? reading.workspace : null
 }
 
 export function serializeFreestyleBackup(current: FreestyleWorkspace, drafts: readonly SavedFreestyleDraft[]): string {

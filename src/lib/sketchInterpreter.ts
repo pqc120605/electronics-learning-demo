@@ -52,6 +52,8 @@ export type SketchPeripheral =
   | { kind: 'ultrasonic'; pin: number; trigger: number; distanceCm: number }
 export type SketchSnapshot = {
   simulatedMilliseconds: number
+  /** The statement the sketch is on: the running delay(), or the last statement executed. */
+  line?: number
   pins: Record<number, PinState>
   serial: string
   serialTruncated: boolean
@@ -69,6 +71,10 @@ const OPS = ['<<=', '>>=', '++', '--', '+=', '-=', '*=', '/=', '%=', '&=', '|=',
 
 class CompileError extends Error { line: number; constructor(line: number, message: string) { super(message); this.line = line } }
 
+/** Sketches also arrive in project and lesson files, so expansion and nesting are bounded. */
+const MAX_TOKENS = 100_000
+const MAX_NESTING = 200
+
 function tokenize(source: string): Token[] {
   const tokens: Token[] = []
   const defines = new Map<string, Token[]>()
@@ -85,7 +91,8 @@ function tokenize(source: string): Token[] {
   const joined = body.map(item => item.text).join('\n')
   for (const token of lex(joined, 1)) {
     const replacement = token.t === 'id' ? defines.get(token.v) : undefined
-    if (replacement) tokens.push(...replacement.map(item => ({ ...item, line: token.line })))
+    if (tokens.length + (replacement?.length ?? 1) > MAX_TOKENS) throw new CompileError(token.line, 'Code quá dài sau khi thay các #define.')
+    if (replacement) for (const item of replacement) tokens.push({ ...item, line: token.line })
     else tokens.push(token)
   }
   tokens.push({ t: 'eof', v: '', line: lines.length })
@@ -153,7 +160,13 @@ const FLOAT_TYPES = new Set(['float', 'double'])
 function parse(tokens: Token[]) {
   let position = 0
   const peek = (offset = 0) => tokens[Math.min(position + offset, tokens.length - 1)]
-  const next = () => tokens[position++]
+  // The end marker is never consumed, so unfinished code always has a token to report.
+  const next = () => { const token = peek(); if (token.t !== 'eof') position += 1; return token }
+  let depth = 0
+  const nested = (read: () => Node): Node => {
+    if (++depth > MAX_NESTING) throw new CompileError(peek().line, 'Code lồng nhau quá sâu.')
+    try { return read() } finally { depth -= 1 }
+  }
   const is = (value: string, offset = 0) => { const token = peek(offset); return (token.t === 'op' || token.t === 'id') && token.v === value }
   const expect = (value: string) => {
     const previous = tokens[position - 1]
@@ -198,7 +211,8 @@ function parse(tokens: Token[]) {
     return { k: 'decl', line, items }
   }
 
-  function parseStatement(): Node {
+  function parseStatement(): Node { return nested(readStatement) }
+  function readStatement(): Node {
     const token = peek()
     if (is('{')) return parseBlock()
     if (is(';')) { next(); return { k: 'empty', line: token.line } }
@@ -267,7 +281,8 @@ function parse(tokens: Token[]) {
 
   const binaryLevels: string[][] = [['||'], ['&&'], ['|'], ['^'], ['&'], ['==', '!='], ['<', '>', '<=', '>='], ['<<', '>>'], ['+', '-'], ['*', '/', '%']]
   function parseExpression(): Node { let node = parseAssignment(); while (is(',')) { const line = next().line; node = { k: 'seq', line, left: node, right: parseAssignment() } } return node }
-  function parseAssignment(): Node {
+  function parseAssignment(): Node { return nested(readAssignment) }
+  function readAssignment(): Node {
     const left = parseTernary()
     const token = peek()
     if (token.t === 'op' && ['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>='].includes(token.v)) {
@@ -284,7 +299,8 @@ function parse(tokens: Token[]) {
     while (peek().t === 'op' && binaryLevels[level].includes(peek().v)) { const op = next(); left = { k: 'binary', line: op.line, op: op.v, left, right: parseBinary(level + 1) } }
     return left
   }
-  function parseUnary(): Node {
+  function parseUnary(): Node { return nested(readUnary) }
+  function readUnary(): Node {
     const token = peek()
     if (token.t === 'op' && ['!', '-', '+', '~'].includes(token.v)) { next(); return { k: 'unary', line: token.line, op: token.v, arg: parseUnary() } }
     if (token.t === 'op' && (token.v === '++' || token.v === '--')) { next(); return { k: 'update', line: token.line, op: token.v, prefix: true, target: parseUnary() } }
@@ -368,6 +384,30 @@ export type SketchRun = {
   stop(): void
   snapshot(): SketchSnapshot
 }
+
+/** Every plain function the interpreter answers. A test keeps this list equal to the cases in call(). */
+export const sketchFunctions: ReadonlySet<string> = new Set(['isnan', 'pulseIn', 'pinMode', 'digitalWrite', 'digitalRead', 'analogRead',
+  'analogReadResolution', 'analogWrite', 'ledcSetup', 'ledcAttachPin', 'ledcAttach', 'ledcWrite', 'tone', 'noTone', 'delay', 'delayMicroseconds',
+  'millis', 'micros', 'yield', 'map', 'constrain', 'min', 'max', 'abs', 'fabs', 'sqrt', 'pow', 'sin', 'cos', 'tan', 'atan2', 'log', 'exp',
+  'floor', 'ceil', 'round', 'randomSeed', 'random', 'String', 'bitRead', 'bit'])
+
+export type SketchProblem = { kind: 'syntax' | 'unsupported'; line: number; message: string }
+/** Finds the first problem without running anything: syntax first, then a function this simulator does not have. */
+export function checkSketch(source: string): SketchProblem | undefined {
+  let tokens: Token[], functions: ReadonlyMap<string, unknown>
+  try { tokens = tokenize(source); functions = parse(tokens).functions } catch (error) {
+    if (error instanceof CompileError) return { kind: 'syntax', line: error.line, message: error.message }
+    throw error
+  }
+  if (!functions.has('setup') || !functions.has('loop')) return { kind: 'syntax', line: 1, message: 'Sketch cần có cả hàm void setup() và void loop().' }
+  for (const [index, token] of tokens.entries()) {
+    const before = tokens[index - 1]
+    if (token.t !== 'id' || tokens[index + 1]?.v !== '(' || before?.v === '.' || before?.t === 'id' && before.v !== 'return' && before.v !== 'else') continue
+    if (functions.has(token.v) || sketchFunctions.has(token.v) || notCalls.has(token.v) || TYPE_WORDS.has(token.v)) continue
+    return { kind: 'unsupported', line: token.line, message: `Hàm '${token.v}' chưa được mô phỏng.` }
+  }
+}
+const notCalls = new Set(['if', 'for', 'while', 'switch', 'return', 'sizeof', 'F', 'DHT'])
 
 export function compileSketch(source: string, board: SketchBoard): { ok: true; run: SketchRun } | { ok: false; error: SketchError } {
   let program: ReturnType<typeof parse>
@@ -500,8 +540,10 @@ function createRun(program: ReturnType<typeof parse>, board: SketchBoard): Sketc
     }
   }
 
+  let currentLine: number | undefined
   function* execute(node: Node, scopes: Array<Map<string, Slot>>): Generator<Yield, void, void> {
     yield* tick()
+    if (node.k !== 'block' && node.k !== 'empty') currentLine = node.line
     switch (node.k) {
       case 'block': { const inner = [...scopes, new Map<string, Slot>()]; for (const statement of node.body) yield* execute(statement, inner); return }
       case 'decl': return yield* declare(node, scopes[scopes.length - 1], scopes)
@@ -848,6 +890,7 @@ function createRun(program: ReturnType<typeof parse>, board: SketchBoard): Sketc
   function snapshot(): SketchSnapshot {
     return {
       simulatedMilliseconds: micros / 1000,
+      line: currentLine,
       pins: Object.fromEntries(Object.entries(pins).map(([pin, state]) => {
         const pulse = pulses.get(Number(pin))
         const width = state.mode === 'output' && state.pwm === undefined && pulse?.fall !== undefined && micros - pulse.fall < 60_000 &&

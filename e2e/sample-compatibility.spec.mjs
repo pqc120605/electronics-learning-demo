@@ -137,6 +137,8 @@ test('Uno to ESP32 pristine sonar keeps the actual level-shifted sample instead 
   await build(page).click()
   await expect(wires(page)).toHaveCount(5)
   const esp = page.locator('input[type=radio][name=freestyle-board][value=esp32-devkit]')
+  // The shelf folds away once a sample is built, so the circuit gets the room.
+  await page.getByRole('button', { name: 'Mở kệ' }).click()
   await esp.check()
   await expect(wires(page)).toHaveCount(9)
   await expect(status(page)).toContainText('2D 9/9 · 3D 9/9')

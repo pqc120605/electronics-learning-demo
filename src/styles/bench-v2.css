@@ -252,3 +252,8 @@
 .serial-sender button {min-block-size:44px;min-inline-size:64px}
 .serial-sender-newline {display:flex;align-items:center;gap:8px;min-block-size:32px;font-size:14px}
 .serial-sender p {margin:0;font-size:14px;line-height:1.45}
+
+/* Draft conflicts and recovery */
+.freestyle-save-conflict {display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 100%}
+.freestyle-save-conflict p {margin:0;flex:1 1 260px}
+.draft-recovery .freestyle-tools-body > p, .draft-recovery .freestyle-tools-body li {overflow-wrap:anywhere}

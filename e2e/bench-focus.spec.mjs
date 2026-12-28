@@ -68,6 +68,8 @@ for (const [width,height] of [[1280,720],[1366,768],[1440,900]]) {
     const code = await editor.inputValue()
     await aboveFold(page,'.freestyle-stage')
     await centerHit(button(page,'▶ Chạy'))
+    // The shelf folds away once a circuit is on the bench; one click brings it back.
+    await button(page,'Mở kệ').click()
     await expect(page.locator('.freestyle-board-list a')).toBeVisible()
     await hints(page,page.locator('.freestyle-board-help').first())
     await expect(editor).toHaveValue(code)

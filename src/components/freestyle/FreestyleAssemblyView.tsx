@@ -1,3 +1,4 @@
+import { getComponentDefinition } from '../../data/componentRegistry'
 import { AssemblyWirePreview, AssemblyWireToolbar, assemblyWireHoleAt, assemblyWirePoint, useAssemblyStageFit, useAssemblyWireTool } from '../builder/AssemblyWireTool'
 import {getJ5R21Target,isJ5R21Endpoint,isJ5R21Pin} from '../../lib/j5MeasurementContactsR21'
 import {localToWorld} from '../../lib/assemblyLayout'
@@ -235,7 +236,12 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
  const profile=getR2cBreadboard(plan.grid?.spec)
  const planRef=useRef(plan);planRef.current=plan
  const refreshMarker=useRef<()=>void>(()=>{})
+ // The selected part also carries its name, so 3D shows the same choice as 2D and the schematic.
+ const [partTag,setPartTag]=useState<{id:string;x:number;y:number}>()
  refreshMarker.current=()=>{
+   const pins=selectedPartId&&selectedPartId!==boardPart?.id?Object.entries(plan.pinPoints).filter(([key])=>key.startsWith(selectedPartId+':')).map(([,at])=>at):[]
+   const middle=pins.length&&scene.current?scene.current.project(pointMetres([0,1,2].map(axis=>pins.reduce((sum,at)=>sum+at[axis],0)/pins.length+(axis===1?14:0)) as Vec3)):undefined
+   setPartTag(selectedPartId&&middle?.visible?{id:selectedPartId,x:middle.x,y:middle.y}:undefined)
    const point=plan.pinPoints[selectedEndpointKey] ?? assemblyHolePoint(selectedEndpointKey,plan.grid)
    const renderer=scene.current
    if (selectedLoosePin && renderer && point) {
@@ -381,7 +387,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
  useEffect(()=>registerNanoScene?.((partId,pinId)=>scene.current?.canReachNanoContact(partId,pinId)??false),[registerNanoScene])
  useEffect(()=>registerJ5Geometry?.(partId=>scene.current?.getJ5GeometryBinding(partId)),[registerJ5Geometry])
  const j5Change=useRef(onJ5GeometryChange);j5Change.current=onJ5GeometryChange
- useEffect(()=>refreshMarker.current(),[plan,selectedEndpointKey,selectedLooseSurface,j5Face])
+ useEffect(()=>refreshMarker.current(),[plan,selectedPartId,selectedEndpointKey,selectedLooseSurface,j5Face])
  useEffect(()=>{scene.current?.setSelection(selectedPartId??'');scene.current?.setHighlights([], [...litPartIds])},[selectedPartId,litPartIds,sceneGeneration])
  useEffect(() => {
    const styles = new Map<string, SceneWireStyle>()
@@ -821,6 +827,7 @@ export function FreestyleAssemblyView({wireContactFaces,registerJ5Geometry,regis
      <AssemblyWirePreview tool={wire}/>
      {partDrag.message && <div role="status" data-assembly-move-preview={partDrag.previewKind}
        style={{ ...assemblyMoveStatusStyle, background: partDrag.invalid ? '#9f3127' : assemblyMoveStatusStyle.background }}>{partDrag.message}</div>}
+     {!wire.active && partTag && !(marker?.visible) && !error && <span className="freestyle-assembly-part" data-selected-part={partTag.id} style={{left:partTag.x,top:partTag.y}}>{getComponentDefinition(doc.parts.find(part=>part.id===partTag.id)?.type??'')?.label ?? partTag.id} · {partTag.id}</span>}
      {!wire.active && marker?.visible && !error && <span className="freestyle-assembly-pin" data-pin-key={selectedEndpointKey} style={{left:marker.x,top:marker.y}}>{selectedPinLabel}</span>}
      {unconnectedKitPin && unconnectedKitPart ? <aside className="freestyle-part-preview-overlay" role="status" aria-label="Chân không kết nối" data-loose-nc-pad={unconnectedKitPin.pad}>
        <strong>{circuitPartLabel(unconnectedKitPart.type)} · Chân {unconnectedKitPin.pad} (NC)</strong>

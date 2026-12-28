@@ -3,6 +3,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { matchesCatalogSearch } from '../../lib/catalogSearch'
 import { freestyleSamples, type FreestyleSampleId } from '../../lib/freestyle/freestyleSampleLibrary'
 import type { SampleCompatibility } from '../../lib/freestyle/freestyleSampleCompatibility'
+import { missingParts, ownablePartTypes, partName, readOwnedParts, saveOwnedParts } from '../../lib/freestyle/ownedParts'
+import { getBrowserStorage } from '../../lib/workspaceStorage'
 import './FreestyleSampleExplorer.css'
 
 const categories = [...new Set(freestyleSamples.map(sample => sample.level))]
@@ -20,8 +22,18 @@ export function FreestyleSampleExplorer({ boardName, selectedId, support, onClos
   const titleId = useId()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
+  const [owned, setOwned] = useState(() => readOwnedParts(getBrowserStorage('localStorage')))
+  const [ownedOnly, setOwnedOnly] = useState(false)
+  const [saved, setSaved] = useState(true)
+  function toggleOwned(type: string) {
+    const next = new Set(owned)
+    if (!next.delete(type)) next.add(type)
+    setOwned(next)
+    setSaved(saveOwnedParts(getBrowserStorage('localStorage'), next))
+  }
   const matches = freestyleSamples.filter(sample => (
-    (!category || sample.level === category)
+    (!ownedOnly || missingParts(sample.id, owned).length === 0)
+    && (!category || sample.level === category)
     && matchesCatalogSearch(`${sample.title} ${sample.summary} ${sample.parts.join(' ')} ${sample.level}`, query)
   ))
 
@@ -47,11 +59,20 @@ export function FreestyleSampleExplorer({ boardName, selectedId, support, onClos
           </select>
         </label>
       </div>
+      <details className="freestyle-owned-parts"><summary>Linh kiện tôi có · {owned.size}/{ownablePartTypes.length}</summary>
+        <fieldset><legend>Đánh dấu loại linh kiện đang có. Danh sách chỉ lưu trên máy này.</legend>
+          {ownablePartTypes.map(type => <label key={type}><input type="checkbox" checked={owned.has(type)} onChange={() => toggleOwned(type)} />{partName(type)}</label>)}
+        </fieldset>
+        <p>Trang chỉ so theo loại, không so mã, phiên bản hay trị số. Chưa có linh kiện thay thế nào được kiểm chứng để gợi ý.</p>
+        {!saved && <p role="alert">Trình duyệt chưa lưu được danh sách này.</p>}
+      </details>
+      <label className="freestyle-owned-only"><input type="checkbox" checked={ownedOnly} disabled={!owned.size} onChange={event => setOwnedOnly(event.target.checked)} />Chỉ hiện mạch đủ linh kiện</label>
       <p role="status" className="freestyle-sample-count">{matches.length} mạch mẫu</p>
       {matches.length ? <ul className="freestyle-sample-results">
         {matches.map(sample => <li key={sample.id}>
           <h3>{sample.title}</h3>
           <p>{sample.summary}</p>
+          {owned.size > 0 && <p>{missingParts(sample.id, owned).length ? `Còn thiếu: ${missingParts(sample.id, owned).map(partName).join(', ')}.` : 'Đủ loại linh kiện.'}</p>}
           <p><strong>Cách kiểm tra trên board được hỗ trợ</strong><br />{sample.observe}</p>
           {sample.id === selectedId && boardName && <div role="note">
             <strong>{boardName} · {sampleWebSupport(support)}{support.canOpen ? ` · 2D ${support.drawn2d}/${support.wires} · 3D ${support.drawn3d}/${support.wires} dây` : ''}</strong>

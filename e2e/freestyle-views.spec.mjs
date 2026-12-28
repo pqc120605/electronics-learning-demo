@@ -140,6 +140,7 @@ test('switching board during a pending compile rejects the stale completion and 
  await start(page);await sample(page)
  await page.locator('.freestyle-work-actions').getByRole('button',{name:'▶ Chạy'}).click()
  await expect.poll(()=>Boolean(finish)).toBe(true)
+ await page.getByRole('button',{name:'Mở kệ'}).click()
  await page.getByRole('radio',{name:/ESP32-S3-DevKitC-1/}).check()
  finish()
  await expect(page.locator('[data-board-art="esp32-s3-devkitc-1"]')).toBeVisible()
