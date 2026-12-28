@@ -12,6 +12,8 @@ import { createSimulationRunId, isCurrentSimulationRun } from '../lib/workspaceS
 import { inspectSpiceNetlist, type SpiceNetlistInspection } from '../simulation/spiceNetlist'
 import { KicadPcbSpiceImport } from '../components/spice/KicadPcbSpiceImport'
 import { AnalysisPicker } from '../components/spice/AnalysisPicker'
+import { AccuracyTable } from '../components/spice/AccuracyTable'
+import { NetlistFixes } from '../components/spice/NetlistFixes'
 import { SpiceGuidedPractice } from '../components/spice/SpiceGuidedPractice'
 import { findSpicePractice, spicePractices, type SpicePractice } from '../simulation/spicePractice'
 import { formatAxisDeltaSymbol, measureAnalogCursors } from '../lib/waveformMeasure'
@@ -548,10 +550,12 @@ export function SpiceWorkbenchPage() {
           result={result} running={runState === 'running'} run={runSimulation} changeVariant={changePracticeCase} showResults={showResults} />}
         <label className="spice-netlist-label" htmlFor="spice-netlist">Netlist SPICE</label>
         <textarea id="spice-netlist" spellCheck={false} autoCapitalize="off" autoCorrect="off" value={netlist} aria-invalid={runState === 'error' && inspection.errors.length > 0 ? true : undefined} aria-describedby={runState === 'error' && inspection.errors.length ? 'spice-netlist-help spice-netlist-error' : 'spice-netlist-help'} onChange={event => { resetSimulation(); syncEditorRoute(); setNetlist(event.target.value); setSelectedExample('custom'); setVariantIndex(-1) }} />
+        <NetlistFixes netlist={netlist} onApply={next => { resetSimulation(); syncEditorRoute(); setNetlist(next); setSelectedExample('custom'); setVariantIndex(-1) }} />
         <details className="tw-note" id="spice-netlist-help">
           <summary>Cú pháp được hỗ trợ</summary>
           <p>R, C, L, V, I, diode, BJT và MOSFET; phân tích .op, .tran, .ac, .dc. Diode/BJT/MOSFET cần khai báo .model. Lần đầu tải WASM khoảng 6,1 MB; có thể dừng solver bất cứ lúc nào.</p>
         </details>
+        <AccuracyTable />
         {runState === 'error' && error && <p className="spice-error" id="spice-netlist-error" role="alert">{error}</p>}
         {runState === 'idle' && error && <p className="spice-stop-note" role="status">{error}</p>}
         <p className="spice-budget">{inspection.elementCount} linh kiện · giới hạn phân tích {inspection.maxAnalysisPoints.toLocaleString('vi-VN')} điểm · tự ngắt sau 30 giây.</p>

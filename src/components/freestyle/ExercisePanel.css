@@ -1,0 +1,49 @@
+.exercise-panel {display:grid;gap:10px;align-content:start;font-size:15px;line-height:1.45;color:var(--mm-text)}
+.exercise-panel :is(h3,h4,p,ul,ol) {margin:0}
+.exercise-panel h3 {font-size:17px;line-height:1.25}
+.exercise-panel h4 {font-size:15px;margin-block-end:4px}
+.exercise-panel ul {padding:0;list-style:none;display:grid;gap:5px}
+.exercise-panel ol {padding-inline-start:20px;display:grid;gap:4px}
+.exercise-panel section {display:grid;gap:5px}
+.exercise-panel section .freestyle-button {inline-size:100%;min-block-size:40px;block-size:auto;white-space:normal;text-align:start;justify-content:flex-start}
+.exercise-panel .exercise-done {font-weight:700}
+.exercise-panel fieldset {margin:0;padding:8px;border:1px solid var(--mm-line);border-radius:var(--mm-radius-sm);display:grid;gap:4px}
+.exercise-panel legend {font-weight:700;padding:0 4px}
+.exercise-panel fieldset label {display:flex;gap:8px;align-items:center;min-block-size:36px}
+.exercise-panel fieldset input {flex:none;inline-size:18px;block-size:18px}
+.exercise-panel form {display:grid;gap:8px}
+.exercise-actions {display:flex;flex-wrap:wrap;gap:6px}
+.exercise-actions .freestyle-button {min-block-size:40px}
+.exercise-panel .exercise-primary:not(:disabled) {background:var(--mm-ink);color:var(--mm-surface);border-color:var(--mm-ink)}
+.exercise-result {padding:8px 10px;border:1px solid var(--mm-line);border-inline-start:4px solid var(--mm-ink);border-radius:var(--mm-radius-sm);background:var(--mm-surface);display:grid;gap:4px}
+.exercise-result:is([data-match=true],[data-status=pass]) {border-inline-start-color:#0b6b3a}
+.exercise-result:is([data-match=false],[data-status=fail]) {border-inline-start-color:#a3171c}
+.exercise-result[data-status=insufficient] {border-inline-start-color:#8a5a00}
+.exercise-limit {color:var(--mm-muted);font-size:14px}
+
+.net-list {display:grid;gap:8px;padding:6px 8px;align-content:start}
+.net-list label {display:flex;gap:8px;align-items:center;font-weight:650}
+.net-list input {flex:1;min-inline-size:0;max-inline-size:320px;min-block-size:36px;padding:4px 8px;font:inherit}
+.net-list table {inline-size:100%;border-collapse:collapse;font-size:14px}
+.net-list :is(th,td) {padding:4px 6px;border-block-end:1px solid var(--mm-line);text-align:start;vertical-align:top}
+.net-list tr[aria-current=true] {background:color-mix(in srgb,var(--mm-ink) 10%,transparent)}
+.net-list td button {min-block-size:28px;padding:2px 6px;margin:0 4px 3px 0}
+.bench-point {display:flex;flex-wrap:wrap;gap:4px 8px;margin:0;padding:4px 8px;font-size:14px;align-items:baseline}
+
+.lesson-maker form {display:grid;gap:12px}
+.lesson-maker :is(label,fieldset) {display:grid;gap:4px}
+.lesson-maker fieldset {border:1px solid var(--mm-line);border-radius:var(--mm-radius-sm);padding:10px}
+.lesson-maker fieldset label {display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-block-size:36px}
+.lesson-maker :is(input[type=text],input[type=number],textarea) {font:inherit;padding:6px 8px;border:1px solid var(--mm-line);border-radius:var(--mm-radius-sm);background:var(--mm-surface);color:var(--mm-text)}
+.lesson-maker input[type=number] {inline-size:90px}
+.build-check ul {padding-inline-start:20px;display:grid;gap:8px}
+.build-check h3 {margin-block:12px 4px}
+
+.tw-shelf-rail {display:none}
+@media (min-width:901px) {
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-shelf-collapsed] .tw-free-shelf {display:block;padding:3px;overflow:hidden}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-shelf-collapsed] .tw-free-shelf > :not(.tw-shelf-rail) {display:none}
+  .freestyle-bench.tw-freestyle[data-tw-shelf-collapsed] .tw-shelf-rail {display:grid;gap:4px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench .tw-shelf-rail button {width:22px;height:92px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;writing-mode:vertical-rl;font:inherit;font-size:14px;font-weight:650;border:1px solid var(--mm-line);border-radius:var(--mm-radius-sm);background:var(--mm-surface);color:var(--mm-text);cursor:pointer}
+  .tw-shelf-rail button:hover {border-color:var(--mm-ink)}
+}

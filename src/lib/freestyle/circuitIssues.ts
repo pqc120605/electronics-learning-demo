@@ -1,5 +1,6 @@
 import type { CircuitDocV2 } from '../circuitDocV2'
 import { createNetIndexV2, type CircuitNetIndexV2 } from '../circuitNetsV2'
+import { componentRegistry } from '../../data/componentRegistry'
 import { canWireBoardPin, getBenchBoardProfile } from '../boardCircuitPins'
 import { boardSignalPoints, type CircuitEvaluation } from './freestyleCircuit'
 import { pinCodeName, pinDisplayName, sketchBoardFor, type FreestyleLanguage, type PinMap } from './freestyleBoards'
@@ -15,6 +16,28 @@ export type CircuitIssue = {
   fix: string
   /** partId:pinId keys to highlight on the drawing. */
   endpoints: string[]
+  /** 1-based line of the learner's code. */
+  line?: number
+  /** Facts read from the circuit or the code, with where each came from. Never an estimate. */
+  evidence?: ReadonlyArray<{ label: string; value: string; source: 'mạch' | 'code' | 'bảng chân' }>
+}
+
+/** What the learner's code itself gets wrong, before or after pressing Run. */
+export function sketchIssue(problem: { kind?: 'syntax' | 'unsupported'; line?: number; message: string } | undefined): CircuitIssue | undefined {
+  if (!problem) return
+  const unsupported = problem.kind === 'unsupported' || /chưa được (mô phỏng|hỗ trợ)/.test(problem.message)
+  const at = problem.line ? `Dòng ${problem.line}: ` : ''
+  return {
+    id: `${unsupported ? 'code-unsupported' : problem.kind === 'syntax' ? 'code-syntax' : 'code-error'}:${problem.line ?? 0}`,
+    severity: 'error', title: at + problem.message.replace(/\.$/, ''),
+    detail: unsupported ? 'Trình mô phỏng trên web chỉ có một phần thư viện Arduino. Lệnh này có thể vẫn đúng trên board thật.'
+      : problem.kind === 'syntax' ? 'Code chưa đúng cú pháp nên chương trình chưa chạy được. Số đo trên màn hình không thuộc về code này.'
+      : 'Chương trình đã dừng ở lệnh này. Số đo sau thời điểm dừng không còn được cập nhật.',
+    fix: unsupported ? 'Thay bằng một hàm được hỗ trợ, hoặc nạp code lên board thật để dùng thư viện này.'
+      : 'Đọc dòng được đánh dấu và dòng ngay trước nó. Hay gặp: thiếu dấu ; hoặc thiếu dấu ngoặc đóng.',
+    endpoints: [], ...(problem.line ? { line: problem.line } : {}),
+    evidence: problem.line ? [{ label: 'Vị trí', value: `dòng ${problem.line}`, source: 'code' }] : undefined,
+  }
 }
 
 // ---------- What the code asks of each pin ----------
@@ -191,6 +214,24 @@ export function circuitIssues(input: {
     else if (lone.length) push({ id: 'open:' + part.id, severity: 'todo', title: `${part.id}: còn ${lone.length} đầu ${shape.name} chưa nối`, detail: 'Đầu này chưa chạm linh kiện hay dây nào khác.', fix: 'Nối dây vào cùng hàng lỗ với đầu đang hở.', endpoints: lone.map(pin => key(part.id, pin)) })
   }
 
+  for (const part of doc.parts) {
+    const { ohm, farad } = part.value ?? {}
+    const [value, name] = ohm !== undefined ? [ohm, 'điện trở'] : farad !== undefined ? [farad, 'điện dung'] : []
+    if (value !== undefined && !(value > 0)) push({ id: 'invalid-value:' + part.id, severity: 'error', title: `${part.id}: giá trị ${name} không hợp lệ`,
+      detail: 'Giá trị phải lớn hơn 0 thì mô hình mới tính được.', fix: `Chọn ${part.id} rồi nhập lại giá trị ${name}.`,
+      endpoints: pinsOf(part.id).slice(0, 2).map(item => key(part.id, item.pin)), evidence: [{ label: `Giá trị ${name}`, value: String(value), source: 'mạch' }] })
+    if (part.type === 'board' || part.type === 'battery' || part.type === 'breadboard' || twoEnded[part.type]) continue
+    // A module whose supply pin touches nothing at all cannot be powered. Anything less certain stays silent.
+    const pins = componentRegistry.find(item => item.id === part.type)?.pins ?? []
+    const touches = (pinId: string) => (index.netOf(key(part.id, pinId))?.endpoints.size ?? 0) > 1
+    const supply = pins.filter(pin => /^(vcc|vdd|vin|v5|5v|3v3)$/i.test(pin.id)), earth = pins.filter(pin => /^(gnd|vss)$/i.test(pin.id))
+    if (!supply.length || !earth.length || !pins.some(pin => touches(pin.id))) continue
+    const lone = [...supply.some(pin => touches(pin.id)) ? [] : [supply[0]], ...earth.some(pin => touches(pin.id)) ? [] : [earth[0]]]
+    if (lone.length) push({ id: 'unpowered:' + part.id, severity: 'error', title: `${part.id}: chưa được cấp nguồn`,
+      detail: `Chân ${lone.map(pin => pin.label).join(' và ')} chưa nối vào đâu, nên module không hoạt động dù dây tín hiệu đã đúng.`,
+      fix: `Nối ${lone.map(pin => pin === earth[0] ? `${pin.label} với GND` : `${pin.label} với chân nguồn đúng điện áp`).join('; ')}.`, endpoints: lone.map(pin => key(part.id, pin.id)) })
+  }
+
   // A supply that shares parts with the board also has to share its ground.
   if (board && batteries.length) {
     const island = groups(), wired = groups()
@@ -234,6 +275,11 @@ export function circuitIssues(input: {
     for (const use of code.analog) if (profile.adcPins.length && !profile.adcPins.includes(use.pin) && !(boardId.startsWith('arduino-') && use.pin < profile.adcPins.length))
       push({ id: 'not-adc:' + use.pin, severity: 'error', title: `${pinName(use.pin)} không đọc được điện áp analog`, detail: 'Theo bảng chân của Mạch Mở, chân này không có bộ đổi ADC nên chỉ phân biệt mức cao và thấp.', fix: `Dời dây cảm biến sang một chân có ADC, ví dụ ${profile.adcPins.slice(0, 3).map(pinName).join(', ')}, rồi sửa số chân trong code.`, endpoints: endOf(use.pin) })
 
+    for (const use of [...code.written, ...code.pwm, ...code.output]) if (boardId === 'esp32-devkit' && use.pin >= 34)
+      push({ id: 'input-only:' + use.pin, severity: 'error', title: `${pinName(use.pin)} chỉ nhận tín hiệu vào`, detail: 'Trên ESP32, GPIO 34 đến 39 không có mạch xuất nên không bật được LED hay module.', fix: 'Dời dây sang một chân xuất được, ví dụ GPIO 23, rồi sửa số chân trong code.', endpoints: endOf(use.pin), evidence: [{ label: 'Chân trong code', value: pinName(use.pin), source: 'code' }] })
+    if (['arduino-uno-r3', 'arduino-nano'].includes(boardId)) for (const use of code.pwm) if (!/\btone\s*\(/.test(input.code) && ![3, 5, 6, 9, 10, 11].includes(use.pin))
+      push({ id: 'not-pwm:' + use.pin, severity: 'warn', title: `${pinName(use.pin)} không có PWM phần cứng`, detail: 'Trên board thật, analogWrite ở chân này chỉ cho hai mức tắt và sáng. Mô phỏng rút gọn vẫn vẽ độ sáng trung gian.', fix: 'Dời dây sang D3, D5, D6, D9, D10 hoặc D11 rồi sửa số chân trong code.', endpoints: endOf(use.pin), evidence: [{ label: 'Chân có PWM', value: 'D3, D5, D6, D9, D10, D11', source: 'bảng chân' }] })
+
     const outputs = new Set(drives.map(use => use.pin))
     for (const [at, pins] of signals) {
       const driving = [...new Set(pins.filter(pin => outputs.has(pin)))]
@@ -267,9 +313,19 @@ export function circuitIssues(input: {
     }
   }
 
+  const boardEnd = (roles: string[]) => board ? roles.filter(role => index.netOf(key(board.id, role))).map(role => key(board.id, role)) : []
   for (const warning of input.evaluation?.warnings ?? []) {
     const led = doc.parts.find(part => part.type === 'led' && warning.startsWith(part.id + ':'))
-    push({ id: 'model:' + warning, severity: /nối tắt|thiếu điện trở/i.test(warning) ? 'error' : 'warn', title: warning.split(/(?<=\.)\s/)[0].replace(/\.$/, ''), detail: warning, fix: '', endpoints: led ? [key(led.id, 'anode'), key(led.id, 'cathode')] : [] })
+    const owner = doc.parts.find(part => warning.startsWith(part.id + ':'))
+    const fix = /Nối tắt nguồn/i.test(warning) ? 'Tháo sợi dây nối thẳng nguồn với GND. Tải như LED phải nằm giữa hai điểm này và có điện trở.'
+      : /thiếu điện trở/i.test(warning) ? 'Đặt điện trở 220 đến 330 Ω nối tiếp với LED.'
+      : /chưa được mô phỏng/i.test(warning) ? 'Dùng linh kiện có mô hình, hoặc giữ phần này để xem sơ đồ và lắp thật.'
+      : /DHT22/.test(warning) ? 'Nối VCC, GND và điện trở 10 kΩ từ DATA lên VCC.'
+      : /HC-SR04/.test(warning) ? 'Nối VCC với 5 V, GND chung và kiểm tra hai dây TRIG, ECHO.'
+      : /cầu chia áp/i.test(warning) ? 'Thêm điện trở 10 kΩ từ chân đọc xuống GND, đầu kia của cảm biến lên nguồn.'
+      : 'Đọc phần giải thích rồi sửa đúng đường nối được nhắc tới.'
+    const fallback = /Nối tắt nguồn/i.test(warning) ? boardEnd(['vcc', 'gnd']) : owner && !led ? pinsOf(owner.id).slice(0, 1).map(item => key(owner.id, item.pin)) : []
+    push({ id: 'model:' + warning, severity: /nối tắt|thiếu điện trở/i.test(warning) ? 'error' : 'warn', title: warning.split(/(?<=\.)\s/)[0].replace(/\.$/, ''), detail: warning, fix, endpoints: led ? [key(led.id, 'anode'), key(led.id, 'cathode')] : fallback })
   }
   const rank = { error: 0, warn: 1, todo: 2 }
   return issues.sort((a, b) => rank[a.severity] - rank[b.severity])

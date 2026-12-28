@@ -52,6 +52,8 @@ export type SketchPeripheral =
   | { kind: 'ultrasonic'; pin: number; trigger: number; distanceCm: number }
 export type SketchSnapshot = {
   simulatedMilliseconds: number
+  /** The statement the sketch is on: the running delay(), or the last statement executed. */
+  line?: number
   pins: Record<number, PinState>
   serial: string
   serialTruncated: boolean
@@ -369,6 +371,30 @@ export type SketchRun = {
   snapshot(): SketchSnapshot
 }
 
+/** Every plain function the interpreter answers. A test keeps this list equal to the cases in call(). */
+export const sketchFunctions: ReadonlySet<string> = new Set(['isnan', 'pulseIn', 'pinMode', 'digitalWrite', 'digitalRead', 'analogRead',
+  'analogReadResolution', 'analogWrite', 'ledcSetup', 'ledcAttachPin', 'ledcAttach', 'ledcWrite', 'tone', 'noTone', 'delay', 'delayMicroseconds',
+  'millis', 'micros', 'yield', 'map', 'constrain', 'min', 'max', 'abs', 'fabs', 'sqrt', 'pow', 'sin', 'cos', 'tan', 'atan2', 'log', 'exp',
+  'floor', 'ceil', 'round', 'randomSeed', 'random', 'String', 'bitRead', 'bit'])
+
+export type SketchProblem = { kind: 'syntax' | 'unsupported'; line: number; message: string }
+/** Finds the first problem without running anything: syntax first, then a function this simulator does not have. */
+export function checkSketch(source: string): SketchProblem | undefined {
+  let tokens: Token[], functions: ReadonlyMap<string, unknown>
+  try { tokens = tokenize(source); functions = parse(tokens).functions } catch (error) {
+    if (error instanceof CompileError) return { kind: 'syntax', line: error.line, message: error.message }
+    throw error
+  }
+  if (!functions.has('setup') || !functions.has('loop')) return { kind: 'syntax', line: 1, message: 'Sketch cần có cả hàm void setup() và void loop().' }
+  for (const [index, token] of tokens.entries()) {
+    const before = tokens[index - 1]
+    if (token.t !== 'id' || tokens[index + 1]?.v !== '(' || before?.v === '.' || before?.t === 'id' && before.v !== 'return' && before.v !== 'else') continue
+    if (functions.has(token.v) || sketchFunctions.has(token.v) || notCalls.has(token.v) || TYPE_WORDS.has(token.v)) continue
+    return { kind: 'unsupported', line: token.line, message: `Hàm '${token.v}' chưa được mô phỏng.` }
+  }
+}
+const notCalls = new Set(['if', 'for', 'while', 'switch', 'return', 'sizeof', 'F', 'DHT'])
+
 export function compileSketch(source: string, board: SketchBoard): { ok: true; run: SketchRun } | { ok: false; error: SketchError } {
   let program: ReturnType<typeof parse>
   try { program = parse(tokenize(source)) } catch (error) {
@@ -500,8 +526,10 @@ function createRun(program: ReturnType<typeof parse>, board: SketchBoard): Sketc
     }
   }
 
+  let currentLine: number | undefined
   function* execute(node: Node, scopes: Array<Map<string, Slot>>): Generator<Yield, void, void> {
     yield* tick()
+    if (node.k !== 'block' && node.k !== 'empty') currentLine = node.line
     switch (node.k) {
       case 'block': { const inner = [...scopes, new Map<string, Slot>()]; for (const statement of node.body) yield* execute(statement, inner); return }
       case 'decl': return yield* declare(node, scopes[scopes.length - 1], scopes)
@@ -848,6 +876,7 @@ function createRun(program: ReturnType<typeof parse>, board: SketchBoard): Sketc
   function snapshot(): SketchSnapshot {
     return {
       simulatedMilliseconds: micros / 1000,
+      line: currentLine,
       pins: Object.fromEntries(Object.entries(pins).map(([pin, state]) => {
         const pulse = pulses.get(Number(pin))
         const width = state.mode === 'output' && state.pwm === undefined && pulse?.fall !== undefined && micros - pulse.fall < 60_000 &&

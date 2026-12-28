@@ -1,0 +1,70 @@
+/* Free bench on laptops: the circuit takes at least half the window, with code beside it and readings under it. */
+@media (min-width:901px) {
+  .lab-desk.lab-desk.lab-desk:has(.freestyle-bench.tw-freestyle) .workspace-topbar {min-block-size:44px;padding-block:2px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-layout {grid-template-columns:minmax(170px,15%) minmax(0,1fr) clamp(280px,24%,460px);gap:4px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-shelf-collapsed] .freestyle-layout {grid-template-columns:28px minmax(0,1fr) clamp(264px,22%,460px);grid-template-areas:'shelf canvas inspector'}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-instrument]:not([data-tw-instrument=closed]):not([data-tw-tall]) .freestyle-layout {grid-template-rows:minmax(0,1fr) clamp(72px,10.3dvh,150px)}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-shelf-collapsed][data-tw-instrument]:not([data-tw-instrument=closed]) .freestyle-layout {grid-template-areas:'shelf canvas inspector' 'shelf measure inspector'}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage {padding:0;border-width:1px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-diagram-scroll {block-size:max(150px,100cqb)}
+  /* Zoom controls float on the empty margin of the drawing instead of taking a row. */
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-diagram > .freestyle-view-controls {position:absolute;z-index:4;inset:calc(100cqb - 42px) 6px auto;margin:0;padding:0;background:none;pointer-events:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .freestyle-view-controls > * {pointer-events:auto;min-block-size:34px;padding-block:3px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .freestyle-view-controls > span {min-block-size:0}
+  /* So does the button that turns the board over: below the drawing it would be off screen. */
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .freestyle-stage .breadboard-diagram > .freestyle-button[aria-pressed] {position:absolute;z-index:4;inset:6px auto auto 6px;margin:0}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .tw-drawer-head {flex-wrap:nowrap;justify-content:flex-start;padding:2px 4px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .tw-drawer-head > * {flex:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .tw-drawer-head :is(button,[role=tab]) {min-block-size:30px;padding-block:2px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-board-notes:not([open]):not([data-action]) {position:absolute;inset:auto 14px 6px auto;z-index:3}
+}
+.lab-desk .tw-drawer-head .bench-readings {flex:1 1 0;min-inline-size:0;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-variant-numeric:tabular-nums}
+.bench-readings[data-readings=previous] {color:var(--mm-muted)}
+
+/* The state chip never relies on colour alone: it always carries its own words. */
+.bench-next .bench-state {flex:none;padding:3px 8px;border-radius:6px;border:1px solid currentColor;font-size:13px;font-weight:700;white-space:nowrap;color:var(--mm-ink)}
+.bench-next[data-tone=ok] .bench-state {background:#0b6b3a;border-color:#0b6b3a;color:#fff}
+.bench-next[data-tone=busy] .bench-state {background:#1b4f8f;border-color:#1b4f8f;color:#fff}
+.bench-next[data-tone=warn] .bench-state {background:#fff1b8;border-color:#8a5a00;color:#4a3000}
+.bench-next[data-tone=error] .bench-state {background:#a3171c;border-color:#a3171c;color:#fff}
+.bench-next .bench-locate {background:var(--mm-ink);color:var(--mm-surface);border-color:var(--mm-ink)}
+.bench-issues .bench-issue-evidence {color:var(--mm-muted)}
+
+/* A phone held sideways: one row of controls, one line of state, the rest is circuit. */
+@media (max-width:900px) and (max-height:480px) {
+  .lab-desk.lab-desk.lab-desk:has(.freestyle-bench.tw-freestyle) .workspace-topbar {display:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars {flex-wrap:nowrap;overflow-x:auto}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-view-tabs {flex:0 0 auto}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-next {block-size:34px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-next p {-webkit-line-clamp:1;font-size:14px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-task .tw-free-nav {block-size:46px;padding:1px 4px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle {padding-block-end:50px !important}
+}
+
+@media (min-width:901px) {
+  /* The short strip leads with Serial; every other reading is one scroll or "Tăng chiều cao" away. */
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle:not([data-tw-tall]) .tw-free-instruments .freestyle-observe {gap:4px;padding-block:3px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle:not([data-tw-tall]) .tw-free-instruments .freestyle-serial-card {order:-1;padding:0;border:0}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle:not([data-tw-tall]) .tw-free-instruments .freestyle-serial-card > h3 {display:none}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle:not([data-tw-tall]) .tw-free-instruments .freestyle-serial {min-block-size:38px;max-block-size:max(38px,calc(11dvh - 46px));margin:0;padding:2px 8px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle:has(> .bench-board-notes:not([open]):not([data-action])) .tw-free-inspector {margin-block-end:24px}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-board-notes:not([open]):not([data-action]) {inset-block-end:0}
+}
+
+.freestyle-gutter .is-running-line {background:#ffd84a;color:#1b1b1b;font-weight:700}
+@media (min-width:901px) {
+  /* A waveform or a table of nets needs real height to be read; the learner asked for it by opening the tab. */
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle[data-tw-instrument][data-tw-instrument]:is([data-tw-instrument=trace],[data-tw-instrument=nets]):not([data-tw-tall]) .freestyle-layout {grid-template-rows:minmax(0,1fr) clamp(170px,27dvh,280px)}
+}
+@media (min-width:901px) {
+  /* The sample picker keeps its own width; the short help beside it wraps instead. */
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-sample {flex:none;white-space:nowrap}
+  .lab-desk.lab-desk.lab-desk .freestyle-bench.tw-freestyle .bench-bars .freestyle-head-actions > .freestyle-note {flex:0 1 150px;min-inline-size:0}
+}
+
+/* Name tag of the selected part in 3D. It never catches the pointer. */
+.freestyle-assembly-part {
+  position: absolute; z-index: 3; pointer-events: none; transform: translate(-50%, -100%);
+  padding: 2px 8px; border: 2px solid #1b1b1b; border-radius: 6px; background: #ffd84a; color: #1b1b1b;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+}

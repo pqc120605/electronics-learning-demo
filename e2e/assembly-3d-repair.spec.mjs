@@ -57,7 +57,7 @@ test('pull a wired loose servo across the actual 3D tabletop, reject the battery
   const r=await canvas.boundingBox()
   // This is the actual blue servo body in the fitted, top-down test camera,
   // not a focus marker or a generated scene event.
-  const x=r.x+r.width*.717,y=r.y+r.height*.593
+  const x=r.x+r.width*.66,y=r.y+r.height*.593
   await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y-42,{steps:6})
   await expect(status).toHaveAttribute('data-assembly-move-preview','invalid')
   await expect(status).toContainText(/trùng/)

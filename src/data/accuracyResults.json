@@ -1,0 +1,32 @@
+{
+ "engine": "eecircuit-engine 1.9.0-machmo.1",
+ "measured": {
+  "ohm-1k": 0.005,
+  "ohm-220": 0.015,
+  "ohm-current-source": 3,
+  "series-3": 0.002,
+  "series-drop": 6,
+  "parallel-2": 0.01,
+  "series-parallel": 4.5,
+  "divider-equal": 2.5,
+  "divider-echo": 3.33333,
+  "divider-loaded": 1.66667,
+  "rc-1tau": 3.1606,
+  "rc-3tau": 4.75106,
+  "rc-10k-100u": 3.1606,
+  "rc-discharge": 1.8394,
+  "rl-1tau": 0.0316051,
+  "rl-voltage": 0.67671,
+  "rl-steady": 0.05,
+  "sine-quarter": 5,
+  "sine-period": 1.54508,
+  "rc-cutoff": 0.707107,
+  "rc-decade": 0.0995037,
+  "open-node": 4.995,
+  "blink-period": 1000,
+  "blink-duty": 20.0002,
+  "pwm-duty": 25.098,
+  "pullup-released": 1,
+  "pullup-pressed": 0
+ }
+}

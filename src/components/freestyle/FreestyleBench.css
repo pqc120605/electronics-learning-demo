@@ -401,7 +401,7 @@
   max-width: 100%; min-height: 34px; padding: 6px 10px; font: 650 13px/1.35 var(--mm-font-display); cursor: pointer;
 }
 .mm-sample-lab select { background: #f6f6f6; }
-.mm-sample-lab :is(button:enabled:hover,button:focus-visible), .mm-sample-lab section:last-child button { background: var(--mm-accent); }
+.mm-sample-lab :is(button:enabled:hover,button:focus-visible), .mm-sample-lab section:last-child button { background: #ffd84a; color: #1b1b1b; }
 .mm-sample-lab button:disabled { opacity: .5; cursor: default; }
 .mm-sample-lab label { margin: 8px 0; font-size: 14px; }
 .mm-sample-lab input[type="checkbox"] { width: 22px; height: 22px; }
