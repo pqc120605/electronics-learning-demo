@@ -77,3 +77,26 @@ test('new wiring checks name the part, the reason and the fix', () => {
   const short = circuit.addFreestyleWire(uno.doc, pin('board', 'vcc'), pin('board', 'gnd'))
   assert.ok(check(short, uno.pinMap, ok, 'arduino-uno-r3').some(issue => /Nối tắt nguồn/.test(issue.title + issue.detail) && issue.fix && issue.endpoints.length))
 })
+
+test('unfinished or hostile code is reported, never thrown', () => {
+  const wrap = body => `void setup(){}\nvoid loop(){${body}}`
+  const cases = {
+    'member at the end': 'void setup(){}\nvoid loop(){ Serial.',
+    'cut after a parameter type': 'void setup(){}\nvoid loop(int',
+    'cut array': 'int a[] = {1,',
+    'deep parentheses': wrap(`int a=${'('.repeat(20_000)}1${')'.repeat(20_000)};`),
+    'deep blocks': wrap('{'.repeat(20_000) + '}'.repeat(20_000)),
+    'deep unary': wrap(`int a=${'!'.repeat(20_000)}1;`),
+    'macro expansion': `#define A ${'1+'.repeat(10_000)}1\n${wrap(`int a=${'A+'.repeat(5_000)}1;`)}`,
+  }
+  for (const [name, source] of Object.entries(cases)) {
+    const began = performance.now()
+    assert.equal(sketch.checkSketch(source)?.kind, 'syntax', name)
+    assert.equal(sketch.compileSketch(source, { pwmPins: [], analogPins: [] }).ok, false, name)
+    assert.ok(performance.now() - began < 2000, name)
+  }
+  // Every prefix of a real sketch, as if typed letter by letter.
+  const typed = 'const int LED = 13;\nint a[] = {1, 2};\nvoid setup() { pinMode(LED, OUTPUT); }\nvoid loop() { switch (a[0]) { case 1: Serial.println("x"); break; default: a[1]++; } for (int i = 0; i < 2; i++) { delay(i ? 1 : 2); } }'
+  for (let end = 0; end < typed.length; end += 1) assert.doesNotThrow(() => sketch.checkSketch(typed.slice(0, end)), typed.slice(0, end))
+  assert.equal(sketch.checkSketch(typed), undefined)
+})

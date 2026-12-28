@@ -71,6 +71,10 @@ const OPS = ['<<=', '>>=', '++', '--', '+=', '-=', '*=', '/=', '%=', '&=', '|=',
 
 class CompileError extends Error { line: number; constructor(line: number, message: string) { super(message); this.line = line } }
 
+/** Sketches also arrive in project and lesson files, so expansion and nesting are bounded. */
+const MAX_TOKENS = 100_000
+const MAX_NESTING = 200
+
 function tokenize(source: string): Token[] {
   const tokens: Token[] = []
   const defines = new Map<string, Token[]>()
@@ -87,7 +91,8 @@ function tokenize(source: string): Token[] {
   const joined = body.map(item => item.text).join('\n')
   for (const token of lex(joined, 1)) {
     const replacement = token.t === 'id' ? defines.get(token.v) : undefined
-    if (replacement) tokens.push(...replacement.map(item => ({ ...item, line: token.line })))
+    if (tokens.length + (replacement?.length ?? 1) > MAX_TOKENS) throw new CompileError(token.line, 'Code quá dài sau khi thay các #define.')
+    if (replacement) for (const item of replacement) tokens.push({ ...item, line: token.line })
     else tokens.push(token)
   }
   tokens.push({ t: 'eof', v: '', line: lines.length })
@@ -155,7 +160,13 @@ const FLOAT_TYPES = new Set(['float', 'double'])
 function parse(tokens: Token[]) {
   let position = 0
   const peek = (offset = 0) => tokens[Math.min(position + offset, tokens.length - 1)]
-  const next = () => tokens[position++]
+  // The end marker is never consumed, so unfinished code always has a token to report.
+  const next = () => { const token = peek(); if (token.t !== 'eof') position += 1; return token }
+  let depth = 0
+  const nested = (read: () => Node): Node => {
+    if (++depth > MAX_NESTING) throw new CompileError(peek().line, 'Code lồng nhau quá sâu.')
+    try { return read() } finally { depth -= 1 }
+  }
   const is = (value: string, offset = 0) => { const token = peek(offset); return (token.t === 'op' || token.t === 'id') && token.v === value }
   const expect = (value: string) => {
     const previous = tokens[position - 1]
@@ -200,7 +211,8 @@ function parse(tokens: Token[]) {
     return { k: 'decl', line, items }
   }
 
-  function parseStatement(): Node {
+  function parseStatement(): Node { return nested(readStatement) }
+  function readStatement(): Node {
     const token = peek()
     if (is('{')) return parseBlock()
     if (is(';')) { next(); return { k: 'empty', line: token.line } }
@@ -269,7 +281,8 @@ function parse(tokens: Token[]) {
 
   const binaryLevels: string[][] = [['||'], ['&&'], ['|'], ['^'], ['&'], ['==', '!='], ['<', '>', '<=', '>='], ['<<', '>>'], ['+', '-'], ['*', '/', '%']]
   function parseExpression(): Node { let node = parseAssignment(); while (is(',')) { const line = next().line; node = { k: 'seq', line, left: node, right: parseAssignment() } } return node }
-  function parseAssignment(): Node {
+  function parseAssignment(): Node { return nested(readAssignment) }
+  function readAssignment(): Node {
     const left = parseTernary()
     const token = peek()
     if (token.t === 'op' && ['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>='].includes(token.v)) {
@@ -286,7 +299,8 @@ function parse(tokens: Token[]) {
     while (peek().t === 'op' && binaryLevels[level].includes(peek().v)) { const op = next(); left = { k: 'binary', line: op.line, op: op.v, left, right: parseBinary(level + 1) } }
     return left
   }
-  function parseUnary(): Node {
+  function parseUnary(): Node { return nested(readUnary) }
+  function readUnary(): Node {
     const token = peek()
     if (token.t === 'op' && ['!', '-', '+', '~'].includes(token.v)) { next(); return { k: 'unary', line: token.line, op: token.v, arg: parseUnary() } }
     if (token.t === 'op' && (token.v === '++' || token.v === '--')) { next(); return { k: 'update', line: token.line, op: token.v, prefix: true, target: parseUnary() } }
